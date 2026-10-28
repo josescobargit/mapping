@@ -1,0 +1,26 @@
+{
+  "project": "mapeo-recovery-b1021e1cf9",
+  "passed": true,
+  "at": "2026-10-28T21:30:49Z",
+  "work": "/private/tmp/app-mapeo-operator-tests-65r73816",
+  "groups": {
+    "passed": true,
+    "groups": [
+      "Bootstrap existente \u00fanico, ingreso por c\u00f3digo privado y consumo \u00fanico",
+      "Altas ficticias inactivas/sin rol; UUID estable y reintento sin duplicados",
+      "Ciudades/zonas v\u00e1lidas e idempotentes; constraints y reutilizaci\u00f3n de UUID con otro payload denegados",
+      "Roles por M01: promoci\u00f3n global expl\u00edcita y protecci\u00f3n del \u00faltimo administrador",
+      "Equipo asignado/revocado, zonas incompatibles denegadas y cambio territorial cierra v\u00ednculo incoherente",
+      "C\u00f3digos privados/reutilizaci\u00f3n del archivo, consumo \u00fanico y denegaci\u00f3n a campo/zonal/service_role",
+      "Baja revoca autorizaci\u00f3n de sesiones; reactivaci\u00f3n no rehabilita JWT anterior; nuevo ingreso controlado",
+      "Auth creado con respuesta perdida se recupera por UUID; c\u00f3digo de resultado incierto no se reenv\u00eda; conflicto de alias no adopta identidad ajena",
+      "Intenci\u00f3n incierta de recuperaci\u00f3n cancelable por global; no se entrega un c\u00f3digo cancelado",
+      "Estado coherente, historial administrativo con motivos y RLS forzada sin tokens/c\u00f3digos en auditor\u00eda",
+      "Recuperaci\u00f3n t\u00e9cnica limitada al global existente, auditada, sin cambiar permisos ni revivir la sesi\u00f3n cerrada"
+    ],
+    "accounts": 7,
+    "operations": 30,
+    "original_touched": false
+  },
+  "original_unchanged": true
+}

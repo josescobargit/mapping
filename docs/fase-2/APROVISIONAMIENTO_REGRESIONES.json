@@ -1,0 +1,127 @@
+{
+  "project": "mapeo-recovery-b1021e1cf9",
+  "passed": true,
+  "at": "2026-10-28T21:26:36Z",
+  "work": "/private/tmp/app-mapeo-operator-tests-c6tjonw7",
+  "groups": {
+    "M01": {
+      "verified_at": "2026-10-28T21:27:17.303Z",
+      "passed": true,
+      "groups": [
+        "10 identidades Auth reales: bootstrap inactivo y metadata sin privilegios",
+        "Suite SQL: constraints, grants, RLS, tokens, \u00e1mbito y auditor\u00eda; rollback de fixtures",
+        "JWT/Data API: perfiles globales, zonales, equipos expl\u00edcitos y trabajadores aislados",
+        "Zonas aisladas; zonal/supervisores/campo no administran ni escriben directamente",
+        "Anon denegado y metadata Auth editable no eleva privilegios",
+        "RPC global valida roles, cardinalidad, territorio y motivo",
+        "Revocar v\u00ednculo o cambiar territorio retira acceso inmediatamente y conserva historial",
+        "Desactivaci\u00f3n, reactivaci\u00f3n y logout real invalidan acceso con tokens anteriores",
+        "Concurrencia: s\u00f3lo una desactivaci\u00f3n gana y no se elimina el \u00faltimo global",
+        "Mutaciones administrativas auditadas con actor y motivo",
+        "Limpieza: cero usuarios Auth, perfiles, accesos, ciudades, zonas y equipos de prueba"
+      ],
+      "tests_scope": "SQL + JWT reales por Data API; sin usuarios reales"
+    },
+    "AUTH": {
+      "verified_at": "2026-10-28T21:27:34.633Z",
+      "passed": true,
+      "groups": [
+        "Bootstrap expl\u00edcito crea un \u00fanico global; repetici\u00f3n denegada sin otra cuenta",
+        "C\u00f3digo v\u00e1lido emite JWT real; c\u00f3digo consumido o inv\u00e1lido se rechaza",
+        "Registro y consultas pasivas no renuevan actividad; s\u00f3lo touch_session la renueva",
+        "A las 24h servidor deniega acceso, actividad y registro; refresh Auth no revive la sesi\u00f3n",
+        "Global, zonal, supervisor y campo resuelven su acceso; inactivos no ingresan ni escalan",
+        "Cerrar sesi\u00f3n revoca autorizaci\u00f3n de aplicaci\u00f3n y luego la sesi\u00f3n Auth real",
+        "Limpieza completa: cero cuentas, sesiones Auth y sesiones de aplicaci\u00f3n de prueba"
+      ]
+    },
+    "M02": {
+      "verified_at": "2026-10-28T21:28:02.982Z",
+      "passed": true,
+      "groups": [
+        "Cat\u00e1logos globales, PDV zonales y bloqueo DML directo para todos los roles",
+        "Responsabilidades y concesiones expl\u00edcitas; sin autoasignaci\u00f3n, filtraci\u00f3n ni escalamiento",
+        "Duplicados y validaciones de payload",
+        "Creaci\u00f3n idempotente verificada",
+        "Actualizaci\u00f3n de PDV verificada",
+        "Validaciones, duplicados justificados, idempotencia, versiones y desactivaci\u00f3n con historial",
+        "Solicitudes: \u00e1mbito, autor\u00eda, aprobaci\u00f3n/rechazo, v\u00ednculo existente y concurrencia sin doble creaci\u00f3n",
+        "Auditor\u00eda, historial limitado, RLS forzada, paginaci\u00f3n autorizada e inactividad administrativa",
+        "Anon denegado, filtros, expiraci\u00f3n/reconcesi\u00f3n, cadena inactiva, FK y constraints SQL",
+        "Limpieza: cero cuentas y sesiones ficticias activas"
+      ]
+    },
+    "M03": {
+      "at": "2026-10-28T21:28:28.649Z",
+      "passed": true,
+      "groups": [
+        "Creaci\u00f3n idempotente; RLS por zona/equipo/propietario y sin escritura de campo",
+        "Zonal planifica en su zona; campo B s\u00f3lo consulta su propia ruta",
+        "Ventanas, duplicados, reprogramaci\u00f3n con versi\u00f3n y cancelaci\u00f3n auditada",
+        "Excepci\u00f3n s\u00f3lo por visita/ventana; sin concesi\u00f3n permanente; revocaci\u00f3n de equipo y responsabilidad efectiva",
+        "Reasignaci\u00f3n entre trabajador/PDV y DML directo denegado en todas las tablas p\u00fablicas",
+        "Rutas diarias/recurrentes, versiones de plantilla, generaci\u00f3n idempotente, concurrencia y auditor\u00eda",
+        "Anon, plantillas privadas, l\u00edmites, ventana/territorio protegidos y cambio real de supervisor",
+        "Limpieza completa de planificaci\u00f3n, cuentas y sesiones ficticias"
+      ]
+    },
+    "M04": {
+      "at": "2026-10-28T21:29:02.960Z",
+      "passed": true,
+      "groups": [
+        "Check-in GPS v\u00e1lido, servidor/idempotencia, radio/precisi\u00f3n, permisos y plan congelado",
+        "Formularios/cantidades/evidencias obligatorios, carga incompleta, Storage privado, check-out inmutable",
+        "Versiones congeladas, visita excepcional M03, ejecuci\u00f3n parcial/incidencia, GPS aprobado/rechazado sin falsear verificaci\u00f3n",
+        "Radio por PDV, sin coordenadas/ventana, cuotas, metadatos de archivo y actividad no realizada justificada",
+        "Canceladas/ajenas, concurrencia, seguimiento en \u00e1mbito, sesi\u00f3n revocada y RLS forzada",
+        "Limpieza: cero cuentas, sesiones, ejecuciones y objetos ficticios"
+      ]
+    },
+    "M05": {
+      "at": "2026-10-28T21:29:42.301Z",
+      "passed": true,
+      "groups": [
+        "Reporte autom\u00e1tico obligatorio, permisos separados y decisi\u00f3n \u00fanica por revisi\u00f3n",
+        "Correcci\u00f3n append-only con anexo privado, nueva presentaci\u00f3n pendiente y concurrencia",
+        "Verificaci\u00f3n de implementaci\u00f3n independiente: parcial no significa completada; GPS y ejecuci\u00f3n intactos",
+        "Incidencia original conservada, prioridad/plazo, delegaci\u00f3n acotada, evidencia y cierre verificado",
+        "Alertas de vencimiento, decisiones y anexos inmutables, y prohibici\u00f3n de verificar la propia correcci\u00f3n",
+        "Cambio de supervisor: exige equipo y PDV vigentes; retirar territorio revoca la consulta hist\u00f3rica",
+        "Revocaciones, aislamiento de anexos, RLS forzada y ausencia de DML cliente",
+        "Limpieza completa: sin cuentas, sesiones ni anexos ficticios activos"
+      ]
+    },
+    "M06": {
+      "at": "2026-10-28T21:30:12.838Z",
+      "passed": true,
+      "groups": [
+        "Cohorte conocida: seis visitas, 40% sin canceladas; estados documentales y GPS separados, sin datos de ejecuci\u00f3n descargados",
+        "Aprobaci\u00f3n de reporte y verificaci\u00f3n documental no convierten implementaci\u00f3n parcial ni GPS excepcional en cumplimiento f\u00edsico",
+        "Aislamiento global/zonal/equipo/campo; jornada propia sin coordenadas y pr\u00f3xima visita antes de ventanas ya vencidas",
+        "Filtros coherentes entre m\u00e9tricas, PDV y alertas; independientes, actividad y denominador vac\u00edo",
+        "Rangos, filtros inv\u00e1lidos y paginaci\u00f3n limitada sin modificar indicadores",
+        "Implementaci\u00f3n parcial en visita a\u00fan en curso enlaza M04 y no inventa reporte ni verificaci\u00f3n documental",
+        "Alertas de incidencias y acciones vencidas, enlaces al expediente autorizado y acceso an\u00f3nimo denegado; sin ampliar SELECT de perfiles",
+        "Visitas excepcionales respetan equipo/territorio vigentes; opciones no filtran identidades ajenas; desactivaci\u00f3n revoca el resumen",
+        "Coordenadas nulas preservadas en listado; coordenadas incorrectas rechazadas por integridad existente",
+        "Limpieza completa de cuentas, sesiones, operaciones y evidencias ficticias"
+      ]
+    },
+    "M07": {
+      "at": "2026-10-28T21:30:35.621Z",
+      "passed": true,
+      "groups": [
+        "Instant\u00e1nea propia minimizada: rutas, indicaciones y formularios; sin fotos, tokens, coordenadas de PDV ni equipos ajenos",
+        "Llegada offline con GPS dentro del radio sigue NO verificada; tiempos distintos y concurrencia/reintentos sin duplicar",
+        "Formulario/cantidades mapeados por versi\u00f3n y referencia; rechazo de edici\u00f3n concurrente sin borrar borrador",
+        "Incidencia \u00fanica, salida confirmada s\u00f3lo con validaciones M04 y generaci\u00f3n de reporte M05/indicadores M06",
+        "Respuesta documental offline conserva revisi\u00f3n esperada, nueva presentaci\u00f3n pendiente e historial; recibos aislados",
+        "Revocaci\u00f3n de PDV, reprogramaci\u00f3n y ventana vencida quedan en resoluci\u00f3n expl\u00edcita; ninguna autorizaci\u00f3n ampliada",
+        "GPS online normal conserva verificaci\u00f3n; recibos con RLS forzada y auditor\u00eda sin duplicar coordenadas",
+        "Sesi\u00f3n caducada deniega instant\u00e1neas y sincronizaci\u00f3n, aunque haya borradores locales",
+        "Limpieza completa: sin cuentas, sesiones, recibos ni datos de prueba activos"
+      ]
+    }
+  },
+  "original_unchanged": true
+}

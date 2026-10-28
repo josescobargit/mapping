@@ -1,0 +1,78 @@
+{
+  "verified_at": "2026-10-28T21:36:30.561735+00:00",
+  "passed": true,
+  "scope": "H02/H03 local; s\u00f3lo identidades de prueba, sin piloto",
+  "migration_files": [
+    "20261028220000_operator_provisioning.sql",
+    "20261028221000_operator_cancel_intents.sql"
+  ],
+  "migrations": {
+    "before": 33,
+    "after": 35,
+    "storage": 2,
+    "all_checksums_match": true
+  },
+  "original": {
+    "all_preexisting_table_data_unchanged_except_technical_migration_ledger": true,
+    "new_operator_operations": 0,
+    "auth_users": 0,
+    "containers_config_mounts_started_at_unchanged": true,
+    "secrets_unchanged": true,
+    "role_memberships_and_password_hashes_unchanged": true
+  },
+  "security": {
+    "forced_rls": true,
+    "direct_client_table_access": false,
+    "private_recovery_client_execute": false,
+    "service_role_public_execute": false
+  },
+  "regressions": {
+    "M01": true,
+    "AUTH": true,
+    "M02": true,
+    "M03": true,
+    "M04": true,
+    "M05": true,
+    "M06": true,
+    "M07": true
+  },
+  "operator_integration": {
+    "passed": true,
+    "groups": [
+      "Bootstrap existente \u00fanico, ingreso por c\u00f3digo privado y consumo \u00fanico",
+      "Altas ficticias inactivas/sin rol; UUID estable y reintento sin duplicados",
+      "Ciudades/zonas v\u00e1lidas e idempotentes; constraints y reutilizaci\u00f3n de UUID con otro payload denegados",
+      "Roles por M01: promoci\u00f3n global expl\u00edcita y protecci\u00f3n del \u00faltimo administrador",
+      "Equipo asignado/revocado, zonas incompatibles denegadas y cambio territorial cierra v\u00ednculo incoherente",
+      "C\u00f3digos privados/reutilizaci\u00f3n del archivo, consumo \u00fanico y denegaci\u00f3n a campo/zonal/service_role",
+      "Baja revoca autorizaci\u00f3n de sesiones; reactivaci\u00f3n no rehabilita JWT anterior; nuevo ingreso controlado",
+      "Auth creado con respuesta perdida se recupera por UUID; c\u00f3digo de resultado incierto no se reenv\u00eda; conflicto de alias no adopta identidad ajena",
+      "Intenci\u00f3n incierta de recuperaci\u00f3n cancelable por global; no se entrega un c\u00f3digo cancelado",
+      "Estado coherente, historial administrativo con motivos y RLS forzada sin tokens/c\u00f3digos en auditor\u00eda",
+      "Recuperaci\u00f3n t\u00e9cnica limitada al global existente, auditada, sin cambiar permisos ni revivir la sesi\u00f3n cerrada"
+    ],
+    "accounts": 7,
+    "operations": 30,
+    "original_touched": false
+  },
+  "frontend": {
+    "tests": 174,
+    "lint": "passed",
+    "build_demo": "passed",
+    "build_authenticated": "passed"
+  },
+  "accounts_created_in_original": 0,
+  "next_stage": false,
+  "tested_schema_and_acl_match_installed_source": true,
+  "isolated_test_project": "mapeo-recovery-b1021e1cf9",
+  "test_projects_stopped": true,
+  "local_guard_tests": {
+    "nonglobal_stopped_before_maintenance": true,
+    "logout_local_clear_on_network_failure": true,
+    "remote_logout_failure_not_misreported": true
+  },
+  "migration_sha256": {
+    "20261028220000_operator_provisioning.sql": "c27506bc117a0f880386c9df3da02e3e9038dcaecb77f8fe521b08550bc2f5fc",
+    "20261028221000_operator_cancel_intents.sql": "54cb23ed2a6921c7921229a2b73384f7d2cc06c0e7ffcd7bd8c41ff05f467260"
+  }
+}

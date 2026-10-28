@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "code_tag": "app-mapeo-prepiloto-m01-m07-v0.1.0",
+  "verified_at": "2026-10-28T20:50:15Z",
+  "source_backup": "backups/recovery-0ebf2c706d37",
+  "synthetic_backup": "backups/recovery-232da762ef33",
+  "exact_source_restore": {
+    "project": "mapeo-recovery-f16c9a5ea4",
+    "bundle": "backups/recovery-0ebf2c706d37",
+    "healthy_services": 8,
+    "published_ports": 0,
+    "independent_internal_network": true,
+    "database_exact": true,
+    "storage_exact": true,
+    "pg_restore_exit_on_error": true,
+    "database_name": "mapeo_recovered",
+    "table_count": 86,
+    "application_migrations": 33,
+    "storage_migrations": 2
+  },
+  "populated_restore": {
+    "project": "mapeo-recovery-f8c894dece",
+    "bundle": "backups/recovery-232da762ef33",
+    "healthy_services": 8,
+    "published_ports": 0,
+    "independent_internal_network": true,
+    "database_exact": true,
+    "storage_exact": true,
+    "pg_restore_exit_on_error": true,
+    "database_name": "mapeo_recovered",
+    "table_count": 86,
+    "application_migrations": 33,
+    "storage_migrations": 2
+  },
+  "access_checks": {
+    "five_accounts_login": true,
+    "four_authorized_roles": true,
+    "other_zone_denied": true,
+    "privilege_escalation_denied": true,
+    "direct_dml_denied": true,
+    "private_evidence_download_matches": true,
+    "other_user_download_denied": true,
+    "public_download_denied": true,
+    "visit_activity_report_relations": true
+  },
+  "original_data_unchanged": true,
+  "original_containers_config_mounts_unchanged": true,
+  "restored_sample": {
+    "auth_accounts": 5,
+    "visits": 1,
+    "reports": 1,
+    "audit_events": 521,
+    "storage_objects": 1
+  },
+  "original_accounts": 0,
+  "code_commit": "65b7952a79b80829cb271a7e167cbff90849c200",
+  "recovery_projects_stopped": [
+    "mapeo-recovery-f16c9a5ea4",
+    "mapeo-recovery-f8c894dece"
+  ]
+}
