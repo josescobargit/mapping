@@ -1,0 +1,18 @@
+{
+  "verified_at": "2026-10-28T18:58:41.326Z",
+  "passed": true,
+  "groups": [
+    "10 identidades Auth reales: bootstrap inactivo y metadata sin privilegios",
+    "Suite SQL: constraints, grants, RLS, tokens, ámbito y auditoría; rollback de fixtures",
+    "JWT/Data API: perfiles globales, zonales, equipos explícitos y trabajadores aislados",
+    "Zonas aisladas; zonal/supervisores/campo no administran ni escriben directamente",
+    "Anon denegado y metadata Auth editable no eleva privilegios",
+    "RPC global valida roles, cardinalidad, territorio y motivo",
+    "Revocar vínculo o cambiar territorio retira acceso inmediatamente y conserva historial",
+    "Desactivación, reactivación y logout real invalidan acceso con tokens anteriores",
+    "Concurrencia: sólo una desactivación gana y no se elimina el último global",
+    "Mutaciones administrativas auditadas con actor y motivo",
+    "Limpieza: cero usuarios Auth, perfiles, accesos, ciudades, zonas y equipos de prueba"
+  ],
+  "tests_scope": "SQL + JWT reales por Data API; sin usuarios reales"
+}

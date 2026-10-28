@@ -1,0 +1,56 @@
+import { OfflineWorkspace } from '../offline/OfflineWorkspace'
+import { IndexedStore } from '../offline/storage'
+import { LEASE_KEY,leaseValid,readLease } from '../offline/types'
+import type { Lease } from '../offline/types'
+import { registerOfflineShell } from '../offline/pwa'
+import { DashboardWorkspace } from '../dashboard/DashboardWorkspace'
+import { useEffect, useState, useSyncExternalStore } from 'react'
+import { AuthController } from './controller'
+import { browserAuthPort } from './client'
+import { AuthScreen } from './AuthScreen'
+import { ReviewWorkspace } from '../reviews/ReviewWorkspace'
+import { ExecutionWorkspace } from '../execution/ExecutionWorkspace'
+import { PlanningWorkspace } from '../planning/PlanningWorkspace'
+import { StoreWorkspace } from '../stores/StoreWorkspace'
+import { authorizedHome } from './types'
+
+const localStore=new IndexedStore()
+async function clearSnapshot(owner:string){window.sessionStorage.removeItem('mapeo.offline.prepared:'+owner);await localStore.clear(owner,false)}
+const port = browserAuthPort(import.meta.env.VITE_SUPABASE_URL || '',import.meta.env.VITE_SUPABASE_ANON_KEY || '',window.sessionStorage)
+const offlineAuth={...port,async activity(){await port.activity();window.sessionStorage.setItem('mapeo.lastActivity',String(Date.now()))}}
+export function AuthenticatedApp() {
+  const [lease,setLease]=useState<Lease|null>(()=>readLease(window.sessionStorage))
+  const [offlineMode,setOfflineMode]=useState(()=>!!readLease(window.sessionStorage)&&(!navigator.onLine||location.hash==='#/field/offline'))
+  const [returning,setReturning]=useState(true),[offlineWarning,setOfflineWarning]=useState('')
+  const [controller] = useState(()=>new AuthController(port,window.sessionStorage))
+  const state=useSyncExternalStore(controller.subscribe,controller.snapshot,controller.snapshot)
+  const [drafts]=useState(()=>new Map<string,unknown>())
+  useEffect(()=>{if(state.status==='signedOut'||state.status==='blocked')drafts.clear()},[state,drafts])
+  const [hash,setHash]=useState(()=>window.location.hash)
+  useEffect(()=>{void registerOfflineShell()},[])
+  useEffect(()=>{if(offlineMode)return;let live=true;void controller.start().finally(()=>{if(live)setReturning(false)});return()=>{live=false;controller.stop()}},[controller,offlineMode])
+  useEffect(()=>{let live=true;if(state.status==='authorized')void port.session().then(session=>{if(!live)return;setReturning(false);if(state.access.role==='field'&&session){const now=Date.now(),expiresAt=Math.min(now+86400000,Number(window.sessionStorage.getItem('mapeo.lastActivity'))+86400000),next={owner:session.userId,confirmedAt:now,expiresAt};if(leaseValid(next)){window.sessionStorage.setItem(LEASE_KEY,JSON.stringify(next));setLease(next);if(location.hash==='#/field/offline')setOfflineMode(true)}}else{const old=readLease(window.sessionStorage);window.sessionStorage.removeItem(LEASE_KEY);setLease(null);if(old)void clearSnapshot(old.owner)}});else if(['blocked','signedOut'].includes(state.status)){const old=readLease(window.sessionStorage);window.sessionStorage.removeItem(LEASE_KEY);void(old?clearSnapshot(old.owner):Promise.resolve()).finally(()=>{if(live)setLease(null)})}return()=>{live=false}},[state])
+  useEffect(()=>port.listen(event=>{if(event==='signedOut'){const old=readLease(window.sessionStorage);window.sessionStorage.removeItem(LEASE_KEY);setLease(null);if(old)void clearSnapshot(old.owner);if(offlineMode){setReturning(true);setOfflineMode(false);window.location.hash='#/login'}}else if(offlineMode)void port.session().then(session=>{const old=readLease(window.sessionStorage);if(!session||!old||session.userId!==old.owner){window.sessionStorage.removeItem(LEASE_KEY);setLease(null);if(old)void clearSnapshot(old.owner);setReturning(true);setOfflineMode(false)}})}),[offlineMode])
+  function backOnline(){setReturning(true);setOfflineMode(false);window.location.hash='#/field/jornada'}
+  function deniedLocal(){const old=readLease(window.sessionStorage);window.sessionStorage.removeItem(LEASE_KEY);setLease(null);if(old)void clearSnapshot(old.owner);backOnline()}
+  async function logout(){const old=lease;window.sessionStorage.removeItem(LEASE_KEY);setLease(null);if(old)await clearSnapshot(old.owner).catch(()=>{});if(offlineMode){try{await port.logout()}catch{setOfflineWarning('Sesión cerrada localmente. No se pudo confirmar el cierre remoto; verifica con conexión.')}finally{port.clear();window.sessionStorage.removeItem('mapeo.lastActivity');setReturning(true);setOfflineMode(false);window.location.hash='#/login'}}else await controller.logout()}
+
+  useEffect(()=>{
+    const changed=()=>{setHash(window.location.hash);if(window.location.hash==='#/field/offline'&&leaseValid(readLease(window.sessionStorage))){setOfflineMode(true);return}if(offlineMode){setReturning(true);setOfflineMode(false);return}void controller.refresh()}
+    const focus=()=>{if(!offlineMode)void controller.refresh()}
+    const activity=()=>{if(!offlineMode&&navigator.onLine&&window.location.hash!=='#/field/offline')controller.activity()}
+    const disconnected=()=>{if(readLease(window.sessionStorage)){window.location.hash='#/field/offline';setOfflineMode(true)}}
+    window.addEventListener('offline',disconnected)
+    window.addEventListener('hashchange',changed);window.addEventListener('focus',focus)
+    window.addEventListener('pointerdown',activity,{passive:true});window.addEventListener('keydown',activity);window.addEventListener('wheel',activity,{passive:true})
+    return()=>{window.removeEventListener('offline',disconnected);window.removeEventListener('hashchange',changed);window.removeEventListener('focus',focus);window.removeEventListener('pointerdown',activity);window.removeEventListener('keydown',activity);window.removeEventListener('wheel',activity)}
+  },[controller,offlineMode])
+  useEffect(()=>{
+    document.title='Acceso local · APP MAPEO'
+    if(state.status==='authorized'&&(!window.location.hash||window.location.hash==='#/login'))window.location.replace(authorizedHome(state.access.role))
+    if(state.status==='signedOut'&&window.location.hash!=='#/login')window.location.replace('#/login')
+  },[state])
+  if(offlineMode&&lease&&port.offline)return <OfflineWorkspace key={lease.owner} lease={lease} store={localStore} repo={port.offline} auth={offlineAuth} back={backOnline} logout={()=>void logout()} denied={deniedLocal}/>
+  if(offlineMode)return <main className="entry"><h1>Copia local bloqueada</h1><p>Cerrando o verificando la identidad. Los borradores no se envían.</p><button onClick={backOnline}>Verificar con conexión</button></main>
+  return <AuthScreen workspace={state.status==='authorized'&&port.dashboard&&hash===authorizedHome(state.access.role)?<DashboardWorkspace repo={port.dashboard} access={state.access} drafts={drafts}/>:state.status==='authorized'&&port.reviews&&port.execution&&['reportes','incidencias','acciones'].includes(hash.split('/')[2]??'')?<ReviewWorkspace repo={port.reviews} execution={port.execution} access={state.access} hash={hash} drafts={drafts}/>:state.status==='authorized'&&port.execution&&port.catalog&&['ejecucion','formularios'].includes(hash.split('/')[2]??'')?<ExecutionWorkspace repo={port.execution} stores={port.catalog} access={state.access} hash={hash} drafts={drafts}/>:state.status==='authorized'&&port.planning&&['agenda','rutas'].includes(hash.split('/').at(-1)??'')?<PlanningWorkspace repo={port.planning} access={state.access} hash={hash} drafts={drafts}/>:state.status==='authorized'&&port.catalog?<StoreWorkspace repo={port.catalog} access={state.access} hash={hash} drafts={drafts}/>:undefined} state={returning&&state.status==='authorized'?{status:'initializing'}:state.status==='signedOut'&&offlineWarning?{...state,message:offlineWarning}:state} hash={hash} login={code=>{setOfflineWarning('');void controller.login(code)}} logout={()=>void logout()} retry={()=>void controller.refresh()} />
+}

@@ -1,0 +1,317 @@
+{
+  "verified_at": "2026-10-28T02:50:27.752Z",
+  "passed": true,
+  "scope": "M05 local; no M06",
+  "frontend": {
+    "tests": 135,
+    "previous": 119,
+    "new_m05": 16,
+    "lint": "passed",
+    "build_demo": "passed",
+    "build_authenticated": "passed"
+  },
+  "database": {
+    "at": "2026-10-28T02:42:14.050Z",
+    "passed": true,
+    "groups": [
+      "Reporte automático obligatorio, permisos separados y decisión única por revisión",
+      "Corrección append-only con anexo privado, nueva presentación pendiente y concurrencia",
+      "Verificación de implementación independiente: parcial no significa completada; GPS y ejecución intactos",
+      "Incidencia original conservada, prioridad/plazo, delegación acotada, evidencia y cierre verificado",
+      "Alertas de vencimiento, decisiones y anexos inmutables, y prohibición de verificar la propia corrección",
+      "Cambio de supervisor: exige equipo y PDV vigentes; retirar territorio revoca la consulta histórica",
+      "Revocaciones, aislamiento de anexos, RLS forzada y ausencia de DML cliente",
+      "Limpieza completa: sin cuentas, sesiones ni anexos ficticios activos"
+    ]
+  },
+  "regressions": {
+    "M01": {
+      "passed": true,
+      "at": "2026-10-28T02:36:01.555Z"
+    },
+    "M02": {
+      "passed": true,
+      "at": "2026-10-28T02:35:51.023Z"
+    },
+    "M03": {
+      "passed": true,
+      "at": "2026-10-28T02:35:43.544Z"
+    },
+    "M04": {
+      "passed": true,
+      "at": "2026-10-28T02:35:35.205Z"
+    },
+    "AUTH": {
+      "passed": true,
+      "at": "2026-10-28T02:36:11.270Z"
+    }
+  },
+  "browser": {
+    "at": "2026-10-28T02:49:13.038Z",
+    "passed": true,
+    "groups": [
+      "Global configura plazos; consulta reporte sin atribuirse aprobación de supervisor",
+      "Campo responde con anexo privado por UI y presenta nueva revisión sin editar M04",
+      "Supervisor aprueba revisión 2, verifica documentación parcial y consulta fotos originales privadas",
+      "Delegado documenta y presenta acción con foto sin acceso al reporte ni incidencia ajenos",
+      "Supervisor verifica la acción y cierra incidencia con motivo y trazabilidad",
+      "Administrador zonal ajeno: detalle denegado"
+    ],
+    "visual": [
+      {
+        "name": "report-detail",
+        "width": 1440,
+        "findings": []
+      },
+      {
+        "name": "report-detail",
+        "width": 768,
+        "findings": []
+      },
+      {
+        "name": "report-detail",
+        "width": 390,
+        "findings": []
+      },
+      {
+        "name": "inbox",
+        "width": 1440,
+        "findings": [
+          {
+            "level": "WARN",
+            "id": "panel-void",
+            "width": 1440,
+            "message": "1 card(s) hold a blank band inside: 219px in \"Revisión de reportes\".",
+            "fix": "A card stretches to its neighbour only when it has content to fill. Keep a legend or a note directly under its chart (only an action or a total may sit at a stretched card's foot), let a short card keep its own height (align-items: start), and let a filtered block shrink to its rows."
+          }
+        ]
+      },
+      {
+        "name": "inbox",
+        "width": 768,
+        "findings": []
+      },
+      {
+        "name": "inbox",
+        "width": 390,
+        "findings": []
+      },
+      {
+        "name": "case-detail",
+        "width": 1440,
+        "findings": []
+      },
+      {
+        "name": "case-detail",
+        "width": 768,
+        "findings": []
+      },
+      {
+        "name": "case-detail",
+        "width": 390,
+        "findings": []
+      },
+      {
+        "name": "field-action",
+        "width": 1440,
+        "findings": []
+      },
+      {
+        "name": "field-action",
+        "width": 768,
+        "findings": []
+      },
+      {
+        "name": "field-action",
+        "width": 390,
+        "findings": []
+      }
+    ],
+    "cleanup": "all fictitious accounts/sessions/evidence removed"
+  },
+  "cleanup": {
+    "auth.users": 0,
+    "auth.sessions": 0,
+    "private.browser_sessions": 0,
+    "public.profiles": 0,
+    "public.stores": 0,
+    "public.assignments": 0,
+    "public.form_templates": 0,
+    "public.form_versions": 0,
+    "public.visits": 0,
+    "public.activity_executions": 0,
+    "public.activity_quantities": 0,
+    "public.gps_events": 0,
+    "public.gps_exceptions": 0,
+    "public.execution_incidents": 0,
+    "public.evidence": 0,
+    "storage.objects": 0,
+    "public.reports": 0,
+    "public.report_revisions": 0,
+    "public.report_reviews": 0,
+    "public.implementation_verifications": 0,
+    "public.implementation_reviews": 0,
+    "public.incident_priority_versions": 0,
+    "public.incident_cases": 0,
+    "public.corrective_actions": 0,
+    "public.action_submissions": 0,
+    "public.action_reviews": 0,
+    "private.review_operations": 0
+  },
+  "schema": [
+    {
+      "schema": "public",
+      "table": "action_reviews",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "action_submissions",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "corrective_actions",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "implementation_reviews",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "implementation_verifications",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "incident_cases",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "incident_priority_versions",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "report_reviews",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "report_revisions",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "reports",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "private",
+      "table": "review_operations",
+      "rls": true,
+      "force_rls": true
+    }
+  ],
+  "migrations": {
+    "application": 25,
+    "storage": 2,
+    "new_application": 3,
+    "new_storage": 1,
+    "previous_immutable_application": 22,
+    "previous_immutable_storage": 1
+  },
+  "technical_roles": [
+    {
+      "rolname": "mapeo_reviewer",
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "rolcanlogin": false
+    }
+  ],
+  "memberships": [
+    {
+      "rolname": "mapeo_authz",
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "rolname": "mapeo_audit_writer",
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "rolname": "mapeo_executor",
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "rolname": "mapeo_reviewer",
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "rolname": "mapeo_audit_writer",
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "rolname": "mapeo_authz",
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "rolname": "mapeo_executor",
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "rolname": "mapeo_reviewer",
+      "inherit_option": false,
+      "set_option": false
+    }
+  ],
+  "storage": {
+    "bucket": {
+      "id": "mapeo-evidence",
+      "public": false,
+      "file_size_limit": 10485760,
+      "allowed_mime_types": [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ]
+    },
+    "policies": [
+      "m04_metadata_read",
+      "m04_private_delete_pending",
+      "m04_private_insert",
+      "m04_private_read",
+      "m05_metadata_read",
+      "m05_private_delete_pending",
+      "m05_private_insert",
+      "m05_private_read"
+    ]
+  },
+  "protected_files_unchanged": 50,
+  "original_css_preserved": true,
+  "bundle_separation": true,
+  "no_privileged_keys_in_bundles": true,
+  "canonical_m04_unchanged": "SQL suite compares hash of original visits/activities/quantities/GPS/incidents/evidence before and after M05 operations",
+  "preview_lab": "executed and cleaned",
+  "physical_device": "not tested; desktop/tablet/mobile widths emulated in Chrome",
+  "next_module": false
+}

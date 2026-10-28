@@ -1,0 +1,14 @@
+{
+  "at": "2026-10-28T18:58:15.109Z",
+  "passed": true,
+  "groups": [
+    "Reporte automático obligatorio, permisos separados y decisión única por revisión",
+    "Corrección append-only con anexo privado, nueva presentación pendiente y concurrencia",
+    "Verificación de implementación independiente: parcial no significa completada; GPS y ejecución intactos",
+    "Incidencia original conservada, prioridad/plazo, delegación acotada, evidencia y cierre verificado",
+    "Alertas de vencimiento, decisiones y anexos inmutables, y prohibición de verificar la propia corrección",
+    "Cambio de supervisor: exige equipo y PDV vigentes; retirar territorio revoca la consulta histórica",
+    "Revocaciones, aislamiento de anexos, RLS forzada y ausencia de DML cliente",
+    "Limpieza completa: sin cuentas, sesiones ni anexos ficticios activos"
+  ]
+}

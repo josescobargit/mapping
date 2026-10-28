@@ -1,0 +1,12 @@
+export type Filters={from:string;to:string;city:string;zone:string;chain:string;store:string;worker:string;supervisor:string;state:string;activity:string}
+export type Point={id:string;name:string;latitude:number;longitude:number;active:boolean;can_open:boolean;planned:number;in_progress:number;finished:number;cancelled:number;overdue:number;partial:number;implementations:number;verification_pending:number;incidents:number;incidents_total:number;assignment_id:string|null;report_id:string|null;case_id:string|null}
+export type Alert={id:string;kind:string;label:string;store_name:string;at:string;module:'ejecucion'|'reportes'|'incidencias'|'acciones';target:string}
+export type Dashboard={as_of:string;timezone:string;field:boolean;metrics:Record<string,number|null>;map:{rows:Point[];total:number;missing_total:number;missing:{id:string;name:string;can_open:boolean;active:boolean}[]};alerts:{rows:Alert[];total:number};next_visits:{assignment_id:string;store_name:string;window_start:string;window_end:string;state:string;context_allowed:boolean}[]}
+export type Named={id:string;name:string}
+export type Options={cities:Named[];zones:Named[];chains:Named[];stores:Named[];workers:Named[];supervisors:Named[];limit:number}
+export interface DashboardRepository{load(filters:Filters,alertPage:number,mapPage:number,missingPage:number):Promise<Dashboard>;options(from:string,to:string):Promise<Options>}
+export const visitStates:Record<string,string>={all:'Todos los estados',planned:'Programadas sin iniciar',in_progress:'En curso',finished:'Finalizadas',cancelled:'Canceladas',pending:'Pendientes de realizar',overdue:'Ventana vencida sin iniciar'}
+export function coordinateValid(latitude:unknown,longitude:unknown):boolean{return typeof latitude==='number'&&typeof longitude==='number'&&Number.isFinite(latitude)&&Number.isFinite(longitude)&&latitude>=-90&&latitude<=90&&longitude>=-180&&longitude<=180}
+export type Layers={visits:boolean;implementations:boolean;incidents:boolean}
+export function layerVisible(p:Point,l:Layers){return(p.planned+p.in_progress+p.finished+p.cancelled+p.implementations+p.incidents_total===0)||(l.visits&&(p.planned+p.in_progress+p.finished+p.cancelled>0))||(l.implementations&&p.implementations>0)||(l.incidents&&p.incidents_total>0)}
+export function pointStatus(p:Point){return p.incidents>0?'Incidencia abierta':p.partial>0?'Implementación parcial':p.in_progress>0?'Visita en curso':p.overdue>0?'Ventana vencida':p.finished>0?'Visita finalizada':p.planned>0?'Visita programada':'Sin actividad en el período'}

@@ -1,0 +1,15 @@
+{
+  "at": "2026-10-28T05:12:40.262Z",
+  "passed": true,
+  "groups": [
+    "Instantánea propia minimizada: rutas, indicaciones y formularios; sin fotos, tokens, coordenadas de PDV ni equipos ajenos",
+    "Llegada offline con GPS dentro del radio sigue NO verificada; tiempos distintos y concurrencia/reintentos sin duplicar",
+    "Formulario/cantidades mapeados por versión y referencia; rechazo de edición concurrente sin borrar borrador",
+    "Incidencia única, salida confirmada sólo con validaciones M04 y generación de reporte M05/indicadores M06",
+    "Respuesta documental offline conserva revisión esperada, nueva presentación pendiente e historial; recibos aislados",
+    "Revocación de PDV, reprogramación y ventana vencida quedan en resolución explícita; ninguna autorización ampliada",
+    "GPS online normal conserva verificación; recibos con RLS forzada y auditoría sin duplicar coordenadas",
+    "Sesión caducada deniega instantáneas y sincronización, aunque haya borradores locales",
+    "Limpieza completa: sin cuentas, sesiones, recibos ni datos de prueba activos"
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "verified_at": "2026-10-26T18:19:30.151Z",
+  "passed": true,
+  "frontend": {
+    "tests": 95,
+    "previous": 77,
+    "new_m03": 18,
+    "lint": "passed, zero warnings",
+    "build_demo": "passed",
+    "build_authenticated": "passed"
+  },
+  "database": {
+    "at": "2026-10-26T18:17:37.830Z",
+    "passed": true,
+    "groups": [
+      "Creación idempotente; RLS por zona/equipo/propietario y sin escritura de campo",
+      "Zonal planifica en su zona; campo B sólo consulta su propia ruta",
+      "Ventanas, duplicados, reprogramación con versión y cancelación auditada",
+      "Excepción sólo por visita/ventana; sin concesión permanente; revocación de equipo y responsabilidad efectiva",
+      "Reasignación entre trabajador/PDV y DML directo denegado en todas las tablas públicas",
+      "Rutas diarias/recurrentes, versiones de plantilla, generación idempotente, concurrencia y auditoría",
+      "Anon, plantillas privadas, límites, ventana/territorio protegidos y cambio real de supervisor",
+      "Limpieza completa de planificación, cuentas y sesiones ficticias"
+    ]
+  },
+  "regressions": {
+    "M01": true,
+    "M02": true,
+    "AUTH": true
+  },
+  "browser": {
+    "at": "2026-10-26T18:12:23.055Z",
+    "passed": true,
+    "groups": [
+      "Supervisor: crear, preservar borrador, reprogramar, confirmar cancelación y planificar excepción por UI",
+      "Recurrencia semanal y generación desde UI sin alterar instancias anteriores",
+      "Campo: ruta propia y tareas; sin controles de escritura; excepción sin contexto fuera de ventana",
+      "Administrador zonal ajeno: planificación aislada"
+    ],
+    "visual": [
+      {
+        "name": "form",
+        "width": 1440,
+        "findings": []
+      },
+      {
+        "name": "form",
+        "width": 768,
+        "findings": []
+      },
+      {
+        "name": "form",
+        "width": 390,
+        "findings": []
+      },
+      {
+        "name": "agenda",
+        "width": 1440,
+        "findings": [
+          {
+            "level": "WARN",
+            "id": "panel-void",
+            "width": 1440,
+            "message": "1 card(s) hold a blank band inside: 147px in \"Agenda de visitas\".",
+            "fix": "A card stretches to its neighbour only when it has content to fill. Keep a legend or a note directly under its chart (only an action or a total may sit at a stretched card's foot), let a short card keep its own height (align-items: start), and let a filtered block shrink to its rows."
+          }
+        ]
+      },
+      {
+        "name": "agenda",
+        "width": 768,
+        "findings": []
+      },
+      {
+        "name": "agenda",
+        "width": 390,
+        "findings": []
+      },
+      {
+        "name": "worker",
+        "width": 1440,
+        "findings": [
+          {
+            "level": "WARN",
+            "id": "panel-void",
+            "width": 1440,
+            "message": "1 card(s) hold a blank band inside: 239px in \"Agenda de visitas\".",
+            "fix": "A card stretches to its neighbour only when it has content to fill. Keep a legend or a note directly under its chart (only an action or a total may sit at a stretched card's foot), let a short card keep its own height (align-items: start), and let a filtered block shrink to its rows."
+          }
+        ]
+      },
+      {
+        "name": "worker",
+        "width": 768,
+        "findings": []
+      },
+      {
+        "name": "worker",
+        "width": 390,
+        "findings": []
+      }
+    ],
+    "cleanup": "zero fictitious accounts/sessions"
+  },
+  "cleanup": {
+    "auth_users": 0,
+    "auth_sessions": 0,
+    "browser_sessions": 0,
+    "profiles": 0,
+    "cities": 0,
+    "zones": 0,
+    "stores": 0,
+    "templates": 0,
+    "stops": 0,
+    "runs": 0,
+    "assignments": 0,
+    "items": 0,
+    "operations": 0
+  },
+  "schema": [
+    {
+      "schema": "public",
+      "table": "route_templates",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "route_template_stops",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "route_runs",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "assignments",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "assignment_items",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "private",
+      "table": "planning_operations",
+      "rls": true,
+      "force_rls": true
+    }
+  ],
+  "immutable_migrations": 9,
+  "protected_files_unchanged": 33,
+  "original_css_preserved": true,
+  "bundle_separation": true,
+  "no_privileged_keys_in_bundles": true,
+  "preview_lab": "executed and cleaned",
+  "next_module": false
+}

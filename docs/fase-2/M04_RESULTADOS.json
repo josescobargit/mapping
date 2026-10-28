@@ -1,0 +1,12 @@
+{
+  "at": "2026-10-28T18:58:21.835Z",
+  "passed": true,
+  "groups": [
+    "Check-in GPS válido, servidor/idempotencia, radio/precisión, permisos y plan congelado",
+    "Formularios/cantidades/evidencias obligatorios, carga incompleta, Storage privado, check-out inmutable",
+    "Versiones congeladas, visita excepcional M03, ejecución parcial/incidencia, GPS aprobado/rechazado sin falsear verificación",
+    "Radio por PDV, sin coordenadas/ventana, cuotas, metadatos de archivo y actividad no realizada justificada",
+    "Canceladas/ajenas, concurrencia, seguimiento en ámbito, sesión revocada y RLS forzada",
+    "Limpieza: cero cuentas, sesiones, ejecuciones y objetos ficticios"
+  ]
+}

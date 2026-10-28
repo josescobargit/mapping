@@ -1,0 +1,371 @@
+{
+  "verified_at": "2026-10-28T04:29:19.585Z",
+  "passed": true,
+  "scope": "M06 local; no M07",
+  "queries": {
+    "functions": [
+      {
+        "nspname": "private",
+        "proname": "m06_base",
+        "prosecdef": true,
+        "provolatile": "s",
+        "owner": "mapeo_authz",
+        "proconfig": [
+          "search_path=\"\""
+        ]
+      },
+      {
+        "nspname": "public",
+        "proname": "m06_dashboard",
+        "prosecdef": true,
+        "provolatile": "s",
+        "owner": "mapeo_authz",
+        "proconfig": [
+          "search_path=\"\""
+        ]
+      },
+      {
+        "nspname": "public",
+        "proname": "m06_options",
+        "prosecdef": true,
+        "provolatile": "s",
+        "owner": "mapeo_authz",
+        "proconfig": [
+          "search_path=\"\""
+        ]
+      },
+      {
+        "nspname": "private",
+        "proname": "m06_profile_label",
+        "prosecdef": true,
+        "provolatile": "s",
+        "owner": "mapeo_reviewer",
+        "proconfig": [
+          "search_path=\"\""
+        ]
+      }
+    ],
+    "broad_profile_read": false,
+    "anonymous_execute": false,
+    "private_label_exposed": false,
+    "business_tables_added": 0,
+    "index": "m06_assignment_window_idx"
+  },
+  "map": {
+    "leaflet": "1.9.4",
+    "types": "1.9.21",
+    "tiles_default": false,
+    "external_tiles_automated_tests": "blocked before network requests",
+    "worker_coordinates_in_general_map": false
+  },
+  "frontend": {
+    "tests": 150,
+    "previous": 135,
+    "new_m06": 15,
+    "lint": "passed",
+    "build_demo": "passed",
+    "build_authenticated": "passed"
+  },
+  "database": {
+    "at": "2026-10-28T04:28:21.751Z",
+    "passed": true,
+    "groups": [
+      "Cohorte conocida: seis visitas, 40% sin canceladas; estados documentales y GPS separados, sin datos de ejecución descargados",
+      "Aprobación de reporte y verificación documental no convierten implementación parcial ni GPS excepcional en cumplimiento físico",
+      "Aislamiento global/zonal/equipo/campo; jornada propia sin coordenadas y próxima visita antes de ventanas ya vencidas",
+      "Filtros coherentes entre métricas, PDV y alertas; independientes, actividad y denominador vacío",
+      "Rangos, filtros inválidos y paginación limitada sin modificar indicadores",
+      "Implementación parcial en visita aún en curso enlaza M04 y no inventa reporte ni verificación documental",
+      "Alertas de incidencias y acciones vencidas, enlaces al expediente autorizado y acceso anónimo denegado; sin ampliar SELECT de perfiles",
+      "Visitas excepcionales respetan equipo/territorio vigentes; opciones no filtran identidades ajenas; desactivación revoca el resumen",
+      "Coordenadas nulas preservadas en listado; coordenadas incorrectas rechazadas por integridad existente",
+      "Limpieza completa de cuentas, sesiones, operaciones y evidencias ficticias"
+    ]
+  },
+  "regressions": {
+    "M01": {
+      "passed": true,
+      "at": "2026-10-28T04:19:12.182Z"
+    },
+    "M02": {
+      "passed": true,
+      "at": "2026-10-28T04:19:01.780Z"
+    },
+    "M03": {
+      "passed": true,
+      "at": "2026-10-28T04:18:54.435Z"
+    },
+    "M04": {
+      "passed": true,
+      "at": "2026-10-28T04:18:46.557Z"
+    },
+    "M05": {
+      "passed": true,
+      "at": "2026-10-28T04:18:37.416Z"
+    },
+    "AUTH": {
+      "passed": true,
+      "at": "2026-10-28T04:19:21.457Z"
+    }
+  },
+  "browser": {
+    "at": "2026-10-28T04:26:30.676Z",
+    "passed": true,
+    "groups": [
+      "Supervisor: mapa autorizado, resumen de marcador y navegación al reporte original",
+      "Teselas externas bloqueadas antes de solicitar red: fallo explícito, marcadores y listados siguen operativos",
+      "Filtros de estado y territorio conservan consistencia con la cohorte visible",
+      "Global: seis visitas conocidas, dos PDV agrupados y dos sin ubicación listados",
+      "Denominador cero explícito; error de API sin sustituir por demo y recuperación al reintentar",
+      "Campo: próxima visita y resumen propio sin mapa general, coordenadas ni filtros de otros equipos"
+    ],
+    "visual": [
+      {
+        "name": "supervisor",
+        "width": 1440,
+        "findings": []
+      },
+      {
+        "name": "supervisor",
+        "width": 768,
+        "findings": []
+      },
+      {
+        "name": "supervisor",
+        "width": 390,
+        "findings": []
+      },
+      {
+        "name": "base-unavailable",
+        "width": 1440,
+        "findings": []
+      },
+      {
+        "name": "base-unavailable",
+        "width": 768,
+        "findings": []
+      },
+      {
+        "name": "base-unavailable",
+        "width": 390,
+        "findings": []
+      },
+      {
+        "name": "global",
+        "width": 1440,
+        "findings": []
+      },
+      {
+        "name": "global",
+        "width": 768,
+        "findings": []
+      },
+      {
+        "name": "global",
+        "width": 390,
+        "findings": []
+      },
+      {
+        "name": "field",
+        "width": 1440,
+        "findings": []
+      },
+      {
+        "name": "field",
+        "width": 768,
+        "findings": []
+      },
+      {
+        "name": "field",
+        "width": 390,
+        "findings": []
+      }
+    ],
+    "cleanup": "all fictitious accounts/sessions/evidence removed"
+  },
+  "cleanup": {
+    "auth.users": 0,
+    "auth.sessions": 0,
+    "private.browser_sessions": 0,
+    "public.profiles": 0,
+    "public.stores": 0,
+    "public.assignments": 0,
+    "public.form_templates": 0,
+    "public.form_versions": 0,
+    "public.visits": 0,
+    "public.activity_executions": 0,
+    "public.activity_quantities": 0,
+    "public.gps_events": 0,
+    "public.gps_exceptions": 0,
+    "public.execution_incidents": 0,
+    "public.evidence": 0,
+    "storage.objects": 0,
+    "public.reports": 0,
+    "public.report_revisions": 0,
+    "public.report_reviews": 0,
+    "public.implementation_verifications": 0,
+    "public.implementation_reviews": 0,
+    "public.incident_priority_versions": 0,
+    "public.incident_cases": 0,
+    "public.corrective_actions": 0,
+    "public.action_submissions": 0,
+    "public.action_reviews": 0,
+    "private.review_operations": 0
+  },
+  "schema": [
+    {
+      "schema": "public",
+      "table": "action_reviews",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "action_submissions",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "corrective_actions",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "implementation_reviews",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "implementation_verifications",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "incident_cases",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "incident_priority_versions",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "report_reviews",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "report_revisions",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "reports",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "private",
+      "table": "review_operations",
+      "rls": true,
+      "force_rls": true
+    }
+  ],
+  "migrations": {
+    "application": 31,
+    "storage": 2,
+    "new_application": 6,
+    "new_storage": 0,
+    "previous_immutable_application": 25,
+    "previous_immutable_storage": 2
+  },
+  "technical_roles": [
+    {
+      "rolname": "mapeo_reviewer",
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "rolcanlogin": false
+    }
+  ],
+  "memberships": [
+    {
+      "rolname": "mapeo_reviewer",
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "rolname": "mapeo_authz",
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "rolname": "mapeo_authz",
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "rolname": "mapeo_audit_writer",
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "rolname": "mapeo_executor",
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "rolname": "mapeo_reviewer",
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "rolname": "mapeo_audit_writer",
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "rolname": "mapeo_executor",
+      "inherit_option": false,
+      "set_option": false
+    }
+  ],
+  "storage": {
+    "bucket": {
+      "id": "mapeo-evidence",
+      "public": false,
+      "file_size_limit": 10485760,
+      "allowed_mime_types": [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ]
+    },
+    "policies": [
+      "m04_metadata_read",
+      "m04_private_delete_pending",
+      "m04_private_insert",
+      "m04_private_read",
+      "m05_metadata_read",
+      "m05_private_delete_pending",
+      "m05_private_insert",
+      "m05_private_read"
+    ]
+  },
+  "protected_files_unchanged": 52,
+  "original_css_preserved": true,
+  "bundle_separation": true,
+  "no_privileged_keys_in_bundles": true,
+  "canonical_m04_unchanged": "M06 defines read-only query functions; M04/M05 regressions preserve execution and private evidence; fixtures use synthetic existing workflows",
+  "preview_lab": "executed and cleaned",
+  "physical_device": "not tested; desktop/tablet/mobile widths emulated in Chrome",
+  "next_module": false
+}

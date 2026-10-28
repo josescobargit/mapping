@@ -1,0 +1,16 @@
+{
+  "verified_at": "2026-10-28T18:58:32.860Z",
+  "passed": true,
+  "groups": [
+    "Catálogos globales, PDV zonales y bloqueo DML directo para todos los roles",
+    "Responsabilidades y concesiones explícitas; sin autoasignación, filtración ni escalamiento",
+    "Duplicados y validaciones de payload",
+    "Creación idempotente verificada",
+    "Actualización de PDV verificada",
+    "Validaciones, duplicados justificados, idempotencia, versiones y desactivación con historial",
+    "Solicitudes: ámbito, autoría, aprobación/rechazo, vínculo existente y concurrencia sin doble creación",
+    "Auditoría, historial limitado, RLS forzada, paginación autorizada e inactividad administrativa",
+    "Anon denegado, filtros, expiración/reconcesión, cadena inactiva, FK y constraints SQL",
+    "Limpieza: cero cuentas y sesiones ficticias activas"
+  ]
+}

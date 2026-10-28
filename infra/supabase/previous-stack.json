@@ -1,0 +1,60 @@
+[
+  {
+    "name": "supabase_studio_app-mapeo-local",
+    "image": "public.ecr.aws/supabase/studio:2026.10.19-sha-b375769",
+    "mounts": [
+      {
+        "type": "bind",
+        "name": null,
+        "destination": "/Users/joseescobar/Documents/NEXXT/supabase/snippets"
+      }
+    ]
+  },
+  {
+    "name": "supabase_pg_meta_app-mapeo-local",
+    "image": "public.ecr.aws/supabase/postgres-meta:v0.100.0",
+    "mounts": []
+  },
+  {
+    "name": "supabase_storage_app-mapeo-local",
+    "image": "public.ecr.aws/supabase/storage-api:v1.84.19",
+    "mounts": [
+      {
+        "type": "volume",
+        "name": "supabase_storage_app-mapeo-local",
+        "destination": "/mnt"
+      }
+    ]
+  },
+  {
+    "name": "supabase_rest_app-mapeo-local",
+    "image": "public.ecr.aws/supabase/postgrest:v16.5",
+    "mounts": []
+  },
+  {
+    "name": "supabase_inbucket_app-mapeo-local",
+    "image": "public.ecr.aws/supabase/mailpit:v1.31.3",
+    "mounts": []
+  },
+  {
+    "name": "supabase_auth_app-mapeo-local",
+    "image": "public.ecr.aws/supabase/gotrue:v2.197.0",
+    "mounts": []
+  },
+  {
+    "name": "supabase_kong_app-mapeo-local",
+    "image": "public.ecr.aws/supabase/kong:2.8.1",
+    "mounts": []
+  },
+  {
+    "name": "supabase_db_app-mapeo-local",
+    "image": "public.ecr.aws/supabase/postgres:17.11.0.006",
+    "mounts": [
+      {
+        "type": "volume",
+        "name": "supabase_db_app-mapeo-local",
+        "destination": "/var/lib/postgresql/data"
+      }
+    ]
+  }
+]

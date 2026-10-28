@@ -1,0 +1,716 @@
+{
+  "tables": [
+    {
+      "schema": "private",
+      "name": "schema_migrations",
+      "rls": true
+    },
+    {
+      "schema": "private",
+      "name": "roles",
+      "rls": true
+    },
+    {
+      "schema": "private",
+      "name": "user_access",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "profiles",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "zones",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "cities",
+      "rls": true
+    },
+    {
+      "schema": "private",
+      "name": "user_zones",
+      "rls": true
+    },
+    {
+      "schema": "private",
+      "name": "audit_events",
+      "rls": true
+    },
+    {
+      "schema": "private",
+      "name": "supervisor_workers",
+      "rls": true
+    }
+  ],
+  "policies": [
+    {
+      "schema": "private",
+      "table": "user_access",
+      "name": "access_admin_update",
+      "roles": [
+        "mapeo_identity_admin"
+      ],
+      "operation": "UPDATE"
+    },
+    {
+      "schema": "private",
+      "table": "user_access",
+      "name": "access_admin_read",
+      "roles": [
+        "mapeo_identity_admin"
+      ],
+      "operation": "SELECT"
+    },
+    {
+      "schema": "private",
+      "table": "user_access",
+      "name": "access_bootstrap_insert",
+      "roles": [
+        "mapeo_bootstrap"
+      ],
+      "operation": "INSERT"
+    },
+    {
+      "schema": "private",
+      "table": "user_access",
+      "name": "access_helper_read",
+      "roles": [
+        "mapeo_authz"
+      ],
+      "operation": "SELECT"
+    },
+    {
+      "schema": "public",
+      "table": "profiles",
+      "name": "profiles_admin_read",
+      "roles": [
+        "mapeo_identity_admin"
+      ],
+      "operation": "SELECT"
+    },
+    {
+      "schema": "public",
+      "table": "profiles",
+      "name": "profiles_bootstrap_insert",
+      "roles": [
+        "mapeo_bootstrap"
+      ],
+      "operation": "INSERT"
+    },
+    {
+      "schema": "public",
+      "table": "profiles",
+      "name": "profiles_read",
+      "roles": [
+        "authenticated"
+      ],
+      "operation": "SELECT"
+    },
+    {
+      "schema": "public",
+      "table": "zones",
+      "name": "zones_admin_read",
+      "roles": [
+        "mapeo_identity_admin"
+      ],
+      "operation": "SELECT"
+    },
+    {
+      "schema": "public",
+      "table": "zones",
+      "name": "zones_helper_read",
+      "roles": [
+        "mapeo_authz"
+      ],
+      "operation": "SELECT"
+    },
+    {
+      "schema": "public",
+      "table": "zones",
+      "name": "zones_read",
+      "roles": [
+        "authenticated"
+      ],
+      "operation": "SELECT"
+    },
+    {
+      "schema": "public",
+      "table": "cities",
+      "name": "cities_admin_read",
+      "roles": [
+        "mapeo_identity_admin"
+      ],
+      "operation": "SELECT"
+    },
+    {
+      "schema": "public",
+      "table": "cities",
+      "name": "cities_helper_read",
+      "roles": [
+        "mapeo_authz"
+      ],
+      "operation": "SELECT"
+    },
+    {
+      "schema": "public",
+      "table": "cities",
+      "name": "cities_read",
+      "roles": [
+        "authenticated"
+      ],
+      "operation": "SELECT"
+    },
+    {
+      "schema": "private",
+      "table": "user_zones",
+      "name": "user_zones_admin",
+      "roles": [
+        "mapeo_identity_admin"
+      ],
+      "operation": "ALL"
+    },
+    {
+      "schema": "private",
+      "table": "user_zones",
+      "name": "zones_helper_read",
+      "roles": [
+        "mapeo_authz"
+      ],
+      "operation": "SELECT"
+    },
+    {
+      "schema": "private",
+      "table": "audit_events",
+      "name": "audit_writer_insert",
+      "roles": [
+        "mapeo_audit_writer"
+      ],
+      "operation": "INSERT"
+    },
+    {
+      "schema": "private",
+      "table": "supervisor_workers",
+      "name": "supervision_admin_update",
+      "roles": [
+        "mapeo_identity_admin"
+      ],
+      "operation": "UPDATE"
+    },
+    {
+      "schema": "private",
+      "table": "supervisor_workers",
+      "name": "supervision_admin_insert",
+      "roles": [
+        "mapeo_identity_admin"
+      ],
+      "operation": "INSERT"
+    },
+    {
+      "schema": "private",
+      "table": "supervisor_workers",
+      "name": "supervision_admin_read",
+      "roles": [
+        "mapeo_identity_admin"
+      ],
+      "operation": "SELECT"
+    },
+    {
+      "schema": "private",
+      "table": "supervisor_workers",
+      "name": "supervision_helper_read",
+      "roles": [
+        "mapeo_authz"
+      ],
+      "operation": "SELECT"
+    }
+  ],
+  "migrations": [
+    {
+      "version": "20261026064421_core_identity_scope.sql",
+      "checksum": "bc74705904a6376d6e08459b42798be14f26c0a5bfb610bd0923fd69b01eb82c",
+      "applied_at": "2026-10-26T16:13:01.238307+00:00"
+    },
+    {
+      "version": "20261026161000_identity_administration_supervision.sql",
+      "checksum": "7ae271b36d2a85d87372eb52f6090b8c44b27546ff7b6193c18dca4038afea7d",
+      "applied_at": "2026-10-26T16:13:27.041269+00:00"
+    }
+  ],
+  "counts": {
+    "auth_users": 0,
+    "auth_sessions": 0,
+    "profiles": 0,
+    "access": 0,
+    "cities": 0,
+    "zones": 0,
+    "user_zones": 0,
+    "supervisor_workers": 0,
+    "audit_events": 3,
+    "fixed_roles": 3
+  },
+  "all_force_rls": true,
+  "verified_at": "2026-10-26T16:25:53.432Z",
+  "constraints": [
+    {
+      "table": "private.schema_migrations",
+      "name": "schema_migrations_checksum_check",
+      "definition": "CHECK ((checksum ~ '^[0-9a-f]{64}$'::text))"
+    },
+    {
+      "table": "private.schema_migrations",
+      "name": "schema_migrations_pkey",
+      "definition": "PRIMARY KEY (version)"
+    },
+    {
+      "table": "profiles",
+      "name": "profiles_full_name_check",
+      "definition": "CHECK ((length(full_name) <= 160))"
+    },
+    {
+      "table": "profiles",
+      "name": "profiles_pkey",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table": "profiles",
+      "name": "profiles_id_fkey",
+      "definition": "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE RESTRICT"
+    },
+    {
+      "table": "private.roles",
+      "name": "roles_code_check",
+      "definition": "CHECK ((code = ANY (ARRAY['admin'::text, 'supervisor'::text, 'field'::text])))"
+    },
+    {
+      "table": "private.roles",
+      "name": "roles_label_check",
+      "definition": "CHECK (((length(btrim(label)) >= 1) AND (length(btrim(label)) <= 80)))"
+    },
+    {
+      "table": "private.roles",
+      "name": "roles_pkey",
+      "definition": "PRIMARY KEY (code)"
+    },
+    {
+      "table": "private.user_access",
+      "name": "user_access_scope_mode_check",
+      "definition": "CHECK ((scope_mode = ANY (ARRAY['zones'::text, 'global'::text])))"
+    },
+    {
+      "table": "private.user_access",
+      "name": "active_requires_role",
+      "definition": "CHECK (((NOT active) OR (role_code IS NOT NULL)))"
+    },
+    {
+      "table": "private.user_access",
+      "name": "global_only_admin",
+      "definition": "CHECK (((scope_mode <> 'global'::text) OR (role_code = 'admin'::text)))"
+    },
+    {
+      "table": "private.user_access",
+      "name": "global_requires_role",
+      "definition": "CHECK (((scope_mode <> 'global'::text) OR (role_code IS NOT NULL)))"
+    },
+    {
+      "table": "private.user_access",
+      "name": "user_access_pkey",
+      "definition": "PRIMARY KEY (user_id)"
+    },
+    {
+      "table": "private.user_access",
+      "name": "user_access_user_id_fkey",
+      "definition": "FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE RESTRICT"
+    },
+    {
+      "table": "private.user_access",
+      "name": "user_access_role_code_fkey",
+      "definition": "FOREIGN KEY (role_code) REFERENCES private.roles(code) ON DELETE RESTRICT"
+    },
+    {
+      "table": "cities",
+      "name": "cities_code_check",
+      "definition": "CHECK ((code ~ '^[A-Z0-9][A-Z0-9_-]{0,31}$'::text))"
+    },
+    {
+      "table": "cities",
+      "name": "cities_name_check",
+      "definition": "CHECK (((length(btrim(name)) >= 1) AND (length(btrim(name)) <= 120)))"
+    },
+    {
+      "table": "cities",
+      "name": "cities_pkey",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table": "cities",
+      "name": "cities_code_key",
+      "definition": "UNIQUE (code)"
+    },
+    {
+      "table": "zones",
+      "name": "zones_code_check",
+      "definition": "CHECK ((code ~ '^[A-Z0-9][A-Z0-9_-]{0,31}$'::text))"
+    },
+    {
+      "table": "zones",
+      "name": "zones_name_check",
+      "definition": "CHECK (((length(btrim(name)) >= 1) AND (length(btrim(name)) <= 120)))"
+    },
+    {
+      "table": "zones",
+      "name": "zones_pkey",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table": "zones",
+      "name": "zones_city_id_code_key",
+      "definition": "UNIQUE (city_id, code)"
+    },
+    {
+      "table": "zones",
+      "name": "zones_city_id_fkey",
+      "definition": "FOREIGN KEY (city_id) REFERENCES cities(id) ON DELETE RESTRICT"
+    },
+    {
+      "table": "private.user_zones",
+      "name": "user_zones_pkey",
+      "definition": "PRIMARY KEY (user_id, zone_id)"
+    },
+    {
+      "table": "private.user_zones",
+      "name": "user_zones_user_id_fkey",
+      "definition": "FOREIGN KEY (user_id) REFERENCES private.user_access(user_id) ON DELETE RESTRICT"
+    },
+    {
+      "table": "private.user_zones",
+      "name": "user_zones_zone_id_fkey",
+      "definition": "FOREIGN KEY (zone_id) REFERENCES zones(id) ON DELETE RESTRICT"
+    },
+    {
+      "table": "private.audit_events",
+      "name": "audit_events_action_check",
+      "definition": "CHECK ((action = ANY (ARRAY['INSERT'::text, 'UPDATE'::text, 'DELETE'::text])))"
+    },
+    {
+      "table": "private.audit_events",
+      "name": "audit_events_changes_check",
+      "definition": "CHECK ((jsonb_typeof(changes) = 'object'::text))"
+    },
+    {
+      "table": "private.audit_events",
+      "name": "audit_events_reason_check",
+      "definition": "CHECK ((length(reason) <= 500))"
+    },
+    {
+      "table": "private.audit_events",
+      "name": "actor_required",
+      "definition": "CHECK (((actor_id IS NOT NULL) <> (system_actor IS NOT NULL)))"
+    },
+    {
+      "table": "private.audit_events",
+      "name": "audit_events_pkey",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table": "private.audit_events",
+      "name": "audit_events_actor_id_fkey",
+      "definition": "FOREIGN KEY (actor_id) REFERENCES profiles(id) ON DELETE RESTRICT"
+    },
+    {
+      "table": "private.supervisor_workers",
+      "name": "supervisor_workers_check",
+      "definition": "CHECK ((supervisor_id <> worker_id))"
+    },
+    {
+      "table": "private.supervisor_workers",
+      "name": "supervisor_workers_check1",
+      "definition": "CHECK (((revoked_at IS NULL) OR (revoked_at >= assigned_at)))"
+    },
+    {
+      "table": "private.supervisor_workers",
+      "name": "supervisor_workers_pkey",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table": "private.supervisor_workers",
+      "name": "supervisor_workers_supervisor_id_fkey",
+      "definition": "FOREIGN KEY (supervisor_id) REFERENCES profiles(id) ON DELETE RESTRICT"
+    },
+    {
+      "table": "private.supervisor_workers",
+      "name": "supervisor_workers_worker_id_fkey",
+      "definition": "FOREIGN KEY (worker_id) REFERENCES profiles(id) ON DELETE RESTRICT"
+    },
+    {
+      "table": "private.audit_events",
+      "name": "audit_events_entity_name_check",
+      "definition": "CHECK ((entity_name = ANY (ARRAY['profiles'::text, 'roles'::text, 'user_access'::text, 'cities'::text, 'zones'::text, 'user_zones'::text, 'supervisor_workers'::text])))"
+    }
+  ],
+  "indexes": [
+    {
+      "schema": "private",
+      "table": "schema_migrations",
+      "index": "schema_migrations_pkey",
+      "definition": "CREATE UNIQUE INDEX schema_migrations_pkey ON private.schema_migrations USING btree (version)"
+    },
+    {
+      "schema": "private",
+      "table": "roles",
+      "index": "roles_pkey",
+      "definition": "CREATE UNIQUE INDEX roles_pkey ON private.roles USING btree (code)"
+    },
+    {
+      "schema": "private",
+      "table": "user_access",
+      "index": "user_access_pkey",
+      "definition": "CREATE UNIQUE INDEX user_access_pkey ON private.user_access USING btree (user_id)"
+    },
+    {
+      "schema": "private",
+      "table": "user_access",
+      "index": "user_access_role_idx",
+      "definition": "CREATE INDEX user_access_role_idx ON private.user_access USING btree (role_code)"
+    },
+    {
+      "schema": "public",
+      "table": "profiles",
+      "index": "profiles_pkey",
+      "definition": "CREATE UNIQUE INDEX profiles_pkey ON public.profiles USING btree (id)"
+    },
+    {
+      "schema": "public",
+      "table": "zones",
+      "index": "zones_pkey",
+      "definition": "CREATE UNIQUE INDEX zones_pkey ON public.zones USING btree (id)"
+    },
+    {
+      "schema": "public",
+      "table": "zones",
+      "index": "zones_city_id_code_key",
+      "definition": "CREATE UNIQUE INDEX zones_city_id_code_key ON public.zones USING btree (city_id, code)"
+    },
+    {
+      "schema": "public",
+      "table": "cities",
+      "index": "cities_pkey",
+      "definition": "CREATE UNIQUE INDEX cities_pkey ON public.cities USING btree (id)"
+    },
+    {
+      "schema": "public",
+      "table": "cities",
+      "index": "cities_code_key",
+      "definition": "CREATE UNIQUE INDEX cities_code_key ON public.cities USING btree (code)"
+    },
+    {
+      "schema": "private",
+      "table": "user_zones",
+      "index": "user_zones_pkey",
+      "definition": "CREATE UNIQUE INDEX user_zones_pkey ON private.user_zones USING btree (user_id, zone_id)"
+    },
+    {
+      "schema": "private",
+      "table": "user_zones",
+      "index": "user_zones_zone_user_idx",
+      "definition": "CREATE INDEX user_zones_zone_user_idx ON private.user_zones USING btree (zone_id, user_id)"
+    },
+    {
+      "schema": "private",
+      "table": "audit_events",
+      "index": "audit_events_pkey",
+      "definition": "CREATE UNIQUE INDEX audit_events_pkey ON private.audit_events USING btree (id)"
+    },
+    {
+      "schema": "private",
+      "table": "audit_events",
+      "index": "audit_events_actor_time_idx",
+      "definition": "CREATE INDEX audit_events_actor_time_idx ON private.audit_events USING btree (actor_id, occurred_at DESC)"
+    },
+    {
+      "schema": "private",
+      "table": "audit_events",
+      "index": "audit_events_entity_time_idx",
+      "definition": "CREATE INDEX audit_events_entity_time_idx ON private.audit_events USING btree (entity_name, entity_id, occurred_at DESC)"
+    },
+    {
+      "schema": "private",
+      "table": "supervisor_workers",
+      "index": "supervisor_workers_pkey",
+      "definition": "CREATE UNIQUE INDEX supervisor_workers_pkey ON private.supervisor_workers USING btree (id)"
+    },
+    {
+      "schema": "private",
+      "table": "supervisor_workers",
+      "index": "supervisor_workers_primary_idx",
+      "definition": "CREATE UNIQUE INDEX supervisor_workers_primary_idx ON private.supervisor_workers USING btree (worker_id) WHERE (revoked_at IS NULL)"
+    },
+    {
+      "schema": "private",
+      "table": "supervisor_workers",
+      "index": "supervisor_workers_supervisor_idx",
+      "definition": "CREATE INDEX supervisor_workers_supervisor_idx ON private.supervisor_workers USING btree (supervisor_id, worker_id) WHERE (revoked_at IS NULL)"
+    },
+    {
+      "schema": "private",
+      "table": "supervisor_workers",
+      "index": "supervisor_workers_supervisor_history_idx",
+      "definition": "CREATE INDEX supervisor_workers_supervisor_history_idx ON private.supervisor_workers USING btree (supervisor_id, assigned_at DESC)"
+    },
+    {
+      "schema": "private",
+      "table": "supervisor_workers",
+      "index": "supervisor_workers_worker_history_idx",
+      "definition": "CREATE INDEX supervisor_workers_worker_history_idx ON private.supervisor_workers USING btree (worker_id, assigned_at DESC)"
+    }
+  ],
+  "functions": [
+    {
+      "name": "private.supervises(uuid)",
+      "owner": "mapeo_authz",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ]
+    },
+    {
+      "name": "private.can_read_profile(uuid)",
+      "owner": "mapeo_authz",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ]
+    },
+    {
+      "name": "private.actor_uid()",
+      "owner": "postgres",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ]
+    },
+    {
+      "name": "private.current_session_valid()",
+      "owner": "postgres",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ]
+    },
+    {
+      "name": "private.jwt_claims()",
+      "owner": "postgres",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ]
+    },
+    {
+      "name": "my_access()",
+      "owner": "mapeo_authz",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ]
+    },
+    {
+      "name": "private.zone_allowed(uuid)",
+      "owner": "mapeo_authz",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ]
+    },
+    {
+      "name": "private.global_admin()",
+      "owner": "mapeo_authz",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ]
+    },
+    {
+      "name": "private.active_actor()",
+      "owner": "mapeo_authz",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ]
+    },
+    {
+      "name": "private.capture_m01_audit()",
+      "owner": "mapeo_audit_writer",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ]
+    },
+    {
+      "name": "private.touch_updated_at()",
+      "owner": "postgres",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ]
+    },
+    {
+      "name": "private.guard_access_change()",
+      "owner": "postgres",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ]
+    },
+    {
+      "name": "private.bootstrap_profile()",
+      "owner": "mapeo_bootstrap",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ]
+    },
+    {
+      "name": "private.require_global_admin(text)",
+      "owner": "mapeo_identity_admin",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ]
+    },
+    {
+      "name": "private.validate_supervision()",
+      "owner": "mapeo_identity_admin",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ]
+    },
+    {
+      "name": "admin_set_user_access(uuid,text,text,boolean,uuid[],text)",
+      "owner": "mapeo_identity_admin",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ]
+    },
+    {
+      "name": "admin_assign_supervisor(uuid,uuid,text)",
+      "owner": "mapeo_identity_admin",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ]
+    },
+    {
+      "name": "admin_revoke_supervision(uuid,text)",
+      "owner": "mapeo_identity_admin",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ]
+    }
+  ]
+}

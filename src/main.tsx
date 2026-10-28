@@ -1,0 +1,13 @@
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import './styles.css'
+
+const root = ReactDOM.createRoot(document.getElementById('root')!)
+// Modo elegido al iniciar/compilar; ningún fallback de Auth a datos demo.
+if (import.meta.env.MODE === 'supabase') {
+  void import('./features/auth/AuthenticatedApp').then(({ AuthenticatedApp }) => {
+    root.render(<React.StrictMode><AuthenticatedApp /></React.StrictMode>)
+  }).catch(() => root.render(<main className="entry"><h1>Acceso local no disponible</h1><p>Revisa la configuración y vuelve a cargar. La demostración funciona por separado.</p></main>))
+} else {
+  void import('./app/App').then(({ App }) => root.render(<React.StrictMode><App /></React.StrictMode>))
+}

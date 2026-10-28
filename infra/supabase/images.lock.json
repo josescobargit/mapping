@@ -1,0 +1,50 @@
+{
+  "api-gw": {
+    "image": "envoyproxy/envoy:v1.39.1",
+    "digest": "sha256:57e14a549d7bd43c8d3f6d03e8cfa653e037d4b38e133acd9b54f38c524401b4",
+    "architecture": "arm64",
+    "id": "sha256:57e14a549d7bd43c8d3f6d03e8cfa653e037d4b38e133acd9b54f38c524401b4"
+  },
+  "auth": {
+    "image": "supabase/gotrue:v2.197.0",
+    "digest": "sha256:1736a63078f5922b198c4cbe50f80ab9a2d3b54fe8b7b6cfb2e9dc5dbbc12c6b",
+    "architecture": "arm64",
+    "id": "sha256:1736a63078f5922b198c4cbe50f80ab9a2d3b54fe8b7b6cfb2e9dc5dbbc12c6b"
+  },
+  "db": {
+    "image": "supabase/postgres:17.6.1.136",
+    "digest": "sha256:f371b5f3f2ac0a05703f33d6e6134515fb2498cab708fb948a0aeb7481467c00",
+    "architecture": "arm64",
+    "id": "sha256:f371b5f3f2ac0a05703f33d6e6134515fb2498cab708fb948a0aeb7481467c00"
+  },
+  "mail": {
+    "image": "axllent/mailpit:v1.31.3",
+    "digest": "sha256:ed9b00c609e77e99c79b93f1178255ebc271868920f2c69a8d166bd5634ed10d",
+    "architecture": "arm64",
+    "id": "sha256:ed9b00c609e77e99c79b93f1178255ebc271868920f2c69a8d166bd5634ed10d"
+  },
+  "meta": {
+    "image": "supabase/postgres-meta:v0.100.0",
+    "digest": "sha256:145325b7e39f8ef4931d6e8cfd3f6f4d655de09d72a2ccc96d9513542c2202bd",
+    "architecture": "arm64",
+    "id": "sha256:145325b7e39f8ef4931d6e8cfd3f6f4d655de09d72a2ccc96d9513542c2202bd"
+  },
+  "rest": {
+    "image": "postgrest/postgrest:v14.18",
+    "digest": "sha256:c7cd7e265a85b05248abf53f4473fcec7e327c282d0bd0cf60f1551996d09fcf",
+    "architecture": "arm64",
+    "id": "sha256:c7cd7e265a85b05248abf53f4473fcec7e327c282d0bd0cf60f1551996d09fcf"
+  },
+  "storage": {
+    "image": "supabase/storage-api:v1.81.0",
+    "digest": "sha256:98ffec5d0678803783c30e404c27f4ec65e97efbe014088f2a86b4b8b54b9f54",
+    "architecture": "arm64",
+    "id": "sha256:98ffec5d0678803783c30e404c27f4ec65e97efbe014088f2a86b4b8b54b9f54"
+  },
+  "studio": {
+    "image": "supabase/studio:2026.10.12-sha-3699278",
+    "digest": "sha256:948770ec467f00e6ae34c35018ef7cb23d7b30eb806b42c2cc0d7bcfdcf8a7a8",
+    "architecture": "arm64",
+    "id": "sha256:948770ec467f00e6ae34c35018ef7cb23d7b30eb806b42c2cc0d7bcfdcf8a7a8"
+  }
+}

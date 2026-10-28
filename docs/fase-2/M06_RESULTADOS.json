@@ -1,0 +1,16 @@
+{
+  "at": "2026-10-28T18:58:06.525Z",
+  "passed": true,
+  "groups": [
+    "Cohorte conocida: seis visitas, 40% sin canceladas; estados documentales y GPS separados, sin datos de ejecución descargados",
+    "Aprobación de reporte y verificación documental no convierten implementación parcial ni GPS excepcional en cumplimiento físico",
+    "Aislamiento global/zonal/equipo/campo; jornada propia sin coordenadas y próxima visita antes de ventanas ya vencidas",
+    "Filtros coherentes entre métricas, PDV y alertas; independientes, actividad y denominador vacío",
+    "Rangos, filtros inválidos y paginación limitada sin modificar indicadores",
+    "Implementación parcial en visita aún en curso enlaza M04 y no inventa reporte ni verificación documental",
+    "Alertas de incidencias y acciones vencidas, enlaces al expediente autorizado y acceso anónimo denegado; sin ampliar SELECT de perfiles",
+    "Visitas excepcionales respetan equipo/territorio vigentes; opciones no filtran identidades ajenas; desactivación revoca el resumen",
+    "Coordenadas nulas preservadas en listado; coordenadas incorrectas rechazadas por integridad existente",
+    "Limpieza completa de cuentas, sesiones, operaciones y evidencias ficticias"
+  ]
+}

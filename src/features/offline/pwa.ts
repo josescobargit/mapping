@@ -1,0 +1,1 @@
+export async function registerOfflineShell(){if(import.meta.env.PROD&&import.meta.env.MODE==='supabase'&&'serviceWorker'in navigator)try{await navigator.serviceWorker.register('/sw.js',{scope:'/'})}catch{/* La UI informa si no existe controlador; no promete recarga offline. */}}

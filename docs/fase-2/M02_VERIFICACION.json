@@ -1,0 +1,108 @@
+{
+  "verified_at": "2026-10-26T17:54:01.179Z",
+  "passed": true,
+  "frontend": {
+    "tests": 77,
+    "previous": 59,
+    "new_m02": 18,
+    "lint": "passed (zero warnings)",
+    "build_demo": "passed",
+    "build_authenticated": "passed"
+  },
+  "database": {
+    "verified_at": "2026-10-26T17:48:44.561Z",
+    "passed": true,
+    "groups": [
+      "Catálogos globales, PDV zonales y bloqueo DML directo para todos los roles",
+      "Responsabilidades y concesiones explícitas; sin autoasignación, filtración ni escalamiento",
+      "Duplicados y validaciones de payload",
+      "Creación idempotente verificada",
+      "Actualización de PDV verificada",
+      "Validaciones, duplicados justificados, idempotencia, versiones y desactivación con historial",
+      "Solicitudes: ámbito, autoría, aprobación/rechazo, vínculo existente y concurrencia sin doble creación",
+      "Auditoría, historial limitado, RLS forzada, paginación autorizada e inactividad administrativa",
+      "Anon denegado, filtros, expiración/reconcesión, cadena inactiva, FK y constraints SQL",
+      "Limpieza: cero cuentas y sesiones ficticias activas"
+    ]
+  },
+  "regressions": {
+    "m01": true,
+    "auth": true
+  },
+  "browser": {
+    "verified_at": "2026-10-26T17:46:25.722Z",
+    "passed": true,
+    "flows": [
+      "Global: cadena, PDV, edición, desactivación/reactivación y asignación por interfaz; borrador preservado",
+      "Campo: sólo PDV concedido, detalle sin edición y solicitud pendiente por interfaz",
+      "Zonal B: solicitud y PDV ajenos inaccesibles en UI",
+      "Zonal A: aprobación transaccional desde la UI",
+      "Supervisor: responsabilidad explícita y ruta de catálogo de gestión denegada",
+      "Aprobar no concede acceso implícito al solicitante"
+    ],
+    "cleanup": "zero fictitious accounts/sessions/catalogue records"
+  },
+  "visual": {
+    "widths": [
+      1440,
+      768,
+      390
+    ],
+    "horizontal_overflow": false,
+    "app_inspector_failures": 0,
+    "warnings": "Dos advertencias de espacio vacío en el listado sin datos a 1440px; corresponden al shell existente, se conserva su diseño y no se inventan registros.",
+    "screenshots": 11
+  },
+  "cleanup": {
+    "auth_users": 0,
+    "auth_sessions": 0,
+    "browser_sessions": 0,
+    "profiles": 0,
+    "cities": 0,
+    "zones": 0,
+    "chains": 0,
+    "stores": 0,
+    "store_requests": 0,
+    "responsibilities": 0,
+    "grants": 0
+  },
+  "schema": [
+    {
+      "schema": "public",
+      "table": "chains",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "stores",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "store_requests",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "private",
+      "table": "supervisor_stores",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "private",
+      "table": "store_access_grants",
+      "rls": true,
+      "force_rls": true
+    }
+  ],
+  "immutable_migrations": 6,
+  "protected_files_unchanged": 31,
+  "original_css_preserved": true,
+  "bundle_separation": true,
+  "privileged_keys_absent_from_bundles": true,
+  "preview_lab": "prepared and cleaned successfully",
+  "m03": false
+}

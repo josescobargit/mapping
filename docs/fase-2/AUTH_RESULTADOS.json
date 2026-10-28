@@ -1,0 +1,13 @@
+{
+  "verified_at": "2026-10-28T18:58:49.281Z",
+  "passed": true,
+  "groups": [
+    "Bootstrap explícito crea un único global; repetición denegada sin otra cuenta",
+    "Código válido emite JWT real; código consumido o inválido se rechaza",
+    "Registro y consultas pasivas no renuevan actividad; sólo touch_session la renueva",
+    "A las 24h servidor deniega acceso, actividad y registro; refresh Auth no revive la sesión",
+    "Global, zonal, supervisor y campo resuelven su acceso; inactivos no ingresan ni escalan",
+    "Cerrar sesión revoca autorización de aplicación y luego la sesión Auth real",
+    "Limpieza completa: cero cuentas, sesiones Auth y sesiones de aplicación de prueba"
+  ]
+}

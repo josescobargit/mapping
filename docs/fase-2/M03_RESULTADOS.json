@@ -1,0 +1,14 @@
+{
+  "at": "2026-10-28T18:58:27.637Z",
+  "passed": true,
+  "groups": [
+    "Creación idempotente; RLS por zona/equipo/propietario y sin escritura de campo",
+    "Zonal planifica en su zona; campo B sólo consulta su propia ruta",
+    "Ventanas, duplicados, reprogramación con versión y cancelación auditada",
+    "Excepción sólo por visita/ventana; sin concesión permanente; revocación de equipo y responsabilidad efectiva",
+    "Reasignación entre trabajador/PDV y DML directo denegado en todas las tablas públicas",
+    "Rutas diarias/recurrentes, versiones de plantilla, generación idempotente, concurrencia y auditoría",
+    "Anon, plantillas privadas, límites, ventana/territorio protegidos y cambio real de supervisor",
+    "Limpieza completa de planificación, cuentas y sesiones ficticias"
+  ]
+}

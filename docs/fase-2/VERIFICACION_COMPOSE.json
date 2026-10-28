@@ -1,0 +1,116 @@
+{
+  "verified_at": "2026-10-26T07:27:32.471758+00:00",
+  "release": "self-hosted/v0.8.3",
+  "http": {
+    "auth": 200,
+    "rest_openapi_admin": 200,
+    "rest_openapi_anon_denied": 403,
+    "storage_status": 200,
+    "storage_empty_buckets": 200,
+    "studio": 200,
+    "studio_public_tables": 200,
+    "mail": 200
+  },
+  "sql": [
+    "version=17.6",
+    "public_tables=0",
+    "auth_users=0",
+    "buckets=0",
+    "public_rls=0",
+    "m01_private_schema=0"
+  ],
+  "smtp_capture": true,
+  "services": [
+    {
+      "name": "db",
+      "health": "healthy",
+      "published": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "54322"
+        }
+      ],
+      "mounts": [
+        "app-mapeo-compose_db-data-v1",
+        "app-mapeo-compose_db-config-v1"
+      ]
+    },
+    {
+      "name": "storage",
+      "health": "healthy",
+      "published": [],
+      "mounts": [
+        "app-mapeo-compose_storage-data"
+      ]
+    },
+    {
+      "name": "api-gw",
+      "health": "healthy",
+      "published": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "54321"
+        }
+      ],
+      "mounts": []
+    },
+    {
+      "name": "auth",
+      "health": "healthy",
+      "published": [],
+      "mounts": []
+    },
+    {
+      "name": "meta",
+      "health": "healthy",
+      "published": [],
+      "mounts": []
+    },
+    {
+      "name": "rest",
+      "health": "healthy",
+      "published": [],
+      "mounts": []
+    },
+    {
+      "name": "studio",
+      "health": "healthy",
+      "published": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "54323"
+        }
+      ],
+      "mounts": [
+        "app-mapeo-compose_studio-snippets",
+        "app-mapeo-compose_studio-functions"
+      ]
+    },
+    {
+      "name": "mail",
+      "health": "healthy",
+      "published": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "54324"
+        }
+      ],
+      "mounts": [
+        "app-mapeo-compose_mail-data"
+      ]
+    }
+  ],
+  "lsof": "COMMAND    PID        USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME\ncom.docke 5330 joseescobar   17u  IPv4 0xde432ed8ae4d75a1      0t0  TCP 127.0.0.1:54321 (LISTEN)\ncom.docke 5330 joseescobar  178u  IPv4 0xb5befe511b8e2062      0t0  TCP 127.0.0.1:54324 (LISTEN)\ncom.docke 5330 joseescobar  179u  IPv4 0x50a42c5d3b924df2      0t0  TCP 127.0.0.1:54322 (LISTEN)\ncom.docke 5330 joseescobar  180u  IPv4 0x34ab8e4adb02b651      0t0  TCP 127.0.0.1:54323 (LISTEN)\n",
+  "previous_volumes": [
+    "supabase_db_app-mapeo-local",
+    "supabase_storage_app-mapeo-local"
+  ],
+  "old_containers_running": "",
+  "frontend": {
+    "build": "passed",
+    "lint": "passed",
+    "tests_passed": 40,
+    "tests_total": 40,
+    "vite_http": 200
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "verified_at": "2026-10-26T22:00:29.408Z",
+  "passed": true,
+  "frontend": {
+    "tests": 119,
+    "previous": 95,
+    "new_m04": 24,
+    "lint": "passed (zero warnings)",
+    "build_demo": "passed",
+    "build_authenticated": "passed"
+  },
+  "database": {
+    "at": "2026-10-28T01:24:31.240Z",
+    "passed": true,
+    "groups": [
+      "Check-in GPS válido, servidor/idempotencia, radio/precisión, permisos y plan congelado",
+      "Formularios/cantidades/evidencias obligatorios, carga incompleta, Storage privado, check-out inmutable",
+      "Versiones congeladas, visita excepcional M03, ejecución parcial/incidencia, GPS aprobado/rechazado sin falsear verificación",
+      "Radio por PDV, sin coordenadas/ventana, cuotas, metadatos de archivo y actividad no realizada justificada",
+      "Canceladas/ajenas, concurrencia, seguimiento en ámbito, sesión revocada y RLS forzada",
+      "Limpieza: cero cuentas, sesiones, ejecuciones y objetos ficticios"
+    ]
+  },
+  "regressions": {
+    "M01": true,
+    "M02": true,
+    "M03": true,
+    "AUTH": true
+  },
+  "browser": {
+    "at": "2026-10-26T21:53:28.684Z",
+    "passed": true,
+    "groups": [
+      "Campo: check-in con GPS simulado, formulario, cantidades, firma trazada, fotos normalizadas, incidencia y check-out completo por UI",
+      "Excepción M03 + GPS no disponible: actividad no realizada justificada y cierre con GPS pendiente",
+      "Supervisor: evidencias/resultados en ámbito y revisión GPS aprobada/rechazada sin verificación falsa",
+      "Zonal ajeno: ejecución privada denegada",
+      "Administrador global: publicación desde editor sin código; ejecuciones anteriores conservan versión"
+    ],
+    "visual": [
+      {
+        "name": "activity",
+        "width": 1440,
+        "findings": []
+      },
+      {
+        "name": "activity",
+        "width": 768,
+        "findings": []
+      },
+      {
+        "name": "activity",
+        "width": 390,
+        "findings": []
+      },
+      {
+        "name": "finished",
+        "width": 1440,
+        "findings": []
+      },
+      {
+        "name": "finished",
+        "width": 768,
+        "findings": []
+      },
+      {
+        "name": "finished",
+        "width": 390,
+        "findings": []
+      },
+      {
+        "name": "supervision",
+        "width": 1440,
+        "findings": []
+      },
+      {
+        "name": "supervision",
+        "width": 768,
+        "findings": []
+      },
+      {
+        "name": "supervision",
+        "width": 390,
+        "findings": []
+      }
+    ],
+    "cleanup": "all fictitious accounts/sessions/evidence removed"
+  },
+  "cleanup": {
+    "auth_users": 0,
+    "auth_sessions": 0,
+    "browser_sessions": 0,
+    "profiles": 0,
+    "stores": 0,
+    "assignments": 0,
+    "form_templates": 0,
+    "form_versions": 0,
+    "visits": 0,
+    "activities": 0,
+    "quantities": 0,
+    "gps_events": 0,
+    "gps_exceptions": 0,
+    "incidents": 0,
+    "evidence": 0,
+    "operations": 0,
+    "storage_objects": 0
+  },
+  "schema": [
+    {
+      "schema": "public",
+      "table": "activity_executions",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "activity_quantities",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "evidence",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "execution_incidents",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "form_templates",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "form_versions",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "gps_events",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "gps_exceptions",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "public",
+      "table": "visits",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "private",
+      "table": "execution_operations",
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema": "private",
+      "table": "m04_storage_migrations",
+      "rls": true,
+      "force_rls": true
+    }
+  ],
+  "storage": {
+    "bucket": "mapeo-evidence",
+    "public": false,
+    "policies": [
+      "m04_metadata_read",
+      "m04_private_delete_pending",
+      "m04_private_insert",
+      "m04_private_read"
+    ],
+    "authenticated_download": true,
+    "public_urls": false,
+    "max_file_bytes": 10485760,
+    "max_files_per_activity": 12
+  },
+  "migrations": {
+    "application": 22,
+    "storage": 1,
+    "previous_immutable": 9
+  },
+  "protected_files_unchanged": 36,
+  "original_css_preserved": true,
+  "bundle_separation": true,
+  "no_privileged_keys_in_bundles": true,
+  "preview_lab": "executed and cleaned; synthetic image included",
+  "android_physical_device": "not tested; responsive Chrome with simulated GPS",
+  "next_module": false,
+  "reverification": {
+    "at": "2026-10-28T01:25:48.789Z",
+    "service_timezone": "America/Guayaquil",
+    "date_correction": "Suite M04 usa el día operativo del servidor en Guayaquil en lugar de current_date UTC.",
+    "frontend": {
+      "tests": 119,
+      "lint": "passed",
+      "build_demo": "passed",
+      "build_authenticated": "passed"
+    },
+    "database_suites": {
+      "M01": {
+        "passed": true,
+        "at": "2026-10-28T01:24:55.960Z"
+      },
+      "M02": {
+        "passed": true,
+        "at": "2026-10-28T01:24:45.882Z"
+      },
+      "M03": {
+        "passed": true,
+        "at": "2026-10-28T01:24:38.986Z"
+      },
+      "M04": {
+        "passed": true,
+        "at": "2026-10-28T01:24:31.240Z"
+      },
+      "AUTH": {
+        "passed": true,
+        "at": "2026-10-28T01:25:05.391Z"
+      }
+    },
+    "cleanup": {
+      "auth_users": 0,
+      "auth_sessions": 0,
+      "browser_sessions": 0,
+      "profiles": 0,
+      "stores": 0,
+      "assignments": 0,
+      "visits": 0,
+      "activities": 0,
+      "evidence": 0,
+      "storage_objects": 0
+    },
+    "migration_checksums": {
+      "application": 22,
+      "storage": 1,
+      "all_match": true
+    },
+    "new_migrations_applied": 0,
+    "frontend_source_changed": false,
+    "browser": "Se conserva la verificación previa del 26-10-2026; no se repitió al no haber cambios de interfaz."
+  }
+}

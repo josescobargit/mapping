@@ -1,0 +1,264 @@
+{
+  "verified_at": "2026-10-28T19:05:57.458Z",
+  "passed": true,
+  "scope": "M07 local; sin siguiente módulo",
+  "frontend": {
+    "tests": 174,
+    "previous": 150,
+    "new_m07": 24,
+    "lint": "passed",
+    "build_demo": "passed",
+    "build_authenticated": "passed"
+  },
+  "database": {
+    "at": "2026-10-28T05:12:40.262Z",
+    "passed": true,
+    "groups": [
+      "Instantánea propia minimizada: rutas, indicaciones y formularios; sin fotos, tokens, coordenadas de PDV ni equipos ajenos",
+      "Llegada offline con GPS dentro del radio sigue NO verificada; tiempos distintos y concurrencia/reintentos sin duplicar",
+      "Formulario/cantidades mapeados por versión y referencia; rechazo de edición concurrente sin borrar borrador",
+      "Incidencia única, salida confirmada sólo con validaciones M04 y generación de reporte M05/indicadores M06",
+      "Respuesta documental offline conserva revisión esperada, nueva presentación pendiente e historial; recibos aislados",
+      "Revocación de PDV, reprogramación y ventana vencida quedan en resolución explícita; ninguna autorización ampliada",
+      "GPS online normal conserva verificación; recibos con RLS forzada y auditoría sin duplicar coordenadas",
+      "Sesión caducada deniega instantáneas y sincronización, aunque haya borradores locales",
+      "Limpieza completa: sin cuentas, sesiones, recibos ni datos de prueba activos"
+    ]
+  },
+  "regressions": {
+    "M01": {
+      "passed": true,
+      "at": "2026-10-28T18:58:41.326Z"
+    },
+    "M02": {
+      "passed": true,
+      "at": "2026-10-28T18:58:32.860Z"
+    },
+    "M03": {
+      "passed": true,
+      "at": "2026-10-28T18:58:27.637Z"
+    },
+    "M04": {
+      "passed": true,
+      "at": "2026-10-28T18:58:21.835Z"
+    },
+    "M05": {
+      "passed": true,
+      "at": "2026-10-28T18:58:15.109Z"
+    },
+    "M06": {
+      "passed": true,
+      "at": "2026-10-28T18:58:06.525Z"
+    },
+    "AUTH": {
+      "passed": true,
+      "at": "2026-10-28T18:58:49.281Z"
+    }
+  },
+  "browser": {
+    "at": "2026-10-28T19:05:01.912Z",
+    "passed": true,
+    "groups": [
+      "Copia propia de planificación/formularios en IndexedDB real con dispositivo lógico; shell PWA activado",
+      "Llegada, formulario/cantidades e incidencia sin red; recarga completa desde Service Worker conserva borradores y UUID de cola sin confirmar",
+      "CacheStorage sólo contiene código público local; IndexedDB no contiene sesiones, códigos ni tokens de autenticación",
+      "Respuesta perdida después de commit real: queda pendiente y reintenta el mismo UUID; lote confirmado sin duplicados",
+      "Salida preparada permanece en curso hasta confirmación efectiva; actualización explícita muestra visita finalizada",
+      "Observación por supervisor, respuesta documental preparada sin red y nueva presentación pendiente sin alterar M04",
+      "Cambio de cuenta sella la copia anterior; otra identidad no ve ni envía los borradores del autor",
+      "Pérdida simulada de IndexedDB se informa explícitamente; no se inventan borradores ni confirmaciones",
+      "Lease caducada bloquea apertura offline; borrador/caché no se convierte en autenticación"
+    ],
+    "visual": [
+      {
+        "name": "offline",
+        "width": 1440,
+        "findings": []
+      },
+      {
+        "name": "offline",
+        "width": 768,
+        "findings": []
+      },
+      {
+        "name": "offline",
+        "width": 390,
+        "findings": []
+      },
+      {
+        "name": "pending-exit",
+        "width": 1440,
+        "findings": []
+      },
+      {
+        "name": "pending-exit",
+        "width": 768,
+        "findings": []
+      },
+      {
+        "name": "pending-exit",
+        "width": 390,
+        "findings": []
+      },
+      {
+        "name": "storage-loss",
+        "width": 1440,
+        "findings": []
+      },
+      {
+        "name": "storage-loss",
+        "width": 768,
+        "findings": []
+      },
+      {
+        "name": "storage-loss",
+        "width": 390,
+        "findings": []
+      }
+    ],
+    "cleanup": "all synthetic accounts/sessions/receipts/evidence removed; isolated Chrome profile closed"
+  },
+  "cleanup": {
+    "auth.users": 0,
+    "auth.sessions": 0,
+    "private.browser_sessions": 0,
+    "public.profiles": 0,
+    "public.stores": 0,
+    "public.assignments": 0,
+    "public.form_templates": 0,
+    "public.form_versions": 0,
+    "public.visits": 0,
+    "public.activity_executions": 0,
+    "public.activity_quantities": 0,
+    "public.gps_events": 0,
+    "public.gps_exceptions": 0,
+    "public.execution_incidents": 0,
+    "public.evidence": 0,
+    "storage.objects": 0,
+    "public.reports": 0,
+    "public.report_revisions": 0,
+    "public.report_reviews": 0,
+    "public.implementation_verifications": 0,
+    "public.implementation_reviews": 0,
+    "public.incident_cases": 0,
+    "public.corrective_actions": 0,
+    "public.action_submissions": 0,
+    "public.action_reviews": 0,
+    "private.review_operations": 0,
+    "private.offline_receipts": 0
+  },
+  "schema": {
+    "rls": true,
+    "forced": true
+  },
+  "functions": [
+    {
+      "nspname": "private",
+      "proname": "m07_reports",
+      "prosecdef": true,
+      "owner": "mapeo_reviewer",
+      "proconfig": [
+        "search_path=\"\""
+      ]
+    },
+    {
+      "nspname": "public",
+      "proname": "m07_apply",
+      "prosecdef": true,
+      "owner": "mapeo_executor",
+      "proconfig": [
+        "search_path=\"\""
+      ]
+    },
+    {
+      "nspname": "public",
+      "proname": "m07_receipts",
+      "prosecdef": true,
+      "owner": "mapeo_executor",
+      "proconfig": [
+        "search_path=\"\""
+      ]
+    },
+    {
+      "nspname": "public",
+      "proname": "m07_snapshot",
+      "prosecdef": true,
+      "owner": "mapeo_executor",
+      "proconfig": [
+        "search_path=\"\""
+      ]
+    }
+  ],
+  "memberships": [
+    {
+      "rolname": "mapeo_authz",
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "rolname": "mapeo_authz",
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "rolname": "mapeo_audit_writer",
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "rolname": "mapeo_reviewer",
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "rolname": "mapeo_audit_writer",
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "rolname": "mapeo_executor",
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "rolname": "mapeo_executor",
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "rolname": "mapeo_reviewer",
+      "inherit_option": false,
+      "set_option": false
+    }
+  ],
+  "migrations": {
+    "application": 33,
+    "storage": 2,
+    "new_application": 2,
+    "new_storage": 0,
+    "previous_immutable_application": 31,
+    "previous_immutable_storage": 2
+  },
+  "preservation": {
+    "protected_files_unchanged": 57,
+    "original_css_preserved": true,
+    "infrastructure_secrets_demo_prior_migrations_auth_controller_operator_unchanged": true,
+    "no_dependencies_added": true
+  },
+  "security": {
+    "receipt_direct_client_access": false,
+    "anonymous_rpc": false,
+    "private_helper_client_execute": false,
+    "executor_update_plan": false,
+    "bundle_separation": true,
+    "privileged_keys_in_bundles": false,
+    "pwa_only_authenticated_build": true,
+    "static_cache_allowlist": true,
+    "background_sync": false,
+    "offline_gps_verified": false,
+    "server_received_at_authoritative": true
+  },
+  "preview_lab": "executed and cleaned",
+  "physical_android": "PENDIENTE; emulación Chrome no sustituye hardware",
+  "next_module": false
+}
