@@ -1,0 +1,14 @@
+# PLANTILLA INACTIVA. Requiere autorización específica, hostname y versión aprobados.
+# Copiar a .local/, nunca guardar credenciales o tokens aquí. No ejecutar como está.
+tunnel: UUID_TUNEL_AUTORIZADO
+credentials-file: /RUTA_PRIVADA_NO_VERSIONADA/UUID_TUNEL_AUTORIZADO.json
+ingress:
+  - hostname: mapeo-trial.example.invalid
+    service: http://127.0.0.1:5180
+    originRequest:
+      access:
+        required: true
+        teamName: EQUIPO_ACCESS_AUTORIZADO
+        audTag:
+          - AUD_APLICACION_ACCESS_AUTORIZADA
+  - service: http_status:404

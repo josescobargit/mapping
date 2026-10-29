@@ -7,17 +7,17 @@ import { createStoreRepository } from '../stores/repository'
 import { createClient } from '@supabase/supabase-js'
 import type { AuthPort } from './types'
 import { parseAccess } from './types'
+import { authTarget, type AuthEnvironment } from './environment'
 export const AUTH_STORAGE_KEY = 'mapeo.auth.local'
-export function browserAuthPort(url: string, publicKey: string, storage: Storage): AuthPort {
-  const parsed = new URL(url)
-  if (parsed.origin !== 'http://127.0.0.1:54321' || parsed.pathname !== '/' || parsed.search || parsed.hash || parsed.username || parsed.password) throw Error('Se requiere Supabase local en 127.0.0.1:54321.')
+export function browserAuthPort(url: string, publicKey: string, storage: Storage, environment:AuthEnvironment={kind:'local'}): AuthPort {
+  const origin = authTarget(url,environment)
   // Impedir incorporar una clave privilegiada accidentalmente al navegador.
   if (publicKey.startsWith('sb_secret_')) throw Error('La clave debe ser pública.')
   if (!publicKey.startsWith('sb_publishable_')) {
     try { if (JSON.parse(atob(publicKey.split('.')[1]!.replace(/-/g,'+').replace(/_/g,'/'))).role !== 'anon') throw Error() }
     catch { throw Error('Configura la clave pública local; nunca una clave de servicio.') }
   }
-  const client = createClient(parsed.origin, publicKey,{global:{fetch:(input,init)=>fetch(input,{...init,signal:AbortSignal.any([AbortSignal.timeout(10000),...(init?.signal?[init.signal]:[])])})},auth:{storage,storageKey:AUTH_STORAGE_KEY,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}})
+  const client = createClient(origin, publicKey,{global:{fetch:(input,init)=>fetch(input,{...init,redirect:'error',credentials:'same-origin',signal:AbortSignal.any([AbortSignal.timeout(10000),...(init?.signal?[init.signal]:[])])})},auth:{storage,storageKey:AUTH_STORAGE_KEY,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}})
   async function rpc(name: string) { const {data,error}=await client.rpc(name); if(error)throw Error('Operación de sesión denegada'); return data }
   return {
     offline:createOfflineRepository(client),

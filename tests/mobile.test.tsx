@@ -65,3 +65,18 @@ describe('Móvil · acceso, firma y recursos PWA',()=>{
   request.onblocked!();await expect(reading).rejects.toThrow('Cierra otras pestañas');request.onsuccess!();expect(close).toHaveBeenCalledOnce()
  })
 })
+
+describe('SW tras una puerta HTTPS autenticada',()=>{
+ for(const invalid of [false,true])it(invalid?'no instala HTML de acceso como JavaScript':'descarga recursos sin seguir redirecciones de identidad',async()=>{
+  const root=mkdtempSync(join(tmpdir(),'mapeo-sw-auth-'))
+  try{
+   writeFileSync(join(root,'index.html'),'<html><head></head></html>');writeFileSync(join(root,'main.js'),'app')
+   const hook=offlineShell(true).writeBundle as (options:object,bundle:object)=>void;hook.call({}, {dir:root},{})
+   const events:Record<string,(e:unknown)=>void>={},put=vi.fn(async()=>{}),fetch=vi.fn(async(path:string)=>new Response('static',{headers:{'content-type':path.endsWith('.js')?(invalid?'text/html':'application/javascript'):path.endsWith('.css')?'text/css':path.endsWith('.html')?'text/html':path.endsWith('.png')?'image/png':path.endsWith('.svg')?'image/svg+xml':'application/manifest+json'}}))
+   runInNewContext(readFileSync(join(root,'sw.js'),'utf8'),{self:{location:{origin:'https://trial.invalid'},addEventListener:(name:string,fn:(e:unknown)=>void)=>{events[name]=fn}},caches:{open:async()=>({put})},fetch})
+   let installation:Promise<void>|undefined;events.install!({waitUntil:(p:Promise<void>)=>{installation=p}})
+   if(invalid)await expect(installation).rejects.toThrow('Recurso público');else await expect(installation).resolves.toBeUndefined()
+   expect(fetch).toHaveBeenCalledWith(expect.any(String),{redirect:'error',credentials:'same-origin',cache:'reload'})
+  }finally{rmSync(root,{recursive:true})}
+ })
+})

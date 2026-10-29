@@ -8,6 +8,7 @@ coverage/
 .DS_Store
 .taste-skill/
 dist-auth/
+dist-trial/
 
 # Material local generado: capturas/inspecciones, códigos y temporales.
 /docs/verificacion/

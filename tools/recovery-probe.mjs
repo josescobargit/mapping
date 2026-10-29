@@ -30,7 +30,7 @@ async function exercise(){const{actors:a,zones}=input.seed;for(const actor of Ob
  await ok('/storage/v1/object/mapeo-evidence/'+evidence.path,a.worker.token,png,'POST','image/png');await rpc('m04_finish_upload',a.worker,{evidence:evidence.id,complete:true})
  await rpc('m04_save_activity',a.worker,{activity:activity.id,outcome:'complete',answers:{},quantities:[],reason:'Ensayo sintético',expected_version:activity.row_version,operation_key:id()})
  await rpc('m04_checkout',a.worker,{visit,gps:{availability:'unavailable'},exception_reason:'Ensayo sin GPS real',expected_version:detail.visit.row_version,operation_key:id()})
- return{store,assignment,visit,activity:activity.id,evidence:evidence.id,path:evidence.path,file_sha256:hash(png),file_bytes:png.length}
+ return{store,assignment,visit,service_date:date,activity:activity.id,evidence:evidence.id,path:evidence.path,file_sha256:hash(png),file_bytes:png.length}
 }
 async function check(){const{actors:a}=input.seed,e=input.evidence;for(const actor of Object.values(a))await login(actor)
  const access={};for(const[name,actor]of Object.entries(a))access[name]=await rpc('my_access',actor)
@@ -42,7 +42,8 @@ async function check(){const{actors:a}=input.seed,e=input.evidence;for(const act
  const anon=await fetch(api+'/storage/v1/object/public/mapeo-evidence/'+e.path);assert.ok(anon.status>=400)
  const escalation=await request('/rest/v1/rpc/admin_set_user_access',a.worker.token,{target_user:a.worker.id,new_role:'admin',new_scope:'global',enabled:true,zone_ids:[],reason:'Intento de escalamiento ficticio'});assert.equal(escalation.status,403)
  const write=await request('/rest/v1/profiles?id=eq.'+a.worker.id,a.worker.token,{full_name:'Cambio ficticio denegado'},'PATCH');assert.ok(write.status>=400)
- const report=await rpc('m05_reports',a.supervisor,{filters:{from:new Intl.DateTimeFormat('en-CA',{timeZone:'America/Guayaquil'}).format(new Date()),to:new Intl.DateTimeFormat('en-CA',{timeZone:'America/Guayaquil'}).format(new Date()),state:'pending',page:0}});assert.ok(report.rows.length>=1)
+ const reference=await rpc('m04_detail',a.supervisor,{assignment:e.assignment}),reportDate=e.service_date||new Intl.DateTimeFormat('en-CA',{timeZone:'America/Guayaquil'}).format(new Date(reference.visit.plan_snapshot.window_start))
+ const report=await rpc('m05_reports',a.supervisor,{filters:{from:reportDate,to:reportDate,state:'pending',page:0}});assert.ok(report.rows.length>=1)
  return{five_accounts_login:true,four_authorized_roles:true,other_zone_denied:true,privilege_escalation_denied:true,direct_dml_denied:true,private_evidence_download_matches:true,other_user_download_denied:true,public_download_denied:true,visit_activity_report_relations:true}
 }
 let result
