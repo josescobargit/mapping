@@ -7,6 +7,7 @@ import{AuthScreen}from'../src/features/auth/AuthScreen'
 import type{SupabaseClient}from'@supabase/supabase-js'
 describe('M04 GPS y evidencias privadas',()=>{
  it('solicita una lectura puntual de alta precisión sin posición cacheada',async()=>{const getCurrentPosition=vi.fn((success:PositionCallback)=>success({coords:{latitude:-0.2,longitude:-78.5,accuracy:8}} as GeolocationPosition));expect(await readGPS({getCurrentPosition})).toEqual({availability:'ok',latitude:-0.2,longitude:-78.5,accuracy:8});expect(getCurrentPosition).toHaveBeenCalledWith(expect.any(Function),expect.any(Function),{enableHighAccuracy:true,maximumAge:0,timeout:12000})})
+ it('un bloqueo síncrono del navegador no deja GPS pendiente ni inventa ubicación',async()=>expect(await readGPS({getCurrentPosition:()=>{throw new DOMException('Bloqueado','SecurityError')}})).toEqual({availability:'unavailable'}))
  it('ausencia de GPS no inventa coordenadas',async()=>expect(await readGPS(undefined)).toEqual({availability:'unavailable'}))
  for(const [code,availability]of [[1,'denied'],[2,'unavailable'],[3,'timeout']] as const)it('registra error GPS '+availability,async()=>{const getCurrentPosition=vi.fn((_s:PositionCallback,error?:PositionErrorCallback|null)=>error?.({code} as GeolocationPositionError));expect(await readGPS({getCurrentPosition})).toEqual({availability})})
  for(const type of ['image/jpeg','image/png','image/webp'])it('acepta imagen '+type,()=>expect(()=>validateImage({type,size:512})).not.toThrow())

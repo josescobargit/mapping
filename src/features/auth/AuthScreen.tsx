@@ -1,4 +1,4 @@
-import { useState,type ReactNode } from 'react'
+import { useEffect,useRef,useState,type ReactNode } from 'react'
 import { Brand } from '../../components/Brand'
 import { Panel } from '../../components/Primitives'
 import { roleLabels } from '../../lib/navigation'
@@ -9,6 +9,8 @@ type Props = { workspace?:ReactNode; state: AuthState; hash: string; login: (cod
 export function AuthScreen({ workspace,state, hash, login, logout, retry }: Props) {
   const [code,setCode] = useState('')
   const [menu,setMenu] = useState(false)
+  const menuButton=useRef<HTMLButtonElement>(null)
+  useEffect(()=>{if(!menu)return;const escape=(event:KeyboardEvent)=>{if(event.key==='Escape'){setMenu(false);menuButton.current?.focus()}};window.addEventListener('keydown',escape);return()=>window.removeEventListener('keydown',escape)},[menu])
   if (state.status !== 'authorized') return <div className="entry auth-entry"><Brand /><main>
     <span className="entry-caption">Acceso local</span><h1>Ingresar a APP MAPEO</h1>
     {state.status === 'signedOut' ? <><p>Usa el código de un solo uso generado por el operador local.</p>
@@ -23,9 +25,9 @@ export function AuthScreen({ workspace,state, hash, login, logout, retry }: Prop
   const home=authorizedHome(access.role)
   const allowed=routeAllowed(hash,access)
   const title=access.role==='admin'?'Administración':access.role==='supervisor'?'Supervisión':'Mi espacio'
-  return <div className="app-shell auth-shell">
-    <a className="skip-link" href="#main">Saltar al contenido</a>
-    <header className="topbar"><button className="menu-button" aria-expanded={menu} aria-controls="auth-navigation" onClick={()=>setMenu(!menu)}>{menu?'Cerrar menú':'Menú'}</button><strong className="mobile-brand">APP MAPEO</strong><span className="workspace">Centro de operaciones <span aria-hidden="true">/</span> {title}</span><button className="profile-switch" onClick={logout}>Cerrar sesión</button></header>
+  return <div className={`app-shell auth-shell ${access.role==='field'?'field-shell':''}`}>
+    <a className="skip-link" href="#main" onClick={event=>{event.preventDefault();document.getElementById('main')?.focus()}}>Saltar al contenido</a>
+    <header className="topbar"><button ref={menuButton} className="menu-button" aria-expanded={menu} aria-controls="auth-navigation" onClick={()=>setMenu(!menu)}>{menu?'Cerrar menú':'Menú'}</button><strong className="mobile-brand">APP MAPEO</strong><span className="workspace">Centro de operaciones <span aria-hidden="true">/</span> {title}</span><button className="profile-switch" onClick={logout}>Cerrar sesión</button></header>
     <aside className={`sidebar ${menu?'is-open':''}`}><Brand /><nav id="auth-navigation" aria-label="Navegación principal">{[[home,title],...(access.role==='field'?[[`#/field/offline`,'Trabajo sin conexión']]:[]),[`#/${access.role}/locales`,'Establecimientos'],[`#/${access.role}/solicitudes`,'Solicitudes'],[`#/${access.role}/agenda`,'Agenda'],[`#/${access.role}/rutas`,'Rutas'],[`#/${access.role}/ejecucion`,'Ejecución'],[`#/${access.role}/reportes`,'Reportes'],[`#/${access.role}/incidencias`,'Incidencias'],[`#/${access.role}/acciones`,'Acciones correctivas'],...(access.role==='admin'&&access.scope_mode==='global'?[[`#/${access.role}/formularios`,'Formularios']]:[]),...(access.role==='admin'?[[`#/${access.role}/cadenas`,'Cadenas']]:[])].map(([href,label])=><a key={href} href={href} className={hash===href?'active':''} aria-current={hash===href?'page':undefined} onClick={()=>setMenu(false)}>{label}</a>)}</nav><div className="sidebar-foot"><b>Entorno local</b><p>Sesión autenticada</p></div></aside>
     <main id="main" className="canvas" tabIndex={-1}>
       {allowed ? hash!==home?workspace:workspace??<><div className="page-heading"><div><h1>{title}</h1><p>Tu acceso y ámbito de trabajo.</p></div></div>
@@ -34,5 +36,6 @@ export function AuthScreen({ workspace,state, hash, login, logout, retry }: Prop
       </> : <Panel title="Vista no autorizada"><p>Esta ruta no corresponde a tu acceso o aún no está disponible.</p><a className="button" href={home}>Ir a mi espacio</a></Panel>}
       <footer className="canvas-foot">APP MAPEO · Entorno local<span>Cierre tras 24 horas de inactividad</span></footer>
     </main>
+    {access.role==='field'&&<nav className="field-bottom-nav" aria-label="Accesos de campo">{[[home,'Jornada'],['#/field/agenda','Agenda'],['#/field/offline','Sin conexión']].map(([href,label])=><a key={href} href={href} aria-current={hash===href?'page':undefined} onClick={()=>setMenu(false)}>{label}</a>)}</nav>}
   </div>
 }

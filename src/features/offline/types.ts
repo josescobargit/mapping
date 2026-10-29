@@ -18,3 +18,8 @@ export function readLease(storage:Pick<Storage,'getItem'>):Lease|null{try{const 
 export function gpsPayload(gps:GPS){return{...gps}}
 
 export function cacheFresh(snapshot:Snapshot,now:number){return Number.isFinite(snapshot.local_saved_at)&&now>=snapshot.local_saved_at!&&now-snapshot.local_saved_at!<86400000}
+
+export function pendingWork(operations:Operation[]) {
+  const pending=operations.filter(o=>!['accepted','abandoned'].includes(o.state))
+  return {pending:pending.length,attention:pending.filter(o=>['pending','rejected','intervention'].includes(o.state)).length}
+}

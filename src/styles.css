@@ -393,7 +393,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .m06-layers { display:flex; flex-wrap:wrap; gap:12px; }
 .m06-layers label { display:flex; gap:6px; align-items:center; font-size:14px; }
 .m06-layers input { width:18px; height:18px; }
-.m06-marker { background:#244c5f; color:#fff; border:2px solid #fff; border-radius:50%; text-align:center; line-height:28px; font-weight:600; }
+.m06-marker { background:#244c5f; color:#fff; border:2px solid #fff; border-radius:50%; text-align:center; line-height:40px; font-weight:600; }
 .m06-marker-alert { background:#8b5a0b; }
 .m06-popup p { margin:12px 0; }
 .m06-popup a { display:inline-block; padding:4px 0; }
@@ -429,3 +429,54 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .m07-workspace details { padding:10px 0; }
 .m07-workspace summary { cursor:pointer; }
 @media(max-width:600px) { .m07-workspace { padding:16px; } .m07-header { align-items:start; flex-direction:column; } .m07-header .action-row { flex-wrap:wrap; } }
+
+/* Compatibilidad móvil: conserva los tokens y la composición existentes. */
+@media (max-width: 1100px) {
+  input, select, textarea { font-size: 16px; } /* Evita zoom al enfocar en iOS, sin bloquear el zoom del usuario. */
+  .app-shell { padding-top: calc(64px + env(safe-area-inset-top, 0px)); }
+  .topbar { height: calc(64px + env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  .canvas, .sidebar.is-open { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  .m03-tasks label, .m06-layers label, .m07-editor label:has(input[type=checkbox]) { min-height: 44px; }
+}
+.entry { padding-top: max(40px, env(safe-area-inset-top, 0px)); padding-bottom: max(40px, env(safe-area-inset-bottom, 0px)); padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+.m07-workspace { padding-top: max(24px, env(safe-area-inset-top, 0px)); padding-bottom: max(24px, env(safe-area-inset-bottom, 0px)); padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.m06-period.expanded > summary { display: none; }
+.page-heading > div, .panel-heading > *, .action-row > *, .m02-record > div { min-width: 0; }
+h1, h2, h3, .action-row, .details dd { overflow-wrap: anywhere; }
+button, .button { white-space: normal; }
+.m04-signature canvas { display: block; height: auto; aspect-ratio: 15 / 8; user-select: none; }
+.m04-signature { max-width: 600px; }
+.m06-map.leaflet-container .leaflet-control-zoom a { width: 44px; height: 44px; line-height: 44px; }
+.m06-map.leaflet-container a.leaflet-popup-close-button { width: 44px; height: 44px; line-height: 44px; }
+.m06-map .leaflet-popup-content { margin-right: 36px; }
+.m06-popup a { min-height: 44px; }
+.m07-workspace summary { min-height: 44px; padding: 10px 0; }
+@media (max-width: 640px) {
+  .entry, .m07-workspace { padding-top: max(24px, env(safe-area-inset-top, 0px)); padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  .app-shell { padding-top: calc(56px + env(safe-area-inset-top, 0px)); }
+  .topbar { height: calc(56px + env(safe-area-inset-top, 0px)); gap: 8px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .topbar .profile-switch { padding: 8px; }
+  .canvas { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .page-heading, .panel-heading { flex-wrap: wrap; }
+  .field-shell .canvas { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+  .field-bottom-nav { padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
+  .action-row { gap: 12px; }
+  .m04-gps { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) and (max-height: 450px) {
+  .field-shell .canvas { padding-bottom: 24px; }
+}
+@media (pointer: coarse) and (max-height: 500px) {
+  .field-bottom-nav { position: static; }
+  .field-shell .canvas { padding-bottom: 24px; }
+}
+
+.m07-local-status { padding-bottom: 20px; }
+.m07-local-status p { margin-bottom: 8px; }
+
+@media (max-width: 640px) {
+  /* Durante la edición, la navegación vuelve al flujo y no tapa el formulario/teclado. */
+  .field-shell:has(input:focus, select:focus, textarea:focus) .field-bottom-nav { position: static; }
+  .field-shell:has(input:focus, select:focus, textarea:focus) .canvas { padding-bottom: 24px; }
+}
+html { scroll-padding-block: 24px; }
