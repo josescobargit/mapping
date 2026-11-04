@@ -1,6 +1,10 @@
-# APP MAPEO · Demo y acceso local
+# APP MAPEO · Aceptación funcional RC2
 
-Frontend local demostrativo para gestión de visitas de campo en Quito y Guayaquil. **DEMO / SIN DATOS REALES.** La demo conserva el esqueleto y navegación de fase 1; el acceso autenticado local de fase 2 funciona en otro modo explícito.
+Esta rama conserva el ensayo funcional `20261103-functional-rc2`: administración de perfiles, visitas, reportes, evidencias privadas y cartografía real de Quito y Guayaquil, con operaciones persistidas en Supabase aislado. El commit no publica la aplicación, aplica migraciones cloud ni habilita trabajadores reales.
+
+**Documentación actual:** [alcance, resultados, ejecución y límites de RC2](docs/functional-rc2/README.md). Los secretos, cuentas, fotografías privadas, respaldos y volúmenes del ensayo no se incluyen en Git. Las pruebas físicas y la recuperación externa siguen pendientes.
+
+Las secciones siguientes conservan las instrucciones históricas de la demo y el entorno local anterior; no describen el aprovisionamiento del nuevo banco funcional ni autorizan operar sobre entornos existentes.
 
 ## Ejecutar
 

@@ -4,7 +4,8 @@ export type Alert={id:string;kind:string;label:string;store_name:string;at:strin
 export type Dashboard={as_of:string;timezone:string;field:boolean;metrics:Record<string,number|null>;map:{rows:Point[];total:number;missing_total:number;missing:{id:string;name:string;can_open:boolean;active:boolean}[]};alerts:{rows:Alert[];total:number};next_visits:{assignment_id:string;store_name:string;window_start:string;window_end:string;state:string;context_allowed:boolean}[]}
 export type Named={id:string;name:string}
 export type Options={cities:Named[];zones:Named[];chains:Named[];stores:Named[];workers:Named[];supervisors:Named[];limit:number}
-export interface DashboardRepository{load(filters:Filters,alertPage:number,mapPage:number,missingPage:number):Promise<Dashboard>;options(from:string,to:string):Promise<Options>}
+export type MapVisit={assignment_id:string;worker_name:string;service_date:string;window_start:string;window_end:string;state:string;report_id:string|null;report_state:string|null}
+export interface DashboardRepository{visits?(filters:Filters,page:number):Promise<{rows:MapVisit[];total:number}>;load(filters:Filters,alertPage:number,mapPage:number,missingPage:number):Promise<Dashboard>;options(from:string,to:string):Promise<Options>}
 export const visitStates:Record<string,string>={all:'Todos los estados',planned:'Programadas sin iniciar',in_progress:'En curso',finished:'Finalizadas',cancelled:'Canceladas',pending:'Pendientes de realizar',overdue:'Ventana vencida sin iniciar'}
 export function coordinateValid(latitude:unknown,longitude:unknown):boolean{return typeof latitude==='number'&&typeof longitude==='number'&&Number.isFinite(latitude)&&Number.isFinite(longitude)&&latitude>=-90&&latitude<=90&&longitude>=-180&&longitude<=180}
 export type Layers={visits:boolean;implementations:boolean;incidents:boolean}

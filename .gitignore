@@ -55,3 +55,9 @@ credentials*.json
 *.tar
 *.tar.gz
 *.tgz
+
+# Ensayos funcionales y descargas fuente regenerables.
+dist-functional/
+dist-operation/
+/cartography/cities-source/guayaquil.json
+/cartography/cities-source/quito.json

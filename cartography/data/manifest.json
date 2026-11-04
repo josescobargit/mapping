@@ -1,0 +1,42 @@
+{
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "transport": "curl HTTPS GET; default certificate verification",
+  "bbox": [
+    -2.205,
+    -79.898,
+    -2.182,
+    -79.876
+  ],
+  "downloaded_utc": "2026-10-29T15:28:17.014078+00:00",
+  "osm_timestamp": "2026-10-29T15:24:21Z",
+  "bytes": 1956223,
+  "sha256": "a7bed4ed21eb84f4e007e396b82b1aed8107aed63a154d72419a7701e5727c33",
+  "elements": 2787,
+  "successful_requests": 1,
+  "failed_attempts": [
+    "Python TLS handshake",
+    "curl POST HTTP 502"
+  ],
+  "layers": {
+    "roads": {
+      "features": 1264,
+      "bytes": 367931,
+      "sha256": "db97d251811436bc48fa154fd8cb6cd6a5f6bdb1ee02b65419716deaae074867"
+    },
+    "areas": {
+      "features": 53,
+      "bytes": 22156,
+      "sha256": "610416fc8899c948d196134afc317a2e4a4955862864ecf2a59505e1fb79b015"
+    },
+    "buildings": {
+      "features": 1459,
+      "bytes": 401740,
+      "sha256": "87b3e59c28b9250143d8d4139ed4e37aaccaeb8d923193b4e92b2523797d6698"
+    },
+    "places": {
+      "features": 11,
+      "bytes": 2082,
+      "sha256": "eb6451d5122c93399ea8b8f1c3edd597f303638e42d68e885b7aabbdc2b88d39"
+    }
+  }
+}

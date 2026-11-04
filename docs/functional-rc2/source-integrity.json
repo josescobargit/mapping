@@ -1,0 +1,3861 @@
+{
+  "sourceVersion": "20261103-functional-rc2",
+  "files": [
+    {
+      "file": "backend/local-http.mjs",
+      "sha256": "a5446fb2373b7764ef4d2c39b8a8e8f69bc7fd02dfdfb2a9922fe3971fdbd93e"
+    },
+    {
+      "file": "backend/personnel.mjs",
+      "sha256": "60ce5ef0a85c74c9e0120252a30d114a71ce2ac1470b4eae1527481e20d4243b"
+    },
+    {
+      "file": "backend/worker.template.mjs",
+      "sha256": "3295be68e043a585f9c0f92998ba23ab59b8e90684f7ada67ff693286cda1f01"
+    },
+    {
+      "file": "cartography/cities-manifest.json",
+      "sha256": "48acff844cd2970662bace619ea2f8fdea469461f657e3dd4e681123a6582227"
+    },
+    {
+      "file": "cartography/cities-source/counts.json",
+      "sha256": "eac542064ec7983aab642b49c83cd10bc352e8fe96a0fea86efe2b082df1c349"
+    },
+    {
+      "file": "cartography/cities-source/counts.overpassql",
+      "sha256": "5223be53626c13c18445e09915e7bef180ea60c76baf40049c95621beac7a8ce"
+    },
+    {
+      "file": "cartography/cities-source/discovery.json",
+      "sha256": "680c3e7e7915fe4d96e0a54400f1b98c21e59a46de7713757f34b3821c6ccb32"
+    },
+    {
+      "file": "cartography/cities-source/discovery.overpassql",
+      "sha256": "d530a157f630d22c95626757c82bc2eb4ceaa48a1979410d5ee9623f0d62d571"
+    },
+    {
+      "file": "cartography/cities-source/guayaquil.overpassql",
+      "sha256": "d8994624fc2ba3aa141e1bd8930bc2ec28142cd1a8ee3b7b04fd20437c6bda5b"
+    },
+    {
+      "file": "cartography/cities-source/quito.overpassql",
+      "sha256": "a92e77aaf0b91476a1285a94fc25c5ef2045325c8865335f0cf678ad9bc31e98"
+    },
+    {
+      "file": "cartography/data/areas.geojson",
+      "sha256": "610416fc8899c948d196134afc317a2e4a4955862864ecf2a59505e1fb79b015"
+    },
+    {
+      "file": "cartography/data/buildings.geojson",
+      "sha256": "87b3e59c28b9250143d8d4139ed4e37aaccaeb8d923193b4e92b2523797d6698"
+    },
+    {
+      "file": "cartography/data/manifest.json",
+      "sha256": "d00b176c75495ebeee639effe2ea4f21eeeaf42c85115142ac45a0dee7ac8563"
+    },
+    {
+      "file": "cartography/data/places.geojson",
+      "sha256": "eb6451d5122c93399ea8b8f1c3edd597f303638e42d68e885b7aabbdc2b88d39"
+    },
+    {
+      "file": "cartography/data/roads.geojson",
+      "sha256": "db97d251811436bc48fa154fd8cb6cd6a5f6bdb1ee02b65419716deaae074867"
+    },
+    {
+      "file": "eslint.config.js",
+      "sha256": "59eab9a8abe7bda6b5238231b6e73ffe68073da6ca832ff4543bbaeca9bb2eb0"
+    },
+    {
+      "file": "public/ODbL-1.0.txt",
+      "sha256": "607680718977f6f6c9607972afd98f208573f19251315ed1362a8589b51beaf5"
+    },
+    {
+      "file": "public/cartography-license.html",
+      "sha256": "7e5d4fcdec6030bd2f71dd9c5ffe3c5cecae0e51125653f3c4e5f1d309fe5198"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-0095a9d59e52.geojson",
+      "sha256": "0095a9d59e5230c57bfd09ecc9355faa9a10ce685fbc36b15d951243d71b30b4"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-0124e39bcfa7.geojson",
+      "sha256": "0124e39bcfa706ad02effc750976317be595decc25d77b641e086d0410056203"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-0295dd92b4f3.geojson",
+      "sha256": "0295dd92b4f3ccf8c4f6e21245ec5f580940833588a655b612b9d082aa9a0eee"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-02a0be129453.geojson",
+      "sha256": "02a0be1294538b6d8fea18bf60d1111faf86553c630bfb589517754e40959c62"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-032954b3d594.geojson",
+      "sha256": "032954b3d5943f20031037264cf183f9f12af175e5b07d4c589dbe4a7cae8836"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-0344f1a5882a.geojson",
+      "sha256": "0344f1a5882ad4d42c6382106df3118a6538b181f462b2e12c2249e971af709c"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-03fc8f75730e.geojson",
+      "sha256": "03fc8f75730edb753af4c792c852b29663688abc9273783d70359ae783053d3f"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-044047285300.geojson",
+      "sha256": "044047285300c5d44f1548991b7ed90154a3b0bb62bc2e0e740ffd8e3d32ea5d"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-04df9b860a25.geojson",
+      "sha256": "04df9b860a25f8898dfd8076466ce067d905b1df9e09201e5178a7f967469ec0"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-053a20a6623b.geojson",
+      "sha256": "053a20a6623b98cf6086485c67ba618642cd093c42b25987da4e5343a5d49dfc"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-0740b5c7f886.geojson",
+      "sha256": "0740b5c7f886bd8f13d3f132734e8bb9ef2f69501b16a9c5c2b08318f63ef8bc"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-08419cffca22.geojson",
+      "sha256": "08419cffca22a13e6f8749d1d71854157a49e25fbf065e9473379c75b363beb7"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-08cd2868950f.geojson",
+      "sha256": "08cd2868950f605c1f01c56d1c7766ae522307e25392988be1fb6bb19d2e75d7"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-099f0814036e.geojson",
+      "sha256": "099f0814036efa05c49872ff181b413c202aaf7d3e9fc16f47e6005d23a9f38b"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-09d00ea99c70.geojson",
+      "sha256": "09d00ea99c700e0af1722f14a2bae84a069281f5528d9d23c18abdb4f7da8e0f"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-0a20f2e347eb.geojson",
+      "sha256": "0a20f2e347eb6dd9b19380f16577f9a024f3dc448da001327cb595568b2aa703"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-0bace27cd709.geojson",
+      "sha256": "0bace27cd709cb8f0e7356e4e0b7b7521d58fda33cb8e9c6c3c3692e2db5c8c3"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-0bd536f8b4f8.geojson",
+      "sha256": "0bd536f8b4f84c8400eb2a5533ed2d68ff9fb8b0a3ffaa7e332df0e2437aecd8"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-0c2b343a8238.geojson",
+      "sha256": "0c2b343a8238dc17dd7ec8dadaffdbf74d694482f5b00d8d09e011585870a419"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-0c386e8fa378.geojson",
+      "sha256": "0c386e8fa378eec1f1de9a0c1683b0b7785aa5b833af347c87fcdb8c8d43b51f"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-0e6f8cbfe21e.geojson",
+      "sha256": "0e6f8cbfe21e735540d1b0e05b36742198a6de9b76ea70cdabb9f548a92139f8"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-0ec4508d066a.geojson",
+      "sha256": "0ec4508d066a0a5b064b4c033220b429cfcf2c1488285eab5f3b43916c4d7e97"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-0f369c3d94c4.geojson",
+      "sha256": "0f369c3d94c4b869089796b41e014ff3578f0284c9b06a46df9417da6336ba73"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-0f4829db63eb.geojson",
+      "sha256": "0f4829db63eba2b50658d6709f352d7ccc5c92b5b2c32fabd2c91d0f4fe96661"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-0f4d669a1ce1.geojson",
+      "sha256": "0f4d669a1ce14fd708ee76f7f8f1c28589d3e7d367b4f055bfbefea01b4c5995"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-105e60db7b46.geojson",
+      "sha256": "105e60db7b4692e7d2b774ba78e871da1b324860ca4b73ce1528a123db3f34d9"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-1098c54d1846.geojson",
+      "sha256": "1098c54d18460d9e4e508e0661cd7439327d3b32824153e2ac307c8c316dee5d"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-10cd7e27b587.geojson",
+      "sha256": "10cd7e27b58777901d36a8e439189b4be8507e1e72807bc444453764ddc10e88"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-1116e4eef46b.geojson",
+      "sha256": "1116e4eef46bc7a81844efbe2b7ad8541dd20f4b54db6d4613a71c1a0d70597f"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-118255356dbf.geojson",
+      "sha256": "118255356dbf6cdb13fbca4d2dda3a802b0bce970261ad629e0543cecdf4b673"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-1190696d9ab2.geojson",
+      "sha256": "1190696d9ab22f82272b16d4a78e4ce632741374d740aff8f915767965e2b89d"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-11c70883292c.geojson",
+      "sha256": "11c70883292c12950567b6f3df281d4f5b6f2deaac9d5c73da0c407de6fac015"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-11d62f248422.geojson",
+      "sha256": "11d62f248422977b1134eeb795488c7288642fdc782ef2470c4eaf7fc7882c3a"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-13bb97f98678.geojson",
+      "sha256": "13bb97f986786d63cd861cb7f33d35fc4a64b672c0880aee1b36c996e0ff677d"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-14082213c0d7.geojson",
+      "sha256": "14082213c0d737f44c513681e1176aba265ef6bd1c2db1660ac9da66115f781e"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-1409863b13e8.geojson",
+      "sha256": "1409863b13e80b981dbc7d3a25905b17febadf54a03d2ad0d8a44223dc4f7073"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-1427e26600c6.geojson",
+      "sha256": "1427e26600c6ba4c9d061c60fa2c3f26c4f411da27556d83c8744b79186a0906"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-1455a4f7d331.geojson",
+      "sha256": "1455a4f7d331ab22917278e00d25c3661ffe66a6e2ac6beb7797050aec228723"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-1608087d5225.geojson",
+      "sha256": "1608087d5225646035bf49fc0c22ecb238983d18790a11283a52117d3857bd20"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-160e5fe25bf7.geojson",
+      "sha256": "160e5fe25bf734845bb043a600983d72ab91a6a8615ef5d809e971f4ebcb3642"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-165fa2883bd3.geojson",
+      "sha256": "165fa2883bd395d52e5241a162b439f8a7feda48008d978470e011d61d44e60a"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-1669d4f2c788.geojson",
+      "sha256": "1669d4f2c7887ce449c4855fb5730a78b194a3017150d390d2386d4e69f56e12"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-17ffe4c7994d.geojson",
+      "sha256": "17ffe4c7994d2973cb538b0a8666cc322452a8ef68167b8c6ed8ba5a87168378"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-1884838d821a.geojson",
+      "sha256": "1884838d821a90b6f1522423b01aac75b32927893c3036c19f54fbe610a10684"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-18bfbef60536.geojson",
+      "sha256": "18bfbef60536e965238272e68a9bf8848826b1b73dea12f80f2970f540d11e93"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-18dae40067ef.geojson",
+      "sha256": "18dae40067efd7b576c00646b305ee636713e1b90886e728cea214b7132299dc"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-18e420de303c.geojson",
+      "sha256": "18e420de303cfc0f7beb08d0ee1def0c1d7d90bae5216764dd52d5587f976e73"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-195c346ac31b.geojson",
+      "sha256": "195c346ac31be2df5464eec02c0d0aa434feb14ef56e5f8b623601ed8281b8e8"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-19bc344cc2d1.geojson",
+      "sha256": "19bc344cc2d19bc0c554d6b8f3b85569a2554c9e8f719b4c59b71e1612723c28"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-1a27d31f0850.geojson",
+      "sha256": "1a27d31f08502181790e7511c27cd8407ae56deeca7e98fe27477056c9422013"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-1a4080206916.geojson",
+      "sha256": "1a4080206916561778e1166039e4a96675cc03281acf8cfb4bb6984c5f5f9ea5"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-1be79f5405cc.geojson",
+      "sha256": "1be79f5405cc56da9b8caeeb30ab7ead39500c40a282d7902395ecb5e889252c"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-1c397511b0b2.geojson",
+      "sha256": "1c397511b0b2e19b9736503fbaa858a4e5e61681b29f402ed7d92148001886b9"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-1c813ade0be2.geojson",
+      "sha256": "1c813ade0be2bc1fef9cddaf36ce5dca4ee25a84eb351e1f8996573e31ed91ae"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-1c9653b56fda.geojson",
+      "sha256": "1c9653b56fda47a4d305eda4ecc3aadb1d58a49ae0f897b825b64a8f7e95625b"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-1ca8f08334bb.geojson",
+      "sha256": "1ca8f08334bb5fce21e13696c2c1c7d34d19a56b3c40dd36fe38b5840d8da1d7"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-1d12741471ed.geojson",
+      "sha256": "1d12741471ed7ab26add20e83d6f638d4c17828f77cfafea0193fb1449d20250"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-1ed67a41e1b8.geojson",
+      "sha256": "1ed67a41e1b8087642ba147b5f834b704a3397eb3fbb6dd57d5f2b6bdef3489f"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-20133649d9f9.geojson",
+      "sha256": "20133649d9f96956fc6e5724aa4af243d6ec57be215e6d1f7c6cb4ec71405974"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-205693b1e902.geojson",
+      "sha256": "205693b1e90295986c70e3f668f57f70f7bba443b52caa076ad9d73fe142457b"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-2101a467e636.geojson",
+      "sha256": "2101a467e6363a0b0346f14d2e2afb56d8b2733151be44c0d8bb9215ba8a0dad"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-21f82c4d4a8c.geojson",
+      "sha256": "21f82c4d4a8c6b5ee2958f4def01a36983bfd04a9ce63e1cc9d6ed29a703005a"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-22588ea128bd.geojson",
+      "sha256": "22588ea128bd84a127ed18782dcdcbb9a9c4251cc32dc60604e94b0492b521f3"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-235773230aea.geojson",
+      "sha256": "235773230aea6fec5b53bfd50fff9f406f67e1589efc2ea32b74bd5845d17556"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-243110353106.geojson",
+      "sha256": "24311035310624a726b99dc103deedad08167d93ffa664fd6ee10b445f07b106"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-2539945006ec.geojson",
+      "sha256": "2539945006ec4443450cc786ddcbaaf95a79bce9c9aa44ceb991cc0236bd4ba9"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-25a71f6958cf.geojson",
+      "sha256": "25a71f6958cfdb4362ecff9a27a285317dee8b23045bb2fce54f7dcdf0123df9"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-26b546e44908.geojson",
+      "sha256": "26b546e44908dd1bad3f06880dce1ee750f3d27f76372c93158b54cc9169fb75"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-27acf2102252.geojson",
+      "sha256": "27acf2102252fc28864d1edc3d4a509f537f8272c6717fa7cafacdc2c8e4fe12"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-27b818696576.geojson",
+      "sha256": "27b8186965762807de330ae288da78bf143ba24da33a714a23ebdef9340898a2"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-27edc745994a.geojson",
+      "sha256": "27edc745994af98be872e2dbbc345f6acffadfeef143d0e6131e4c38e3508283"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-27f09d3491ae.geojson",
+      "sha256": "27f09d3491ae4d5c05f59957a09735013e1dfebcde2f619b9bfea3afdbfc1056"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-27f86993208a.geojson",
+      "sha256": "27f86993208a50e1481ea0c1dca38c98a2f5cccd87e219071a02c7bde86b6771"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-28358d518c16.geojson",
+      "sha256": "28358d518c16e123b7553fc39fb2dd2f796a6fa7e4548a079c950245941f294f"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-28390530f6c6.geojson",
+      "sha256": "28390530f6c6759f7416209c5853f1141f47cf488b0b799224d3a3fed5e24237"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-28480b493032.geojson",
+      "sha256": "28480b493032ff99a4bb4cb203241f55b767320ca97112769ffbec75558eca38"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-28822615aff0.geojson",
+      "sha256": "28822615aff0ae42b8dd250d027c1fa88e90f90cf90fba6694d0a2d1e1a9e6b1"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-2a59928c7fb8.geojson",
+      "sha256": "2a59928c7fb8dfc8e75828946eafdb3bcdbf18f530bd544a495bd325b29fdeae"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-2b758d5661cb.geojson",
+      "sha256": "2b758d5661cbce8bc237fcd1481382323ae617173fcf8ea40e49acaea78769cd"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-2be41587e41c.geojson",
+      "sha256": "2be41587e41cfa0075297f114cd759a384f3f5283debae7ae9c2548f1cdd8785"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-2be73f6d79c4.geojson",
+      "sha256": "2be73f6d79c4e3fe8cc98d9e59cefd40e0cfc15025164994308826510873071a"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-2bfacb924ab0.geojson",
+      "sha256": "2bfacb924ab059aeadcf87f57a05dcf1c997e7d0de436570772b150c784ff898"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-2c28d45cdf42.geojson",
+      "sha256": "2c28d45cdf422391c2ad76d522f673d40a465f98bcacfe9fc7000689adebcc24"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-2d4dc53b2e69.geojson",
+      "sha256": "2d4dc53b2e69c2028ab6bd1cfe929e9175845ceaeaf8556e339761f51dd0492f"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-2dbc88d99723.geojson",
+      "sha256": "2dbc88d9972305fcea510a4ffe9e30f80139ab487d1d2663c6b2a12faee582a8"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-2e30e8b680b0.geojson",
+      "sha256": "2e30e8b680b0fab007588686c72de3952310e4ce7c21b0e7151df61c254eb23a"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-2e50fd9d85a4.geojson",
+      "sha256": "2e50fd9d85a45716d33d001079b2880d480478d3ed5b2995424dd9feb175bd5c"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-303359c15d6a.geojson",
+      "sha256": "303359c15d6ad08fe6e0c0a6dc5262dd07b51a3fa125d095d8c20a22d9614712"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-3100654b16b4.geojson",
+      "sha256": "3100654b16b4f99b471ef3c996d1871face100c54ea112a225c97ce98f180471"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-31230d9539d2.geojson",
+      "sha256": "31230d9539d2e21485ffb2c3bed70eca00e428ca3a0df2650899e48fbf1dfdab"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-3175d0a30c94.geojson",
+      "sha256": "3175d0a30c942cf575ef56745eaa0d3a2c1a167e1f1fdc2c5ddbbdcbca0685ca"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-31c99a5b65a5.geojson",
+      "sha256": "31c99a5b65a54b4d51d16d27002611f36fe5cbf03ed20e6d78298e489353e399"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-33601ac69fcb.geojson",
+      "sha256": "33601ac69fcb224dc6d0fd34a56212b89d279b7c1fa60b81d2ef5a91eb73bb24"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-33f00c633467.geojson",
+      "sha256": "33f00c633467622e46445ed87d9adf569a6c62b464af581e73acff4d5a250565"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-342103cb1075.geojson",
+      "sha256": "342103cb1075f9dca5219aa04eada5c90728c0e434b1bedb5fa7d36a162adac3"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-34956be11422.geojson",
+      "sha256": "34956be11422867aa5959d4c5dbc6e4e23c39406746690efb183d6d0765d6bac"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-34f0ecb51494.geojson",
+      "sha256": "34f0ecb51494da93606135470ee681a81cfc37138dfb830624e8450933d2dbe4"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-35d6436677db.geojson",
+      "sha256": "35d6436677dbff3243c08155f909f5a9adb62303d68734b2524956527cd8be4b"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-361c7bb35625.geojson",
+      "sha256": "361c7bb35625ed217ded8f9cbc33a6207ecbc57a0a3bb203ba7e162ed2b387fc"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-36e7283a8726.geojson",
+      "sha256": "36e7283a8726c03e376c28b961134c8249d2b9f53a017670ea136a6bf84755ae"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-3833ee5f2852.geojson",
+      "sha256": "3833ee5f2852e13a565b02ba640ba0d5ecf56bc84724c2519352f78f49dd28e1"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-384c1f2fa564.geojson",
+      "sha256": "384c1f2fa5646dbdb86baa84521663f91a02d4bf7904d6d7cebbce7de930d833"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-38d5c393c45e.geojson",
+      "sha256": "38d5c393c45e6ecf1efc48aa56e10f95315ce9451c8f91fa25eb9e5980642ac7"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-38eff96edd24.geojson",
+      "sha256": "38eff96edd2484f114d2ca68404f7bb314494b71d8058365196d01ac6481f73d"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-398b45a056be.geojson",
+      "sha256": "398b45a056beb052d52c9d8d83115a19fa6374702648df64e37225eb77db6c45"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-3a961715dfb7.geojson",
+      "sha256": "3a961715dfb7bc12e5b4f676a77f015530efb19c29025cda53eadc0ec4849c42"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-3acc968c4a43.geojson",
+      "sha256": "3acc968c4a439d696f8f29d2e4a1d067361e8f98e73e890456efb9265ae1c7d0"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-3bcc8c7bf045.geojson",
+      "sha256": "3bcc8c7bf0451bc85d73a223242ac7bcce473c3aa0e989ed618d5ea23fdc9f62"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-3c0f97d9b01f.geojson",
+      "sha256": "3c0f97d9b01f7053b175e0e017ecb9bf7b2784ace0779abe6a3cc66e5d6069ff"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-3cce1b5f3f14.geojson",
+      "sha256": "3cce1b5f3f14fc71f97d392e99e50ee8b8852bbda52de76b03abf057c628b21c"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-3dbd9d740c43.geojson",
+      "sha256": "3dbd9d740c43224e41e128f69e9f31efafe118aa6a4fc8615f5a9c66cda3f06c"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-3ec59ce81055.geojson",
+      "sha256": "3ec59ce81055a43b2e12bbf2bb571327bfecaa46c3775267ec4f52d220ac3eee"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-3edf506788d7.geojson",
+      "sha256": "3edf506788d7f296a697906ded5aecedb0759511b731a3659e0f9896f7b08f12"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-3fa3db317012.geojson",
+      "sha256": "3fa3db3170123fb4c6c88d7b082a337a047ad3694675ea44fac149a2e4d83654"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-3ffacd207aca.geojson",
+      "sha256": "3ffacd207aca22d5d9e1e12bada9c3663cd111fdb823fedf9e92ed1b44df9371"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-40f4b2c73f86.geojson",
+      "sha256": "40f4b2c73f862c1cb95fb862fc804cb76b8fb613b9494511d303225307ce81e5"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-4108a6c22b30.geojson",
+      "sha256": "4108a6c22b30160d56af4faa396e76a893691166abd9b36f5ee3bedc06e8bef8"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-410c37d36b2a.geojson",
+      "sha256": "410c37d36b2a9668909a1fa5ed4824ee1fc247b93e8a6368a32214e75d9ee633"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-4114edee0d1f.geojson",
+      "sha256": "4114edee0d1f62760545ea3a59dbe6045462b1a76fc069168f6e4c671967e9f9"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-418d5797e947.geojson",
+      "sha256": "418d5797e947012cbcd2211f69204bfeae25062638ed59d180a07eb69c273b05"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-41aebfe1ca81.geojson",
+      "sha256": "41aebfe1ca81d8345a371084f47d400cc89da1a900c269a1f925a06f666374a7"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-42a3ba14ac6f.geojson",
+      "sha256": "42a3ba14ac6ff02f761d3f449e12bf186fc6a228081e08bc0ffd25dc3f55ab8e"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-4320c9e852e1.geojson",
+      "sha256": "4320c9e852e1f284ebbd6cbd38dde30c1386de82b84c98d4fa9956e05381878c"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-4344263797e6.geojson",
+      "sha256": "4344263797e6702b1c663b581c8bd30d43aeaa58848ceb34122c0859782bccfe"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-438b339898b2.geojson",
+      "sha256": "438b339898b2f42eb70c0f8e186cab1004ef62605304639af93325e3a131e108"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-4434082b60c8.geojson",
+      "sha256": "4434082b60c8139123c69e32760f9af3b055129c2aee56960886c6060ff44b25"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-4497092986ed.geojson",
+      "sha256": "4497092986edd852d3b1dedb175782237b05b6ddbcf7e8ffc7c13cfb11aaeb22"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-455d826841c8.geojson",
+      "sha256": "455d826841c85789d97e9d27f4ff5b8741f4abfa400e470f2486feb2c5bcf5d3"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-455ef7e003e8.geojson",
+      "sha256": "455ef7e003e892f9d86c8eb685d8393d094dffa38b79b066ceacb3c745baff36"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-45fb091d6d03.geojson",
+      "sha256": "45fb091d6d0368b86f9a394487b234a359f8f5cbfe08b7506e7cb737881282f0"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-460fec7b11cc.geojson",
+      "sha256": "460fec7b11cc79c5ecc000386e10ef086709d956d9d0f5c6fc8490678b042e78"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-479f9526e0c7.geojson",
+      "sha256": "479f9526e0c7f0ba3ac268ad271fb1800e3780589c1f9ad2b6e960bb0f6d9936"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-479ff60fd93d.geojson",
+      "sha256": "479ff60fd93db741a19b8009738ba112d235a166833edeaf1b8cfa9b90aed8b5"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-480bc5b83dee.geojson",
+      "sha256": "480bc5b83dee9cae9a3de5f86760c4ac31041955e5a299ebe99744882e12a9ce"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-482bf539594c.geojson",
+      "sha256": "482bf539594c66a5e66cce4437f3d0c224d2c559852e665deb941c4ab01a1528"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-492e5b7b0800.geojson",
+      "sha256": "492e5b7b0800ae9076b0e72d131a7553451a40f3fb238a2cf4770218b930753e"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-494dee19f826.geojson",
+      "sha256": "494dee19f8264316064cc825d786176cce5fa37bbefca1a5f66fbb1b67933b01"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-4a1fdf36787c.geojson",
+      "sha256": "4a1fdf36787ca1e0c5b2b82ad086c037ed1d94d5de44c87ea883d1f331e3a387"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-4abcebeabc6f.geojson",
+      "sha256": "4abcebeabc6f28c604d301c3a4f1a15bb7ff313ce31449bb91a9a39a1e4bb8fb"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-4d81ee1cd341.geojson",
+      "sha256": "4d81ee1cd341a218de200c11754ba0a7a56f7894734236be348de93fab72aeb3"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-4da320edaec1.geojson",
+      "sha256": "4da320edaec10097c7a20ff3594046845217b9cdd8a141a62b6e7e2854d846cc"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-4eafd8986c72.geojson",
+      "sha256": "4eafd8986c726853be1ed95e3a9a9380cbfc31d4aeb7c32f925d14599366b74c"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-4fb35e844c21.geojson",
+      "sha256": "4fb35e844c21e479171fbb4fdd544e161688fe4bd69f60bf5e8b3d55c969f402"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-504ad71bd570.geojson",
+      "sha256": "504ad71bd57046f39232215258ae13507f27bae4d1520392f135bf7b5601f4c0"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-5061748b4e76.geojson",
+      "sha256": "5061748b4e76098e2f17d2f813f07f7a4e8f1f2a6be64fa6045aec47a9714a01"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-50f3d8c20ee5.geojson",
+      "sha256": "50f3d8c20ee592e527e8cd2284dc3044b350f12ea92fec5293c1baefdff46c8d"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-517501feebb0.geojson",
+      "sha256": "517501feebb012e7674cfae9387dd1ac186b37efb6979630545d786882705e21"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-5176b6ac423f.geojson",
+      "sha256": "5176b6ac423f2ba7da457cbdd208a6371c55ba36555589655e42d1659ecdfe89"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-5183008f48db.geojson",
+      "sha256": "5183008f48db82b50ff967277b5323d4f3b4fccf0b9c66d4eda677fd84db9711"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-51c6fcc04f77.geojson",
+      "sha256": "51c6fcc04f77705289b97b96471753a02fd8ce2a6b6b874a86082875d071861b"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-51ebe53c9508.geojson",
+      "sha256": "51ebe53c9508f810886625c5e33fc5c9e62f25f22984d8fe3d24d070762f4fd6"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-521c91590cb7.geojson",
+      "sha256": "521c91590cb7f23752fb4cf336b8d18a52394e274867cfb6482de88e0ea3cc1c"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-52422605c446.geojson",
+      "sha256": "52422605c4461c1af0a750cbd3b0b951331685f14356f063f3169e06c3bd9d71"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-529073d060b1.geojson",
+      "sha256": "529073d060b12ab8392ecd6dbe7f57eef4aef517462f7e68175cc858c071f020"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-5466872688a5.geojson",
+      "sha256": "5466872688a53b1e1b88ba06181c48ec37aac670a5a236358d72be4f3a355605"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-54b6499a9c07.geojson",
+      "sha256": "54b6499a9c078fb82945cddb2513bf2b12efe5e8ccceb4602e462b876af31d3b"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-54f18ded565b.geojson",
+      "sha256": "54f18ded565bb03da1dd2a60e94eaf9775e8b9b2127bb7f60c50c0f5e0b35d70"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-555bb978700d.geojson",
+      "sha256": "555bb978700d378fcaa5798f0da72e1da25f2c7f0fc68e0d3c675e98dffd845c"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-5591d39536dd.geojson",
+      "sha256": "5591d39536dd4259bdcd8f8d3a74b6baa20566dc422ec44c442db45f7575bf0c"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-55c5884000d1.geojson",
+      "sha256": "55c5884000d14ec85000ea553390d410815a50ddabb210f25a6f228abe66bb4b"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-55cc8aa1f4c8.geojson",
+      "sha256": "55cc8aa1f4c85c23f0dcd3651c935578a5fc65e53d671f2f06d28360a7622d4e"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-55e7759df943.geojson",
+      "sha256": "55e7759df9434f0976e523b6f57e08cf5583a0d3220f007cc29743dec6e24acd"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-56b913f1758a.geojson",
+      "sha256": "56b913f1758ab7df3cb051a1bf612e4804969d5b58249d0ee0dd70e9788c03b8"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-5856f0abbf63.geojson",
+      "sha256": "5856f0abbf63ef0c3f6c6fd8045f635ce83e12c29096f4b6276c872faf384701"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-586269bf27f5.geojson",
+      "sha256": "586269bf27f57e10cae03f358ddc673f26972c74a4a32f268044fe9f48e935f2"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-5a57af601d4e.geojson",
+      "sha256": "5a57af601d4e979bbb1c2d69aeea04426e0e9c0641cbd404b3fc282443daec11"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-5a68251d8b3d.geojson",
+      "sha256": "5a68251d8b3dfb66a61db13e09e93244883c9110ed095802714bc0495d00e6b4"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-5a72f33be246.geojson",
+      "sha256": "5a72f33be246eb81e982c2b8c0fb1a2245caa8810130b0117491eddd14332af1"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-5a8d8a5a8db5.geojson",
+      "sha256": "5a8d8a5a8db56f5b59af32ce97c4c20c1dfac1a507e23e6719506a924c58a27f"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-5aab5daf3d46.geojson",
+      "sha256": "5aab5daf3d4698630023d37d90d7a6cf6572eeec70a43af138c297c8b0d77728"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-5b1ceb95c20e.geojson",
+      "sha256": "5b1ceb95c20efe335516c8e6ce60f4caed25d99c4c130597ff8a9492bb6b5176"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-5b8df77b5a77.geojson",
+      "sha256": "5b8df77b5a7710b3696eb986ba452e4aaf269bc79d5244d8c2cf0ebd4fbb30b7"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-5bb29422b25b.geojson",
+      "sha256": "5bb29422b25b54ce037a39e234034d4e184f063aace9b57989388a5bdfef2d41"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-5d9b49f0fc9b.geojson",
+      "sha256": "5d9b49f0fc9b9d10dc3907ba85b0a0732235bdfe0c2209457f2b2658bd57a4d1"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-5dc3499fef43.geojson",
+      "sha256": "5dc3499fef43bd7d35d1e491c618fd3acca3eb1f7424e43dbd9d9c4684136bf1"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-5dc798631816.geojson",
+      "sha256": "5dc798631816a2fc9236d87e05925e5f597f9e7504802451e972eb84b2a6d3e7"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-5de669ae8e97.geojson",
+      "sha256": "5de669ae8e975e47770d9cfe010635704d623deaa4974730010c34b4de90b6fd"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-5ee42d601648.geojson",
+      "sha256": "5ee42d6016486da9e49c2d92617d45b739329d0766774edbbea60ef67a971a88"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-5f99f17254d2.geojson",
+      "sha256": "5f99f17254d2eff3f0d5c1147fc0505f2c436feec35f2fcfbc722e4dfd590c1c"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-5ffc1dcca539.geojson",
+      "sha256": "5ffc1dcca539fc9c0facf56340df9d81a86b0d1de1cb433a0b69ac8af63c8482"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-6123d65831cc.geojson",
+      "sha256": "6123d65831ccb03d59b1d06f21a0344ab842e24e8447a1773dcb159c296bded8"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-614e0d99c00f.geojson",
+      "sha256": "614e0d99c00ff0d65625863e9f77795c640620c592e052696d42c3548bba24f4"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-6153ed9c6880.geojson",
+      "sha256": "6153ed9c68809fd6efe0a023c79d9f21d0eb3db88ba88c52a0cd91f752d11b77"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-616bb9f058e3.geojson",
+      "sha256": "616bb9f058e3d9c3bacb8eee7e54eeb3dd5bd21381a81b0ca66d4d42bcfb28e0"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-61b3e406ab88.geojson",
+      "sha256": "61b3e406ab88296746b8d61c9f7dc63d3c37eb0506397c75a62b944817ca2711"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-639d9018e469.geojson",
+      "sha256": "639d9018e4697794006d0024d33603953f134670a942272f53fd2fe7281ee663"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-63b2ea12c5c3.geojson",
+      "sha256": "63b2ea12c5c3fade360bdd9ac624de10b9b74fd207a3470c6bde46075868ab82"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-64df77b9b335.geojson",
+      "sha256": "64df77b9b335af9472bf4a146a7c26e9521c6308690cab0dc327193af6d73446"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-64e0a1b48dae.geojson",
+      "sha256": "64e0a1b48dae5b8ce01461db8d4e243991c19fe76c6d5b9d2111cb41c502aa13"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-653d45050bc2.geojson",
+      "sha256": "653d45050bc206de681d501fc7fd3f3c62a94722251a2d796b9ade1b0eb4e43e"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-65df484e7093.geojson",
+      "sha256": "65df484e7093723188244bb8a455004e4e5e4a23e5472730112975e0d6cc4bfa"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-67439abe5a29.geojson",
+      "sha256": "67439abe5a299b879f7a6219dad41e41e9a75e35c93a15dbca4143d1d1420adb"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-67527140f997.geojson",
+      "sha256": "67527140f9977f883af9b872bf1e8de1580fc5b806928a491dde5bd8a58cd8eb"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-6775ee47508f.geojson",
+      "sha256": "6775ee47508f72f69b95b23ff2d0588d9d33a2f8ff6b9909ab4322e8cdc41469"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-681417d5fd8c.geojson",
+      "sha256": "681417d5fd8cd75e3b75fa694b40cf0263ef9752c33449257ed7a133733bd3bd"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-687aa198607d.geojson",
+      "sha256": "687aa198607d598a07dca919fcd8c9c6fbc114853d18dc518715bcb16f311fce"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-69642982e655.geojson",
+      "sha256": "69642982e655d284caaa30e0c4ece487ae48875ab06a9d9afdbb6872fc1ff76a"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-6c0399bd85ea.geojson",
+      "sha256": "6c0399bd85eacc636281df4d336dc4938b516c901e381b3f988a515cd3db59b5"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-6c57b175fa21.geojson",
+      "sha256": "6c57b175fa21cd31ab0613af2ec2c831a26e62048f20e1bf384c666ba9abee0f"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-6cd74d254345.geojson",
+      "sha256": "6cd74d254345dde76f0c6842445ef5ddfe080cfea317e00726258ae0d22c061a"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-6df78ca96e39.geojson",
+      "sha256": "6df78ca96e391ffe931a8eb27c308888382a7caf34639b0e9e645cb30958c630"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-6e55aaf1af1e.geojson",
+      "sha256": "6e55aaf1af1efeb580513e9f9bd67b51d4403bc76d3762b97fa83710574ec7d3"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-6ee19be92e18.geojson",
+      "sha256": "6ee19be92e182fc3b3008ad8e324f5611157a8cad2af83c288da17cbf2295310"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-6f20da49a713.geojson",
+      "sha256": "6f20da49a713d5fffd2f5fb2239eac33c605c0e8515a9c3978968006a4a70314"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-6fdc2e12ca74.geojson",
+      "sha256": "6fdc2e12ca7437ba0fcf8062889366d8ccfe84c5020c143094ec64728429922a"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-70027b234edb.geojson",
+      "sha256": "70027b234edb06755a02ca7867f19cf417d9e485676301bcbdb32e8ea487aa5f"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-702fec2d0f17.geojson",
+      "sha256": "702fec2d0f17e8906f0261e7a41bda3f14df94fb71a853d93e513b04ddfd6ba8"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-70638ff12545.geojson",
+      "sha256": "70638ff12545bc92cd757c1911045186ce082d9813882c74cb4c9f816df91aea"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-707e9b6d1d85.geojson",
+      "sha256": "707e9b6d1d850bc1a11d54070254f33e6d061e597536ed7f8e10ee8cede76241"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-70e84aaa6d51.geojson",
+      "sha256": "70e84aaa6d519210652ed71a50fa780d2093bbc1a4d6a43b042c9f29609c90e8"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-71011a22bf94.geojson",
+      "sha256": "71011a22bf948f81debdfcaf27635e754a418a68aac3ac339d323fb0fd370525"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-71c2e7f10e40.geojson",
+      "sha256": "71c2e7f10e40be6f15158957bd763aee0f617c611b7b8535b73568f07518972a"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-73e727a44ffb.geojson",
+      "sha256": "73e727a44ffb36ed5472755bb0ae9c3bb2ad2ebccf38a33839db50546dbc9244"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-7497e7d759ec.geojson",
+      "sha256": "7497e7d759ec84cfbe54fef9288c6bab2615fc5232828f5897e629ce352bda12"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-74f3efc25be9.geojson",
+      "sha256": "74f3efc25be90c81def6ce72ee3973b00c601c8160d76b2c3aab1c0145c84e46"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-7525c7a8d9c7.geojson",
+      "sha256": "7525c7a8d9c70452652ea437462abc697a51c7d1abcefa492edb7c8908df1bcd"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-7582daffd3a0.geojson",
+      "sha256": "7582daffd3a06dd1f854d51fea0d291a3f778f1042f277d8727ea900fb153a6e"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-75d9634d21c8.geojson",
+      "sha256": "75d9634d21c8d4e81bf325ad43938ddb865d493f3c011aa641a03ccca913f4aa"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-76c62465ecff.geojson",
+      "sha256": "76c62465ecff825d1b553d87e25c324fb0e16c26793fb580906fae7775ab692c"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-76e89231a11a.geojson",
+      "sha256": "76e89231a11a20a7412d7c2c59e74e5da0547f39ac81fc1c694431551818a332"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-76f17da53baf.geojson",
+      "sha256": "76f17da53baf2f5ad80d7489433bc0254d740d5f7bed8c5f44255563f0c086c4"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-7832422a3dab.geojson",
+      "sha256": "7832422a3dab3b168645b6a2b200fecbdaf269d30ef78468ef9a7cac72d0c83d"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-7942459a01ce.geojson",
+      "sha256": "7942459a01cebf7841dccb2e65d78a406106c153ed7632c34c26e3734e9fed33"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-7aeda5cbd834.geojson",
+      "sha256": "7aeda5cbd834b0398027230186b454ef6b4f49cd03e64995b55b0e68d4696687"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-7b483ae3dbb0.geojson",
+      "sha256": "7b483ae3dbb0bcc6a93ba7b7ffc5fef53886970c70cfaa652db20f1fe1da860b"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-7d1c6961d4e9.geojson",
+      "sha256": "7d1c6961d4e98cdb78a43b6df7f17c58c2ea20fc1efe247e188e4ec5e9a95ead"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-7d31057860ac.geojson",
+      "sha256": "7d31057860ac89d33e78ad80c1068f7dcae98913f3323c20d95a6acbb2a55eec"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-7da074d00e87.geojson",
+      "sha256": "7da074d00e87443044cc3229dba45b44c6d3b49dd5d226cfda3a0a445207ce5a"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-7da781200823.geojson",
+      "sha256": "7da7812008234f7e074c1ad965ed89ad79f75a89caa90aad7bea93cca18b9978"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-7e207ddb2cd4.geojson",
+      "sha256": "7e207ddb2cd428d66edf460a6d0c1a6f3edd3e431eee263c71d0b5d91beaf63e"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-7e65e6ca94d3.geojson",
+      "sha256": "7e65e6ca94d33738f9a3e70301666ffb7faf749e058a4439ba9052927d8417c2"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-7eb25e873537.geojson",
+      "sha256": "7eb25e873537f0ea46dc6d7a0d4142477d9e1aae47394232bc1c8ac5ef896d78"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-7f0cfb23b97b.geojson",
+      "sha256": "7f0cfb23b97b0945d7124d95e916399c1897445eb35bc364ccc1158dcf2fcd58"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-803511ff77e5.geojson",
+      "sha256": "803511ff77e55e892fc6246b28a2a9aa685c6f91e08c620d96973b24d20c3c6f"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-808eb3ab5509.geojson",
+      "sha256": "808eb3ab550921f6020daa3ea47bf3e652a110932adac567b189809391f3160c"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-82f188ccb277.geojson",
+      "sha256": "82f188ccb2779a6c6acb1ce6a8089eeb3f3c626743541646f37c3d573ebbade3"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-8387f439c095.geojson",
+      "sha256": "8387f439c0953f16a4a6c398ae60659dda64133938d7e018b6788743efae0961"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-83a94649b409.geojson",
+      "sha256": "83a94649b409b7ea278efcf641c043ff9f5a9b5f9238fa3689cb3334ff06bc95"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-841ffa0baad3.geojson",
+      "sha256": "841ffa0baad33d31211f9b4074cb86e99dc8c2d057dc21fbb2eb8e0d4ea038b6"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-843cb869b7ec.geojson",
+      "sha256": "843cb869b7ec9195e029fc37ba0af92c9078ff51e995a20ddcff207333d7eeac"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-84a7a8b038c0.geojson",
+      "sha256": "84a7a8b038c0be3eae6634936cd7e3170d116cc128d5e118a4374bf23dfc8801"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-84c7a1b4f4d7.geojson",
+      "sha256": "84c7a1b4f4d7da3379d82ec194f6cfb5c8243dd1952eeacef0999fff548b68b8"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-851474f5d177.geojson",
+      "sha256": "851474f5d17782d5bf2ade11d3535ef0006839f66df3c3ca951e80c01ef64994"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-85b366fb4d18.geojson",
+      "sha256": "85b366fb4d18200e2da365cfdc329a908551f6a69590f61129284fce9fdd27d9"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-8637e8d8cea8.geojson",
+      "sha256": "8637e8d8cea89a66f0964c20a0cd31e37768a6af8e67fc78e262c6b51bc74c8b"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-86f15f459328.geojson",
+      "sha256": "86f15f459328143ae12cb30e9290880e371c7819c5110da3407844c6557f9a97"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-87adab4c74c6.geojson",
+      "sha256": "87adab4c74c6795cf238317158304eecd6ce07f9adbb35e81cc15836ef9391f4"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-88e7ef202c76.geojson",
+      "sha256": "88e7ef202c76429bd2f941406b3448660e426459c11e7f4b9e22d6c752e5abd0"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-894e32b301a8.geojson",
+      "sha256": "894e32b301a8ded2704940fa86f15c658f421665efb8fda4bce10755989f8dd3"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-89e68239d0dc.geojson",
+      "sha256": "89e68239d0dcaa157e5eaebd55cff3dc8999ef5d011df1b427d858ed7fd8e416"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-89eaf1396a47.geojson",
+      "sha256": "89eaf1396a477cc98b863e251a76b630992bf74cb40f56fd3272ff006a9ce259"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-8a391b3cbf85.geojson",
+      "sha256": "8a391b3cbf85bee15631ff74a0c0e3714f34438781be16e1d6dba2b150bc5e49"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-8abdf35f5983.geojson",
+      "sha256": "8abdf35f5983b79e513c09f39582d3fd4a37f305768090c6f7ab6752842d1e11"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-8b12f8e2af04.geojson",
+      "sha256": "8b12f8e2af04916a9b762d90663086fbeb61e0e7c9765ba8e68e962c38a161f7"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-8b831d460fbb.geojson",
+      "sha256": "8b831d460fbbb285d605ffe2c94054588db864d9841509fb9698e37b41d2666e"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-8c7f7f725a40.geojson",
+      "sha256": "8c7f7f725a40fa1b0eddd6622761b7660ced5de787849141c0b5a85e6656d767"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-8cf220137c80.geojson",
+      "sha256": "8cf220137c809dd4f25679e70db63a888970f5df78a8e3925c6c5275da3b321e"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-8d0ca62a8cde.geojson",
+      "sha256": "8d0ca62a8cde98851d32ef0d8456b711f9800fdb9da391e72b63e613fac8279b"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-8d1fb3342ffb.geojson",
+      "sha256": "8d1fb3342ffbbe291ca2c76fde7d567c6daa4b6a373f5fd6cda9604dbf2d7c1c"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-8d7cfc169848.geojson",
+      "sha256": "8d7cfc169848fc9a0ba5f514f65977daf72b64ea4fa653a0ba1197728efb7b53"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-8dcd0e60d2ee.geojson",
+      "sha256": "8dcd0e60d2eeada507bfbc2aad67e273de5da3e268852c95f53319224e7ad67a"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-8e8303448214.geojson",
+      "sha256": "8e830344821475352a335638c1dce8e35aeaa1ce37b96b6f4d05de0149a41a35"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-8eda7839c9c3.geojson",
+      "sha256": "8eda7839c9c34f56d8c628c47f8602641b4bc2020594a5839cc40a1bcea869fb"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-8edf80d580fe.geojson",
+      "sha256": "8edf80d580fe49eb977d6ba75c22f02cdb1fe6b75c266daba88924f8eab1ab68"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-8f34ed4c0634.geojson",
+      "sha256": "8f34ed4c0634a6833fea7c8e753ea4a8f2534ebb24506b0524ea004f730041ef"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-90699327a0db.geojson",
+      "sha256": "90699327a0dba9a3630a788ec85ad9ec7119c3426a13233108adaa394b56f023"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-913c433b77ec.geojson",
+      "sha256": "913c433b77ecb9d7683d7db87b53a62ca7f334f0fd59ef30f4c3b882b3fd1cae"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-91475f5c98e3.geojson",
+      "sha256": "91475f5c98e31936c8efd7ff764ff327ae29487596e25a4fa741243afdb1b7ff"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-917d1f057658.geojson",
+      "sha256": "917d1f0576587cc46143e8957d12284122be621615d16c36567af0c18abac2cb"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-922e56c20fdb.geojson",
+      "sha256": "922e56c20fdb8aba96b36df32b8e46d5ec7cdd4c4f2362a78bc17e70bbc04361"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-9235401a6908.geojson",
+      "sha256": "9235401a69080ea3788cf5d94eb35890f4fa7040362aa8e0e5870dd302457190"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-94656d61f0f9.geojson",
+      "sha256": "94656d61f0f940e6a8bc1cb2833cc16b31bce9ad7cd3e8eb42461201093a3c2b"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-94a4497be50c.geojson",
+      "sha256": "94a4497be50cc4b0b227afd6dd70af0384fadefb19864c213a856f33ed47d703"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-94bab521bbef.geojson",
+      "sha256": "94bab521bbefe642af9f53276aadc40f867e68032e675f14994071a4c91ea5fe"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-94f11f35e95b.geojson",
+      "sha256": "94f11f35e95b78d4374159175a85a368d07582fef4cf724bd34ab2e8613f392e"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-97146fedb13d.geojson",
+      "sha256": "97146fedb13d5815777825850616db91c304e03b60e27d543f61100ca8c56afb"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-9734b4566be0.geojson",
+      "sha256": "9734b4566be0971b67a48036eec127d3cac050c3ec5388c4127ec206234cda16"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-97fd82780ca0.geojson",
+      "sha256": "97fd82780ca0eb6949b4ce736fb8b9b44e52bef9f1fade6f01179ba803eb8643"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-9821de733883.geojson",
+      "sha256": "9821de733883b3722db788220b57334f5c1f27c1a1c472494774ba253586f835"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-982c4bd21a53.geojson",
+      "sha256": "982c4bd21a53e671234a31805d6e5167735085b6f44701cda5a736955a27d736"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-9844fd269041.geojson",
+      "sha256": "9844fd269041af1c5e99a6a607d1571d012685ff40f962fc8229ac6ddeefaba5"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-9850273fcd83.geojson",
+      "sha256": "9850273fcd8357dd910c3e55301d12375d9ee6c63d69baee5b8c108db47add6e"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-98b915bca9d2.geojson",
+      "sha256": "98b915bca9d2d4a412c8670ab112a8354be73c3bc56e0281acc705290d16259d"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-993f1896ee67.geojson",
+      "sha256": "993f1896ee6722504fbcc9f56497306f2fb3b6112c61e1eef4c171112fe6e0ab"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-9aad27193a15.geojson",
+      "sha256": "9aad27193a153b6db5bc5d47d74fd0eec3c3b2a77b283401305230d39da59888"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-9ae311fc11c4.geojson",
+      "sha256": "9ae311fc11c40bc90e149405a48bd4f9aadceb12bdea551e54ff415cb71ac2e0"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-9c11e712927d.geojson",
+      "sha256": "9c11e712927d4a09517f4fb1acdc93a5c4ae954ba778d0a09fc904e312f7d30c"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-9ca9a95721a0.geojson",
+      "sha256": "9ca9a95721a0318ae331e70c170c13522077c11015be2fda44c264246ab32af3"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-9dbdc5da791a.geojson",
+      "sha256": "9dbdc5da791a9774c6b7c39eb04ceef95023d736ed1eefa48f79ad017bd19504"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-9ecdfe4b75ed.geojson",
+      "sha256": "9ecdfe4b75edbe84a45b0e4482376888a14be9dc9bdb4aad35e516e4ae9ceace"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-9f258a23b00e.geojson",
+      "sha256": "9f258a23b00e0f32a7b786b6a0e34592699208a8998c1b7bbc99676b0a0ac869"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-9f27955d93f5.geojson",
+      "sha256": "9f27955d93f50eaab85e2734e58a151007397df45c01d50f46fd9abce6493b3e"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-9f350762c88c.geojson",
+      "sha256": "9f350762c88cf4e9d88add214c7c11af0fc3af27302db2fa93071eb67e6cc888"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-9f64e63369fb.geojson",
+      "sha256": "9f64e63369fb6cb237f7f4ba34537aaea23c6aaa2d0117147fc73a83de488353"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-9f86fcbfa0bd.geojson",
+      "sha256": "9f86fcbfa0bddf851d30cffe16f41abf3bd97556dffe9ef6499e7deb87957fda"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-a205def5aba8.geojson",
+      "sha256": "a205def5aba882e1ca3a5655f11937c0bbb61f385951466b684136412813527a"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-a334c6f0ee6e.geojson",
+      "sha256": "a334c6f0ee6e2f3940ad10b6be194b694db240939bf46d2ae4a0653fbb68e602"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-a36bed53877c.geojson",
+      "sha256": "a36bed53877cde48931707eb76ff9db692234774c81289c9e962a1c08ab6a5d9"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-a3baffc444d6.geojson",
+      "sha256": "a3baffc444d6acc0360da283f6549b9353657d4a740b73b0b3d9051aed428f80"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-a3e20e286938.geojson",
+      "sha256": "a3e20e28693816ca91b797e5dc0fa964cea955110cefaba26b505660e6077f35"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-a3e867c7f13d.geojson",
+      "sha256": "a3e867c7f13d65ab65a1670aad1d8a6e536e56803a190ff41365cff443b71fd3"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-a43b5db6b795.geojson",
+      "sha256": "a43b5db6b795ac3ff78f285bb5ca103c5ebc00ac09886949343be2196d6110b9"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-a469bb3bb35a.geojson",
+      "sha256": "a469bb3bb35a2fa24a249d0f0b89cea8d88b0e8a29cdabdc67746689ee78ca02"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-a656d10c107b.geojson",
+      "sha256": "a656d10c107b3587ed023f7230b1bdd863a168b577b1b7f99e35536bb4f241a8"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-a7fbb532575c.geojson",
+      "sha256": "a7fbb532575cbb4d4920a7f63b90766a157bf40259817ae5b3de8b7e29769dbb"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-a86aa556e376.geojson",
+      "sha256": "a86aa556e37626cc182f56e7494d2f3571fe9b7d004d9516316d98dfe79b76d5"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-a97c6b561071.geojson",
+      "sha256": "a97c6b561071efe419428d8dd58fec0230b84b83292f639d552a335cc76a4d76"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-aa336659691b.geojson",
+      "sha256": "aa336659691b68617a0e378cd0ae01189649fece31b1f67bd53a2dd704b26f01"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-ab894f4942fd.geojson",
+      "sha256": "ab894f4942fd1d762fc81aa170e38d4fca364a1f5e2bc470b5c74d170a02f76d"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-abbb2d1cc28c.geojson",
+      "sha256": "abbb2d1cc28c2b17e0ca0d17d79da30f6ec9b195e1e6c9a93485ed964d62d58d"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-ad45ee9dd123.geojson",
+      "sha256": "ad45ee9dd123cf58ea2d14db185cd5c279a97e32bf6c5cf39451481e127bedec"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-ad93fd39607a.geojson",
+      "sha256": "ad93fd39607a250d3cccadb37498e4ceb4b444a1adb57cbb2a7d697f58cb86ac"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-adc0e522c86c.geojson",
+      "sha256": "adc0e522c86cb67d13fe17216a11fd46bf4f80f69929819f91e1ea2b7cf9e69d"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-ae059f220b7f.geojson",
+      "sha256": "ae059f220b7f10ef45908c6e5e40286111838b3f4f6a9670fff03382b7d7f6bb"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-ae2d6911766d.geojson",
+      "sha256": "ae2d6911766d3af43451216631950a9cdeb84272d6a844f6dc8e59239f3ab4aa"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-af74f6e8f854.geojson",
+      "sha256": "af74f6e8f854f3bd2fb045a511c80fbff5a93b2fdd41d3530142f7994d91eb03"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-af9e196437cf.geojson",
+      "sha256": "af9e196437cfde63e59afe03a078f9ea9a73a46af931445742d785ccd44c56ad"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-b12e6d8a037e.geojson",
+      "sha256": "b12e6d8a037e4603b0f739dd3b841cc7098497a1277ea1dcf2bd1c0f29caba20"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-b199a97a16af.geojson",
+      "sha256": "b199a97a16afc862358dcdd9e1a6b9f16e8910555058f5604fdc70ebf6d3f095"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-b3a5d985d5cf.geojson",
+      "sha256": "b3a5d985d5cfd5fdfa540ecda7b8602bb429e5dc3d405304a98fc7cb01d21f07"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-b3c34271c7e4.geojson",
+      "sha256": "b3c34271c7e42ca1d3d111353193c0b4418d47dfb7b32969f95c34c8818322a0"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-b52a1c97d361.geojson",
+      "sha256": "b52a1c97d361a67f60d33fa60883fcc0b5b6c057d87f393e4be13f355606c198"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-b5d2cb4aef0a.geojson",
+      "sha256": "b5d2cb4aef0a833af00c7be2ed1575113f17f2b0e2183f0c854da216c516fc0d"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-b5d5f8200bb4.geojson",
+      "sha256": "b5d5f8200bb49cbfe7ef0e732ff38778ac0c1b825eeb04e0cc3d2de68621bffd"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-b62ec983a1a5.geojson",
+      "sha256": "b62ec983a1a5b167081bc2b44a556b5f3d3f4bfc16f201eb0017c98e6c7b644c"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-b735e5f40687.geojson",
+      "sha256": "b735e5f40687774b9888328758bce594521a4a2f43164126c158a83aeb88fd3f"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-b73c7497cf13.geojson",
+      "sha256": "b73c7497cf1314288c3d64fa151033289ef4d7585c8f026bb18cd672b1ab177c"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-b7ce8ee2871e.geojson",
+      "sha256": "b7ce8ee2871e2580b794e6cdbeab65dae6988bbd11bfdd365a427501e38e8339"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-b85acbd8e71c.geojson",
+      "sha256": "b85acbd8e71c2afc30d698d7e010a6ccb492b6d8c7589643ddcbe69f42d1d370"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-b91134737e1d.geojson",
+      "sha256": "b91134737e1db5e19f4b82fab5805215f423276ac7fbf2e218fdef748d67121a"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-b926ba0d3100.geojson",
+      "sha256": "b926ba0d3100f3416cf2c8abb6066b995bb13f890137fa78d750de75ac9c99a9"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-b9dd0167afdc.geojson",
+      "sha256": "b9dd0167afdc329073ebe95948b5cbfa88357a7aa8e7dc32dfb8ca80d4a4b661"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-ba2d681061a6.geojson",
+      "sha256": "ba2d681061a651e9e188ee0af789183733e9d26950c2813823d6ad7dd2f76e1e"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-ba6ac87ea968.geojson",
+      "sha256": "ba6ac87ea96838dad72a0a9448fa2a156dc00d98bc3d601d052aed25abb93bfc"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-ba9a47d247c8.geojson",
+      "sha256": "ba9a47d247c8d02be59edf12843aee1cc3d73d2e77ad17667a139aa9be8d6189"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-baea47989d47.geojson",
+      "sha256": "baea47989d4793131955a607f98b2dbb4403f95bb09b4a973cfd564385bdbbdc"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-bbc42887bb04.geojson",
+      "sha256": "bbc42887bb04d1d4c31d5d39fc2a7b37bd7a563732e587912736093b0ceed823"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-bbdeaf556682.geojson",
+      "sha256": "bbdeaf556682bbc3a1a08fec4caa1e20e5f145f0aae7262894aa0aed6294f575"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-bc3acf6cbfad.geojson",
+      "sha256": "bc3acf6cbfad514d96ef8d0f89a7db419c80df52ddab1d6933d678dd94014246"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-bcbf281b9e55.geojson",
+      "sha256": "bcbf281b9e55f70ec0c3af059ae01a2162813d97c0154376bb4ef0c0d11a6d77"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-bd02288c5c70.geojson",
+      "sha256": "bd02288c5c7067bf0f5adf0bc373f877adffb7e31d0dd423d6ad76af38f6247a"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-be7926d96722.geojson",
+      "sha256": "be7926d967223c5b2347c1b5dfe8cb2b3cb13df82b61bc5b4388f9d34bdae9b7"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-bf784d047108.geojson",
+      "sha256": "bf784d04710804235b0d5fad1c078ff877b7c0acc27423fb6a1d83cbda22e7f6"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-bfcc00ce918d.geojson",
+      "sha256": "bfcc00ce918d7e63e983eeedbce0e66992afd775acd4ffbdbb11f7e05825ef7f"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-c027fa98e390.geojson",
+      "sha256": "c027fa98e3902eef657015b89077363d3a50b5596f10af02ee610d60f829ca7d"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-c0eaabad5858.geojson",
+      "sha256": "c0eaabad5858c7798f11f646e8c4f5e1a9bfe81bd978a832d834b1bca4e16cac"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-c264f5e528b9.geojson",
+      "sha256": "c264f5e528b97b012d9ce5131b9d2364d8645d96882fad2fce15391ec38c62ba"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-c2c476b9bdca.geojson",
+      "sha256": "c2c476b9bdcab1850f4f09986601749ad043ea7001034fa6538401737dea3718"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-c3483d4012c7.geojson",
+      "sha256": "c3483d4012c7f31c731b1816e9b911a1e423317eade50fbdaa050f20456e0b54"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-c3badd200735.geojson",
+      "sha256": "c3badd200735cbbf66ca0c48f50250f283c7d05880a450b0b93e22dd9dc7651c"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-c4ce194485fd.geojson",
+      "sha256": "c4ce194485fd09b269b02501a1a3c7b2c8e838620c2dcabce921950d7a0d780d"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-c4e049cdb564.geojson",
+      "sha256": "c4e049cdb56409cfc3b72abe5c866d67309c709719082c6b1a0129c5f4c43d8f"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-c50c793d3771.geojson",
+      "sha256": "c50c793d37719ec401fe136f963534e09930ad4b12780e81626355243875249c"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-c59c492d683e.geojson",
+      "sha256": "c59c492d683ed50dbc1de71b8bdf761847c80cda19ede5217257397d5c418abf"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-c66c6349b32a.geojson",
+      "sha256": "c66c6349b32af726344e42a60dd520681b86ddc6ca4181da58476b5c6f318991"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-c7297aab9ebd.geojson",
+      "sha256": "c7297aab9ebd075d91f29a52c6ecd1bd7ea9de098f6fc17525c9b9a4e42727c4"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-c7f537ef9a49.geojson",
+      "sha256": "c7f537ef9a4935ea128990f3e90fbe647cfdf1894a6dd0188f2713c0fc4ebbf9"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-c81494d8af7e.geojson",
+      "sha256": "c81494d8af7e083c6c36b233cc101f1afaa2905aa0b4b7150ed24ed3925d939e"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-c824e6a313b4.geojson",
+      "sha256": "c824e6a313b4bd1df51f2e9e609d5b36a503f7627349858362b3a904298f1bf2"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-c905e9afd9a2.geojson",
+      "sha256": "c905e9afd9a2e6717bb8d5739e986f44aa4289d0a1a0a86782330ddde1351c02"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-c9352fe3f3db.geojson",
+      "sha256": "c9352fe3f3dbf3ae23761a1e8c43c5cb0f26d35b6afe220fc315651a8af31212"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-c9f5852ccbb3.geojson",
+      "sha256": "c9f5852ccbb3e63de0bd3de1a9cb5809dbbd104400b39df7ed854696a9c84959"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-caa3f5063b4b.geojson",
+      "sha256": "caa3f5063b4b1bd9603ad163f3faef3a37ed20583019b82d7c791e986d7ecbaa"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-ccb3d4b8c447.geojson",
+      "sha256": "ccb3d4b8c4478309ef9eb0f7e79cd66daeb97971612273887ae471f81ea942ed"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-cd8e97c1c555.geojson",
+      "sha256": "cd8e97c1c555ad67bc9c80c4f48eb49533a65aac98ab30267e8a9d6bce689acd"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-cda95ddc123d.geojson",
+      "sha256": "cda95ddc123d7453e581c664f492592315d5ace82a445fd739092ff4fc938084"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-ce38f0c7d443.geojson",
+      "sha256": "ce38f0c7d4433e9763a79c73c002fac61ed562cca3915a30d03375db32051c94"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-ce7e34d91583.geojson",
+      "sha256": "ce7e34d915832784b6dd2042c54be797d32e7f8a25060544756d68bc7ddf1241"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-cf012bad2a65.geojson",
+      "sha256": "cf012bad2a65a7f252221fc1f2ebbc6165898effa3c53bf45835011fc96bb8c0"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-cf50f86e4fd3.geojson",
+      "sha256": "cf50f86e4fd372f32f4ffe2a3b7921c3a2a6fcae27473053ab2984ba69ca3247"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-d002e6b0e1cc.geojson",
+      "sha256": "d002e6b0e1ccf6992b2b98d36b894d3166b052b2525a94c64a072bedac05323b"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-d02e2405eac3.geojson",
+      "sha256": "d02e2405eac3653c1eae08a4bcc55014e48b5404745f3414b371fbf876f3a428"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-d0358c947b9a.geojson",
+      "sha256": "d0358c947b9a9bf97d38ead55cbc9e492398f5355362dfe2b65a7a1e5514f08a"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-d141a13c197a.geojson",
+      "sha256": "d141a13c197a2b69cad38459373f1202cb98a8dc11dda3323ed942fc75cc1600"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-d29a2233e99f.geojson",
+      "sha256": "d29a2233e99f753a6b393dcc4bf6081a2fca5975e64b63209584963525074169"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-d4410612022e.geojson",
+      "sha256": "d4410612022eaf8e2664b371380cb5f6ef12e8da3dfc06d3832104292e6eb74e"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-d469a0e9a517.geojson",
+      "sha256": "d469a0e9a51748bb493d1199cc1f1e5f47fd31aca2402c22f8be5392d12f8726"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-d52405d725d3.geojson",
+      "sha256": "d52405d725d3fe408d883f2fc26362517510e635f68ac9c3d781b4dc92d9129f"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-d54ed9f011ca.geojson",
+      "sha256": "d54ed9f011ca62da55646d789dd3540967623fe24294d0f2da6c657755fe8c03"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-d6ba78efa51f.geojson",
+      "sha256": "d6ba78efa51f137ab739271a7fe6d2058ac2c0f97151168403beee78f008a3cc"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-d79b8f11d430.geojson",
+      "sha256": "d79b8f11d43078dd8b4acfc344c103834973fb45478f0540ba2555a299a835c9"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-d8d8ef721cb6.geojson",
+      "sha256": "d8d8ef721cb6a8cec2e4825cd9637ca944026be05fe2faef37aab7173f8ddc08"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-d99bcc78ceea.geojson",
+      "sha256": "d99bcc78ceea1b4628853f50ac8eedc8a8d301bdcf9759cf16566f74b4a912f1"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-dc5f16205f62.geojson",
+      "sha256": "dc5f16205f626e3457cb24492fc4c74ce2f6c17d28a56c029c29ae65873ca68e"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-dc93877ae6c6.geojson",
+      "sha256": "dc93877ae6c602ec4c0bd57544e42b12926ec04441ad0361a838df6714db73d7"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-dcafb5ec6f8b.geojson",
+      "sha256": "dcafb5ec6f8b5a7d9fbaf8d47a0003c3ff0c30b697ca6b5ad7d323a219b3fa7d"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-df5e3f149ed2.geojson",
+      "sha256": "df5e3f149ed22b863fc0c5805c8eabd9740d83aa351ba1c17e3b484308deef16"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-df64c4b3a87a.geojson",
+      "sha256": "df64c4b3a87a9989d0e304452a9b1b72e5bf2bc6d88ec787ef752da9424444fc"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-df798452924d.geojson",
+      "sha256": "df798452924df675acb5b38a0ebeb4ec70ce1088c33f78fa343815fdf2c71d62"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-dfb1834c9745.geojson",
+      "sha256": "dfb1834c9745339fa9fb7a8b4d9e420b76a532d098930b76b5f7985ec35d225b"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-e0bdff1e3169.geojson",
+      "sha256": "e0bdff1e3169b15d19ba628657c94bf72ae63f1314d6e79454a1f8dd26dd8d9f"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-e0e36d9c5cad.geojson",
+      "sha256": "e0e36d9c5cadf5ca2314c8fcd4ecf318a98c6e7fd05a62ca39af1dcb845ec22b"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-e0f20c993f0c.geojson",
+      "sha256": "e0f20c993f0cb504999afe6998605844edc5803465aefd8e9ed1d367a9f2c471"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-e1934e0a7163.geojson",
+      "sha256": "e1934e0a7163b3ce4e2556ffbb1188278146282116f15d341b7667da4d6ca2ad"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-e22acc33c82f.geojson",
+      "sha256": "e22acc33c82f7fdf2ca5d2ecb4e2e95b86c80a8a225d3cb8904360bf06bac18e"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-e2a463be555c.geojson",
+      "sha256": "e2a463be555cf9f3c675d5cd8d968b22002fcb6f23826aa54f8633b6c134726e"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-e2ee5a041951.geojson",
+      "sha256": "e2ee5a04195146323c006520d1ece1a7c706fcc181ff6cdbce88a2ff4d565041"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-e3529fb824de.geojson",
+      "sha256": "e3529fb824de7baa118ae92efe11d8d4cb95e8e349f8d2fa61484723376f7b0b"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-e3b173deda5e.geojson",
+      "sha256": "e3b173deda5ead86cb13ea9e4401030a5f7f24c2243925bf79e0cf60d0eef9c1"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-e3cf57ed5a80.geojson",
+      "sha256": "e3cf57ed5a80a92b7f2f90ef2814ea6b4cc62d9cc3368ea8e00a2bbcbd8e46e1"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-e4495ab13322.geojson",
+      "sha256": "e4495ab13322f6ae8b8926296bfc635f712f6bd85a6e610c1c2405df3dd05298"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-e5044334686d.geojson",
+      "sha256": "e5044334686df4db9b3402c31448f5729c14d51c39c4c398cdda418f57b690d5"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-e61cdbcdcbca.geojson",
+      "sha256": "e61cdbcdcbcab938ec6694ee237452ce33d0bf75073ae1ac446c1dab7b4e267f"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-e63926c84f30.geojson",
+      "sha256": "e63926c84f3043e55a8eb9e9eb85793a6e93abe182c64ab25a62aaf5cdf7ed62"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-e727f1fba911.geojson",
+      "sha256": "e727f1fba911e6ec024584710c6f3c23ffa1c928d04314d9b63d8feae8251cd2"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-e89e3911f821.geojson",
+      "sha256": "e89e3911f821b100f773d9fb0bf6d20fd7331c96ddc4f1df1ee0aa6ef2019955"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-e8a9fc6fcc94.geojson",
+      "sha256": "e8a9fc6fcc94bf21fb6507137365b69cc28d21c97a4f148deca83ac8966b26a7"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-e90173389c86.geojson",
+      "sha256": "e90173389c86bf35af9c1b6f1b262a3949ce4afd916bd2f665b61c4dc4e20c34"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-ea4697fe2c13.geojson",
+      "sha256": "ea4697fe2c1307784f6ec3cd5cc82375401def80aa7351b9297a680f0f1327b1"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-eb9ac60fb239.geojson",
+      "sha256": "eb9ac60fb2397ac6b1aee8da9ce0101bda9bcd99fbe3f8ffb6d27f0cfb5dacbd"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-ebcb3196d898.geojson",
+      "sha256": "ebcb3196d898664c947955edab921115d8fc53eda694e7eeea0e125aac812d09"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-ec055a090521.geojson",
+      "sha256": "ec055a090521718a5cad67fb02e9f1360cd3f9e19f1dff8aece60e2e9e400bd6"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-ec99994beb75.geojson",
+      "sha256": "ec99994beb75a970ec3bd0e59f76c11ac34636da12c2aa975a85f8b9041e6db7"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-ecea2f971902.geojson",
+      "sha256": "ecea2f971902aecc4c56abf1fec0c28b701bdac5632b695e7af7299dd36e291d"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-ed1b40a51baf.geojson",
+      "sha256": "ed1b40a51baf4a7e8e1bfb2406952f111fd713ac29843cdf05eb0a3363d185f2"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-ed5f785951bd.geojson",
+      "sha256": "ed5f785951bd7526100181e632030d098f2bad942d9eac01e9ba78ab4eb048cd"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-ee055606748b.geojson",
+      "sha256": "ee055606748b42417a07e68571e4b595a62c8c321aafc042bc0b1de424f56137"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-ee815e4d62f3.geojson",
+      "sha256": "ee815e4d62f39ee557d8545e14794dce20e1f2b96f8b024d1ec473b669e19b40"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-ef4a86b831f2.geojson",
+      "sha256": "ef4a86b831f2c82ec0e3fb27fef5f3084acce433839dec048e5a43cadf79fbfd"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-efa65cc4b657.geojson",
+      "sha256": "efa65cc4b657755685b60fff896623919429995e263663f361152470fc3e11be"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-efaebb029f39.geojson",
+      "sha256": "efaebb029f391fdaecf1fa37acba8607f5836e21343222a1dcdce6103316c09c"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-f046a902d2a3.geojson",
+      "sha256": "f046a902d2a3aaf2665dd0b13c09c9b4d05b856b398c59c051b3b9af940ecb99"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-f1565247e7bc.geojson",
+      "sha256": "f1565247e7bcf187337f10874ceb6bec9d0346ad080c221200f0f7f53fa0472e"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-f17a855ec914.geojson",
+      "sha256": "f17a855ec914d18d0eafc38cf00c0c04e362d1ea6166f4ff8bc91b91570b2503"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-f196f085e446.geojson",
+      "sha256": "f196f085e446122b5db9a9199898bbf8b8364a45a60995b008f6d4d1dc84c09c"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-f1a3a46c9063.geojson",
+      "sha256": "f1a3a46c9063e3cbca644c6fe49003147576df04567e35088c71f19fe41541aa"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-f32bcd478705.geojson",
+      "sha256": "f32bcd478705627e07e7457819a8379734169d088ac0961ae14a32ee9b78cfa3"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-f4f2fd7e37e9.geojson",
+      "sha256": "f4f2fd7e37e991b5d158fa9b656be46398941de272e6ad20a0df8a871ec21fdb"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-f539766169ce.geojson",
+      "sha256": "f539766169ce26880306109cf05433c97b53bd9225f1d5657e987cdf22afa43b"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-f6908d4cfaf8.geojson",
+      "sha256": "f6908d4cfaf8bf8415d665c650b260394a98a6906ab94f4826c3a44adc5138d3"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-f6950a9dbdca.geojson",
+      "sha256": "f6950a9dbdca5023f61a5cd29a6f8f877d0d945da649e0039f092cd9c721c687"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-f6b47cfda764.geojson",
+      "sha256": "f6b47cfda764e44b9a75d31896c2cb5403479466a03e57c457cbf50bd369518f"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-f715b761fc16.geojson",
+      "sha256": "f715b761fc16b2df8f9f615a832b646c11efc3e0417c5ba0635160a0bdd181fe"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-f780e608886c.geojson",
+      "sha256": "f780e608886c8145bc109aad7363dc9ee27538445e8bdf8754a719df895e5962"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-f7ac193e36e6.geojson",
+      "sha256": "f7ac193e36e6414579bb29cc024b5d33646ab5161cc7af04cc32a1759a46c83b"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-f7b0a9a794ae.geojson",
+      "sha256": "f7b0a9a794ae7f9cb63fa1a51926828bee7d4430686bf7c94697d773003cd1a1"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-f8bb0248e9c7.geojson",
+      "sha256": "f8bb0248e9c718132e66df774f32c105c6b81cba5a57d1e14acffefb1c778974"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-f936ff843376.geojson",
+      "sha256": "f936ff843376dab71117b8952f118d70f093a2fdc63048a51d26ffa7700f4580"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-fa1405261a76.geojson",
+      "sha256": "fa1405261a763f494936bfb0c9ac7e416e831b6d2425ee91a58b1f93ccc7b429"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-fa618bc3315e.geojson",
+      "sha256": "fa618bc3315e362414f3d0ec5dde8b6c1299845843c7f39bf947bce6a72f5f79"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-fac567c02332.geojson",
+      "sha256": "fac567c02332c16edb02135370ea65043ef34ac86db753bfd21cef943ac53ab4"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-fb851470d79c.geojson",
+      "sha256": "fb851470d79c45d83fea69110b1c00678d5fd3c6815b5b583d88f7dd7fe1da31"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-fbcdb57dbdf3.geojson",
+      "sha256": "fbcdb57dbdf39144fbe694946cf978da2da722602066f89914fd3f9840fd066b"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-fdcb91a02b40.geojson",
+      "sha256": "fdcb91a02b40efbd6001600eccb1a75be02e9064f64f72ba862933904ada2fe8"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-fe05fa32d152.geojson",
+      "sha256": "fe05fa32d15274d79d57c0e46815650bd025633e3dad40cc8bc49e1a9b67d4c7"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-ff3e3a52c153.geojson",
+      "sha256": "ff3e3a52c153f9e96bc22980a0855f80cbfde601e8474f1cd7fdd278ba0d6783"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-detail-ffb588caf2dd.geojson",
+      "sha256": "ffb588caf2dd6873a49744c61c5e1b81ea80fc143b43240febc645d89dc2a353"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-overview-4a76c3ae5cf8.geojson",
+      "sha256": "4a76c3ae5cf8be48b737d308d4e6c2ee6e786d9143a8163a36da6c91e6dbfed7"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-overview-5b3673f0cfdb.geojson",
+      "sha256": "5b3673f0cfdb950b67b7c9abae8fb6b6c63deb45ca5f1062b5f335862c8fb1ba"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-overview-6fe820cde364.geojson",
+      "sha256": "6fe820cde36459e80292fed6f76958f3b6968ab093ca49df8fa69035a1ec2723"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-overview-7aeb2d12cdba.geojson",
+      "sha256": "7aeb2d12cdbae7b352f83810cf0fa8350765d1d7428baa7f86511efd7823c7f1"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-overview-9cc04545c7f0.geojson",
+      "sha256": "9cc04545c7f0af8a4d9240f3d80697b914423e01d6969ad2668f0954d7a48765"
+    },
+    {
+      "file": "public/cartography/cities/guayaquil-overview-fa168933d459.geojson",
+      "sha256": "fa168933d459b7aa61459a6749ad1ca6ab499ec631e6d41171bf078c8a9d006e"
+    },
+    {
+      "file": "public/cartography/cities/manifest.json",
+      "sha256": "48acff844cd2970662bace619ea2f8fdea469461f657e3dd4e681123a6582227"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-005eb51cb1be.geojson",
+      "sha256": "005eb51cb1bea7324e7c568cd354a2c46acb72ec1ce8c4ab320e613311e6b210"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-00b0117d113d.geojson",
+      "sha256": "00b0117d113d2557e2db19bd8efc8482b7a5955280730ab2d47d363801dc9e84"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-01f5999a5a55.geojson",
+      "sha256": "01f5999a5a55ceca57e0ecbf11adbd4475f3cc74ce25e4e0ff8b3d668135de5c"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-0301968c6f1a.geojson",
+      "sha256": "0301968c6f1a35cd468744e3bbe999e724b8f679899d1b0273f1bd3e87bc62a8"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-03b6c1bdfda1.geojson",
+      "sha256": "03b6c1bdfda1e04976002ad7b580ad92c5e08957816880722841b43205d0f68c"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-051044b8ef1b.geojson",
+      "sha256": "051044b8ef1bd9035e28cefb4392d4c399957eb3cb347a78753dd91f8fe9185c"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-05af107b4af0.geojson",
+      "sha256": "05af107b4af08566544f814a89bd996b058953010cb4a2a95b490d9ce13122e2"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-0639a3e79a34.geojson",
+      "sha256": "0639a3e79a34d19131c8631e0dc28052d0d8123d85149a33e956cbd60bdd4175"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-06e9f6941d7b.geojson",
+      "sha256": "06e9f6941d7b2647b7f1cc5116087269c94ed9773e8b251e8989cc6c748afa8a"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-06ff5fb9c748.geojson",
+      "sha256": "06ff5fb9c74814426b730a70f8a5c08857845a535fe9b5713bab4b16c689f3ba"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-070d7db4b783.geojson",
+      "sha256": "070d7db4b78300ce2d750c14a23f0600b22495d1da6a5afbbe08426e28e8b893"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-07238b5e71e6.geojson",
+      "sha256": "07238b5e71e62ac90cb5407dd0c943173e0bfe8027a8999a148077704a27bb74"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-0739a197e514.geojson",
+      "sha256": "0739a197e514a6ea19ec43e02167f9040a96a4194617f573becaf5f60b6ada9a"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-0793aed1ecc4.geojson",
+      "sha256": "0793aed1ecc4ec9007233fe124d19d4a282cba1abb591b416cc9a036095ae40b"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-0866c60e1238.geojson",
+      "sha256": "0866c60e1238b030ce23e6b15767ee6867578f7c66e136ca833fc2c395e9b9c7"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-08e05fd24ec1.geojson",
+      "sha256": "08e05fd24ec14825351684960d764a0683fe28ef56b544e30c7f06cadc806fe3"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-09e212d70c9d.geojson",
+      "sha256": "09e212d70c9db14767a20d06ac9dfb84e4ce014016162e3d9866c8b4ed654884"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-0a2a855f017e.geojson",
+      "sha256": "0a2a855f017e1242ad724ecf22b6ceabd9819fba09bd99e2af288f8f47da362c"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-0a6331d11d03.geojson",
+      "sha256": "0a6331d11d03fd6e5f14a44c5069b88f2871c78c5b1709eeed6b66d40e392d59"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-0ad1661b5d69.geojson",
+      "sha256": "0ad1661b5d692255b1bea8445a7262689dee1ed91b416b43c27bca300feeebc7"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-0ad6db17c02a.geojson",
+      "sha256": "0ad6db17c02a953c749401a84d0e33f7d856a3b03e74a23932f4bde5629c98e5"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-0bb2cf12af24.geojson",
+      "sha256": "0bb2cf12af24de03aea4484bb12b32386a92ad03da7053ae1be1f624ac65d77f"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-0bd259ec779a.geojson",
+      "sha256": "0bd259ec779a49f4fed58b030ec740bdc8d4fad418a80bc7b9c8773c3ff22872"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-0c348222bbfe.geojson",
+      "sha256": "0c348222bbfeeb3bcc8f5cb84d6bf98a793eed29f79edfbaa3672d6a8eb84029"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-0ce3ca2d85ed.geojson",
+      "sha256": "0ce3ca2d85ed11088bb672be81cf0035d5077f92d5a1d93dde1a48d2867155de"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-0d1f737440f0.geojson",
+      "sha256": "0d1f737440f0b63095247e007adc4c571acf31454e9937a31fe8279ec42cf0b8"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-0db78d82cda2.geojson",
+      "sha256": "0db78d82cda282006058371c1b44e4ab51ba04b6848583efa3ec3a24a5b5df38"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-0ec0fb49c1af.geojson",
+      "sha256": "0ec0fb49c1af4df2a44885e00ef63b2cf2d66b37fe85b15bfeab4fecc48e4997"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-0f28dca21eff.geojson",
+      "sha256": "0f28dca21effeb5543016a4aa584de221f853c620b6ec01648be2330aeea8493"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-0fcae2c94fcd.geojson",
+      "sha256": "0fcae2c94fcd37eadad0d2eb2df306af57d59b07d7eb9c4bb9fdce399a15e056"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-1001ab89e00a.geojson",
+      "sha256": "1001ab89e00a9200b95b26ce1b18e2d712eb030d4bb42cdbf6c9c351f528c6c0"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-1266930e584b.geojson",
+      "sha256": "1266930e584b17ed7f2005a3a617464d8d5a5eea4abcf656385ced7f966ae765"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-138f067ad389.geojson",
+      "sha256": "138f067ad389af14bd9bdd26db6ae2e672ad981ffdc99486b7143fcbbe14d8cf"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-140912e1df1b.geojson",
+      "sha256": "140912e1df1bcbd5d3dbd2aa0ba08cfed93b54add23a7a86306b3004c49ba1a4"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-1542fe09a839.geojson",
+      "sha256": "1542fe09a839fc97b41a5722520867f96f54dfa61c99605e1c34da4f680cc2ca"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-15518ce8792e.geojson",
+      "sha256": "15518ce8792e08a4002912373e99c2dd9274cac5e91cd152f6c2197118e47756"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-156e27d2823e.geojson",
+      "sha256": "156e27d2823e8fdb48dd8972d59c692693a854ded4e4c4805da045f68bfabe25"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-15eb8c16056a.geojson",
+      "sha256": "15eb8c16056a5d3509deeaca2bab62c831bdb694eeba8bc2fe74e2a446b6be96"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-170bec51b131.geojson",
+      "sha256": "170bec51b131984ea1832c509c98da3ed1464f7c0dc7406b3516ee2d7bd62559"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-1726a4b44640.geojson",
+      "sha256": "1726a4b44640685a6699a4b98a232b29cb5bd420e440ad8fc876caf3f569e4b4"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-19bec2ac2eb2.geojson",
+      "sha256": "19bec2ac2eb29ab8e444961a90d79dd8649242685933ca20d605ffcc07592696"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-1ae10d54f4b5.geojson",
+      "sha256": "1ae10d54f4b5f8567c2ca31273dc967a452ff7946ff30825aef300df261d8b58"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-1ae76755a405.geojson",
+      "sha256": "1ae76755a40549b647b2a266cd13ee6152423098dab0319f8618117d1e9df799"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-1be73fdc5870.geojson",
+      "sha256": "1be73fdc58705babcad3ae59bb991754eacdf201e22198e37b477f2c03bf5f52"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-1cba93da748d.geojson",
+      "sha256": "1cba93da748de28aa94eea3162a9e39f49fd484f4ceb8d207e127f08b771adac"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-1e8297799544.geojson",
+      "sha256": "1e82977995442c8475d5c7838e3f198604e52b656c82eb7db80b5bf410520460"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-209cf427a636.geojson",
+      "sha256": "209cf427a636a189bbbc79a06ff33e1d41ebd5f1e4177cb554932094a569a726"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-2250c514c6f7.geojson",
+      "sha256": "2250c514c6f7427f6e1ee801a409c8c262e6bf74ac5804c5d3132bfccbf0a781"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-247dc05bca3e.geojson",
+      "sha256": "247dc05bca3efed183e085afc06ac67cd40cc2e5e611dba44d7975d14c7e544b"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-24c6130b6e2b.geojson",
+      "sha256": "24c6130b6e2bb909282fb3cf68f07d00072a298b40c60b3d8f8b2de0026f1269"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-265e49ea9fbe.geojson",
+      "sha256": "265e49ea9fbe3bce0b735e77accc7ab3db626a8b462f612989e072970b8632e4"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-274e1e8a27ab.geojson",
+      "sha256": "274e1e8a27abebe5196fd8abb40d0903d3980190949072537954a4f661ffb2aa"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-276e7d87b7cd.geojson",
+      "sha256": "276e7d87b7cd2279ca7155326439476cdc701a747249291a9d38ed59cfef2e80"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-27ad576ac4b9.geojson",
+      "sha256": "27ad576ac4b9cbf3e2cf4c41d795fa6b2b5a04213f0e5e2c43b57fe01f912007"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-28416b581265.geojson",
+      "sha256": "28416b5812651ea9311ca24a2414ef4d837b8604d3952d22db73d977fccb62ed"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-299e786307b7.geojson",
+      "sha256": "299e786307b7b14e7cb6e328725f7f5998005042f526290540e333e64ee743a5"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-29b73717b103.geojson",
+      "sha256": "29b73717b1032832c91cbe076c331662470f5f018f97956cf09a85e3a97d3221"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-29bf0dc1a5e5.geojson",
+      "sha256": "29bf0dc1a5e5b2c4af325710fe3b2a63151f80e8d5b8cf726d4a0dd491e6aac8"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-2a96a935603a.geojson",
+      "sha256": "2a96a935603ae97ce28c6b15e226735497366b56533f4274ca0e3e984f12913d"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-2acdeba0453f.geojson",
+      "sha256": "2acdeba0453fbe8e172802224fa591683f367cb15cbf3d329577724c30496360"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-2b922396ca26.geojson",
+      "sha256": "2b922396ca26de75bb4021a62f4ac4258cc5d5208b52f2ef09c7c69805eadb9d"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-2ce7b4d10c45.geojson",
+      "sha256": "2ce7b4d10c455830e3dcb67be1764dff73e930302440a6e08133c0be5607a782"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-2d0b66a11bf4.geojson",
+      "sha256": "2d0b66a11bf49dc9b1de15b5e7d920cff20941398936e691ec59f0f1c21a7350"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-2dfed10754f8.geojson",
+      "sha256": "2dfed10754f846706b283c5c636d564772617c0c5af7c601fb5f00912a0986a9"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-2f83595c40fc.geojson",
+      "sha256": "2f83595c40fc919cefd4803cc4d2183689c60c3a77378706870f6622fd7a0787"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-2fce6e329ec5.geojson",
+      "sha256": "2fce6e329ec57e232eff6ab7ab4bafb0a5c353fbd9b87f07a97a88c81cc5346b"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-3228b89ca14b.geojson",
+      "sha256": "3228b89ca14b58c06aea1393e4df0dad81bb4e7f4ec9f9fd9401b134be10df60"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-331e02946e33.geojson",
+      "sha256": "331e02946e336e6a35b06ff0dd4a920fc274a187080b17064e393c810e21f999"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-335745b641f0.geojson",
+      "sha256": "335745b641f065ba3a9d6172d6bc5b2a0094e4434d1c996b04420a1004b13f7c"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-34dc70147919.geojson",
+      "sha256": "34dc70147919d78498c174f8291226a6df55f5c1c724f0d35f5f5b1fe4ba77d0"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-35612e6ec3f6.geojson",
+      "sha256": "35612e6ec3f634fd6287fec64fb71b71659b9c61e285cb8417d6977c373ec5cb"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-35652372ce89.geojson",
+      "sha256": "35652372ce894eaa7b2ff72c4d4347ae706e23021c1ac814bceee91ee4beb2dc"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-35db7800a736.geojson",
+      "sha256": "35db7800a7364f5cb66deb341cc5a05dda7e6259597b0bc2f2085b399642f394"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-3619891264cd.geojson",
+      "sha256": "3619891264cd7ffce3541ac213c688fb4cac3a2893867abc67752dc9790a0194"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-362774dddd53.geojson",
+      "sha256": "362774dddd53eed58829858d1ea5c7d1590af10b3dba7b9cc0513d88a7bc771d"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-366fbdf2d588.geojson",
+      "sha256": "366fbdf2d588d05a632b1015f2e356a3d2f879924412f8d683c1f13737396ec6"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-36ab6adca429.geojson",
+      "sha256": "36ab6adca429c2eb2b573106abfdc2b0939cc8e40667afbf3a1b0ec577c35e1c"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-3745cd034708.geojson",
+      "sha256": "3745cd034708402314fba461ec34d1d466cf783773295e2faad684de0e448c3a"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-37af54062a54.geojson",
+      "sha256": "37af54062a54a9f6123ee75fca1a21d3c52ea20ffffda7f3177d0f601eea9955"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-381c1dd07f8d.geojson",
+      "sha256": "381c1dd07f8dc16052c2c78060b2d85d9981343d856b6df26c56dc19dd9531a9"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-3a5149c28020.geojson",
+      "sha256": "3a5149c28020b3aba81e2b9163ffe6780ad95dda027ebdf7d8f6e3e8ef397546"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-3bdba16e84ab.geojson",
+      "sha256": "3bdba16e84ab687020e98ac854ddfa82aea73351297f3f8507b8c8387ae185d7"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-3c5e21efa591.geojson",
+      "sha256": "3c5e21efa591f49e7c02bb48fea40316124db542de4fc5022acc4efab5f788f4"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-3d7e2b20154b.geojson",
+      "sha256": "3d7e2b20154b154d438727f3238a6687f30fab6a14a531a2768a1f5cc97374dc"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-3d8f51270d86.geojson",
+      "sha256": "3d8f51270d86e5df6b9830497c994b7db12f43ef07c0464706da0b5b570b61f4"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-3e5922d2539b.geojson",
+      "sha256": "3e5922d2539b13df5c810d529a46ed7326f7ae537bbb53595e04785811f6f14a"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-3fe01b8bf22f.geojson",
+      "sha256": "3fe01b8bf22f6f701dd3d31b1f57dab149f46c73be0478ec8402c34b223c66e6"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-41cd0e64837b.geojson",
+      "sha256": "41cd0e64837b3b165c227a7676339a8ac990f7a84bed2ede644d0c4ef46c8f13"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-42043a6c47ff.geojson",
+      "sha256": "42043a6c47ffaa960a4805cc87456645f975f74e0657e27614bfbe11d1ade7b0"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-42ab4e5e0432.geojson",
+      "sha256": "42ab4e5e0432b7752fbf34dfcb2d318da3cc99173fb6d65c746354e6b7e08687"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-42ac2ea6e8fe.geojson",
+      "sha256": "42ac2ea6e8fe77fb7134b18d6faffec2c37ca741ce41c740dce36d05dfe6fed8"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-42ce44a4015c.geojson",
+      "sha256": "42ce44a4015ccd885b0eff8a47a327c98d0cb21a9b300bcb7931c6999459821b"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-43217db8696f.geojson",
+      "sha256": "43217db8696f85330345d078ac898b4b58a7f8893f611196292f276f292fbcc7"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-43e27625a31d.geojson",
+      "sha256": "43e27625a31d738edb280498de2eed639c650d0247596045a28b69e27278fa17"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-4426ded9a60d.geojson",
+      "sha256": "4426ded9a60df559b0f94747e83b2426062c4f0e589cba6a28e5916a3fcef954"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-477559e42dbc.geojson",
+      "sha256": "477559e42dbc7822babb4fec5fbc862c82588c130531e35a02015d4a82cf232b"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-4791bac43eae.geojson",
+      "sha256": "4791bac43eaee57a8e36fd5c12debb54cbd6576c1e8cf023f3c03de05b34bdd1"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-483ad4f66a7d.geojson",
+      "sha256": "483ad4f66a7dafbf7abc8f465fbdf6c1c0db5f80ec6e19a416824bb8602b6c63"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-4974e1a5581e.geojson",
+      "sha256": "4974e1a5581ea4d736a8b7878f5983d37889afb2fd471080c458d2a327a2923d"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-4a36a4d5eed1.geojson",
+      "sha256": "4a36a4d5eed16be36e19df1e6e5805eb13745680b262ee9dbebad1f22f51e6b1"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-4a47ffd5356c.geojson",
+      "sha256": "4a47ffd5356c4f7e456599936e2f199417c6022844fcd55d90f35313b954aea6"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-4aacd0351336.geojson",
+      "sha256": "4aacd0351336170449eb9ab9fcdffca336a4ddbfcf85d921f036d51a2d5a5e91"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-4aeb248a3091.geojson",
+      "sha256": "4aeb248a309110beb220d67efd3c0bbbe01c8815933603e3428e5a8b42326455"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-4b182b77db3b.geojson",
+      "sha256": "4b182b77db3b6a3f8a073b0c3584e2b7fe4b146028c3941018fe9d59111c598e"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-4b66dc3cbdf3.geojson",
+      "sha256": "4b66dc3cbdf34f5a0f047a08aa482504ad515bbbd82b9225f699196f8dbe308a"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-4c2dfb5695b4.geojson",
+      "sha256": "4c2dfb5695b4eefdec0bf728619081dc30b54dfd2e88eb84e385521e60870ad5"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-4cd9beb4ddc9.geojson",
+      "sha256": "4cd9beb4ddc95d0bdd65406e07f96e61a598d3ae568c2dc7719c5da42913bb86"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-4dee07d60b68.geojson",
+      "sha256": "4dee07d60b68fdf5bb6c3ce58de20ca5802cbddc0083d71082d7336ef41de5ee"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-4e2e5e12f088.geojson",
+      "sha256": "4e2e5e12f0885ec08e46647e0388a1a337d8d5b00e06c04d5f0ad8e467483c2a"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-4eff39c49b94.geojson",
+      "sha256": "4eff39c49b94e73b2821df537ab526ea110dc40518bad9a4f29f7b42708a9eb9"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-500b668e8342.geojson",
+      "sha256": "500b668e8342e0b8e35369ad8c108cb82ea13c82cde3331f687aaafbb641fd9a"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-5108ef5ab20a.geojson",
+      "sha256": "5108ef5ab20ace9b89a6bb282f74cf56913b25d5eaafbad5d71cd483350225f3"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-519673651c2e.geojson",
+      "sha256": "519673651c2ecb6331478edffe85b246f2685ceb4009208e0a4a85f564e84828"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-51d4ed2245f9.geojson",
+      "sha256": "51d4ed2245f990017c1d418c2f93dbf585ebe10066b2c5e00358f4b1c26be9e5"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-52fcd042da8e.geojson",
+      "sha256": "52fcd042da8e9bbe3f8523298fc0be4adf08584816ddc9fb354a7a4b965c0052"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-53096a12a153.geojson",
+      "sha256": "53096a12a1533a95058d994c0f4b12aa5ef677dd2dbb098d643414521520c604"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-530b47ce7fb1.geojson",
+      "sha256": "530b47ce7fb1f22f705dfaa6e23a974d1461172bdb4ea0d42c4f5ef1f1a2099e"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-53d0016ee61e.geojson",
+      "sha256": "53d0016ee61e2fc7fb850733857c6c854474a2291f0eb34c76040ebf3244b3f3"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-543efdca49c7.geojson",
+      "sha256": "543efdca49c7b0815a394f1b2cbd5d03ea786a736cda4e633bf1bf73ad940c34"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-55fac4533424.geojson",
+      "sha256": "55fac45334247c66cb8c1cb5a095e5a156953f06a81fa1ae6de07013253af7da"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-566396ef9a82.geojson",
+      "sha256": "566396ef9a824629c95fadb3bbcb52edfc2c9f04d71f6941049a6facf7880374"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-5692ec73bb8c.geojson",
+      "sha256": "5692ec73bb8c43cea51f99546082ecc142affaee7e240d3f319890b2ed8afc4e"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-57b4f2e08ebc.geojson",
+      "sha256": "57b4f2e08ebce23cb728fa9ef2cdb210b1e81276afa147ff16c1029a97b7b66f"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-59f3755b125f.geojson",
+      "sha256": "59f3755b125f1ef92ff4c22f12e8c40e75cc6b869b3b99b2bfb795630d20f41d"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-5afe924848f7.geojson",
+      "sha256": "5afe924848f7100c63a44e41e81fa363712c481ef61d36d999b232ead38d6752"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-5b072c362275.geojson",
+      "sha256": "5b072c362275edbe462e23de1eddc0fa9c6933f7816c08ff95f1db060b7f21ba"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-5b5823025647.geojson",
+      "sha256": "5b58230256474a9740ac9bb213d7c29230810d78dd32f50a8bf116491240d9a7"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-5b8cdf4188c7.geojson",
+      "sha256": "5b8cdf4188c77ad9c13fb939bea15651fc58d6eedc9a8d833ea4b22af4907db6"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-5c16fc01b1ce.geojson",
+      "sha256": "5c16fc01b1cebe656feac34718b8ea5f07078935ae9d104fcbabe5757826658c"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-5c2fda86f19d.geojson",
+      "sha256": "5c2fda86f19d9d65da7f56a2ca9d9fd40792b790f3aeac06a5985af72ee75171"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-5c3cda5b2506.geojson",
+      "sha256": "5c3cda5b250638095238d9a8dab0d380180de0e61121cfe98b68fb59a66bd8bb"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-5cd1b89f756f.geojson",
+      "sha256": "5cd1b89f756fa66f9f6a8bd0628a8fed178322eeca745ef2117f71c5b48866ac"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-5d230f6134ef.geojson",
+      "sha256": "5d230f6134ef8cb5d4530673a34d7fa39deed3b3645c967424dd6571df359d42"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-5ed57aeeef9b.geojson",
+      "sha256": "5ed57aeeef9bb1e6b9253686e3befbc4607898d39e3b1c807a23054b4f2b9aff"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-5edd5bee9650.geojson",
+      "sha256": "5edd5bee96506dc70eac9fa6f38892359644c5e98b339a59cd813ff14b3740f6"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-5ee57a4ef82a.geojson",
+      "sha256": "5ee57a4ef82af1f502e6c6068f58734c904d04ecb51a6133ca720f6755b0e927"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-5f1a9b6dd198.geojson",
+      "sha256": "5f1a9b6dd1985e6f207d2030cdc0190426aed6b712fa37ffb856f8a598d6f995"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-5fbad6b10629.geojson",
+      "sha256": "5fbad6b10629a00f0d55e7711a833ac0b9c95a66886fbecc7b8871381a0c56cf"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-5fde8ff1ef0a.geojson",
+      "sha256": "5fde8ff1ef0ae947a3b4762b6f014154264c88f385a86620005f52c69f683ad4"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-62c3af411141.geojson",
+      "sha256": "62c3af41114182e6ffa6acf6b456e835aaf6dbd4502899c851c2466c436d33a4"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-62d1bcb76b41.geojson",
+      "sha256": "62d1bcb76b410d0ed11d1e7904b86f0e7f5f9d86f455b202993e4c5857d1638f"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-660a6a407625.geojson",
+      "sha256": "660a6a407625959e48e78b15c7fe5d09a63f2319921b4f7ddd6cd58c8b154b3f"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-685294e5fb0e.geojson",
+      "sha256": "685294e5fb0e51d8f043b5979419e6aef2c4d0c594286c405ff7391c3ada49b5"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-6893844483d7.geojson",
+      "sha256": "6893844483d7eec5c7a552f48ef0bd6400e6f9e9b641455687f58f1cd9d628af"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-68ce113099e8.geojson",
+      "sha256": "68ce113099e868bf617e407c2fa58cce00cd5e90f1b689cecba876079056c65f"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-68d65b31eb3f.geojson",
+      "sha256": "68d65b31eb3f4fe92eb5458c8c8cfe8ea3787af3e6646524219f2b27521b84b8"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-6a9b53683a9a.geojson",
+      "sha256": "6a9b53683a9a88bf6f03e5e7f89bfd125823f782310ce9083972af7a90c725a4"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-6c7eaacc94d2.geojson",
+      "sha256": "6c7eaacc94d2cf4dae94322d757cabd581aa836fced8e8fe3b2cf3f804f46feb"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-6d295ae72600.geojson",
+      "sha256": "6d295ae72600994573158126ddfaa62f57ad3e8c9fdb3cb2efaccf87d9e5a92b"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-6d2f3075564c.geojson",
+      "sha256": "6d2f3075564cc0e35b248b318060f00ec229b871e798ce6e16bee8948a0e3199"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-6d9ce3cb4159.geojson",
+      "sha256": "6d9ce3cb4159dbc69c97526c3bb003391c77db0a00aea5f2b3417dd881db54f0"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-6e0f97553d30.geojson",
+      "sha256": "6e0f97553d30d2e21d1115b6800cb44b4faf8662d393c85528a51bb6610c2b55"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-6e2d33ecdd84.geojson",
+      "sha256": "6e2d33ecdd844c75db234d4bc17719c0f1a26b5f87efbe44362278b7380bf565"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-6f7a5938cdb8.geojson",
+      "sha256": "6f7a5938cdb85909a89c5f346c92f8a2af603b62fb94202b432db017bfecbdd4"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-70a20cd2db2d.geojson",
+      "sha256": "70a20cd2db2df663b4456fb49cfbabd1c7382f597218870103380a49bb38903a"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-70bedae2d6a0.geojson",
+      "sha256": "70bedae2d6a0d7377ab5f23981707ca282374bb72f45391a568232130a5b606e"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-70cc15381e2a.geojson",
+      "sha256": "70cc15381e2a77941262ae8e692a1b9551deae507762eb799edf4321d340f90c"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-72cbbd702c97.geojson",
+      "sha256": "72cbbd702c97683aa9af5b72ace0d1b09d9057cc798f914cef6e1e931b7c039e"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-73c1863cfbb9.geojson",
+      "sha256": "73c1863cfbb961b5c16cdb848ed965ae33ece1cdd479db8c5f6998451e54940f"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-758a31ea7ddc.geojson",
+      "sha256": "758a31ea7ddcb6b2251d81c8bc03bad3e59903f4fb5fea86d15e6ec04ceacf4f"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-75bede42297c.geojson",
+      "sha256": "75bede42297c2c9f8c7e10e09fd4552ada3e435cf152032634a7d3432e9da75a"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-75ed4fd8ad57.geojson",
+      "sha256": "75ed4fd8ad575a8f1f3db1cbbaa7eb253e6196428fb2f48a26194574d7a13078"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-780ac4b5bb03.geojson",
+      "sha256": "780ac4b5bb0324744b81bf5b1a84e7885108e07c8fd7f91305d72516fe62b815"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-7858c77fadac.geojson",
+      "sha256": "7858c77fadac386260244498ccf9a5e7b64f80abd598695515a33d5ccb5cdd12"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-7966ae26541e.geojson",
+      "sha256": "7966ae26541eb14034f6d197d771a398ce47f4e1ea98159f7a58b7525acdcf95"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-799063c24744.geojson",
+      "sha256": "799063c2474443f91f4a787ab140a47a120906807a526de9c88d540ed207424f"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-7a7daa7ff43a.geojson",
+      "sha256": "7a7daa7ff43aba7db88678953c3c6fb394299c481bb123d38d8e37b372adcd0b"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-7b8e5a3980b6.geojson",
+      "sha256": "7b8e5a3980b67848ca41def86357b3a8e6364d8b4e10239ad1c31b055bd80172"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-7c1dd9bb8528.geojson",
+      "sha256": "7c1dd9bb8528e987089792839e197c8539274a4e09fd38eb65d4d01c861d13be"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-7c274f6b6000.geojson",
+      "sha256": "7c274f6b6000e20ba10645d81f0c7049c3b6c9bcc868dbbbeeeeae9831f898d3"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-7c62ddaa9e7e.geojson",
+      "sha256": "7c62ddaa9e7eb553df33e6ef839056332018462f015d1d76f98e7e48f72204ba"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-7c9d116553db.geojson",
+      "sha256": "7c9d116553db9ba935499ecff8849bd3fdf397d48de222297806788488f5f227"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-7ce45d2719a3.geojson",
+      "sha256": "7ce45d2719a3433d04a276e1d52d236cf6dcb46ea4860c406d395ac5d6cfe3ba"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-7d46a3192016.geojson",
+      "sha256": "7d46a319201609181c7b5d6dc8ea1e3e270bb0d29a844c8950e9424db54e2a94"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-7f3599615eef.geojson",
+      "sha256": "7f3599615eef1bb8c40c5ce5ff25e510a3fb92af4ea2d081cf83c48081f3256e"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-8071754bdd51.geojson",
+      "sha256": "8071754bdd517ccc1c758acdac2744eb23dd38650f02881aadf92166b31fe5ba"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-80cf567f0060.geojson",
+      "sha256": "80cf567f00609a9138f3c73524cdd74d7d7a987e107abaf5eae423867799a903"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-81ea57db96d4.geojson",
+      "sha256": "81ea57db96d46b8a61701e8ed9b22c11e14d403a07c6a2c8a586c7c9fb582084"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-823cc002f995.geojson",
+      "sha256": "823cc002f99513b8aed13d19a03fe35c625dfc907e1d799020809c8eed13df48"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-82543517d96f.geojson",
+      "sha256": "82543517d96fdae1db63d997fe1e567d3354fb2555fc8cea3950af6bae39cb73"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-82a9cbe41a6f.geojson",
+      "sha256": "82a9cbe41a6f8d5ab12885015eb35ba868ed443be38e5867b759bfdb62861834"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-82f76b5eb9d5.geojson",
+      "sha256": "82f76b5eb9d59b6fb150c9c0fd518bd72c069a7ab04443f69c29af77f7759bac"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-83db4a7fe8b0.geojson",
+      "sha256": "83db4a7fe8b0752b1954eb4068fb89d1de2d62752590b6923c4f2508e2ce70da"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-84d38ff27fce.geojson",
+      "sha256": "84d38ff27fce5f100053ebbdaea23057b31ab9334a26647d8e4b4418b26d14b6"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-84f90d6fe513.geojson",
+      "sha256": "84f90d6fe513696ae65b238d331eaf636fc11a2cf7115769de6fbee22c2926f8"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-8500e2d80f47.geojson",
+      "sha256": "8500e2d80f47d6936eabf561c4cd726e131d3d7c99584dc369ea7761a2cf6a33"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-85a4b19f9653.geojson",
+      "sha256": "85a4b19f96535f506bc2cbb290d13fb14470a0041500ebe9a0434d0407b4b3d1"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-869d5aec7bac.geojson",
+      "sha256": "869d5aec7bac4791af07a349c8ec51241e729180108ec2fe1400c18bd37ea1a4"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-86ad19f39852.geojson",
+      "sha256": "86ad19f3985261e3bfc92f027eb5ed5e8e8b527fda8f941b953196551e4dd3f6"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-88abfcc66bb0.geojson",
+      "sha256": "88abfcc66bb0fd5de8abc3176bd67ce1c8afdbf3c1168f8f561b94121db00771"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-8915a95bc787.geojson",
+      "sha256": "8915a95bc7870589d7f428b02fb8dd13c2162c871669e04dc2706c3ed28ea305"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-89d3d195ced7.geojson",
+      "sha256": "89d3d195ced77be2d7d416daccf692aec2bce0368dc44b9b84072504f985f487"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-8a035eae11bd.geojson",
+      "sha256": "8a035eae11bdba17d0f97ec45e621494890b924d959202c8193e53036cca25f8"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-8cd961c02c39.geojson",
+      "sha256": "8cd961c02c392dbe1d16d7a3db557f826e86ccc345061460e83403db6adc8d3f"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-8d713ad56247.geojson",
+      "sha256": "8d713ad56247ed03a94a2e3ca0694145671569e086d0e008bc47458225ecb367"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-8da0d944cc21.geojson",
+      "sha256": "8da0d944cc2149a3b71dccd80e5cbccb6b104a89e49b230c2708e369b28a3246"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-8edde26ba71d.geojson",
+      "sha256": "8edde26ba71dcda7d65d9149de25035c5a7e2b5e5d23cd98ecc4e515053b8859"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-8f396bfc00a0.geojson",
+      "sha256": "8f396bfc00a00c30854a0d9713a489bf1f53d3b27b169871306f21f923f90b5c"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-8fc58986be24.geojson",
+      "sha256": "8fc58986be24075e6a5327e227f8373606ed82f80d910ec57652cc2fb17e1513"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-90ae5f800aec.geojson",
+      "sha256": "90ae5f800aecb12a26450e0b4862873b3d64641fc6ba962ce6363dc1c3dff12d"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-90be0897672d.geojson",
+      "sha256": "90be0897672d987defe10b8253130ba60ca0794eb9041c4558ad8afe37d6d1c0"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-911f7e81525c.geojson",
+      "sha256": "911f7e81525cdf1c7e6c0a109e202ea0f25a4e8a686957f12c0e174caed876c1"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-91c1b4e3e138.geojson",
+      "sha256": "91c1b4e3e138dd02411d331067a07d1279ce660f3709bebd93dfcf86a8046762"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-92531a14a262.geojson",
+      "sha256": "92531a14a262548153c670ec2dd4a86674aaa971c79743ebf010d4581276c5f3"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-9323115c406f.geojson",
+      "sha256": "9323115c406fe55939e25979c2d59befdabad622a9402b401f1cdf94ba0da317"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-95155b7f4430.geojson",
+      "sha256": "95155b7f44309dae29c2f56e5bd403e3926d90b76103994502d9e707d0a7eee9"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-95ef260af246.geojson",
+      "sha256": "95ef260af246e8fc09c5fb8d7beff097707646c569123cbcd8693c529f5f9aaa"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-9622de7d0edd.geojson",
+      "sha256": "9622de7d0eddef330306cff24163a1f3773f1af94744e15dbb4535c6fc5da0d6"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-967a33962c6b.geojson",
+      "sha256": "967a33962c6b7e2480eacc4e438c518de0cc5ed19a901dbff554499908e98335"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-969fc7aaed18.geojson",
+      "sha256": "969fc7aaed18db8f92da809feab0ce685927101cedc0e588da104f308a280bbf"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-96eb8822255e.geojson",
+      "sha256": "96eb8822255ed4f3d4939b5e4e1c4bfe000b26f74b892e5b271475c4b94f7ec8"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-96f9412143e4.geojson",
+      "sha256": "96f9412143e497dbc664bfbf1a9c41f87239ed425296958154e11496fb1cbd9e"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-97dca898f42d.geojson",
+      "sha256": "97dca898f42d4a7e3fe2b529d3747e49970f5f7d0048cc2df1f87089c4fa80b0"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-9849475aebd9.geojson",
+      "sha256": "9849475aebd97e453b13a2fc4325f081407a7023c34c006e85bfb16bc75306b6"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-9a0238ae41e7.geojson",
+      "sha256": "9a0238ae41e7c4a30c675bf1b3a58a959a652bc73f20c398152fcd23b7e205a4"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-9a0afdacca55.geojson",
+      "sha256": "9a0afdacca55a2dfa33b98639888eace74f12036ba484eecefddf948c88a3b80"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-9a8293ba153b.geojson",
+      "sha256": "9a8293ba153ba27a666bb1fd7e879dd2ad29cd58eb366b038b33f7b7be7b541c"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-9b4170026209.geojson",
+      "sha256": "9b4170026209307b50dcdbf577a04b1c7880bdd2892372a3dff6bdc74541983e"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-9bd70f7a81ce.geojson",
+      "sha256": "9bd70f7a81ce397e4c073e9aa155c7aef7860616ee4786a9402c664a20d2cf4c"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-9d600c07d0cb.geojson",
+      "sha256": "9d600c07d0cb36ef2b9aea1edbff49c2db5f7eb87a4fdcc86d4e4e653e948b28"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-9df15cf2d58b.geojson",
+      "sha256": "9df15cf2d58bc06f5550a7dff475d430a305d2a18f2501db24866bf9823c06aa"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-9e1b9bd0cb1b.geojson",
+      "sha256": "9e1b9bd0cb1be0c2426c6fc99400a04ea9e1f66bc311d68230d12a7a25274918"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-9e587cc30974.geojson",
+      "sha256": "9e587cc30974e1b2abe59008f268d05fbc9bf841f124da00c4459ac6adfacc93"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-9e84fae648ec.geojson",
+      "sha256": "9e84fae648eccb25a2aab536c9f9d4579472820f18a2f2a958046146a0b26e8f"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-9f61ac60f318.geojson",
+      "sha256": "9f61ac60f318c918f9b48a098bfb74694519180071f31bb8e1d772df1acbccb7"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-9fa84e1f48a1.geojson",
+      "sha256": "9fa84e1f48a127e88803a8d727153d95d3af771dc2c3c46d199bff93e0f32e46"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-a0475b4e965e.geojson",
+      "sha256": "a0475b4e965ea3ce776a31ceeaee41accb0d9cd876dfa4a4f5b8ec5de161c2ae"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-a05550d3aa22.geojson",
+      "sha256": "a05550d3aa22612d2cea54e1fda6afeacd3554c4ba1c1a82305acca890c0ceaa"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-a07366a0ed04.geojson",
+      "sha256": "a07366a0ed046a3f9ab81700bb9c3ac9d76069243cbcd3c6f4d17f44ac711a70"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-a08ed81aeaa7.geojson",
+      "sha256": "a08ed81aeaa77956394fae89aeba0ed541d4f1c4677d71930f52c5d41372ab2d"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-a0b1d00fbe3a.geojson",
+      "sha256": "a0b1d00fbe3ae054cafff49e102f39e3f81ae63583577b90d80f8c57150216f8"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-a0f814f2ce5c.geojson",
+      "sha256": "a0f814f2ce5cd1fbe3ad2a34dfa9c6bb30a788ed0c4fd936e7de906418081c8a"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-a2314616360d.geojson",
+      "sha256": "a2314616360dfe869cd89e4e59ac3c4bd9b3187d42ed29606bcb9ec22079e389"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-a268375d25b3.geojson",
+      "sha256": "a268375d25b3972cacdd37b449d435b48a683132023e95c8ce596d3cbb45bfdc"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-a33264dd90a1.geojson",
+      "sha256": "a33264dd90a176538e488857e53669da03e3e37b86f8beed9073ab5478184c70"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-a3c27f9ebda5.geojson",
+      "sha256": "a3c27f9ebda59e2e26080ca43b9f9b02e0036c8e2e52e4a02b2d8cb3675ff3b3"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-a3e0a7467886.geojson",
+      "sha256": "a3e0a746788663832af125332302b156d97395f26b84bcf529bbc1bd2321cfa0"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-a534d82105b1.geojson",
+      "sha256": "a534d82105b132986411aa1bc65766a9527bad285025033eed1a5df2d66a22d6"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-a5407e0d4c15.geojson",
+      "sha256": "a5407e0d4c153892bdab07989673f0e0a08c07226feb7528ae56d1131e504d4c"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-a5612c542ac6.geojson",
+      "sha256": "a5612c542ac677a8bc4a7653c77366ec3e322b8d0c5a84116f0ff1e40abce034"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-a5a640b3f541.geojson",
+      "sha256": "a5a640b3f5412430935a1966b7ae4b1d6fda42149f1fe0290afb63350038890c"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-a7f97dcfe1da.geojson",
+      "sha256": "a7f97dcfe1da614a27cf3554047193ec7b50c23fb761043997e910b4547435e1"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-a8205fed386a.geojson",
+      "sha256": "a8205fed386a8e9c28c953ea969e6ff64b5946e2a84d2cad04de373a9ac14501"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-a86ddcc088c1.geojson",
+      "sha256": "a86ddcc088c1ac26e84955353bf4188eacadbb9a40ca3eb0f81f9cfe24d72ff4"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-a8b72dfe24dc.geojson",
+      "sha256": "a8b72dfe24dca2dacc4956b0960560dc96a06fa420164e9debe0e5df4283fb61"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-a901a522d9d2.geojson",
+      "sha256": "a901a522d9d263752e78135744f5dae2fd541ce8f57ed42a625f72c3ac80762a"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-a9963c4498ae.geojson",
+      "sha256": "a9963c4498aef42457197824b2322301b0dd1d236bb51272469771b1af6c300b"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-a9c2a02747d1.geojson",
+      "sha256": "a9c2a02747d1a33bd12796d8df61b7b0c95a88bd4f73d9daff6ae5004134480d"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-a9d382265543.geojson",
+      "sha256": "a9d3822655439697d8fa7b9b5521b9febdb0553ffeb6b0e012ec377026532c2f"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-aa1d21cf18a5.geojson",
+      "sha256": "aa1d21cf18a5403f61ac9b0eaa39ca266a53a3970aa0c54cab508263eec18c8d"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-aae22014a46d.geojson",
+      "sha256": "aae22014a46d409cc30f7313d3b98ab503a1342b5fd11883aac45193019671fb"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-ab12e8a77ce4.geojson",
+      "sha256": "ab12e8a77ce471a4275c36905f5f4632fb2e7b692480076e4d760189b253f212"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-ab534f30a20f.geojson",
+      "sha256": "ab534f30a20f4dd3b0c9dc6b35e823fd0e56cf738fa15b559c272b5d592f7daa"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-ac5117a4e48f.geojson",
+      "sha256": "ac5117a4e48fb5af4372223aa8dbcf181e07555a2d53d7e17999e2644cfe1e93"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-adefbbd4b080.geojson",
+      "sha256": "adefbbd4b080c24a91e78e4a281f56d852bc6a248a29c8b110ceae24d98c8982"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-b099ee751300.geojson",
+      "sha256": "b099ee7513002ba7cb2e6119d14a49df896da0da234aa13b244d25819809e506"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-b0bf4075cce0.geojson",
+      "sha256": "b0bf4075cce00c88e2b6660cd7e7dcd354d366732b87cbc432bb092d377d6353"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-b0f4ef723351.geojson",
+      "sha256": "b0f4ef7233513380814cadfd8502489e35ac9c2407a6fea1c11d357b63c59d8c"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-b15a3f50d415.geojson",
+      "sha256": "b15a3f50d4159b6684192e44600a8b3c6b2b40ae58dadc22e074d9fb61c7236c"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-b1c02b887aa9.geojson",
+      "sha256": "b1c02b887aa914fc3969e3377bf4fa442b0adee7294ec6ae3e0a07d33ab0a319"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-b1cf1e8aa232.geojson",
+      "sha256": "b1cf1e8aa23264e413c01fe522e06ff679b5a75dbbe537af2242c67ac53fcaf4"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-b1d94a243ae7.geojson",
+      "sha256": "b1d94a243ae7573668d265f4c9935d2187cb1d0842024f01333835b5e8fffbd1"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-b23a307b411e.geojson",
+      "sha256": "b23a307b411e1fc1b23db2c4160dc3d862426a417f5c93d547ac0409d86b4458"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-b2e022d1d2fd.geojson",
+      "sha256": "b2e022d1d2fd4c05b830823b0a92d31a84dc158d9e8cc8fbfedd5f6fd2a9552f"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-b38da8a4f05f.geojson",
+      "sha256": "b38da8a4f05fbf4c3c18517876e7de3aa45065fcae4107e1b55a08a0e4f47b17"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-b473fd19c0b5.geojson",
+      "sha256": "b473fd19c0b5033edcd7d2415743219bc4ea478ce0dbebae2a1b4551fe7c44fd"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-b486a8cb71a1.geojson",
+      "sha256": "b486a8cb71a1e4a69cda0d8ca7db219eea3f7b381bba1629a242969f3b9c2542"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-b4b2c6eee156.geojson",
+      "sha256": "b4b2c6eee156945a8011f57917870097a793b03419c81bec462c8ddec939dcff"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-b54680944536.geojson",
+      "sha256": "b54680944536274329183879a92a1ff570ee97fac50b4c0c77ad375a14107a1a"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-b546b0b64c5e.geojson",
+      "sha256": "b546b0b64c5efef44cd289f6ba6e88f7d77a8c7b847c250f222fb0185c05c50f"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-b572b9473b82.geojson",
+      "sha256": "b572b9473b822cde3ad55052834b2efcdbd7a78274a9ab622bb9c8682896db04"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-b61213b8b35f.geojson",
+      "sha256": "b61213b8b35f26945b80b2a6803e338e66e1420e4e4ff194c7bf0a605a0fc2c4"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-b62b44a146b9.geojson",
+      "sha256": "b62b44a146b937869838c5dd27c7b4400b4178780d864fa78b0819fba9d8b422"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-b808181bc964.geojson",
+      "sha256": "b808181bc964b6d440c0cc4b18773b651448fa69d29b2d6e47a1911aacc5573f"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-b80ed92025ba.geojson",
+      "sha256": "b80ed92025ba6962f0cbcc43530aed6eeab381a6ae81dec2f0bc72a006b803fb"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-ba349afb3004.geojson",
+      "sha256": "ba349afb3004ccef4f610463aad38f55056d38c9b20a393149dd2627d117097f"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-ba7cf9932d96.geojson",
+      "sha256": "ba7cf9932d96da2be89c63cfafa37dd70282f0d47e7108a1d28f98297fd66fdb"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-bada6fd80255.geojson",
+      "sha256": "bada6fd80255fd61cbcdfad81811785bb7bc1b8dc7e3bed9062cc07ee350ed9a"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-bae765c080ff.geojson",
+      "sha256": "bae765c080ff5e2155c043c8528b191b16c8be7c74947ccc520b66c2ddf01ac4"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-bb7a0968b94c.geojson",
+      "sha256": "bb7a0968b94ca2fa792f23559e3f1bc26cd3b72d86b41e731ba3a227b0523d2b"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-bb901fd3db90.geojson",
+      "sha256": "bb901fd3db90ec38068f142d48310f0035cae6baa1ff5f338c8cc3d89a9dea5d"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-bbdc51bd5341.geojson",
+      "sha256": "bbdc51bd5341ebbcfd7b5cc83d0d538e024b8e932422ede1c105230cdf392c18"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-bc5b27ac3e79.geojson",
+      "sha256": "bc5b27ac3e79f9b96611586439c809461bd9b61964fa6149b3649772306a8dfd"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-bca76ad87c16.geojson",
+      "sha256": "bca76ad87c16d0e4a0b882a6bd291cda377cc45ada3e4138db0e45ab061ff373"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-bd5e51070f86.geojson",
+      "sha256": "bd5e51070f86691815219760b583a9ab678db92517ff71322747122d86bbe935"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-bdcf5b3a3fa1.geojson",
+      "sha256": "bdcf5b3a3fa1f87522e97dae2abaacf944fc2ff04a7082d5a909eaca3e3d84b4"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-bec78c71370e.geojson",
+      "sha256": "bec78c71370ec00d94b133a55c36685d4c4d5e3ba91e565d6a1d223eb410410e"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-bef84fbe0d3e.geojson",
+      "sha256": "bef84fbe0d3e4d48af45781a26ad43bd62c64f6dee237dde4f43a3f1a74f2983"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-bf7c1f75e16a.geojson",
+      "sha256": "bf7c1f75e16a205977b611b1b71ea2ece8fe86f34a31f13de17bd8257906e9e6"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-c201da6e9747.geojson",
+      "sha256": "c201da6e9747d0acbca234d741090ca3218651e5f224f142c4f2196c6a5fd929"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-c2c8d3f3f628.geojson",
+      "sha256": "c2c8d3f3f6281e1706f88c094d8bf55afab8bad74c2a0660cbe88f6a255b5434"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-c33ed3e48199.geojson",
+      "sha256": "c33ed3e481998b8228491bbca6fa8c9b0a2ce11d490492d35b45d2ec3d8b49cb"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-c3c8c5f32c5f.geojson",
+      "sha256": "c3c8c5f32c5f51fed641eeadb23d4b29cb977bbeba179bb417d8574d7816f7df"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-c4e62ec61a91.geojson",
+      "sha256": "c4e62ec61a91ba6b5319a063a72e68dbf53c1290fc5c9c43ea4edcc3210b4b71"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-c52db157990e.geojson",
+      "sha256": "c52db157990e2453e937bbfab4cc651cb1b3fccb239e67b84b76e0348c9841bc"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-c59cdc5c1d6b.geojson",
+      "sha256": "c59cdc5c1d6be45f920c15d30ca8154695e4aae7395736f5e85a1a5eeb89a34c"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-c8d1984fb7d9.geojson",
+      "sha256": "c8d1984fb7d93d0321cba20daf48935f3981c91b54d79c57cf048fafe16ee7e9"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-c9ccbca2ae16.geojson",
+      "sha256": "c9ccbca2ae1651279be6fcfbe7a36f464d9c06a33197303da40bc60ecf181982"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-ca2362537e3a.geojson",
+      "sha256": "ca2362537e3a287bb07cd4b522910ad443db95d2077d32f80d54609769d4052f"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-caeff9aa35a1.geojson",
+      "sha256": "caeff9aa35a10ada0eddd77a22d8fca704d7a01b35c8914364960e790002977f"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-ccb6a02fabd6.geojson",
+      "sha256": "ccb6a02fabd6dfef485202c0fde7cbeac75ddc073dadec5b3bbfba61de9d3021"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-cea681a141ef.geojson",
+      "sha256": "cea681a141ef576b49d7b9df7595e5383ef008d6659b9f6477cf831ef3ea0df4"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-ceb33b7611d6.geojson",
+      "sha256": "ceb33b7611d68531fa1eb6facfb3518735b18fb023e845d3dbcab041254d4b82"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-d15bd3cc27e3.geojson",
+      "sha256": "d15bd3cc27e34bd9433c57cff7e1437e4d54dff9e1d3368e74d20bcba60947bf"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-d1c8ca972c99.geojson",
+      "sha256": "d1c8ca972c9926b87d503ed7b917fe359f29c6887147e0a86d773b99d731bf80"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-d2022e552523.geojson",
+      "sha256": "d2022e552523fe1431b5e7c2cd546b6fcd5ec1e2342ff7a7b046255cc7da53c0"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-d207eec2d7d7.geojson",
+      "sha256": "d207eec2d7d768e4efb24d0798d85c4e9f2cc2fd85e36772919030ecb5bcbe6e"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-d26ba5d5e180.geojson",
+      "sha256": "d26ba5d5e1800e247fbb9e454df9435ce9cfc0a25a3e74806b5b455ed7ef0b6d"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-d3006f0ac44f.geojson",
+      "sha256": "d3006f0ac44fa2c67a985fcc2e0a264d33fe794d6e383cb37c4b736476e0501a"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-d37808767ae0.geojson",
+      "sha256": "d37808767ae0689c002e41af69938ff0c52950a48f85cc710147a4a5c9c47a34"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-d3f7ba6c83c6.geojson",
+      "sha256": "d3f7ba6c83c6cb6d6e6b94f6320aca9d436c3c65f103bfa3cbbbc7a0e2778b3e"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-d517d3ae1b69.geojson",
+      "sha256": "d517d3ae1b69ae8c682cdc82d278029a8f34fc5afcdfc90a872ce781f45d1f26"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-d5b24fd6299d.geojson",
+      "sha256": "d5b24fd6299d19eee3c1f1e51ad16df54efcfcdb177ba6a65d22b16bf1716d65"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-d5e29c3df52e.geojson",
+      "sha256": "d5e29c3df52e70d8c0b6a5e10229d23f3d2d5e83cb286c8de6f0ba082d2e5b14"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-d6471ecef809.geojson",
+      "sha256": "d6471ecef809b4df67f08e05c2a429c5030c139e76d9393f7f49be833d1c4567"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-d6d8f761a708.geojson",
+      "sha256": "d6d8f761a708417583fd2dfac7d86c2afdf34b39470e41339fd90cd8a8466b36"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-d6f8b8c8215c.geojson",
+      "sha256": "d6f8b8c8215c975675f654901bd1e68d7c87419e052b35ff0bc193fdcdbdf30a"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-d9309f609779.geojson",
+      "sha256": "d9309f609779d18537f935d5635377366e7739f88e3ed23562c4038759697ed9"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-d9f9b3d5c8e3.geojson",
+      "sha256": "d9f9b3d5c8e30bff4cf159f80051d62b95c50cb116ea5f759114b05a4678c7e3"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-dac31433bbb1.geojson",
+      "sha256": "dac31433bbb122e335083407dab87bba760939f378f6658c7e8f81b5c783bc6d"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-db771163d837.geojson",
+      "sha256": "db771163d8378e91977b06d5fbb23f2ede7ddf5f4e1bf15b7a2dda35641f6d99"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-dba42bced165.geojson",
+      "sha256": "dba42bced16511f29eb7d9734b9ae641d666689e838b7b7c569a296f2209748b"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-dba87d7c1f7d.geojson",
+      "sha256": "dba87d7c1f7dbca0e3c8f596f1c0aa9c519095e753b3f6ebeaa6027c83a4749c"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-de0aee1cb803.geojson",
+      "sha256": "de0aee1cb803383928491fb7dc218e7d90fcdf9d3dca8926ea84da3ed1ef7ead"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-df135e813269.geojson",
+      "sha256": "df135e813269adb9329316f837c144a18402494db8a1f06a07b7c4b94eafeadd"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-e055172568a4.geojson",
+      "sha256": "e055172568a4260e0fa97a3af9b6277a7d7f7404e88e15bd064e0626c1883257"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-e0ac7aa435f8.geojson",
+      "sha256": "e0ac7aa435f85e5f77660a9d24dedc05071b47822139d1dc017a61061600700d"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-e1792287ca4b.geojson",
+      "sha256": "e1792287ca4b89be0f158333b84aab36bcb1933a7dd933cdafe74a2ac7c0684a"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-e1f5a14a1a4e.geojson",
+      "sha256": "e1f5a14a1a4ef186f8638894cd50e7f7a6d7bc4d8983384f3308916cb69573c5"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-e235ff88a72d.geojson",
+      "sha256": "e235ff88a72df6cf604bbdcf425be6c14e55609eeb4989e7b78ecf1280f66377"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-e3498eb3d416.geojson",
+      "sha256": "e3498eb3d416137832495b9aef9690b60ca9b6be2e87ddb2ab8fdfbfc4690c69"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-e3b25a09a0a1.geojson",
+      "sha256": "e3b25a09a0a198054e83f061ccc7a400bf16199e7aef347b15c84ac7967caf73"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-e3e6556aa151.geojson",
+      "sha256": "e3e6556aa151da5e6849f2396fbb028249515c819ac8744566f5268bcdd0c105"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-e3f31764d7e3.geojson",
+      "sha256": "e3f31764d7e3a8f08c35860a955682591e8e228a56cf3a7329ce3e6496a4d3ab"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-e5b80e5ee58c.geojson",
+      "sha256": "e5b80e5ee58c01eb5b138a808a69804e0975fb07664c53dc013d6013d4a5f942"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-e64a11f0194d.geojson",
+      "sha256": "e64a11f0194decf0df8a37f577bdf127b665f9a7f241995a453e42965100f30e"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-e67cf55cab85.geojson",
+      "sha256": "e67cf55cab8572c68d955d62d3c8fb294a701d095b9f115fedae863dc08705f5"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-e7dd9754cdaf.geojson",
+      "sha256": "e7dd9754cdafe10a76f8c327207733b0a07b865d9f3a9c25b460051c657d5de2"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-e7ee69bab5dc.geojson",
+      "sha256": "e7ee69bab5dcab7304c40837557f3725db61409e5008eb50217874789d4b48d4"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-e8341d5a5ee9.geojson",
+      "sha256": "e8341d5a5ee913ac7f1f6d525fa2d182008f34dd618bf0f94b67bbd01649204d"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-e875198b0bc0.geojson",
+      "sha256": "e875198b0bc050b7611360e9ca2a2f1dc32f79ab8a6251274ee1e92f6c009919"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-e8ff93e07e5e.geojson",
+      "sha256": "e8ff93e07e5e7ac75f54dbc4c3b204ef3de15329f440a141f4af46ff67435f50"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-e9f79fcc2a3d.geojson",
+      "sha256": "e9f79fcc2a3d0b212b8a8ec7de22bf4d1acf8b0504f09ef87b4865ac9c88f180"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-ea2f7ed0829d.geojson",
+      "sha256": "ea2f7ed0829dbdcba315ff0bc1c853266da089dff45d6789c86ad8f19c6b0dd3"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-eb4322f32b30.geojson",
+      "sha256": "eb4322f32b30a2a99d1cd87160b8eaca380afa11e95ae655b8e3f95d569f16bf"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-eb804398d61d.geojson",
+      "sha256": "eb804398d61d7d6d1265fb09bf4f4169e50e8ee9d2b18886962aca2f91a0dbc5"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-ebc0572f04de.geojson",
+      "sha256": "ebc0572f04de319718d137524b42e3fee928f84e804c3911260082f578136821"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-ec45665b7181.geojson",
+      "sha256": "ec45665b71817fce8a96a88b8246ee9570a18e071e33098f7f3a528074f5b702"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-ecc50ae31742.geojson",
+      "sha256": "ecc50ae3174233251ce0956841f0b58c05a07e5a1b187558b54a4348ed04efe1"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-ed12f8b16bda.geojson",
+      "sha256": "ed12f8b16bda13cce82b6a171ac78c034727ca7ea09b45898ace7d003b532b5f"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-ed5aaea1378a.geojson",
+      "sha256": "ed5aaea1378a4c7efccdcd962960c7b0919eee332a84273a192c09a9d18e7b98"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-ed7497809947.geojson",
+      "sha256": "ed749780994759b132814ad54772dcd5739c01749ff5132ed51e15ef333b51bc"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-ee4a63e03f8f.geojson",
+      "sha256": "ee4a63e03f8f76ef8b1f9bc61d55f87e14cafa894b901a0def18a5a685aea5df"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-eef15a8cfbc0.geojson",
+      "sha256": "eef15a8cfbc02a7393ea96cec4be9baeb7034674faa37cd2d42660b897b4fdf6"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-f10c62dd945f.geojson",
+      "sha256": "f10c62dd945fce674fd86dbed1ac359abc0a5ecbf081a1763e401366d62b5803"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-f17893da61e1.geojson",
+      "sha256": "f17893da61e1d1a10664a9eb45644bd2352d2bf5b4c93b25cb811eeefc87469b"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-f1e9bcdcbe15.geojson",
+      "sha256": "f1e9bcdcbe15cda490ee214d57fefc4ada4d2d350a468fb08133f5cb1797b3f8"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-f28dfde6e7f7.geojson",
+      "sha256": "f28dfde6e7f7dc799be2dc14524e0d87dcb38e68dd69e8f83908d086a28dd2bd"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-f29c791cf8b9.geojson",
+      "sha256": "f29c791cf8b94f376d7c5615d56c9d3a45353464eb269999f6d1f7cef1f59e8f"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-f44d1b1b4392.geojson",
+      "sha256": "f44d1b1b43925eec107ef8af15e145030a3282be422bb4093257ebe93fd5bdf6"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-f4ca99991e08.geojson",
+      "sha256": "f4ca99991e08368971344883a35d8f0c0c9d73037a951b7f0228f64b1def904e"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-f4d63ad58006.geojson",
+      "sha256": "f4d63ad58006ca07c2bea3037e39f0e64cc0279c7b34a3995c7c21e30c550cac"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-f52ff71e67d2.geojson",
+      "sha256": "f52ff71e67d26e17541b2b805362a75a1d2ea2539e30c3fa7de5fec4774ca2e9"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-f6f1e79b19ee.geojson",
+      "sha256": "f6f1e79b19eeacf76b287e67f629c30079ae5f1039faf3d971eb605f04e86541"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-f72cdc2c3768.geojson",
+      "sha256": "f72cdc2c37683d30dccff865c519fb7596d3d6e72fa0eb7a2dbeb3b28e9a05be"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-f73453a6a918.geojson",
+      "sha256": "f73453a6a918824795de3c43e20050add7cb734f71b3465ccfa5665c1eae0f8e"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-f76385d15a0c.geojson",
+      "sha256": "f76385d15a0c36f606869fd7e416bd0d7bb9e7f786bffd10710c69a75152bd9c"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-f845b4588805.geojson",
+      "sha256": "f845b458880562411bdb9a3f3c921044902aea6b5689f95fcf099672dd70e408"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-f90fb0112706.geojson",
+      "sha256": "f90fb0112706f137300621456c0ffa55d7cde21164280b710f56f6f33ec7e19b"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-f92629fc0e53.geojson",
+      "sha256": "f92629fc0e530ac3802411ec9f35a90222e97626f0a233382d352095f6068a15"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-f96e7b3f71ce.geojson",
+      "sha256": "f96e7b3f71ce262a53ce319cc03a9d1cf5ccd5bfba61270d17cf5ffe6c7f71ea"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-f98770c8b6f6.geojson",
+      "sha256": "f98770c8b6f60f2606d550cefd84a1b64e9244bd740880a35ed3d73e1f7c3cae"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-f9bd9d35fc0b.geojson",
+      "sha256": "f9bd9d35fc0ba16a398386b31193d613f68e47cd78b9d5e21cd85265780e05f1"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-fa0aeed98199.geojson",
+      "sha256": "fa0aeed981992751e0d3169a916bd64999d8a2d8882503504cacf3aad2536ad9"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-fa1b90d2ba39.geojson",
+      "sha256": "fa1b90d2ba396027a85b4035f82eb9f0fe68c2eb96f5c7b5782c7ac107268b91"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-fac8c11f479d.geojson",
+      "sha256": "fac8c11f479d6e847e0eef79bbbf2886a4fe9b1b666ee5b4c91c5fb30cd570c7"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-fade173f957d.geojson",
+      "sha256": "fade173f957d6635af3a59ff284933df098e1a78bc063e01d6953dfa408a94ee"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-fbbdf57b746d.geojson",
+      "sha256": "fbbdf57b746de4542da702a1d0ec7a20f1cea343926871a21622ccf484950488"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-fbef2426a58b.geojson",
+      "sha256": "fbef2426a58bce7d6aa3bf449cb70bfee06858645dc57f39cfb7c9d986c3513e"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-fcf2670431df.geojson",
+      "sha256": "fcf2670431df0d62274fddee5aa60f367694afaddc16e8d6f071756fd1306964"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-fd10c52e96e8.geojson",
+      "sha256": "fd10c52e96e85eae6bf37aa5e93ea3f38b55fb189a772eccb202dfd0138a91f1"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-feed974c1625.geojson",
+      "sha256": "feed974c1625d7b7f4eb0e77c8ce43e46bf93e158242859ad947b2f17a68c512"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-ff02c0822220.geojson",
+      "sha256": "ff02c0822220e1d229e2eb7a9b409eee6d5bb035a7a904eed987c9514a6ee6f0"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-ff3c3c69e59d.geojson",
+      "sha256": "ff3c3c69e59d6a816b5412a855a0f71198daf581b9ac73513c567fd146f6afbc"
+    },
+    {
+      "file": "public/cartography/cities/quito-detail-ff6f663824be.geojson",
+      "sha256": "ff6f663824be51ce43095a607d6f76cfb0e07fd452192400647308bd9e0074ae"
+    },
+    {
+      "file": "public/cartography/cities/quito-overview-14db5d0224d7.geojson",
+      "sha256": "14db5d0224d73c039338477f1e2f330e26ac0db9e582853cf69860596aa36fb1"
+    },
+    {
+      "file": "public/cartography/cities/quito-overview-492392876272.geojson",
+      "sha256": "4923928762727cddbdeac5e4cd05e8dc8ad27ea52198b86727bc7cd47746cde8"
+    },
+    {
+      "file": "public/cartography/cities/quito-overview-57a38d03a2ff.geojson",
+      "sha256": "57a38d03a2ff878ce84043ea26c8d418dd99bbe351fc16ffbc0b7198b051fb9f"
+    },
+    {
+      "file": "public/cartography/cities/quito-overview-703563b4f72e.geojson",
+      "sha256": "703563b4f72e4c034c848b0ce4b7c04dd2abf285d0f10697ecab1b5d54f1ac50"
+    },
+    {
+      "file": "public/cartography/cities/quito-overview-b6767913fac7.geojson",
+      "sha256": "b6767913fac7d3ab03b4f4dd5965be58cf60ca7afaa64e6bc2bf936af4b1be2d"
+    },
+    {
+      "file": "src/app/App.tsx",
+      "sha256": "5739b3d4868ad3bb95aff5611a2f7ced9534eb7286726cf48df64f3f13cfec34"
+    },
+    {
+      "file": "src/components/Brand.tsx",
+      "sha256": "f1b3109032da4cb4538a46c185cdde37e6c0db5f069f2df5011988d00bc567e5"
+    },
+    {
+      "file": "src/components/MapPlaceholder.tsx",
+      "sha256": "1e72190015b93c7a9433c5f83139cb26840b2c66b567c68476bb67ed1de0d0a1"
+    },
+    {
+      "file": "src/components/MetricStrip.tsx",
+      "sha256": "f8fd4cd940c761621b02c46ab99e33eafab20e0c906887c9faa105a2b612a926"
+    },
+    {
+      "file": "src/components/Primitives.tsx",
+      "sha256": "f64426f308213add287de69f4a5d89b85d53b7b15f9fc378166f9aacb2c0a6a5"
+    },
+    {
+      "file": "src/components/StatusBadge.tsx",
+      "sha256": "2b085d85489c5910294546d78f0c4c9275fa4f05319bd03ab89d6b22ecb39e7e"
+    },
+    {
+      "file": "src/components/VisitRows.tsx",
+      "sha256": "65647e2de727e7d9f376377d923f40793013d4de15b2f5eda4cc22e8dae4be4d"
+    },
+    {
+      "file": "src/data/demo.ts",
+      "sha256": "f4f918fc4499f2e89dc44fc172b5190a02c46f42678e800f3ae727d92baad288"
+    },
+    {
+      "file": "src/features/DemoViews.tsx",
+      "sha256": "cc454f9f18c67518c5be782ee8dd8e70b8b0cc7b6d3fbac91f528391ffa1dce7"
+    },
+    {
+      "file": "src/features/OverviewPanels.tsx",
+      "sha256": "7464cf5364c40ba64d9fae2d456ccecf5b7dca49fdc3bd2c3268582463743765"
+    },
+    {
+      "file": "src/features/auth/AuthScreen.tsx",
+      "sha256": "3a37f4cbbdc05094e0a05b6ab13638ab5efd321c0b5a1d23ae193ef70db83113"
+    },
+    {
+      "file": "src/features/auth/AuthenticatedApp.tsx",
+      "sha256": "0964e09df67401a143238a50fe7ed03aad830f75bbdf4bfbe2012e1fc1f49338"
+    },
+    {
+      "file": "src/features/auth/client.ts",
+      "sha256": "96427e0d617a30ac2c4336e41e4d039d9f40fe8123f71e9943d47a486e22f48d"
+    },
+    {
+      "file": "src/features/auth/controller.ts",
+      "sha256": "49f684463238543f01e258de74767f3c35ec2e185fdd00d14208f1d44e773a0f"
+    },
+    {
+      "file": "src/features/auth/environment.ts",
+      "sha256": "8525723f7adb975b28f955dc08ec2ffa785990fe9624009119240d82644986fe"
+    },
+    {
+      "file": "src/features/auth/fetch.ts",
+      "sha256": "cb314e0f7e2c63c755a3d4ac4f89765604c6930d01fff4aa6d30a34b37ec7a47"
+    },
+    {
+      "file": "src/features/auth/types.ts",
+      "sha256": "f5221c413affb5ad9fc33e9d9cc4bcd7adb6d29495dea88e60d4cbc45706fdda"
+    },
+    {
+      "file": "src/features/dashboard/DashboardWorkspace.tsx",
+      "sha256": "72212f90a7b57c1054d1638eba7252ce99cca1387587176264762d7c82b65b43"
+    },
+    {
+      "file": "src/features/dashboard/MapWorkspace.tsx",
+      "sha256": "206a7a65282a26e2080ce344e5614d7554c64b953cb3403b49466fe14f2b3380"
+    },
+    {
+      "file": "src/features/dashboard/SupervisionMap.tsx",
+      "sha256": "80dd63862c676a2c39a04d9f64ae656cbe1ef57b69db369ea15980d1f2726ead"
+    },
+    {
+      "file": "src/features/dashboard/cityCartography.ts",
+      "sha256": "b2e6c8dfe224f585d18ff6b05c94c83a6b4fd6cdd02772c87d22f99208d948af"
+    },
+    {
+      "file": "src/features/dashboard/localCartography.ts",
+      "sha256": "f93f74516414d7b7e3ff8fe785f18277c70aa4247fa1184f93e6a3b1e029c0a7"
+    },
+    {
+      "file": "src/features/dashboard/mapStatus.ts",
+      "sha256": "e39d01f32111c0507155a4f8dd2d080c009170290b1b725cd6309e3e5060447e"
+    },
+    {
+      "file": "src/features/dashboard/repository.ts",
+      "sha256": "4b06f195d57eef31a7426e059f9f397e72cfc41bdccf4b7c3cf7d81b6265d85a"
+    },
+    {
+      "file": "src/features/dashboard/types.ts",
+      "sha256": "27271af4af71de14a1036f9d240803274240c1bef57eee78cb142a1b1c9b253a"
+    },
+    {
+      "file": "src/features/execution/ExecutionWorkspace.tsx",
+      "sha256": "71f5357cdd10b50331274755ba859b5173c264d54fa1d07f4b28a74728e6d9d1"
+    },
+    {
+      "file": "src/features/execution/Signature.tsx",
+      "sha256": "87a687c0deaa02fda4575c6fb609ac7090e7819d09cf450a652c47049b62c478"
+    },
+    {
+      "file": "src/features/execution/repository.ts",
+      "sha256": "bdf2e07d882ceb7cfc3eb6a1cb7f54699a4a84eb0790036150169c00970da7e3"
+    },
+    {
+      "file": "src/features/execution/types.ts",
+      "sha256": "dfcce53b843dd109092aee503f6e69fed65f9698ad9ff6d0399ed2ceb46cfb22"
+    },
+    {
+      "file": "src/features/offline/LocalWorkStatus.tsx",
+      "sha256": "67e5d62adaa108689c633906f83f9b1bd8f642fdb467acecf87c03740e5ec7a5"
+    },
+    {
+      "file": "src/features/offline/OfflineWorkspace.tsx",
+      "sha256": "cb614c8940e914861ad454bc6c57fbc67b1d5a4d2d4d2aaf6619b958fd39a096"
+    },
+    {
+      "file": "src/features/offline/coordinator.ts",
+      "sha256": "ef3e5766e32318c9b1f3e0ce54e2ccc2ef5b4b80a547bf75d2e34f65c3b5152d"
+    },
+    {
+      "file": "src/features/offline/pwa.ts",
+      "sha256": "a1a40646b4cf00492d832374a09f401a07b09701a0bece60b53e67735f8d5463"
+    },
+    {
+      "file": "src/features/offline/repository.ts",
+      "sha256": "f8184ad5981c1db576e28afc348227eb2669ceb4d4e0cac7448a50b936c146f4"
+    },
+    {
+      "file": "src/features/offline/storage.ts",
+      "sha256": "2cedc7603909f81a687bc0a4e8d521e51aa2572450ec56a031588dc4a1dec5f8"
+    },
+    {
+      "file": "src/features/offline/types.ts",
+      "sha256": "7e9df72d52c53f642a9178ce385e0751a2a62a72baf7b97a193335c7e2cd453a"
+    },
+    {
+      "file": "src/features/personnel/PersonnelWorkspace.tsx",
+      "sha256": "7ffc579e8452a23fed6be9362b6889a0acb1beffee05883ee2c44a7a80c1f6da"
+    },
+    {
+      "file": "src/features/personnel/repository.ts",
+      "sha256": "24fea5cbbc382142cb50a44dc9c469f75d284096d0f92e4087cd960667711c11"
+    },
+    {
+      "file": "src/features/personnel/types.ts",
+      "sha256": "6b7c22e1bf76bd57291856faabdcc062ab94bf11b4401caa4389e45cb54b2601"
+    },
+    {
+      "file": "src/features/planning/PlanningWorkspace.tsx",
+      "sha256": "9de5110abf63a9f5a111068e0bb9d2ee08654c270f98395e08436b28b0cc397d"
+    },
+    {
+      "file": "src/features/planning/repository.ts",
+      "sha256": "23397a8f8f6c5243d99a414309c085a277a839a021d9cb7ce60302388e400a88"
+    },
+    {
+      "file": "src/features/planning/types.ts",
+      "sha256": "002cdab4649f7338498c0fe3fbeeaf0be1f469a42303b6d36d05d4654f2819a8"
+    },
+    {
+      "file": "src/features/reviews/ReviewWorkspace.tsx",
+      "sha256": "d87a028228a33a8ab658422cda160348011e8af8975c5d9a78b603f930d62f53"
+    },
+    {
+      "file": "src/features/reviews/repository.ts",
+      "sha256": "dd1ac404634e8fb4a6edc53cced447caf7d48d678eb9ba77103a562166c856a5"
+    },
+    {
+      "file": "src/features/reviews/types.ts",
+      "sha256": "008c82722784b0ec548acce07e316bb94a1be8bd70a67d023bc9aff6612b049e"
+    },
+    {
+      "file": "src/features/stores/StoreForm.tsx",
+      "sha256": "aa71d165ba781ab7a734b6f29c69594cdc561d55090fce10525a1778c424a725"
+    },
+    {
+      "file": "src/features/stores/StoreWorkspace.tsx",
+      "sha256": "7f8dffb0291b24fe79601fc27e352202dbad5a09677aaef4a495c4146f231122"
+    },
+    {
+      "file": "src/features/stores/repository.ts",
+      "sha256": "1c9fa245daaf7d91ef1a539f6710de74334d1153435f1572319471ea0d3d4efb"
+    },
+    {
+      "file": "src/features/stores/types.ts",
+      "sha256": "32d749e8f9e81f5a8680ca0b29b5077d619196a7eaf56c6f4a4d0844dc022b15"
+    },
+    {
+      "file": "src/features/stores/useQuery.ts",
+      "sha256": "742d5ce7e996e6f88d6ab7796d83bcfe02ccb0fb794652ee61919cccc6a9eea7"
+    },
+    {
+      "file": "src/lib/format.ts",
+      "sha256": "0a9a944434e6772e0ca8f1a60381fa7cc48c2bbc17834cbcc592f7b51d7b5a4c"
+    },
+    {
+      "file": "src/lib/navigation.ts",
+      "sha256": "efa354ddf81b1a4686e4b5f9fa5a94fa2458d5c41950048f48e65df0eaebccac"
+    },
+    {
+      "file": "src/lib/operations.ts",
+      "sha256": "d26a024191208b9e57b4431dd5dc84a3faebc5b4506eee732d12975f3b7b433a"
+    },
+    {
+      "file": "src/main.tsx",
+      "sha256": "58726902519cb5187d06fe279e0755585b2db7d082ef981f259e51f2764e0a60"
+    },
+    {
+      "file": "src/styles.css",
+      "sha256": "3b56f02c88190171b23f8d817ddfce6f4faffb8ce74214c325313895dff6c9e9"
+    },
+    {
+      "file": "src/types/domain.ts",
+      "sha256": "428982f532d307133df2144523a138bca1039dc0505c78ca09336b160d2391fb"
+    },
+    {
+      "file": "supabase/migrations/20261026064421_core_identity_scope.sql",
+      "sha256": "bc74705904a6376d6e08459b42798be14f26c0a5bfb610bd0923fd69b01eb82c"
+    },
+    {
+      "file": "supabase/migrations/20261026161000_identity_administration_supervision.sql",
+      "sha256": "7ae271b36d2a85d87372eb52f6090b8c44b27546ff7b6193c18dca4038afea7d"
+    },
+    {
+      "file": "supabase/migrations/20261026164203_session_inactivity.sql",
+      "sha256": "6ab4b2964d003e6b23b278561f06adc10e86def991182e186d2e7d27b478803b"
+    },
+    {
+      "file": "supabase/migrations/20261026165049_session_claims_privilege.sql",
+      "sha256": "35a260391abb4f8668e57c8ba69809d40554b20fe4e8c46585c47fc87cd5a567"
+    },
+    {
+      "file": "supabase/migrations/20261026172455_m02_stores_requests.sql",
+      "sha256": "827cce789bded242c5cb0e1e3c98cc043aa14a5bbe3a18598fce127f2167e98b"
+    },
+    {
+      "file": "supabase/migrations/20261026174500_m02_conflict_status.sql",
+      "sha256": "ef8788fc33af8b641bed1327d0800faa08d5ebab419c74176afc5bc519f70454"
+    },
+    {
+      "file": "supabase/migrations/20261026190000_m03_planning.sql",
+      "sha256": "36a0033002661e40085e74f93a24a855e47f102431adde7bb967cf1d295fb3dd"
+    },
+    {
+      "file": "supabase/migrations/20261026193000_m03_integration_guards.sql",
+      "sha256": "ca8ab103ebe25f1aefdc4c59785451155acf7afa8d7887c26fc3ebfb5e8e3917"
+    },
+    {
+      "file": "supabase/migrations/20261026194000_m03_option_labels.sql",
+      "sha256": "150544d72d3516a6402ea8f485cd5c31acde76fd5cb83b279397a9a36fc84b57"
+    },
+    {
+      "file": "supabase/migrations/20261026200000_m04_execution.sql",
+      "sha256": "8ec71da430596bd0ec8224688137f660056466ea6418111c0c992b32bb2e9515"
+    },
+    {
+      "file": "supabase/migrations/20261026201000_m04_evidence_api.sql",
+      "sha256": "759e9f299ea52cf02939a3fd4f0cdd22639ef34084403c34c8992bf1e986de6f"
+    },
+    {
+      "file": "supabase/migrations/20261026202000_m04_store_compatibility.sql",
+      "sha256": "9c0c21d911e223af1314904894e126f37f7aa371b7ea3f5c187dd767f20138ea"
+    },
+    {
+      "file": "supabase/migrations/20261026202500_m04_definition_validation.sql",
+      "sha256": "17f778cee8b64af406c33011c3134448f6284b2ee7c480aff3e53f01c7bb2595"
+    },
+    {
+      "file": "supabase/migrations/20261026203000_m04_upload_guards.sql",
+      "sha256": "70437ce2a943b4ce85cd8e6261436fb3f5a24278b33c73a03d36262774e9df41"
+    },
+    {
+      "file": "supabase/migrations/20261026203500_m04_checkin_lock.sql",
+      "sha256": "f5ec6986bea034c23b0967f5bc7ce324ffc9add3c5348c625c587b16ea85905e"
+    },
+    {
+      "file": "supabase/migrations/20261026204000_m04_detail_projection.sql",
+      "sha256": "90079389381eede98ce9540330eaf9180a4bade481be91316df6a2ba30d13a63"
+    },
+    {
+      "file": "supabase/migrations/20261026204500_m04_upload_validation.sql",
+      "sha256": "a3e5e18e5496cddcf9182703c2e99c1549ac4b8814746a06c9ba380ed09ae6d5"
+    },
+    {
+      "file": "supabase/migrations/20261026205000_m04_form_aliases.sql",
+      "sha256": "97521e94be7eb8feb2b246d804cf8bd6defff09e0dbd7fdd0de596cca1e60eb1"
+    },
+    {
+      "file": "supabase/migrations/20261026205500_m04_incident_reference.sql",
+      "sha256": "b68dcbd4de116fbdfd13d55fa7bcd18a3be65677c872f02ee4f5ec97ec725b2d"
+    },
+    {
+      "file": "supabase/migrations/20261026210000_m04_execution_history.sql",
+      "sha256": "1a97ee149075f8386065801f0dd127152be2599f01fa672546d172aaa09d9eb4"
+    },
+    {
+      "file": "supabase/migrations/20261026210500_m04_radius_projection.sql",
+      "sha256": "3dd5b8c655987b3ad89bee1258581d7fec383c468903b4dbad78422ac854cac9"
+    },
+    {
+      "file": "supabase/migrations/20261026211000_m04_idempotency_privacy.sql",
+      "sha256": "a430f5695d9885293d7d8d0f8dd8d50779f45b2133f286706585669944903c87"
+    },
+    {
+      "file": "supabase/migrations/20261027200000_m05_reviews.sql",
+      "sha256": "c733449c8e164712a1867278d2378c1d9e2d419f59535a41074f693c3f314d31"
+    },
+    {
+      "file": "supabase/migrations/20261027201000_m05_query_api.sql",
+      "sha256": "02b91bd793e499074d39fba80e93f9a39509ca652bde811bd9c02731dd9f8806"
+    },
+    {
+      "file": "supabase/migrations/20261027202000_m05_workflow_guards.sql",
+      "sha256": "b5eb42ce8b12b3e6f5023d818121fb9d5b7e10ea4293b2642e56de66fca92632"
+    },
+    {
+      "file": "supabase/migrations/20261028030000_m06_dashboard.sql",
+      "sha256": "ecb8dc14f2f27ab82f2b989ee1c94e8fca797823debc0ec15d2d087a4c01fa38"
+    },
+    {
+      "file": "supabase/migrations/20261028031000_m06_map_layers.sql",
+      "sha256": "8e46b3ade8d47d10e581ea07e94586b3cb12d52b29c080622bf3f300cf3dbd66"
+    },
+    {
+      "file": "supabase/migrations/20261028032000_m06_incident_dates.sql",
+      "sha256": "2b998d376f5cbaaccbddc291e9856ceaa09d44b53cdb5863993770bfa8dc9588"
+    },
+    {
+      "file": "supabase/migrations/20261028033000_m06_scoped_labels.sql",
+      "sha256": "fd0b84acda2c8a7a638a4d181604f177125e777ce04f399180772a001aadf8c8"
+    },
+    {
+      "file": "supabase/migrations/20261028034000_m06_delegated_alerts.sql",
+      "sha256": "a7f9b1429d22a0c7a80db4e6cd24db5b79df2c9f3c52828ac3e916b123a68440"
+    },
+    {
+      "file": "supabase/migrations/20261028035000_m06_in_progress_links.sql",
+      "sha256": "ca3e233ce1fe5ec67d5ca76cc7e8436885bf16dce0d2ea827b6859d86b801b92"
+    },
+    {
+      "file": "supabase/migrations/20261028050000_m07_offline.sql",
+      "sha256": "78ee65d2e8ca61b360ee562a73f2e3caed06e909751345361601652b8a0b69a9"
+    },
+    {
+      "file": "supabase/migrations/20261028051000_m07_plan_lock.sql",
+      "sha256": "632545f48f261462c43bd8e0505c416499d3b87ffa4d60595ea89d8961800e2c"
+    },
+    {
+      "file": "supabase/migrations/20261028220000_operator_provisioning.sql",
+      "sha256": "c27506bc117a0f880386c9df3da02e3e9038dcaecb77f8fe521b08550bc2f5fc"
+    },
+    {
+      "file": "supabase/migrations/20261028221000_operator_cancel_intents.sql",
+      "sha256": "54cb23ed2a6921c7921229a2b73384f7d2cc06c0e7ffcd7bd8c41ff05f467260"
+    },
+    {
+      "file": "supabase/migrations/20261103010000_personnel_ui.sql",
+      "sha256": "3cfde0b0bd9baa3cd3457ae91579d57db391208561f1e2bd39d72dbbd194c69f"
+    },
+    {
+      "file": "supabase/migrations/20261103011000_map_visit_detail.sql",
+      "sha256": "ea796d97e9113b1e551c176f1ac189cae08d69b9b1765a006bc64222dbdd3ffd"
+    },
+    {
+      "file": "supabase/migrations/20261103012000_personnel_audit_read.sql",
+      "sha256": "176b8b70f77424f405132d9cbc45a8673c3c2f840773ca1abcf621c553e1d5fd"
+    },
+    {
+      "file": "tools/functional-context.mjs",
+      "sha256": "b622dcde8d0b9e80b0f836e43a1aaf3d1a1710f99673aeb982097fab242e00dc"
+    },
+    {
+      "file": "tools/functional-operator.mjs",
+      "sha256": "ceac42a780e8401a4e4403e75ba122f0708cf9b89dccee48970f9d94d1a3f80b"
+    },
+    {
+      "file": "tools/functional-setup.mjs",
+      "sha256": "f35dcf4b6cbb51e9835702c91a5afbea333cddbb1f0ef6b76307d05fdc93ebae"
+    },
+    {
+      "file": "tools/functional-trial.py",
+      "sha256": "c6b470d84324c800854e0949608467ae20e74d3e8494a1e74b4cf37f236dd362"
+    },
+    {
+      "file": "tools/offline-shell.ts",
+      "sha256": "79b75b72b895c5cf8749a091f777ae06af534d4d4d3f6c66aa3c7d0fb8df5462"
+    },
+    {
+      "file": "tools/prepare-city-cartography.py",
+      "sha256": "7a730255691cf11737ea42863135fd69a58ffc6b935b6e2bc90e1586b6ccbb1e"
+    },
+    {
+      "file": "tsconfig.json",
+      "sha256": "b7dc0eca62ed82c14a2dd59f9545d3f35616f731cff346338ff528615922dc2d"
+    },
+    {
+      "file": "vite.config.ts",
+      "sha256": "cbcac2f7b69d37b7109c2e661f8736b51ef474b5da2ae2f98448c5956de8184d"
+    }
+  ]
+}

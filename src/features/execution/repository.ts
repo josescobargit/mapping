@@ -21,6 +21,9 @@ async function photoSource(file:File):Promise<{image:CanvasImageSource;width:num
  try{const image=new Image();await new Promise<void>((resolve,reject)=>{image.onload=()=>resolve();image.onerror=()=>reject(Error('No se pudo leer la fotografía. Selecciona otra imagen JPEG, PNG o WebP compatible.'));image.src=url});return{image,width:image.naturalWidth,height:image.naturalHeight,close:()=>URL.revokeObjectURL(url)}}catch(e){URL.revokeObjectURL(url);throw e}
 }
 export async function preparePhoto(file:File):Promise<File>{
- validateImage(file);const source=await photoSource(file)
+ const heif=['image/heic','image/heif'].includes(file.type)||(file.type===''&&/\.(heic|heif)$/i.test(file.name))
+ if(heif){if(file.size<1||file.size>10485760)throw Error('Usa una fotografía de hasta 10 MiB.')}else validateImage(file)
+ let source:Awaited<ReturnType<typeof photoSource>>
+ try{source=await photoSource(file)}catch(e){if(heif)throw Error('Este navegador no puede procesar HEIC/HEIF. Selecciona o exporta una copia JPEG de hasta 10 MiB.');throw e}
  try{if(!source.width||!source.height)throw Error('La fotografía no contiene una imagen válida.');const scale=Math.min(1,2048/Math.max(source.width,source.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(source.width*scale));canvas.height=Math.max(1,Math.round(source.height*scale));const ctx=canvas.getContext('2d');if(!ctx)throw Error('Este navegador no puede preparar fotografías. Conserva el trabajo y selecciona una imagen desde un navegador compatible.');ctx.drawImage(source.image,0,0,canvas.width,canvas.height);const blob=await new Promise<Blob>((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('No se pudo preparar la imagen. Vuelve a seleccionar la fotografía.')),'image/jpeg',0.9));const result=new File([blob],'evidencia.jpg',{type:'image/jpeg'});validateImage(result);return result}finally{source.close()}
 }

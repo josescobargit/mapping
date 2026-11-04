@@ -1,3 +1,4 @@
+import { createPersonnelRepository } from '../personnel/repository'
 import { createOfflineRepository } from '../offline/repository'
 import { createDashboardRepository } from '../dashboard/repository'
 import { createReviewRepository } from '../reviews/repository'
@@ -7,6 +8,7 @@ import { createStoreRepository } from '../stores/repository'
 import { createClient } from '@supabase/supabase-js'
 import type { AuthPort } from './types'
 import { parseAccess } from './types'
+import { fetchWithDeadline } from './fetch'
 import { authTarget, type AuthEnvironment } from './environment'
 export const AUTH_STORAGE_KEY = 'mapeo.auth.local'
 export function browserAuthPort(url: string, publicKey: string, storage: Storage, environment:AuthEnvironment={kind:'local'}): AuthPort {
@@ -17,9 +19,10 @@ export function browserAuthPort(url: string, publicKey: string, storage: Storage
     try { if (JSON.parse(atob(publicKey.split('.')[1]!.replace(/-/g,'+').replace(/_/g,'/'))).role !== 'anon') throw Error() }
     catch { throw Error('Configura la clave pública local; nunca una clave de servicio.') }
   }
-  const client = createClient(origin, publicKey,{global:{fetch:(input,init)=>fetch(input,{...init,redirect:'error',credentials:'same-origin',signal:AbortSignal.any([AbortSignal.timeout(10000),...(init?.signal?[init.signal]:[])])})},auth:{storage,storageKey:AUTH_STORAGE_KEY,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}})
+  const client = createClient(origin, publicKey,{global:{fetch:fetchWithDeadline},auth:{storage,storageKey:AUTH_STORAGE_KEY,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}})
   async function rpc(name: string) { const {data,error}=await client.rpc(name); if(error)throw Error('Operación de sesión denegada'); return data }
   return {
+    personnel:createPersonnelRepository(client,origin,publicKey),
     offline:createOfflineRepository(client),
     dashboard:createDashboardRepository(client),
     catalog:createStoreRepository(client),

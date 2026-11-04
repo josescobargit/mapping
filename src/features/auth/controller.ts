@@ -39,7 +39,10 @@ export class AuthController {
   async refresh() {
     if (!this.running) return
     const sequence = ++this.sequence
-    this.set({status:'checking'})
+    // Background revalidation must not unmount forms or lose a one-time delivery.
+    // RLS still checks every backend operation; errors/revocation block the screen below.
+    const prior = this.state.status === 'authorized' ? this.state : null
+    if (!prior) this.set({status:'checking'})
     try {
       const session = await this.port.session()
       if (!this.running || sequence !== this.sequence) return
@@ -55,7 +58,7 @@ export class AuthController {
       const access = await this.port.access()
       if (!this.running || sequence !== this.sequence) return
       if (access.status !== 'active') { this.set({status:'blocked',message:'Tu cuenta no tiene acceso autorizado.'}); clearTimeout(this.timer); return }
-      this.set({status:'authorized',access}); this.schedule()
+      this.set({status:'authorized',access:prior && prior.access.role===access.role && prior.access.scope_mode===access.scope_mode ? prior.access : access}); this.schedule()
     } catch {
       if (this.running && sequence === this.sequence) this.set({status:'error',message:'No se pudo verificar la sesión. Reintenta o cierra sesión.'})
     }

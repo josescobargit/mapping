@@ -1,3 +1,4 @@
+import type { PersonnelRepository } from '../personnel/types'
 import type { OfflineRepository } from '../offline/types'
 import type { DashboardRepository } from '../dashboard/types'
 import type { ReviewRepository } from '../reviews/types'
@@ -10,6 +11,7 @@ export type Access = { status: 'active'; role: Role; scope_mode: 'global' | 'zon
 export type AuthState = { status: 'initializing' | 'checking' | 'signedOut' | 'blocked' | 'error'; message?: string } | { status: 'authorized'; access: Extract<Access, { status: 'active' }> }
 export type SessionRef = { userId: string }
 export interface AuthPort {
+  personnel?: PersonnelRepository
   offline?: OfflineRepository
   dashboard?: DashboardRepository
   catalog?: StoreRepository
@@ -39,6 +41,8 @@ export function authRoute(hash:string,access:Access):string|null {
  const prefix=`#/${access.role}/`
  if(!hash.startsWith(prefix))return null
  const path=hash.slice(prefix.length)
+ if(path==='usuarios'&&access.role==='admin'&&access.scope_mode==='global')return path
+ if(path==='mapa'&&access.role!=='field')return path
  if(['locales','solicitudes','agenda','rutas','ejecucion','reportes','incidencias','acciones'].includes(path))return path
  if(access.role==='field'&&path==='offline')return path
  if(access.role==='admin'&&access.scope_mode==='global'&&path==='formularios')return path

@@ -1,0 +1,135 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-04T03:34:29Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "relation",
+  "id": 109443,
+  "bounds": {
+    "minlat": -3.0642610,
+    "minlon": -80.4660412,
+    "maxlat": -1.9622343,
+    "maxlon": -79.7123873
+  },
+  "tags": {
+    "admin_level": "6",
+    "alt_name:ar": "جواياكيول;سانتياغو دي غواياكيول;غواياكيول",
+    "alt_name:fa": "گوایاکیول",
+    "boundary": "administrative",
+    "county_code": "09-01",
+    "is_in:state": "Provincia del Guayas",
+    "name": "Guayaquil",
+    "name:ar": "غواياكيل",
+    "name:fa": "گوایاکیل",
+    "name:pnb": "گوآیاکوئل",
+    "name:ur": "گوایاکل",
+    "place": "county",
+    "type": "boundary",
+    "wikidata": "Q1991935",
+    "wikipedia": "es:Canton Guayaqui"
+  }
+},
+{
+  "type": "relation",
+  "id": 113714,
+  "bounds": {
+    "minlat": -0.5956779,
+    "minlon": -78.9476819,
+    "maxlat": 0.2562735,
+    "maxlon": -78.1649035
+  },
+  "tags": {
+    "admin_level": "6",
+    "alt_name": "Distrito Metropolitano de Quito",
+    "boundary": "administrative",
+    "county_code": "17-01",
+    "is_in:state": "Provincia de Pichincha",
+    "name": "Quito",
+    "name:ar": "كانتون مترو كيتو",
+    "name:ceb": "Cantón Quito",
+    "name:de": "Kanton Quito",
+    "name:en": "Quito Canton",
+    "name:es": "Distrito Metropolitano de Quito",
+    "name:it": "Cantone di Quito",
+    "name:ka": "კიტოს კანტონი",
+    "name:pl": "Quito Kanton",
+    "name:pt": "Distrito Metropolitano de Quito",
+    "name:qu": "Kitu kiti",
+    "name:sv": "Cantón Quito",
+    "name:zh": "基托縣",
+    "place": "county",
+    "type": "boundary",
+    "wikidata": "Q2466472",
+    "wikipedia": "es:Distrito Metropolitano de Quito"
+  }
+},
+{
+  "type": "relation",
+  "id": 2033916,
+  "bounds": {
+    "minlat": -2.0985907,
+    "minlon": -79.9196712,
+    "maxlat": -2.0825191,
+    "maxlon": -79.9117551
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "is_in:county": "Guayaquil",
+    "name": "Guayaquil",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 2033928,
+  "bounds": {
+    "minlat": -2.1651560,
+    "minlon": -79.8998003,
+    "maxlat": -2.1460713,
+    "maxlon": -79.8859493
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "is_in:county": "Guayaquil",
+    "name": "Guayaquil",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 3652281,
+  "bounds": {
+    "minlat": -2.6170287,
+    "minlon": -80.3123629,
+    "maxlat": -1.9622343,
+    "maxlon": -79.8563511
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name:ar": "جواياكيول;سانتياغو دي غواياكيول;غواياكيول",
+    "alt_name:fa": "گوایاکیول",
+    "boundary": "administrative",
+    "is_in:county": "Guayaquil",
+    "municipality_code": "09-01-50",
+    "name": "Guayaquil",
+    "name:ar": "غواياكيل",
+    "name:fa": "گوایاکیل",
+    "name:pnb": "گوآیاکوئل",
+    "name:ur": "گوایاکل",
+    "population": "3500000",
+    "source:population": "DBpedia",
+    "type": "boundary",
+    "wikidata": "Q43509",
+    "wikipedia": "es:Guayaquil"
+  }
+}
+
+  ]
+}

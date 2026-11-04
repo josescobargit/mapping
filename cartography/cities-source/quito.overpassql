@@ -1,0 +1,1 @@
+[out:json][timeout:180][maxsize:536870912];area(3600113714)->.a;(way(area.a)[highway];way(area.a)[leisure~"^(park|garden|square)$"];way(area.a)[natural=water];way(area.a)[waterway=riverbank];node(area.a)[name][place~"^(city|town|suburb|quarter|neighbourhood)$"];);out geom;

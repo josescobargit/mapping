@@ -1,0 +1,70 @@
+{
+  "version": "20261103-functional-rc2",
+  "publicationAuthorized": false,
+  "publishedByThisCommit": false,
+  "physicalValidation": false,
+  "realWorkersEnabled": false,
+  "releaseZipSha256": "37000596efab3a0997ee8fb55f28f5d8f77bc4d9e3509bb96d3f6b0e5ebbe6d1",
+  "automatedChecks": [
+    {
+      "source": "personnel-workflow-results.json",
+      "results": {
+        "APROBADA": 16
+      }
+    },
+    {
+      "source": "execution-review-results.json",
+      "results": {
+        "APROBADA": 13
+      }
+    },
+    {
+      "source": "security-map-results.json",
+      "results": {
+        "APROBADA": 72
+      }
+    },
+    {
+      "source": "final-map-shell-results.json",
+      "results": {
+        "APROBADA": 21,
+        "BLOQUEADA POR EMULADOR": 1
+      }
+    },
+    {
+      "source": "webkit-real-outage-results.json",
+      "results": {
+        "APROBADA": 3
+      }
+    },
+    {
+      "source": "release-worker-results.json",
+      "results": {
+        "APROBADA": 35
+      }
+    },
+    {
+      "source": "postrestart-ui-results.json",
+      "results": {
+        "APROBADA": 4
+      }
+    }
+  ],
+  "restart": {
+    "status": "APROBADA",
+    "healthy_services": 10,
+    "business_and_identity_tables_compared": 47,
+    "all_table_counts_and_sha256_equal": true,
+    "private_storage_files_compared": 4,
+    "all_file_bytes_and_sha256_equal": true,
+    "same_volumes": [
+      "mapeo-functional-20261103_db-config",
+      "mapeo-functional-20261103_db-data",
+      "mapeo-functional-20261103_mail-data",
+      "mapeo-functional-20261103_storage-data",
+      "mapeo-functional-20261103_studio-functions",
+      "mapeo-functional-20261103_studio-snippets"
+    ],
+    "other_projects_restarted": false
+  }
+}

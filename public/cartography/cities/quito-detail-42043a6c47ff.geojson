@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","id":"way/240192409","properties":{"highway":"footway"},"geometry":{"type":"LineString","coordinates":[[-78.744943,-0.2367],[-78.744491,-0.236568]]}},{"type":"Feature","id":"way/256501351","properties":{"highway":"tertiary"},"geometry":{"type":"LineString","coordinates":[[-78.742374,-0.239319],[-78.742461,-0.239304]]}}]}
