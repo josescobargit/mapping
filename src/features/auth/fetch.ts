@@ -2,12 +2,11 @@
 export async function fetchWithDeadline(input:RequestInfo|URL,init?:RequestInit):Promise<Response>{
  const controller=new AbortController()
  const parent=init?.signal??(typeof Request!=='undefined'&&input instanceof Request?input.signal:undefined)
- let timer:ReturnType<typeof setTimeout>|undefined
  const cleanup=()=>{clearTimeout(timer);parent?.removeEventListener('abort',cancel)}
  const cancel=()=>{controller.abort(parent?.reason);cleanup()}
+ const timer=setTimeout(()=>{controller.abort(new DOMException('Tiempo de espera agotado.','TimeoutError'));cleanup()},10000)
  if(parent?.aborted)cancel()
  else parent?.addEventListener('abort',cancel,{once:true})
- timer=setTimeout(()=>{controller.abort(new DOMException('Tiempo de espera agotado.','TimeoutError'));cleanup()},10000)
  try{
   const response=await fetch(input,{...init,redirect:'error',credentials:'same-origin',signal:controller.signal})
   if(!response.body||[204,205,304].includes(response.status)){cleanup();return response}

@@ -1,0 +1,89 @@
+
+> app-mapeo@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.11 /private/tmp/app-mapeo-2-fase-1
+
+ ❯ tests/auth.test.tsx (19 tests | 1 failed) 167ms
+     × admin/global: su inicio está autorizado y no muestra fixtures 7ms
+ ❯ tests/mobile.test.tsx (14 tests | 3 failed) 240ms
+     × HEIC no se envía sin validar ni se abre un decodificador 10ms
+     × descarga recursos sin seguir redirecciones de identidad 52ms
+     × no instala HTML de acceso como JavaScript 44ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/auth.test.tsx > Contratos y rutas protegidas > admin/global: su inicio está autorizado y no muestra fixtures
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/auth.test.tsx:47:141
+     45|    const access={status:'active',role,scope_mode:scope} as const
+     46|    expect(routeAllowed(authorizedHome(role),access)).toBe(true)
+     47|    for(const hash of ['#/admin/visitas','#/supervisor/revisiones','#/f…
+       |                                                                                                                                             ^
+     48|    const html=renderToStaticMarkup(<AuthScreen state={{status:'authori…
+     49|    expect(html).toContain('Acceso autorizado');expect(html).not.toCont…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/mobile.test.tsx > Móvil · preparación de fotografías sin ampliar formatos privados > HEIC no se envía sin validar ni se abre un decodificador
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      File {
+        Symbol(kHandle): Blob {},
+        Symbol(kLength): 1,
+        Symbol(kType): "image/heic",
+        Symbol(state): FileState {
+          "lastModified": 1793941088412,
+          "name": "prueba.heic",
+        },
+      },
+    ]
+
+
+Number of calls: 1
+
+ ❯ tests/mobile.test.tsx:35:258
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/mobile.test.tsx > SW tras una puerta HTTPS autenticada > descarga recursos sin seguir redirecciones de identidad
+AssertionError: promise rejected "TypeError: caches.delete is not a function" instead of resolving
+ ❯ tests/mobile.test.tsx:78:108
+
+
+Caused by: TypeError: caches.delete is not a function
+ ❯ evalmachine.<anonymous>:3:465
+ ❯ tests/mobile.test.tsx:78:82
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/mobile.test.tsx > SW tras una puerta HTTPS autenticada > no instala HTML de acceso como JavaScript
+AssertionError: expected [Function] to throw error including 'Recurso público' but got 'caches.delete is not a function'
+
+Expected: "Recurso público"
+Received: "caches.delete is not a function"
+
+ ❯ tests/mobile.test.tsx:78:41
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed | 9 passed (11)
+      Tests  4 failed | 204 passed (208)
+   Start at  23:58:07
+   Duration  889ms (transform 1.88s, setup 0ms, import 2.95s, tests 900ms, environment 2ms)

@@ -1,0 +1,57 @@
+
+> app-mapeo@0.1.0 build
+> tsc -b && vite build
+
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 29 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.59 kB │ gzip:  0.37 kB
+dist/assets/index-BQCRqt78.css   37.63 kB │ gzip:  7.97 kB
+dist/assets/App-Dv19mZEt.js      38.39 kB │ gzip:  9.94 kB
+dist/assets/index-Bu4cpspH.js   221.69 kB │ gzip: 69.48 kB
+
+✓ built in 641ms
+
+> app-mapeo@0.1.0 build:auth
+> tsc -b && vite build --mode supabase
+
+vite v8.3.5 building client environment for supabase...
+transforming...
+✓ 112 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-auth/index.html                              0.68 kB │ gzip:   0.40 kB
+dist-auth/assets/AuthenticatedApp-DN0jPAX3.css   22.50 kB │ gzip:   8.09 kB
+dist-auth/assets/index-BQCRqt78.css              37.63 kB │ gzip:   7.97 kB
+dist-auth/assets/cityCartography-CP8zT1Oi.js      0.10 kB │ gzip:   0.11 kB
+dist-auth/assets/rolldown-runtime-WkwZ5CU-.js     0.59 kB │ gzip:   0.36 kB
+dist-auth/assets/leaflet-src-Cwq2at8A.js        148.61 kB │ gzip:  43.33 kB
+dist-auth/assets/index-Dj1_89jY.js              221.65 kB │ gzip:  69.51 kB
+dist-auth/assets/AuthenticatedApp-DhlDiVS6.js   667.32 kB │ gzip: 184.06 kB
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/features/dashboard/cityCartography.ts is dynamically imported by src/features/dashboard/SupervisionMap.tsx but also statically imported by src/features/dashboard/MapWorkspace.tsx, dynamic import will not move module into another chunk.
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 410ms
+
+> app-mapeo@0.1.0 build:commercial-preview
+> tsc -b && vite build --mode commercial-preview --outDir dist-commercial-preview
+
+vite v8.3.5 building client environment for commercial-preview...
+transforming...
+✓ 25 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-commercial-preview/index.html                               0.59 kB │ gzip:  0.36 kB
+dist-commercial-preview/assets/CommercialPreview-B9zec8_3.css    7.41 kB │ gzip:  1.83 kB
+dist-commercial-preview/assets/index-BQCRqt78.css               37.63 kB │ gzip:  7.97 kB
+dist-commercial-preview/assets/CommercialPreview-BIOz6sCx.js    37.34 kB │ gzip: 11.17 kB
+dist-commercial-preview/assets/index-CM-7aLjY.js               221.92 kB │ gzip: 69.60 kB
+
+✓ built in 364ms

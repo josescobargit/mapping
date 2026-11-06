@@ -1,0 +1,8 @@
+
+ RUN  v4.1.11 /Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-fase-1
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:43:56
+   Duration  465ms (transform 79ms, setup 0ms, import 152ms, tests 64ms, environment 150ms)

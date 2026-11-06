@@ -1,4 +1,5 @@
 import type { PersonnelRepository } from '../personnel/types'
+import type { CommercialRepository } from '../commercial/types'
 import type { OfflineRepository } from '../offline/types'
 import type { DashboardRepository } from '../dashboard/types'
 import type { ReviewRepository } from '../reviews/types'
@@ -10,7 +11,14 @@ export const IDLE_MS = 24 * 60 * 60 * 1000
 export type Access = { status: 'active'; role: Role; scope_mode: 'global' | 'zones' } | { status: 'denied' }
 export type AuthState = { status: 'initializing' | 'checking' | 'signedOut' | 'blocked' | 'error'; message?: string } | { status: 'authorized'; access: Extract<Access, { status: 'active' }> }
 export type SessionRef = { userId: string }
+// Callers must also check the identity-bound, unexpired local lease. An explicit
+// denial or a different verified role never permits the commercial fallback.
+export function commercialFieldSessionAllowed(state: AuthState, disconnected: boolean): boolean {
+  if (state.status === 'authorized') return state.access.role === 'field'
+  return state.status === 'error' || state.status === 'checking' || (disconnected && state.status === 'initializing')
+}
 export interface AuthPort {
+  commercial?: CommercialRepository
   personnel?: PersonnelRepository
   offline?: OfflineRepository
   dashboard?: DashboardRepository
@@ -41,6 +49,7 @@ export function authRoute(hash:string,access:Access):string|null {
  const prefix=`#/${access.role}/`
  if(!hash.startsWith(prefix))return null
  const path=hash.slice(prefix.length)
+ if(path==='comercial'&&access.role==='field')return path
  if(path==='usuarios'&&access.role==='admin'&&access.scope_mode==='global')return path
  if(path==='mapa'&&access.role!=='field')return path
  if(['locales','solicitudes','agenda','rutas','ejecucion','reportes','incidencias','acciones'].includes(path))return path

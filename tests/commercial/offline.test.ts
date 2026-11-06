@@ -1,0 +1,81 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { IDBFactory } from 'fake-indexeddb'
+import { CommercialIndexedStore } from '../../src/features/commercial/storage'
+import { CommercialSynchronizer, enqueuePharmacy, enqueueVisit } from '../../src/features/commercial/sync'
+import { emptyCatalogue } from '../../src/features/commercial/types'
+import type { CommercialRepository } from '../../src/features/commercial/types'
+import { ids, pharmacy, submission } from './fixtures'
+
+let store: CommercialIndexedStore
+beforeEach(() => { store = new CommercialIndexedStore(new IDBFactory()) })
+describe('Contingencia · IndexedDB real de prueba', () => {
+  it('farmacia sin GPS y visita dependiente se conservan y sincronizan sin duplicar', async () => {
+    const value = { ...pharmacy(), initial_location: null }
+    await enqueuePharmacy(store, ids.owner, value)
+    await enqueueVisit(store, ids.owner, submission({ new_pharmacy: value }), [], 'Prueba')
+    const calls: string[] = []
+    const repo = { createPharmacy: async () => { calls.push('farmacia'); return ids.pharmacy }, submit: async () => { calls.push('visita'); return ids.visit } }
+    const sync = new CommercialSynchronizer(store, repo as unknown as CommercialRepository, () => true)
+    await sync.send(ids.owner)
+    expect(calls.sort()).toEqual(['farmacia', 'visita'])
+    // Offline declared time may precede an entry created after it; submit is independently transactional
+    // and carries the identical pharmacy creation payload, so either order remains safe and idempotent.
+    expect((await store.list(ids.owner)).every(entry => entry.state === 'synced')).toBe(true)
+  })
+  it('acuse local espera el commit y los pendientes sobreviven a una nueva instancia', async () => {
+    const factory = new IDBFactory(), first = new CommercialIndexedStore(factory)
+    await enqueueVisit(first, ids.owner, submission(), [], 'Farmacia ficticia')
+    const reopened = new CommercialIndexedStore(factory)
+    expect((await reopened.list(ids.owner))[0]?.state).toBe('pending')
+    expect(await reopened.list(ids.other)).toEqual([])
+  })
+  it('error de almacenamiento no confirma guardado', async () => {
+    await expect(enqueueVisit(new CommercialIndexedStore(undefined), ids.owner, submission(), [], 'Prueba')).rejects.toThrow('almacenamiento')
+  })
+  it('reintento reutiliza ID y contenido; no acepta editar un pendiente sellado', async () => {
+    const entry = await enqueueVisit(store, ids.owner, submission(), [], 'Prueba')
+    await store.put(entry)
+    expect(await store.list(ids.owner)).toHaveLength(1)
+    await expect(store.put({ ...entry, submission: submission({ reviews: [] }) })).rejects.toThrow('guardar')
+    expect((await store.list(ids.owner))[0]!.submission!.reviews).toHaveLength(1)
+  })
+  it('no permite reemplazar una operación de otra identidad', async () => {
+    const entry = await enqueueVisit(store, ids.owner, submission(), [], 'Prueba')
+    await expect(store.put({ ...entry, owner: ids.other })).rejects.toThrow()
+    expect(await store.list(ids.other)).toEqual([])
+  })
+  it('fallo de red conserva carga y UUID; recuperación acusa y libera adjuntos', async () => {
+    await enqueueVisit(store, ids.owner, submission(), [], 'Prueba')
+    const submit = vi.fn().mockRejectedValueOnce(Error('Sin conexión')).mockResolvedValue(ids.visit)
+    const sync = new CommercialSynchronizer(store, { submit } as unknown as CommercialRepository, () => true)
+    await sync.send(ids.owner)
+    expect((await store.list(ids.owner))[0]).toMatchObject({ state: 'error', error: 'Sin conexión', submission: { visit_id: ids.visit } })
+    await sync.send(ids.owner)
+    expect(submit.mock.calls[0]![1]).toEqual(submit.mock.calls[1]![1])
+    expect((await store.list(ids.owner))[0]).toMatchObject({ state: 'synced', submission: null, photos: [], receipt: ids.visit })
+    await sync.send(ids.owner); expect(submit).toHaveBeenCalledTimes(2)
+  })
+  it('sin autorización local o al cambiar identidad no envía pendientes', async () => {
+    await enqueueVisit(store, ids.owner, submission(), [], 'Prueba')
+    const submit = vi.fn(), sync = new CommercialSynchronizer(store, { submit } as unknown as CommercialRepository, () => false)
+    await sync.send(ids.owner); expect(submit).not.toHaveBeenCalled()
+    expect((await store.list(ids.owner))[0]!.state).toBe('pending')
+  })
+  it('acuse equivocado no elimina el pendiente', async () => {
+    await enqueueVisit(store, ids.owner, submission(), [], 'Prueba')
+    const sync = new CommercialSynchronizer(store, { submit: async () => ids.pharmacy } as unknown as CommercialRepository, () => true)
+    await sync.send(ids.owner)
+    expect((await store.list(ids.owner))[0]).toMatchObject({ state: 'error', submission: { visit_id: ids.visit } })
+  })
+  it('respuesta tardía de otra pestaña no resucita un envío ya confirmado', async () => {
+    const entry = await enqueueVisit(store, ids.owner, submission(), [], 'Prueba')
+    await store.put({ ...entry, state: 'synced', submission: null, receipt: entry.id })
+    await store.put({ ...entry, state: 'error' })
+    expect((await store.list(ids.owner))[0]!.state).toBe('synced')
+  })
+  it('catálogo y búsqueda de emergencia quedan separados por identidad', async () => {
+    await store.cache(ids.owner, emptyCatalogue, [{ id: ids.pharmacy, name: 'Prueba', city: 'Prueba', province: 'Prueba', address: '', chain_label: 'Independiente' }])
+    expect(await store.readCache(ids.other)).toBeNull()
+    expect((await store.readCache(ids.owner))!.pharmacies).toHaveLength(1)
+  })
+})

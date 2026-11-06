@@ -1,4 +1,5 @@
 import { createPersonnelRepository } from '../personnel/repository'
+import { createCommercialRepository } from '../commercial/repository'
 import { createOfflineRepository } from '../offline/repository'
 import { createDashboardRepository } from '../dashboard/repository'
 import { createReviewRepository } from '../reviews/repository'
@@ -20,8 +21,9 @@ export function browserAuthPort(url: string, publicKey: string, storage: Storage
     catch { throw Error('Configura la clave pública local; nunca una clave de servicio.') }
   }
   const client = createClient(origin, publicKey,{global:{fetch:fetchWithDeadline},auth:{storage,storageKey:AUTH_STORAGE_KEY,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}})
-  async function rpc(name: string) { const {data,error}=await client.rpc(name); if(error)throw Error('Operación de sesión denegada'); return data }
+  async function rpc(name: string) { const {data,error}=await client.rpc(name); if(error)throw Object.assign(Error('No se pudo verificar la operación de sesión'),{accessDenied:error.code==='42501'}); return data }
   return {
+    commercial:createCommercialRepository(client),
     personnel:createPersonnelRepository(client,origin,publicKey),
     offline:createOfflineRepository(client),
     dashboard:createDashboardRepository(client),

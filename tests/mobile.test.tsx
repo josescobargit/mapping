@@ -72,8 +72,8 @@ describe('SW tras una puerta HTTPS autenticada',()=>{
   try{
    writeFileSync(join(root,'index.html'),'<html><head></head></html>');writeFileSync(join(root,'main.js'),'app')
    const hook=offlineShell(true).writeBundle as (options:object,bundle:object)=>void;hook.call({}, {dir:root},{})
-   const events:Record<string,(e:unknown)=>void>={},put=vi.fn(async()=>{}),fetch=vi.fn(async(path:string)=>new Response('static',{headers:{'content-type':path.endsWith('.js')?(invalid?'text/html':'application/javascript'):path.endsWith('.css')?'text/css':path.endsWith('.html')?'text/html':path.endsWith('.png')?'image/png':path.endsWith('.svg')?'image/svg+xml':'application/manifest+json'}}))
-   runInNewContext(readFileSync(join(root,'sw.js'),'utf8'),{self:{location:{origin:'https://trial.invalid'},addEventListener:(name:string,fn:(e:unknown)=>void)=>{events[name]=fn}},caches:{open:async()=>({put})},fetch})
+   const events:Record<string,(e:unknown)=>void>={},put=vi.fn(async()=>{}),fetch=vi.fn(async(path:string)=>new Response('static',{headers:{'content-type':path.endsWith('.js')?(invalid?'text/html':'application/javascript'):path.endsWith('.css')?'text/css':(path==='/'||path.endsWith('.html'))?'text/html':path.endsWith('.png')?'image/png':path.endsWith('.svg')?'image/svg+xml':'application/manifest+json'}}))
+   runInNewContext(readFileSync(join(root,'sw.js'),'utf8'),{self:{location:{origin:'https://trial.invalid'},addEventListener:(name:string,fn:(e:unknown)=>void)=>{events[name]=fn}},caches:{open:async()=>({put}),delete:vi.fn(async()=>true)},fetch})
    let installation:Promise<void>|undefined;events.install!({waitUntil:(p:Promise<void>)=>{installation=p}})
    if(invalid)await expect(installation).rejects.toThrow('Recurso público');else await expect(installation).resolves.toBeUndefined()
    expect(fetch).toHaveBeenCalledWith(expect.any(String),{redirect:'error',credentials:'same-origin',cache:'reload'})

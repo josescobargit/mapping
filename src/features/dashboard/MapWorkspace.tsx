@@ -31,7 +31,8 @@ function AuthorizedMapWorkspace({ repo, access, drafts, visualOnly = false }: Pr
   const [reset, setReset] = useState(0), [focused, setFocused] = useState<Point>()
   const query = useQuery(useCallback(() => { if (access.role === 'field') throw Error('Sin autorización de mapa.'); return repo.load(filters, 0, page, 0) }, [repo, filters, page, access]))
   const options = useQuery(useCallback(() => { if (access.role === 'field') throw Error('Sin autorización de mapa.'); return repo.options(filters.from, filters.to) }, [repo, filters.from, filters.to, access]))
-  useEffect(()=>{const refresh=()=>{if(document.visibilityState==='visible')query.reload()};window.addEventListener('focus',refresh);window.addEventListener('online',refresh);return()=>{window.removeEventListener('focus',refresh);window.removeEventListener('online',refresh)}},[query.reload])
+  const reloadMap=query.reload
+  useEffect(()=>{const refresh=()=>{if(document.visibilityState==='visible')reloadMap()};window.addEventListener('focus',refresh);window.addEventListener('online',refresh);return()=>{window.removeEventListener('focus',refresh);window.removeEventListener('online',refresh)}},[reloadMap])
   const data = query.data, rows = useMemo(() => data?.map.rows ?? [], [data])
   const visible = useMemo(() => rows.filter(p => pointMatches(p, view)), [rows, view])
   const points = useMemo(() => visible.filter(p=>coordinateValid(p.latitude,p.longitude)), [visible])

@@ -1,3 +1,4 @@
+import { CommercialWorkspace } from '../commercial/CommercialWorkspace'
 import { PersonnelWorkspace } from '../personnel/PersonnelWorkspace'
 import { MapWorkspace } from '../dashboard/MapWorkspace'
 import { LocalWorkStatus } from '../offline/LocalWorkStatus'
@@ -16,15 +17,18 @@ import { ReviewWorkspace } from '../reviews/ReviewWorkspace'
 import { ExecutionWorkspace } from '../execution/ExecutionWorkspace'
 import { PlanningWorkspace } from '../planning/PlanningWorkspace'
 import { StoreWorkspace } from '../stores/StoreWorkspace'
-import { authorizedHome } from './types'
+import { authorizedHome, commercialFieldSessionAllowed } from './types'
 
+// Phase 1 is opt-in and restricted to isolated local/trial builds.
+const commercialEnabled=import.meta.env.VITE_MAPEO_COMMERCIAL_PHASE1==='true'&&import.meta.env.MODE!=='operational'
+const isCommercial=()=>commercialEnabled&&window.location.hash==='#/field/comercial'
 const localStore=new IndexedStore()
 async function clearSnapshot(owner:string){window.sessionStorage.removeItem('mapeo.offline.prepared:'+owner);await localStore.clear(owner,false)}
 const port = browserAuthPort(import.meta.env.VITE_SUPABASE_URL || '',import.meta.env.VITE_SUPABASE_ANON_KEY || '',window.sessionStorage,buildEnvironment(import.meta.env.MODE,(import.meta.env.MODE==='operational'?import.meta.env.VITE_MAPEO_OPERATION_ORIGIN:import.meta.env.VITE_MAPEO_TRIAL_ORIGIN)||'',window.location.origin))
 const offlineAuth={...port,async activity(){await port.activity();window.sessionStorage.setItem('mapeo.lastActivity',String(Date.now()))}}
 export function AuthenticatedApp() {
   const [lease,setLease]=useState<Lease|null>(()=>readLease(window.sessionStorage))
-  const [offlineMode,setOfflineMode]=useState(()=>!!readLease(window.sessionStorage)&&(!navigator.onLine||location.hash==='#/field/offline'))
+  const [offlineMode,setOfflineMode]=useState(()=>!!readLease(window.sessionStorage)&&(!navigator.onLine&&!isCommercial()||location.hash==='#/field/offline'))
   const [returning,setReturning]=useState(true),[offlineWarning,setOfflineWarning]=useState('')
   const [controller] = useState(()=>new AuthController(port,window.sessionStorage))
   const state=useSyncExternalStore(controller.subscribe,controller.snapshot,controller.snapshot)
@@ -41,9 +45,9 @@ export function AuthenticatedApp() {
 
   useEffect(()=>{
     const changed=()=>{setHash(window.location.hash);if(window.location.hash==='#/field/offline'&&leaseValid(readLease(window.sessionStorage))){setOfflineMode(true);return}if(offlineMode){setReturning(true);setOfflineMode(false);return}void controller.refresh()}
-    const focus=()=>{if(!offlineMode)void controller.refresh()}
+    const focus=()=>{if(!offlineMode&&(!isCommercial()||navigator.onLine))void controller.refresh()}
     const activity=()=>{if(!offlineMode&&navigator.onLine&&window.location.hash!=='#/field/offline')controller.activity()}
-    const disconnected=()=>{if(readLease(window.sessionStorage)){window.location.hash='#/field/offline';setOfflineMode(true)}}
+    const disconnected=()=>{if(isCommercial())return;if(readLease(window.sessionStorage)){window.location.hash='#/field/offline';setOfflineMode(true)}}
     window.addEventListener('offline',disconnected)
     window.addEventListener('hashchange',changed);window.addEventListener('focus',focus)
     window.addEventListener('pointerdown',activity,{passive:true});window.addEventListener('keydown',activity);window.addEventListener('wheel',activity,{passive:true})
@@ -51,10 +55,11 @@ export function AuthenticatedApp() {
   },[controller,offlineMode])
   useEffect(()=>{
     document.title=import.meta.env.MODE==='operational'?'APP MAPEO · Operación':['mobile-trial','functional-trial'].includes(import.meta.env.MODE)?'Ensayo móvil ficticio · APP MAPEO':'Acceso local · APP MAPEO'
-    if(state.status==='authorized'&&(!window.location.hash||window.location.hash==='#/login'))window.location.replace(authorizedHome(state.access.role))
+    if(state.status==='authorized'&&(!window.location.hash||window.location.hash==='#/login'))window.location.replace(commercialEnabled&&state.access.role==='field'?'#/field/comercial':authorizedHome(state.access.role))
     if(state.status==='signedOut'&&window.location.hash!=='#/login')window.location.replace('#/login')
   },[state])
+  if(isCommercial()&&lease&&leaseValid(lease)&&port.commercial&&commercialFieldSessionAllowed(state,!navigator.onLine))return <CommercialWorkspace key={lease.owner} owner={lease.owner} expiresAt={lease.expiresAt} repo={port.commercial} sessionUnverified={state.status!=='authorized'} verify={()=>void controller.refresh()} logout={()=>void logout()}/>
   if(offlineMode&&lease&&port.offline)return <OfflineWorkspace key={lease.owner} lease={lease} store={localStore} repo={port.offline} auth={offlineAuth} back={backOnline} logout={()=>void logout()} denied={deniedLocal}/>
   if(offlineMode)return <main className="entry"><h1>Copia local bloqueada</h1><p>Cerrando o verificando la identidad. Los borradores no se envían.</p><button onClick={backOnline}>Verificar con conexión</button></main>
-  return <AuthScreen environment={import.meta.env.MODE==='operational'?'operational':['mobile-trial','functional-trial'].includes(import.meta.env.MODE)?'mobile-trial':'local'} workspace={state.status==='authorized'&&port.personnel&&hash==='#/admin/usuarios'?<PersonnelWorkspace repo={port.personnel} access={state.access} drafts={drafts}/>:state.status==='authorized'&&port.dashboard&&state.access.role!=='field'&&hash===`#/${state.access.role}/mapa`?<MapWorkspace key={state.access.role+':'+state.access.scope_mode} repo={port.dashboard} access={state.access} drafts={drafts}/>:state.status==='authorized'&&port.dashboard&&hash===authorizedHome(state.access.role)?<DashboardWorkspace repo={port.dashboard} access={state.access} drafts={drafts} localWork={state.access.role==='field'?<LocalWorkStatus key={lease?.owner??'unverified'} owner={lease?.owner??null} store={localStore}/>:undefined}/>:state.status==='authorized'&&port.reviews&&port.execution&&['reportes','incidencias','acciones'].includes(hash.split('/')[2]??'')?<ReviewWorkspace repo={port.reviews} execution={port.execution} access={state.access} hash={hash} drafts={drafts}/>:state.status==='authorized'&&port.execution&&port.catalog&&['ejecucion','formularios'].includes(hash.split('/')[2]??'')?<ExecutionWorkspace repo={port.execution} stores={port.catalog} access={state.access} hash={hash} drafts={drafts}/>:state.status==='authorized'&&port.planning&&['agenda','rutas'].includes(hash.split('/').at(-1)??'')?<PlanningWorkspace repo={port.planning} access={state.access} hash={hash} drafts={drafts}/>:state.status==='authorized'&&port.catalog?<StoreWorkspace repo={port.catalog} access={state.access} hash={hash} drafts={drafts}/>:undefined} state={returning&&state.status==='authorized'?{status:'initializing'}:state.status==='signedOut'&&offlineWarning?{...state,message:offlineWarning}:state} hash={hash} login={code=>{setOfflineWarning('');void controller.login(code)}} logout={()=>void logout()} retry={()=>void controller.refresh()} />
+  return <AuthScreen commercialEnabled={commercialEnabled} environment={import.meta.env.MODE==='operational'?'operational':['mobile-trial','functional-trial'].includes(import.meta.env.MODE)?'mobile-trial':'local'} workspace={state.status==='authorized'&&port.personnel&&hash==='#/admin/usuarios'?<PersonnelWorkspace repo={port.personnel} access={state.access} drafts={drafts}/>:state.status==='authorized'&&port.dashboard&&state.access.role!=='field'&&hash===`#/${state.access.role}/mapa`?<MapWorkspace key={state.access.role+':'+state.access.scope_mode} repo={port.dashboard} access={state.access} drafts={drafts}/>:state.status==='authorized'&&port.dashboard&&hash===authorizedHome(state.access.role)?<DashboardWorkspace repo={port.dashboard} access={state.access} drafts={drafts} localWork={state.access.role==='field'?<LocalWorkStatus key={lease?.owner??'unverified'} owner={lease?.owner??null} store={localStore}/>:undefined}/>:state.status==='authorized'&&port.reviews&&port.execution&&['reportes','incidencias','acciones'].includes(hash.split('/')[2]??'')?<ReviewWorkspace repo={port.reviews} execution={port.execution} access={state.access} hash={hash} drafts={drafts}/>:state.status==='authorized'&&port.execution&&port.catalog&&['ejecucion','formularios'].includes(hash.split('/')[2]??'')?<ExecutionWorkspace repo={port.execution} stores={port.catalog} access={state.access} hash={hash} drafts={drafts}/>:state.status==='authorized'&&port.planning&&['agenda','rutas'].includes(hash.split('/').at(-1)??'')?<PlanningWorkspace repo={port.planning} access={state.access} hash={hash} drafts={drafts}/>:state.status==='authorized'&&port.catalog?<StoreWorkspace repo={port.catalog} access={state.access} hash={hash} drafts={drafts}/>:undefined} state={returning&&state.status==='authorized'?{status:'initializing'}:state.status==='signedOut'&&offlineWarning?{...state,message:offlineWarning}:state} hash={hash} login={code=>{setOfflineWarning('');void controller.login(code)}} logout={()=>void logout()} retry={()=>void controller.refresh()} />
 }

@@ -3,7 +3,7 @@ import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 
 export default defineConfig(({ mode }) => {
-  if (!['development','production','test','demo','supabase','mobile-trial','functional-trial','operational'].includes(mode)) throw new Error('Modo desconocido; selecciona demo o supabase explícitamente.')
+  if (!['commercial-preview','development','production','test','demo','supabase','mobile-trial','functional-trial','operational'].includes(mode)) throw new Error('Modo desconocido; selecciona demo o supabase explícitamente.')
   return {
     build: { outDir: mode === 'operational' ? 'dist-operation' : mode === 'functional-trial' ? 'dist-functional' : mode === 'mobile-trial' ? 'dist-trial' : mode === 'supabase' ? 'dist-auth' : 'dist' },
     server: { watch: { ignored: ['**/dist/**','**/dist-auth/**','**/dist-trial/**','**/dist-functional/**'] } },

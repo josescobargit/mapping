@@ -89,7 +89,11 @@ export class AuthController {
     if (!this.activityTimer) this.activityTimer = setTimeout(() => {
       this.activityTimer = undefined
       if (!this.running || this.state.status !== 'authorized') return
-      void this.port.activity().catch(() => { this.sequence++; this.set({status:'blocked',message:'La sesión expiró o ya no está autorizada. Vuelve a ingresar.'}) })
+      void this.port.activity().catch(error => {
+        this.sequence++
+        const denied=error!==null&&typeof error==='object'&&'accessDenied' in error&&error.accessDenied===true
+        this.set(denied?{status:'blocked',message:'La sesión expiró o ya no está autorizada. Vuelve a ingresar.'}:{status:'error',message:'No se pudo verificar la sesión con el servidor. Reintenta con conexión.'})
+      })
     }, 1000)
   }
 }

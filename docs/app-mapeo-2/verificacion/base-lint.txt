@@ -1,0 +1,41 @@
+
+> app-mapeo@0.1.0 lint
+> eslint .
+
+
+/private/tmp/app-mapeo-2-fase-1/backend/local-http.mjs
+   3:11   error  'process' is not defined  no-undef
+   9:45   error  'Request' is not defined  no-undef
+   9:166  error  'Buffer' is not defined   no-undef
+  10:79   error  'Buffer' is not defined   no-undef
+
+/private/tmp/app-mapeo-2-fase-1/backend/personnel.mjs
+   5:37   error  'Response' is not defined     no-undef
+   7:11   error  'URL' is not defined          no-undef
+  17:28   error  'fetch' is not defined        no-undef
+  17:320  error  'AbortSignal' is not defined  no-undef
+  31:27   error  'TextDecoder' is not defined  no-undef
+  49:40   error  'crypto' is not defined       no-undef
+
+/private/tmp/app-mapeo-2-fase-1/backend/worker.template.mjs
+   3:22   error  '__RPC_LIST__' is not defined     no-undef
+   4:30   error  '__STATIC_LIST__' is not defined  no-undef
+   6:39   error  'Headers' is not defined          no-undef
+   6:476  error  'Response' is not defined         no-undef
+   7:34   error  'Response' is not defined         no-undef
+  10:27   error  'URL' is not defined              no-undef
+  10:55   error  'URL' is not defined              no-undef
+  10:525  error  'atob' is not defined             no-undef
+  11:17   error  'URL' is not defined              no-undef
+  23:242  error  'atob' is not defined             no-undef
+  25:21   error  'Headers' is not defined          no-undef
+  26:28   error  'fetch' is not defined            no-undef
+  26:162  error  'AbortSignal' is not defined      no-undef
+
+/private/tmp/app-mapeo-2-fase-1/src/features/auth/fetch.ts
+  5:6  error  'timer' is never reassigned. Use 'const' instead  prefer-const
+
+/private/tmp/app-mapeo-2-fase-1/src/features/dashboard/MapWorkspace.tsx
+  34:278  warning  React Hook useEffect has a missing dependency: 'query'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+✖ 25 problems (24 errors, 1 warning)
