@@ -1,0 +1,532 @@
+[
+  {
+    "lastReviewTextReachable": true,
+    "engine": "chromium",
+    "width": 320,
+    "height": 844,
+    "horizontalOverflow": false,
+    "context": {
+      "x": 13,
+      "y": 0,
+      "width": 294,
+      "height": 129,
+      "top": 0,
+      "right": 307,
+      "bottom": 129,
+      "left": 13
+    },
+    "footer": {
+      "x": 13,
+      "y": 775,
+      "width": 294,
+      "height": 69,
+      "top": 775,
+      "right": 307,
+      "bottom": 844,
+      "left": 13
+    },
+    "save": {
+      "x": 139.390625,
+      "y": 788,
+      "width": 151.609375,
+      "height": 44
+    },
+    "hoverContrast": {
+      "text": "rgb(255, 255, 255)",
+      "background": "rgb(48, 72, 91)",
+      "ratio": 9.529480581092997
+    },
+    "fieldFont": "16px",
+    "controlBoxes": [
+      {
+        "height": 50,
+        "minHeight": "48px",
+        "appearance": "none"
+      },
+      {
+        "height": 50,
+        "minHeight": "48px",
+        "appearance": "none"
+      }
+    ],
+    "reviewMentionsAttachedPhoto": true,
+    "reviewIncludesExactSku": true
+  },
+  {
+    "lastReviewTextReachable": true,
+    "engine": "chromium",
+    "width": 375,
+    "height": 844,
+    "horizontalOverflow": false,
+    "context": {
+      "x": 13,
+      "y": 0,
+      "width": 349,
+      "height": 129,
+      "top": 0,
+      "right": 362,
+      "bottom": 129,
+      "left": 13
+    },
+    "footer": {
+      "x": 13,
+      "y": 775,
+      "width": 349,
+      "height": 69,
+      "top": 775,
+      "right": 362,
+      "bottom": 844,
+      "left": 13
+    },
+    "save": {
+      "x": 194.390625,
+      "y": 788,
+      "width": 151.609375,
+      "height": 44
+    },
+    "hoverContrast": {
+      "text": "rgb(255, 255, 255)",
+      "background": "rgb(48, 72, 91)",
+      "ratio": 9.529480581092997
+    },
+    "fieldFont": "16px",
+    "controlBoxes": [
+      {
+        "height": 50,
+        "minHeight": "48px",
+        "appearance": "none"
+      },
+      {
+        "height": 50,
+        "minHeight": "48px",
+        "appearance": "none"
+      }
+    ],
+    "reviewMentionsAttachedPhoto": true,
+    "reviewIncludesExactSku": true
+  },
+  {
+    "lastReviewTextReachable": true,
+    "engine": "chromium",
+    "width": 390,
+    "height": 844,
+    "horizontalOverflow": false,
+    "context": {
+      "x": 13,
+      "y": 0,
+      "width": 364,
+      "height": 129,
+      "top": 0,
+      "right": 377,
+      "bottom": 129,
+      "left": 13
+    },
+    "footer": {
+      "x": 13,
+      "y": 775,
+      "width": 364,
+      "height": 69,
+      "top": 775,
+      "right": 377,
+      "bottom": 844,
+      "left": 13
+    },
+    "save": {
+      "x": 209.390625,
+      "y": 788,
+      "width": 151.609375,
+      "height": 44
+    },
+    "hoverContrast": {
+      "text": "rgb(255, 255, 255)",
+      "background": "rgb(48, 72, 91)",
+      "ratio": 9.529480581092997
+    },
+    "fieldFont": "16px",
+    "controlBoxes": [
+      {
+        "height": 50,
+        "minHeight": "48px",
+        "appearance": "none"
+      },
+      {
+        "height": 50,
+        "minHeight": "48px",
+        "appearance": "none"
+      }
+    ],
+    "reviewMentionsAttachedPhoto": true,
+    "reviewIncludesExactSku": true
+  },
+  {
+    "lastReviewTextReachable": true,
+    "engine": "chromium",
+    "width": 430,
+    "height": 844,
+    "horizontalOverflow": false,
+    "context": {
+      "x": 13,
+      "y": 0,
+      "width": 404,
+      "height": 129,
+      "top": 0,
+      "right": 417,
+      "bottom": 129,
+      "left": 13
+    },
+    "footer": {
+      "x": 13,
+      "y": 775,
+      "width": 404,
+      "height": 69,
+      "top": 775,
+      "right": 417,
+      "bottom": 844,
+      "left": 13
+    },
+    "save": {
+      "x": 249.390625,
+      "y": 788,
+      "width": 151.609375,
+      "height": 44
+    },
+    "hoverContrast": {
+      "text": "rgb(255, 255, 255)",
+      "background": "rgb(48, 72, 91)",
+      "ratio": 9.529480581092997
+    },
+    "fieldFont": "16px",
+    "controlBoxes": [
+      {
+        "height": 50,
+        "minHeight": "48px",
+        "appearance": "none"
+      },
+      {
+        "height": 50,
+        "minHeight": "48px",
+        "appearance": "none"
+      }
+    ],
+    "reviewMentionsAttachedPhoto": true,
+    "reviewIncludesExactSku": true
+  },
+  {
+    "lastReviewTextReachable": true,
+    "engine": "chromium",
+    "width": 768,
+    "height": 844,
+    "horizontalOverflow": false,
+    "context": {
+      "x": 25,
+      "y": 0,
+      "width": 718,
+      "height": 113.5,
+      "top": 0,
+      "right": 743,
+      "bottom": 113.5,
+      "left": 25
+    },
+    "footer": {
+      "x": 45,
+      "y": 775,
+      "width": 678,
+      "height": 69,
+      "top": 775,
+      "right": 723,
+      "bottom": 844,
+      "left": 45
+    },
+    "save": {
+      "x": 571.390625,
+      "y": 788,
+      "width": 151.609375,
+      "height": 44
+    },
+    "hoverContrast": {
+      "text": "rgb(255, 255, 255)",
+      "background": "rgb(48, 72, 91)",
+      "ratio": 9.529480581092997
+    },
+    "fieldFont": "16px",
+    "controlBoxes": [
+      {
+        "height": 50,
+        "minHeight": "48px",
+        "appearance": "none"
+      },
+      {
+        "height": 50,
+        "minHeight": "48px",
+        "appearance": "none"
+      }
+    ],
+    "reviewMentionsAttachedPhoto": true,
+    "reviewIncludesExactSku": true
+  },
+  {
+    "lastReviewTextReachable": true,
+    "engine": "webkit",
+    "width": 320,
+    "height": 844,
+    "horizontalOverflow": false,
+    "context": {
+      "x": 13,
+      "y": 0,
+      "width": 294,
+      "height": 129,
+      "top": 0,
+      "right": 307,
+      "bottom": 129,
+      "left": 13
+    },
+    "footer": {
+      "x": 13,
+      "y": 775,
+      "width": 294,
+      "height": 69,
+      "top": 775,
+      "right": 307,
+      "bottom": 844,
+      "left": 13
+    },
+    "save": {
+      "x": 139.390625,
+      "y": 788,
+      "width": 151.609375,
+      "height": 44
+    },
+    "hoverContrast": {
+      "text": "rgb(255, 255, 255)",
+      "background": "rgb(48, 72, 91)",
+      "ratio": 9.529480581092997
+    },
+    "fieldFont": "16px",
+    "controlBoxes": [
+      {
+        "height": 50,
+        "minHeight": "48px",
+        "appearance": "none"
+      },
+      {
+        "height": 50,
+        "minHeight": "48px",
+        "appearance": "none"
+      }
+    ],
+    "reviewMentionsAttachedPhoto": true,
+    "reviewIncludesExactSku": true
+  },
+  {
+    "lastReviewTextReachable": true,
+    "engine": "webkit",
+    "width": 375,
+    "height": 844,
+    "horizontalOverflow": false,
+    "context": {
+      "x": 13,
+      "y": 0,
+      "width": 349,
+      "height": 129,
+      "top": 0,
+      "right": 362,
+      "bottom": 129,
+      "left": 13
+    },
+    "footer": {
+      "x": 13,
+      "y": 775,
+      "width": 349,
+      "height": 69,
+      "top": 775,
+      "right": 362,
+      "bottom": 844,
+      "left": 13
+    },
+    "save": {
+      "x": 194.390625,
+      "y": 788,
+      "width": 151.609375,
+      "height": 44
+    },
+    "hoverContrast": {
+      "text": "rgb(255, 255, 255)",
+      "background": "rgb(48, 72, 91)",
+      "ratio": 9.529480581092997
+    },
+    "fieldFont": "16px",
+    "controlBoxes": [
+      {
+        "height": 50,
+        "minHeight": "48px",
+        "appearance": "none"
+      },
+      {
+        "height": 50,
+        "minHeight": "48px",
+        "appearance": "none"
+      }
+    ],
+    "reviewMentionsAttachedPhoto": true,
+    "reviewIncludesExactSku": true
+  },
+  {
+    "lastReviewTextReachable": true,
+    "engine": "webkit",
+    "width": 390,
+    "height": 844,
+    "horizontalOverflow": false,
+    "context": {
+      "x": 13,
+      "y": 0,
+      "width": 364,
+      "height": 129,
+      "top": 0,
+      "right": 377,
+      "bottom": 129,
+      "left": 13
+    },
+    "footer": {
+      "x": 13,
+      "y": 775,
+      "width": 364,
+      "height": 69,
+      "top": 775,
+      "right": 377,
+      "bottom": 844,
+      "left": 13
+    },
+    "save": {
+      "x": 209.390625,
+      "y": 788,
+      "width": 151.609375,
+      "height": 44
+    },
+    "hoverContrast": {
+      "text": "rgb(255, 255, 255)",
+      "background": "rgb(48, 72, 91)",
+      "ratio": 9.529480581092997
+    },
+    "fieldFont": "16px",
+    "controlBoxes": [
+      {
+        "height": 50,
+        "minHeight": "48px",
+        "appearance": "none"
+      },
+      {
+        "height": 50,
+        "minHeight": "48px",
+        "appearance": "none"
+      }
+    ],
+    "reviewMentionsAttachedPhoto": true,
+    "reviewIncludesExactSku": true
+  },
+  {
+    "lastReviewTextReachable": true,
+    "engine": "webkit",
+    "width": 430,
+    "height": 844,
+    "horizontalOverflow": false,
+    "context": {
+      "x": 13,
+      "y": 0,
+      "width": 404,
+      "height": 129,
+      "top": 0,
+      "right": 417,
+      "bottom": 129,
+      "left": 13
+    },
+    "footer": {
+      "x": 13,
+      "y": 775,
+      "width": 404,
+      "height": 69,
+      "top": 775,
+      "right": 417,
+      "bottom": 844,
+      "left": 13
+    },
+    "save": {
+      "x": 249.390625,
+      "y": 788,
+      "width": 151.609375,
+      "height": 44
+    },
+    "hoverContrast": {
+      "text": "rgb(255, 255, 255)",
+      "background": "rgb(48, 72, 91)",
+      "ratio": 9.529480581092997
+    },
+    "fieldFont": "16px",
+    "controlBoxes": [
+      {
+        "height": 50,
+        "minHeight": "48px",
+        "appearance": "none"
+      },
+      {
+        "height": 50,
+        "minHeight": "48px",
+        "appearance": "none"
+      }
+    ],
+    "reviewMentionsAttachedPhoto": true,
+    "reviewIncludesExactSku": true
+  },
+  {
+    "lastReviewTextReachable": true,
+    "engine": "webkit",
+    "width": 768,
+    "height": 844,
+    "horizontalOverflow": false,
+    "context": {
+      "x": 25,
+      "y": 0,
+      "width": 718,
+      "height": 113.5,
+      "top": 0,
+      "right": 743,
+      "bottom": 113.5,
+      "left": 25
+    },
+    "footer": {
+      "x": 45,
+      "y": 775,
+      "width": 678,
+      "height": 69,
+      "top": 775,
+      "right": 723,
+      "bottom": 844,
+      "left": 45
+    },
+    "save": {
+      "x": 571.390625,
+      "y": 788,
+      "width": 151.609375,
+      "height": 44
+    },
+    "hoverContrast": {
+      "text": "rgb(255, 255, 255)",
+      "background": "rgb(48, 72, 91)",
+      "ratio": 9.529480581092997
+    },
+    "fieldFont": "16px",
+    "controlBoxes": [
+      {
+        "height": 50,
+        "minHeight": "48px",
+        "appearance": "none"
+      },
+      {
+        "height": 50,
+        "minHeight": "48px",
+        "appearance": "none"
+      }
+    ],
+    "reviewMentionsAttachedPhoto": true,
+    "reviewIncludesExactSku": true
+  }
+]

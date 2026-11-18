@@ -1,0 +1,432 @@
+{
+  "stats": {
+    "startTime": "2026-11-17T23:20:01.383Z",
+    "duration": 111033.673,
+    "expected": 42,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "name": "revisi\u00f3n enumera farmacia, SKU y estado exactos, actividades, observaci\u00f3n, GPS y foto; volver conserva todo",
+      "project": "android-chrome-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1960
+        }
+      ]
+    },
+    {
+      "name": "revisi\u00f3n enumera farmacia, SKU y estado exactos, actividades, observaci\u00f3n, GPS y foto; volver conserva todo",
+      "project": "iphone-webkit-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2996
+        }
+      ]
+    },
+    {
+      "name": "GPS denegado y precisi\u00f3n baja conservan las guardias; error visible y recuperaci\u00f3n expl\u00edcita",
+      "project": "android-chrome-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1697
+        }
+      ]
+    },
+    {
+      "name": "GPS denegado y precisi\u00f3n baja conservan las guardias; error visible y recuperaci\u00f3n expl\u00edcita",
+      "project": "iphone-webkit-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1979
+        }
+      ]
+    },
+    {
+      "name": "fotos opcionales: archivo inv\u00e1lido conserva la foto anterior, quitar y volver a elegir funciona",
+      "project": "android-chrome-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1646
+        }
+      ]
+    },
+    {
+      "name": "fotos opcionales: archivo inv\u00e1lido conserva la foto anterior, quitar y volver a elegir funciona",
+      "project": "iphone-webkit-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1976
+        }
+      ]
+    },
+    {
+      "name": "sin productos permite actividad; sin ninguno informa la validaci\u00f3n existente sin perder campos",
+      "project": "android-chrome-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1750
+        }
+      ]
+    },
+    {
+      "name": "sin productos permite actividad; sin ninguno informa la validaci\u00f3n existente sin perder campos",
+      "project": "iphone-webkit-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2088
+        }
+      ]
+    },
+    {
+      "name": "320/375/390/430/tablet: foco, texto largo, acciones y teclado representado por viewport/inset",
+      "project": "android-chrome-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2862
+        }
+      ]
+    },
+    {
+      "name": "320/375/390/430/tablet: foco, texto largo, acciones y teclado representado por viewport/inset",
+      "project": "iphone-webkit-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 4410
+        }
+      ]
+    },
+    {
+      "name": "crear ficha sin GPS y registrar visita conserva maestro independiente y la identidad por UUID",
+      "project": "android-chrome-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2113
+        }
+      ]
+    },
+    {
+      "name": "crear ficha sin GPS y registrar visita conserva maestro independiente y la identidad por UUID",
+      "project": "iphone-webkit-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2624
+        }
+      ]
+    },
+    {
+      "name": "rol impulsador sigue sin oficina y GPS maestro existente permanece intacto",
+      "project": "android-chrome-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1640
+        }
+      ]
+    },
+    {
+      "name": "rol impulsador sigue sin oficina y GPS maestro existente permanece intacto",
+      "project": "iphone-webkit-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1732
+        }
+      ]
+    },
+    {
+      "name": "propuesta de producto/sabor/presentaci\u00f3n conserva estado y no publica un cat\u00e1logo nuevo",
+      "project": "android-chrome-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 3280
+        }
+      ]
+    },
+    {
+      "name": "propuesta de producto/sabor/presentaci\u00f3n conserva estado y no publica un cat\u00e1logo nuevo",
+      "project": "iphone-webkit-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 3757
+        }
+      ]
+    },
+    {
+      "name": "impulsador registra; administrador encuentra recepci\u00f3n, centra maestro, abre visita y foto sin filtros",
+      "project": "android-chrome-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 3942
+        }
+      ]
+    },
+    {
+      "name": "impulsador registra; administrador encuentra recepci\u00f3n, centra maestro, abre visita y foto sin filtros",
+      "project": "iphone-webkit-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 4776
+        }
+      ]
+    },
+    {
+      "name": "b\u00fasqueda directa, fechas sin ocultar mapa, navegaci\u00f3n e indicadores responsive",
+      "project": "android-chrome-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2218
+        }
+      ]
+    },
+    {
+      "name": "b\u00fasqueda directa, fechas sin ocultar mapa, navegaci\u00f3n e indicadores responsive",
+      "project": "iphone-webkit-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2981
+        }
+      ]
+    },
+    {
+      "name": "actualizaci\u00f3n por foco consulta de nuevo actividad y no permite oficina al impulsador",
+      "project": "android-chrome-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2366
+        }
+      ]
+    },
+    {
+      "name": "actualizaci\u00f3n por foco consulta de nuevo actividad y no permite oficina al impulsador",
+      "project": "iphone-webkit-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2741
+        }
+      ]
+    },
+    {
+      "name": "ficha sin coordenadas abre detalle explicativo sin inventar marcador",
+      "project": "android-chrome-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1355
+        }
+      ]
+    },
+    {
+      "name": "ficha sin coordenadas abre detalle explicativo sin inventar marcador",
+      "project": "iphone-webkit-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1696
+        }
+      ]
+    },
+    {
+      "name": "navegaci\u00f3n m\u00f3vil directa, men\u00fa con teclado y selecci\u00f3n persistente del maestro",
+      "project": "android-chrome-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1633
+        }
+      ]
+    },
+    {
+      "name": "navegaci\u00f3n m\u00f3vil directa, men\u00fa con teclado y selecci\u00f3n persistente del maestro",
+      "project": "iphone-webkit-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1994
+        }
+      ]
+    },
+    {
+      "name": "errores recuperables y supervisi\u00f3n sin administraci\u00f3n de cuentas",
+      "project": "android-chrome-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1352
+        }
+      ]
+    },
+    {
+      "name": "errores recuperables y supervisi\u00f3n sin administraci\u00f3n de cuentas",
+      "project": "iphone-webkit-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1574
+        }
+      ]
+    },
+    {
+      "name": "regreso por teclado recupera vista, filtros y foco desde visita, farmacia y marcador",
+      "project": "android-chrome-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2800
+        }
+      ]
+    },
+    {
+      "name": "regreso por teclado recupera vista, filtros y foco desde visita, farmacia y marcador",
+      "project": "iphone-webkit-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2985
+        }
+      ]
+    },
+    {
+      "name": "guardado sin conexi\u00f3n y recuperaci\u00f3n conservan UUID y sincronizaci\u00f3n de campo",
+      "project": "android-chrome-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1673
+        }
+      ]
+    },
+    {
+      "name": "guardado sin conexi\u00f3n y recuperaci\u00f3n conservan UUID y sincronizaci\u00f3n de campo",
+      "project": "iphone-webkit-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2196
+        }
+      ]
+    },
+    {
+      "name": "pendiente persiste tras cerrar/reabrir offline; error de red y reintento conservan UUID sin duplicar",
+      "project": "android-chrome-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 4596
+        }
+      ]
+    },
+    {
+      "name": "pendiente persiste tras cerrar/reabrir offline; error de red y reintento conservan UUID sin duplicar",
+      "project": "iphone-webkit-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 5169
+        }
+      ]
+    },
+    {
+      "name": "inicio directo, m\u00e1ximo tres sucursales, paginaci\u00f3n completa 25/3 y elecci\u00f3n expl\u00edcita por UUID",
+      "project": "android-chrome-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1980
+        }
+      ]
+    },
+    {
+      "name": "inicio directo, m\u00e1ximo tres sucursales, paginaci\u00f3n completa 25/3 y elecci\u00f3n expl\u00edcita por UUID",
+      "project": "iphone-webkit-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2346
+        }
+      ]
+    },
+    {
+      "name": "respuesta antigua no reemplaza coincidencias actuales; consulta fallida permite reintentar",
+      "project": "android-chrome-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 3097
+        }
+      ]
+    },
+    {
+      "name": "respuesta antigua no reemplaza coincidencias actuales; consulta fallida permite reintentar",
+      "project": "iphone-webkit-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 3451
+        }
+      ]
+    },
+    {
+      "name": "dos visitas reales a la misma farmacia conservan UUID, fechas, GPS independiente y maestro",
+      "project": "android-chrome-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 3063
+        }
+      ]
+    },
+    {
+      "name": "dos visitas reales a la misma farmacia conservan UUID, fechas, GPS independiente y maestro",
+      "project": "iphone-webkit-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 3901
+        }
+      ]
+    },
+    {
+      "name": "cinco tama\u00f1os conservan identificaci\u00f3n, revisi\u00f3n y controles accesibles",
+      "project": "android-chrome-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2167
+        }
+      ]
+    },
+    {
+      "name": "cinco tama\u00f1os conservan identificaci\u00f3n, revisi\u00f3n y controles accesibles",
+      "project": "iphone-webkit-emulated",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2560
+        }
+      ]
+    }
+  ]
+}

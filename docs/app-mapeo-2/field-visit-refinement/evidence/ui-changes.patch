@@ -1,0 +1,428 @@
+--- before/eslint.config.js
++++ after/eslint.config.js
+@@ -7,7 +7,7 @@
+ export default tseslint.config(
+   { ignores: ['evidence/**', 'dist/**', 'dist-online/**', '.wrangler/**', 'dist-auth/**', 'dist-trial/**', 'dist-functional/**', '.taste-skill/**', '.impeccable/**', 'node_modules', 'dist-operation/**', 'dist-operational/**', 'dist-commercial-preview/**', 'dist-commercial-lab/**', 'dist-commercial-office-lab/**', 'dist-pilot-lab/**', 'dist-pilot-restore/**', '**/.local/**'] },
+   js.configs.recommended,
+-  { files: ['backend/**/*.mjs', 'server/**/*.mjs', 'tools/pilot-lab/**/*.mjs', 'tools/operations-lab/**/*.mjs', 'tools/visual-lab/**/*.mjs', 'tools/refinement-lab/**/*.mjs', 'tools/polish-lab/**/*.mjs', 'tools/intelligence-lab/**/*.mjs', 'tools/explorer-lab/**/*.mjs', 'tools/markers-lab/**/*.mjs', 'tools/filter-fix-lab/**/*.mjs', 'tools/field-mobile-lab/**/*.mjs', 'tools/cloud/**/*.mjs'], languageOptions: { globals: { ...globals.node, ...globals.worker, __RPC_LIST__: 'readonly', __STATIC_LIST__: 'readonly' } } },
++  { files: ['backend/**/*.mjs', 'server/**/*.mjs', 'tools/pilot-lab/**/*.mjs', 'tools/operations-lab/**/*.mjs', 'tools/visual-lab/**/*.mjs', 'tools/refinement-lab/**/*.mjs', 'tools/polish-lab/**/*.mjs', 'tools/intelligence-lab/**/*.mjs', 'tools/explorer-lab/**/*.mjs', 'tools/markers-lab/**/*.mjs', 'tools/filter-fix-lab/**/*.mjs', 'tools/field-mobile-lab/**/*.mjs', 'tools/visit-focus-lab/**/*.mjs', 'tools/cloud/**/*.mjs'], languageOptions: { globals: { ...globals.node, ...globals.worker, __RPC_LIST__: 'readonly', __STATIC_LIST__: 'readonly' } } },
+   ...tseslint.configs.recommended,
+   {
+     files: ['**/*.{ts,tsx}'],
+--- before/tests/commercial/domain.test.tsx
++++ after/tests/commercial/domain.test.tsx
+@@ -85,9 +85,9 @@
+   })
+   it('pantalla de campo tiene tres pasos y no monta mapa, proximidad o coordenadas manuales', () => {
+     const html = renderToStaticMarkup(<VisitForm catalogue={emptyCatalogue} search={async () => []} online save={async () => {}} savePharmacy={async () => {}} />)
+-    expect(html).toContain('Farmacia y GPS'); expect(html).toContain('Actividad y cierre')
++    expect(html).toContain('Farmacia y GPS'); expect(html).toContain('Registro comercial'); expect(html).toContain('Revisar y guardar')
+     expect(html).not.toContain('leaflet'); expect(html).not.toContain('Latitud'); expect(html).not.toContain('proximidad')
+-    expect(html).toContain('Registrar nueva')
++    expect(html).toContain('Es un establecimiento nuevo'); expect(html).not.toContain('Buscar farmacia')
+   })
+ })
+ describe('Fotografías opcionales', () => {
+--- before/src/features/commercial/CommercialWorkspace.tsx
++++ after/src/features/commercial/CommercialWorkspace.tsx
+@@ -103,8 +103,8 @@
+     <main id="commercial-main" className="commercial-page" tabIndex={-1}>
+       {preview && <p className="commercial-preview" role="status">Evaluación visual · Datos ficticios · Sin conexión a una base de datos</p>}
+       {sessionUnverified && <div className="commercial-alert" role="status"><p>No se pudo verificar la sesión con el servidor. Puedes conservar trabajo local mientras siga vigente tu autorización de este dispositivo. El envío espera una nueva verificación.</p><button onClick={verify}>Verificar sesión</button></div>}
+-      <div className="commercial-title"><h1>Registro de impulsación</h1><span className={`commercial-connection ${online ? '' : 'commercial-disconnected'}`} role="status">{online ? 'Con conexión' : 'Sin conexión · respaldo local'}</span></div>
+-      <nav className="commercial-navigation" aria-label="Impulsación"><button aria-current={tab === 'new' ? 'page' : undefined} onClick={() => setTab('new')}>Nueva visita</button><button aria-current={tab === 'history' ? 'page' : undefined} onClick={() => { setTab('history'); if (!historyLoaded) void loadHistory() }}>Mis visitas{queue.some(q => q.state !== 'synced') ? ` (${queue.filter(q => q.state !== 'synced').length} pendientes)` : ''}</button></nav>
++      <div className="commercial-title"><h1>{tab === 'new' ? 'Registrar visita' : 'Mis visitas'}</h1><span className={`commercial-connection ${online ? '' : 'commercial-disconnected'}`} role="status">{online ? 'Con conexión' : 'Sin conexión · respaldo local'}</span></div>
++      <nav className="commercial-navigation field-visit-navigation" aria-label="Impulsación">{tab === 'history' ? <button className="field-secondary" onClick={() => setTab('new')}>Registrar visita</button> : <button className="field-tertiary" onClick={() => { setTab('history'); if (!historyLoaded) void loadHistory() }}>Mis visitas{queue.some(q => q.state !== 'synced') ? ` (${queue.filter(q => q.state !== 'synced').length} pendientes)` : ''}</button>}</nav>
+       {error && <div className="commercial-alert" role="alert"><p>{error}</p>{!catalogue && <button onClick={() => void prepare()}>Reintentar preparación</button>}</div>}
+       {notice && <div className="commercial-notice" role="status" tabIndex={-1} ref={noticeRef}><strong>Último guardado en este dispositivo</strong><p>{notice}</p><div><button onClick={() => { setTab('history'); if (!historyLoaded) void loadHistory() }}>Ver estado de envío</button><button aria-label="Cerrar aviso de guardado" onClick={() => setNotice('')}>Cerrar aviso</button></div></div>}
+       {loading && <p role="status">Preparando catálogo y respaldo local…</p>}
+--- before/src/features/commercial/VisitForm.tsx
++++ after/src/features/commercial/VisitForm.tsx
+@@ -1,4 +1,6 @@
+ import { commercialErrorMessage } from './storage-errors'
++import { PharmacyIdentifier } from './PharmacyIdentifier'
++import { FieldIcon } from './FieldIcon'
+ import { PhotoPreview } from './PhotoPreview'
+ import { VisitReview } from './VisitReview'
+ import { useFieldViewport } from './useFieldViewport'
+@@ -18,8 +20,6 @@
+ 
+ export function VisitForm({ catalogue, search, online, save, savePharmacy, preview = false }: Props) {
+   const [step, setStep] = useState(1)
+-  const [query, setQuery] = useState(''), [results, setResults] = useState<Pharmacy[]>([])
+-  const [searched, setSearched] = useState(false), [offset, setOffset] = useState(0), [hasMore, setHasMore] = useState(false)
+   const [selected, setSelected] = useState<Pharmacy | null>(null), [creating, setCreating] = useState(false)
+   const [form, setForm] = useState<NewForm>(emptyPharmacy)
+   const [pharmacyId, setPharmacyId] = useState(() => crypto.randomUUID()), [visitId, setVisitId] = useState(() => crypto.randomUUID())
+@@ -32,7 +32,7 @@
+   const [photos, setPhotos] = useState<LocalPhoto[]>([])
+   const [busy, setBusy] = useState(false), [busyLabel, setBusyLabel] = useState('Procesando…'), [error, setError] = useState('')
+   const viewportRef = useFieldViewport(), errorRef = useRef<HTMLParagraphElement>(null)
+-  const heading = useRef<HTMLHeadingElement>(null), submitting = useRef(false), searchSequence = useRef(0)
++  const heading = useRef<HTMLHeadingElement>(null), submitting = useRef(false)
+   useEffect(() => { heading.current?.focus() }, [step])
+   useEffect(() => { if (!error) return; const frame = requestAnimationFrame(() => { errorRef.current?.focus(); errorRef.current?.scrollIntoView({ block: 'center', behavior: 'instant' }) }); return () => cancelAnimationFrame(frame) }, [error])
+ 
+@@ -42,10 +42,18 @@
+       chain_id: ['independent', 'other'].includes(form.chain) ? null : form.chain,
+       chain_proposal: form.chain === 'other' ? form.chain_proposal.trim() : '', initial_location: gps }
+   }
++  function visitSubmission(): Submission | null {
++    if (!gps || !creating && !selected) return null
++    const reviewed: Review[] = Object.entries(reviews).map(([product_id, availability]) => ({ product_id, availability: availability as Availability, proposal: null }))
++    if (other) reviewed.push({ product_id: null, proposal: { name: proposal.name.trim(), variant: proposal.variant.trim(), presentation: proposal.presentation.trim() }, availability: otherAvailability as Availability })
++    return { visit_id: visitId, pharmacy_id: creating ? pharmacyId : selected!.id,
++      new_pharmacy: creating ? newPharmacy() : selected?.pending_creation ?? null, gps, recorded_at: new Date().toISOString(), reviews: reviewed, activity_ids: activityIds,
++      observation: { category_id: categoryId || null, comment: comment.trim() }, photos: photos.map(({ id, mime, bytes, sha256 }) => ({ id, mime, bytes, sha256 })) }
++  }
+   function next() {
+     setError('')
+     if (step === 1) {
+-      if (!creating && !selected) { setError('Busca y selecciona una farmacia o registra una nueva.'); return }
++      if (!creating && !selected) { setError('Identifica la farmacia o registra un establecimiento nuevo.'); return }
+       if (creating) {
+         const problem = validatePharmacy({ ...newPharmacy(), initial_location: null })
+         if (problem) { setError(problem); return }
+@@ -56,20 +64,8 @@
+     if (step === 2 && (Object.values(reviews).some(value => !value) || (other && (!otherAvailability || proposal.name.trim().length < 2)))) {
+       setError('Indica disponibilidad de cada producto marcado y completa el producto propuesto.'); return
+     }
++    if (step === 2) { const value = visitSubmission(); const problem = value ? validateSubmission(value) : 'Identifica la farmacia y confirma el GPS.'; if (problem) { setError(problem); return } }
+     setStep(step + 1)
+-  }
+-  async function find(more = false) {
+-    if (query.trim().length < 2) { setError('Escribe al menos dos letras del nombre de la farmacia.'); return }
+-    const sequence = ++searchSequence.current
+-    setError(''); setBusyLabel('Buscando farmacias…'); setBusy(true)
+-    try {
+-      const page = more ? offset + 25 : 0
+-      const found = await search(query.trim(), page)
+-      if (sequence !== searchSequence.current) return
+-      setResults(current => more ? [...current, ...found] : found)
+-      setOffset(page); setHasMore(found.length === 25); setSearched(true)
+-    } catch (e) { if (sequence === searchSequence.current) setError(e instanceof Error ? e.message : 'No se pudo buscar. Reintenta.') }
+-    finally { if (sequence === searchSequence.current) setBusy(false) }
+   }
+   async function locate() {
+     setError(''); setBusyLabel('Obteniendo ubicación…'); setBusy(true); setGps(null)
+@@ -95,16 +91,13 @@
+     if (!creating && !selected) { setError('Selecciona una farmacia.'); setStep(1); return }
+     if (Object.values(reviews).some(value => !value) || (other && !otherAvailability)) { setError('Completa disponibilidad de los productos revisados.'); setStep(2); return }
+     submitting.current = true; setBusyLabel('Guardando en este dispositivo…'); setBusy(true); setError('')
+-    const reviewed: Review[] = Object.entries(reviews).map(([product_id, availability]) => ({ product_id, availability: availability as Availability, proposal: null }))
+-    if (other) reviewed.push({ product_id: null, proposal: { name: proposal.name.trim(), variant: proposal.variant.trim(), presentation: proposal.presentation.trim() }, availability: otherAvailability as Availability })
+-    const submission: Submission = { visit_id: visitId, pharmacy_id: creating ? pharmacyId : selected!.id,
+-      new_pharmacy: creating ? newPharmacy() : selected?.pending_creation ?? null, gps, recorded_at: new Date().toISOString(), reviews: reviewed, activity_ids: activityIds,
+-      observation: { category_id: categoryId || null, comment: comment.trim() }, photos: photos.map(({ id, mime, bytes, sha256 }) => ({ id, mime, bytes, sha256 })) }
++    const submission = visitSubmission()
++    if (!submission) { setError('Identifica la farmacia y confirma el GPS.'); setStep(1); submitting.current = false; setBusy(false); return }
+     const validation = validateSubmission(submission)
+     if (validation) { setError(validation); submitting.current = false; setBusy(false); return }
+     try {
+       await save(submission, photos, creating ? form.name.trim() : selected!.name)
+-      setQuery(''); setResults([]); setSearched(false); setSelected(null); setCreating(false); setForm(emptyPharmacy()); setGps(null)
++      setSelected(null); setCreating(false); setForm(emptyPharmacy()); setGps(null)
+       setReviews({}); setOther(false); setProposal({ name: '', variant: '', presentation: '' }); setOtherAvailability('')
+       setActivityIds([]); setCategoryId(''); setComment(''); setPhotos([]); setPharmacyId(crypto.randomUUID()); setVisitId(crypto.randomUUID()); setStep(1)
+     } catch (e) { setError(commercialErrorMessage(e, 'No se pudo guardar. Conservamos los campos; reintenta.')) }
+@@ -125,7 +118,7 @@
+     finally { submitting.current = false; setBusy(false) }
+   }
+   return <div className="commercial-visit-form" ref={viewportRef} aria-busy={busy}>
+-    <ol className="commercial-steps" aria-label="Pasos de la visita">{['Farmacia y GPS', 'Productos', 'Actividad y cierre'].map((name, index) =>
++    <ol className="commercial-steps" aria-label="Pasos de la visita">{['Farmacia y GPS', 'Registro comercial', 'Revisar y guardar'].map((name, index) =>
+       <li key={name} aria-current={step === index + 1 ? 'step' : undefined}><span>{index + 1}</span><span>{name}</span></li>)}</ol>
+     <div className="commercial-context"><span className="commercial-step-label">Paso {step} de 3</span><strong>{creating ? form.name || 'Farmacia nueva' : selected?.name || 'Selecciona una farmacia'}</strong>
+       {selected && !creating && <p className="commercial-context-location">{selected.city} · {selected.chain_label}{selected.address ? ` · ${selected.address}` : ''}</p>}
+@@ -133,29 +126,23 @@
+     <form onSubmit={event => { event.preventDefault(); if (step === 3) void submit(); else next() }}>
+       <fieldset disabled={busy} className="commercial-fields">
+         <legend className="visually-hidden">Registro de visita</legend>
+-        <h2 ref={heading} tabIndex={-1}>{step === 1 ? '¿Qué farmacia visitas?' : step === 2 ? '¿Qué productos revisaste?' : '¿Qué hiciste en la visita?'}</h2>
++        <h2 ref={heading} tabIndex={-1}>{step === 1 ? '¿Qué farmacia visitas?' : step === 2 ? 'Registro comercial' : 'Revisar y guardar'}</h2>
+         {busy && <p role="status" className="commercial-progress">{busyLabel}</p>}
+         {error && <p role="alert" className="commercial-alert" tabIndex={-1} ref={errorRef}>{error}</p>}
+         {step === 1 && <>
+-          <div className="commercial-mode"><button type="button" aria-pressed={!creating} onClick={() => { setCreating(false); setError('') }}>Buscar farmacia</button>
+-            <button type="button" aria-pressed={creating} onClick={() => { searchSequence.current++; setCreating(true); setSelected(null); setGps(null); setError('') }}>Registrar nueva</button></div>
+-          {!creating ? <>
+-            <label>Nombre de la farmacia<input value={query} maxLength={160} autoComplete="off" enterKeyHint="search" onChange={e => { searchSequence.current++; setQuery(e.target.value); setSearched(false); setHasMore(false) }} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); void find() } }} /></label>
+-            <button type="button" onClick={() => void find()}>Buscar</button>
+-            {!online && <p className="commercial-help">Sin conexión: la búsqueda incluye solo farmacias consultadas anteriormente en este dispositivo. Puedes registrar una nueva si no la encuentras.</p>}
+-            {selected && !searched && <div className="commercial-selected-pharmacy"><strong>{selected.name}</strong><span>{selected.city} · {selected.chain_label}</span><span>{selected.address || 'Sin dirección o referencia'}</span><button type="button" onClick={() => setSearched(true)}>Cambiar farmacia</button></div>}
+-            {searched && <div className="commercial-results" aria-label="Resultados de farmacias">{results.map(p => <button type="button" key={p.id} aria-pressed={selected?.id === p.id} onClick={() => { setSelected(p); setSearched(false); setGps(null); setError('') }}><strong>{p.name}</strong><span>{p.city}, {p.province}</span><span>{p.address || 'Sin dirección o referencia'} · {p.chain_label}</span></button>)}
+-              {!results.length && <p>No encontramos farmacias con ese nombre. Puedes registrar una nueva.</p>}
+-              {hasMore && <button type="button" onClick={() => void find(true)}>Ver más resultados</button>}</div>}
+-          </> : <>
+-            <p>Puedes crear la farmacia junto con la visita o guardar solo su ficha. Puede haber varios establecimientos muy cercanos; cada uno conserva su propia ficha.</p>
++          {!creating ? <PharmacyIdentifier pharmacy={selected} initialName={form.name} online={online} search={search}
++            select={pharmacy => { setSelected(pharmacy); setGps(null); setError('') }}
++            clear={() => { setSelected(null); setGps(null); setError('') }}
++            create={name => { setCreating(true); setSelected(null); setGps(null); setForm(current => ({ ...current, name: name || current.name })); setError('') }} /> : <>
++            <button className="field-tertiary" type="button" onClick={() => { setCreating(false); setGps(null); setError('') }}><FieldIcon kind="back" />Usar un establecimiento existente</button>
++            <p className="commercial-help">Este establecimiento se dará de alta junto con la visita. La cercanía con otra farmacia no las convierte en la misma sucursal.</p>
+             <label>Nombre<input required minLength={2} maxLength={160} value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} /></label>
+             <div className="commercial-two"><label>Provincia<input required minLength={2} maxLength={120} value={form.province} onChange={e => setForm({ ...form, province: e.target.value })} /></label>
+               <label>Ciudad<input required minLength={2} maxLength={120} value={form.city} onChange={e => setForm({ ...form, city: e.target.value })} /></label></div>
+             <label>Dirección o referencia <span className="commercial-optional">(opcional)</span><input maxLength={500} value={form.address} onChange={e => setForm({ ...form, address: e.target.value })} /></label>
+             <label>Cadena<select value={form.chain} onChange={e => setForm({ ...form, chain: e.target.value })}><option value="independent">Independiente</option>{catalogue.chains.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}<option value="other">Otra: proponer nombre</option></select></label>
+             {form.chain === 'other' && <label>Nombre de cadena propuesta<input required minLength={2} maxLength={160} value={form.chain_proposal} onChange={e => setForm({ ...form, chain_proposal: e.target.value })} /><small>Queda en esta ficha para revisión; no cambia el catálogo.</small></label>}
+-            <div className="commercial-section"><button type="button" disabled={preview} onClick={() => void saveOnlyPharmacy()}>Guardar solo farmacia</button><p className="commercial-help">Puedes guardar la ficha sin GPS. Para completar una visita sí necesitarás obtener y confirmar ubicación.</p></div>
++            <details className="field-extra-options"><summary>Opciones del establecimiento</summary><button className="field-tertiary" type="button" disabled={preview} onClick={() => void saveOnlyPharmacy()}>Guardar solo farmacia</button><p className="commercial-help">Esta opción guarda únicamente la ficha. La visita siempre necesita un GPS confirmado.</p></details>
+           </>}
+           {(creating || selected) && <section className="commercial-gps" aria-label="Ubicación de esta visita"><h3>Ubicación de esta visita</h3>
+             <p>{preview ? 'Lectura ficticia para revisar la pantalla; no utiliza la ubicación del dispositivo.' : 'Captura el GPS desde la farmacia y confirma la lectura.'}</p><button type="button" onClick={() => void locate()}>{busy && busyLabel === 'Obteniendo ubicación…' ? busyLabel : preview ? 'Usar GPS ficticio' : gps ? 'Obtener otra lectura' : 'Obtener ubicación'}</button>
+@@ -167,6 +154,7 @@
+           </section>}
+         </>}
+         {step === 2 && <>
++          <section className="commercial-section"><h3>Productos revisados</h3>
+           <p>Marca solo lo que revisaste y elige su disponibilidad. Lo demás queda sin información.</p>
+           {!catalogue.products.length && <p className="commercial-help">Aún no hay productos configurados. Puedes proponer uno en «Otro» o continuar para registrar una actividad.</p>}
+           <p className="commercial-selection-count" role="status">{Object.keys(reviews).length + Number(other)} seleccionados para revisar</p>
+@@ -178,9 +166,8 @@
+           {other && <div className="commercial-proposal"><label>Producto propuesto<input required minLength={2} maxLength={160} value={proposal.name} onChange={e => setProposal({ ...proposal, name: e.target.value })} /></label>
+             <div className="commercial-two"><label>Sabor o variante <span className="commercial-optional">(opcional)</span><input maxLength={160} value={proposal.variant} onChange={e => setProposal({ ...proposal, variant: e.target.value })} /></label><label>Presentación <span className="commercial-optional">(opcional)</span><input maxLength={160} value={proposal.presentation} onChange={e => setProposal({ ...proposal, presentation: e.target.value })} /></label></div>
+             <label>Disponibilidad del producto propuesto<select required value={otherAvailability} onChange={e => setOtherAvailability(e.target.value as Availability)}><option value="">Selecciona disponibilidad</option>{Object.entries(availabilityLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label><p className="commercial-help">La propuesta queda vinculada a esta visita para revisión administrativa.</p></div>}
+-          <p className="commercial-help">Puedes continuar sin productos si registrarás al menos una actividad.</p>
+-        </>}
+-        {step === 3 && <>
++          <p className="commercial-help">Puedes registrar una visita sin productos si realizaste al menos una actividad.</p>
++          </section>
+           <section className="commercial-section"><h3>Actividades realizadas</h3>{catalogue.activities.map(activity => <label className="commercial-check" key={activity.id}><input type="checkbox" checked={activityIds.includes(activity.id)} onChange={e => setActivityIds(current => e.target.checked ? [...current, activity.id] : current.filter(id => id !== activity.id))} />{activity.name}</label>)}
+             {!catalogue.activities.length && <p>Administración aún no configuró actividades. Para guardar, debes haber revisado al menos un producto.</p>}</section>
+           <section className="commercial-section"><h3>Observación <span className="commercial-optional">(opcional)</span></h3>
+@@ -188,13 +175,15 @@
+             {categoryId && <><label>Comentario <span className="commercial-optional">(opcional)</span><textarea aria-describedby="visit-comment-count" rows={4} maxLength={2000} value={comment} onChange={e => setComment(e.target.value)} /></label><small id="visit-comment-count" className="commercial-help">{comment.length} de 2000 caracteres</small></>}
+             {!catalogue.categories.length && <p className="commercial-help">Las categorías están pendientes de configuración. Puedes guardar sin observación.</p>}</section>
+           <section className="commercial-section"><h3>Fotografías privadas <span className="commercial-optional">(opcional)</span></h3>
+-            <label className="commercial-photo-picker">Tomar fotografía<input aria-label="Tomar fotografía" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onChange={e => { void addPhotos(e.target.files); e.target.value = '' }} /></label><label className="commercial-photo-picker">Agregar fotografías<input aria-label="Agregar fotografías" type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={e => { void addPhotos(e.target.files); e.target.value = '' }} /></label><p className="commercial-help">Hasta 5 fotos JPEG, PNG o WebP de 5 MiB cada una.</p>
+-            {photos.map((photo, index) => <div className="commercial-photo-row" key={photo.id}><PhotoPreview photo={photo} number={index + 1} /><div><span>Foto {index + 1} · {(photo.bytes / 1024).toFixed(0)} KiB</span><button type="button" onClick={() => setPhotos(current => current.filter(p => p.id !== photo.id))}>Quitar foto {index + 1}</button></div></div>)}</section>
+-          <VisitReview pharmacy={creating ? { name: form.name, city: form.city, address: form.address, chain_label: form.chain === 'independent' ? 'Independiente' : form.chain === 'other' ? form.chain_proposal : catalogue.chains.find(c => c.id === form.chain)?.name || 'Cadena registrada' } : selected!} catalogue={catalogue} reviews={reviews} proposal={proposal} other={other} otherAvailability={otherAvailability} activityIds={activityIds} categoryId={categoryId} comment={comment} gps={gps} photoCount={photos.length} edit={value => { setStep(value); setError('') }} />
++            <label className="commercial-photo-picker"><FieldIcon kind="camera" />Tomar fotografía<input aria-label="Tomar fotografía" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onChange={e => { void addPhotos(e.target.files); e.target.value = '' }} /></label><label className="commercial-photo-picker"><FieldIcon kind="plus" />Agregar fotografías<input aria-label="Agregar fotografías" type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={e => { void addPhotos(e.target.files); e.target.value = '' }} /></label><p className="commercial-help">Hasta 5 fotos JPEG, PNG o WebP de 5 MiB cada una.</p>
++            {photos.map((photo, index) => <div className="commercial-photo-row" key={photo.id}><PhotoPreview photo={photo} number={index + 1} /><div><span>Foto {index + 1} · {(photo.bytes / 1024).toFixed(0)} KiB</span><button className="field-tertiary" type="button" onClick={() => setPhotos(current => current.filter(p => p.id !== photo.id))}><FieldIcon kind="close" />Quitar foto {index + 1}</button></div></div>)}</section>
++        </>}
++        {step === 3 && <>
++          <VisitReview pharmacy={creating ? { name: form.name, city: form.city, address: form.address, chain_label: form.chain === 'independent' ? 'Independiente' : form.chain === 'other' ? form.chain_proposal : catalogue.chains.find(c => c.id === form.chain)?.name || 'Cadena registrada' } : selected!} catalogue={catalogue} reviews={reviews} proposal={proposal} other={other} otherAvailability={otherAvailability} activityIds={activityIds} categoryId={categoryId} comment={comment} gps={gps} photos={photos} edit={value => { setStep(value); setError('') }} />
+           {preview && <p role="status">Evaluación visual: el envío está deshabilitado y no hay conexión a una base de datos.</p>}
+         </>}
+-        <div className="commercial-form-actions">{step > 1 && <button type="button" onClick={() => { setStep(step - 1); setError('') }}>Anterior</button>}
+-          <button className="button primary" type="submit" disabled={busy || (step === 3 && preview)}>{busy ? busyLabel : step < 3 ? 'Continuar' : 'Guardar visita'}</button></div>
++        <div className="commercial-form-actions">{step > 1 && <button className="field-secondary" type="button" onClick={() => { setStep(step - 1); setError('') }}><FieldIcon kind="back" />Volver</button>}
++          <button className="button primary" type="submit" disabled={busy || (step === 3 && preview)}>{busy ? busyLabel : step < 3 ? 'Continuar' : 'Guardar visita'}{!busy && <FieldIcon kind={step < 3 ? 'next' : 'check'} />}</button></div>
+       </fieldset>
+     </form>
+   </div>
+--- before/src/features/commercial/VisitReview.tsx
++++ after/src/features/commercial/VisitReview.tsx
+@@ -1,22 +1,24 @@
+-import type { Availability, Catalogue, GpsReading } from './types'
++import { PhotoPreview } from './PhotoPreview'
++import type { Availability, Catalogue, GpsReading, LocalPhoto } from './types'
+ import { availabilityLabels } from './types'
+ 
+ type Props = {
+   pharmacy: { name: string; city: string; address: string; chain_label: string }
+   catalogue: Catalogue; reviews: Record<string, Availability | ''>
+   proposal: { name: string; variant: string; presentation: string }; other: boolean; otherAvailability: Availability | ''
+-  activityIds: string[]; categoryId: string; comment: string; gps: GpsReading | null; photoCount: number
++  activityIds: string[]; categoryId: string; comment: string; gps: GpsReading | null; photos: LocalPhoto[]
+   edit: (step: number) => void
+ }
+-export function VisitReview({ pharmacy, catalogue, reviews, proposal, other, otherAvailability, activityIds, categoryId, comment, gps, photoCount, edit }: Props) {
++export function VisitReview({ pharmacy, catalogue, reviews, proposal, other, otherAvailability, activityIds, categoryId, comment, gps, photos, edit }: Props) {
++  const photoCount = photos.length
+   const productCount = Object.keys(reviews).length + Number(other)
+   const label = (p: { name: string; variant: string; presentation: string }) => [p.name, p.variant, p.presentation].filter(Boolean).join(' · ')
+   return <section className="commercial-review-summary" aria-label="Resumen de la visita">
+     <h3>Resumen de la visita</h3>
+     <p>Revisa lo observado antes de guardar. Puedes volver y corregirlo.</p>
+-    <div className="commercial-review-heading"><h4>Farmacia</h4><button type="button" onClick={() => edit(1)}>Editar farmacia y GPS</button></div>
++    <div className="commercial-review-heading"><h4>Farmacia</h4><button className="field-secondary" type="button" onClick={() => edit(1)}>Editar farmacia y GPS</button></div>
+     <strong>{pharmacy.name}</strong><p>{pharmacy.city} · {pharmacy.chain_label}</p><p>{pharmacy.address || 'Sin dirección o referencia'}</p>
+-    <div className="commercial-review-heading"><h4>Productos revisados · {productCount}</h4><button type="button" onClick={() => edit(2)}>Editar productos</button></div>
++    <div className="commercial-review-heading"><h4>Productos revisados · {productCount}</h4><button className="field-secondary" type="button" onClick={() => edit(2)}>Editar información</button></div>
+     {Object.entries(reviews).map(([id, state]) => {
+       const product = catalogue.products.find(p => p.id === id)
+       return <div className="commercial-review-product" key={id}><span>{product ? label(product) : 'Producto seleccionado del catálogo'}</span><strong>{state ? availabilityLabels[state] : 'Falta elegir disponibilidad'}</strong></div>
+@@ -29,6 +31,7 @@
+     {categoryId && comment.trim() && <p className="commercial-review-comment">{comment.trim()}</p>}
+     <h4>GPS de esta visita</h4><p>{gps?.confirmed_at ? `Ubicación confirmada · precisión ${Math.round(gps.accuracy)} m${gps.accuracy > 50 ? ' · precisión baja aceptada' : ''}` : 'Falta obtener y confirmar la ubicación'}</p>
+     <h4>Fotografías · {photoCount}</h4><p>{photoCount ? `${photoCount} ${photoCount === 1 ? 'foto adjunta' : 'fotos adjuntas'} · envío privado` : 'Sin fotografías; son opcionales.'}</p>
++    {!!photos.length && <div className="commercial-review-photos">{photos.map((photo, index) => <PhotoPreview key={photo.id} photo={photo} number={index + 1} />)}</div>}
+     <p className="commercial-help">Se guardará una visita nueva en este dispositivo. El envío al servidor se confirma en Mis visitas. Las visitas anteriores se conservan.</p>
+   </section>
+ }
+--- before/src/features/commercial/commercial.css
++++ after/src/features/commercial/commercial.css
+@@ -17,7 +17,7 @@
+ .commercial-steps li[aria-current] > span:first-child { background: var(--ink); color: var(--surface); }
+ .commercial-context { display: flex; flex-direction: column; gap: 4px; padding: 14px 24px; background: var(--raised); font-size: 13px; }
+ .commercial-context span { color: var(--muted); }
+-.commercial-context strong, .commercial-results strong, .commercial-check span { overflow-wrap: anywhere; min-width: 0; }
++.commercial-context strong, .commercial-check span { overflow-wrap: anywhere; min-width: 0; }
+ .commercial-fields { border: 0; margin: 0; padding: 24px; min-width: 0; display: grid; gap: 20px; }
+ .commercial-fields > legend { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+ .commercial-fields h2 { font-size: 20px; letter-spacing: -.25px; }
+@@ -28,14 +28,8 @@
+ .commercial-fields input[type='checkbox'] { width: 22px; height: 22px; flex: 0 0 22px; accent-color: var(--ink); margin: 0; }
+ .commercial-fields .commercial-check { display: flex; align-items: center; gap: 12px; min-height: 48px; font-weight: 450; cursor: pointer; }
+ .commercial-optional { font-weight: 400; color: var(--muted); }
+-.commercial-mode { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+-.commercial-mode button[aria-pressed='true'] { border-color: var(--ink); background: var(--active); font-weight: 650; }
+ .commercial-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+ .commercial-help { font-size: 13px; line-height: 1.55; color: var(--muted); }
+-.commercial-results { display: grid; gap: 8px; }
+-.commercial-results button { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; padding: 14px; }
+-.commercial-results button span { color: var(--muted); font-size: 13px; }
+-.commercial-results button[aria-pressed='true'] { background: var(--accent-soft); border-color: var(--accent); }
+ .commercial-gps { display: grid; gap: 14px; padding-top: 24px; border-top: 1px solid var(--border); }
+ .commercial-gps button { justify-self: start; }
+ .commercial-alert { background: var(--warning-soft); color: #66400e; padding: 16px; border-radius: 4px; overflow-wrap: anywhere; }
+@@ -147,8 +141,6 @@
+ .commercial-shell .commercial-notice {display:grid;gap:10px;margin-top:16px;line-height:1.5}
+ .commercial-shell .commercial-notice p {margin:0}
+ .commercial-shell .commercial-notice>div {display:flex;flex-wrap:wrap;gap:8px}
+-.commercial-shell .commercial-results button {min-width:0;line-height:1.5}
+-.commercial-shell .commercial-results button span {font-size:14px;overflow-wrap:anywhere}
+ @media(max-width:600px){
+  .commercial-shell .commercial-topbar {padding:12px 16px;gap:8px;flex-wrap:wrap}
+  .commercial-shell .commercial-page {width:calc(100% - 24px);margin:20px auto}
+@@ -168,3 +160,49 @@
+ .commercial-shell .commercial-selected-pharmacy {display:grid;gap:6px;padding:16px;background:var(--raised);border-radius:var(--field-radius);line-height:1.5;overflow-wrap:anywhere}
+ .commercial-shell .commercial-selected-pharmacy span {font-size:14px;color:var(--muted)}
+ .commercial-shell .commercial-selected-pharmacy button {justify-self:start;margin-top:4px}
++
++/* Visit-first refinement. All rules stay inside the field workspace. */
++.commercial-shell {--field-radius:4px}
++.commercial-shell button,.commercial-shell .button {display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 14px;box-shadow:none;background-image:none}
++.commercial-shell .field-icon {width:16px;height:16px;flex:0 0 16px}
++.commercial-shell .field-secondary {background:transparent;border:1px solid var(--control);color:var(--ink);font-weight:500}
++.commercial-shell .field-tertiary {background:transparent;border:0;color:var(--muted);padding-inline:4px;font-weight:450}
++.commercial-shell .field-tertiary:hover:not(:disabled) {background:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
++.commercial-shell .commercial-navigation {border:0;margin:8px 0 16px;justify-content:flex-end}
++.commercial-shell .commercial-navigation button {border-bottom:0;padding:9px 4px}
++.commercial-shell .commercial-form-actions {justify-content:space-between;align-items:center}
++.commercial-shell .commercial-form-actions button {min-height:44px;min-width:0;flex:0 1 auto}
++.commercial-shell .commercial-form-actions .primary {margin-left:auto;padding-inline:18px}
++.commercial-shell .commercial-visit-form {border-radius:8px}
++.commercial-shell .commercial-steps {border-radius:8px 6px 0 0}
++.commercial-shell .commercial-selected-pharmacy {padding:0 0 16px;background:transparent;border-radius:0;border-bottom:1px solid var(--border)}
++.commercial-shell .commercial-selected-pharmacy strong {font-size:16px}
++.commercial-shell .commercial-selected-pharmacy button {margin-top:8px}
++.commercial-shell .field-identification {display:grid;gap:12px;min-width:0}
++.commercial-shell .field-matches {display:grid;border-top:1px solid var(--border)}
++.commercial-shell .field-match {width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:3px;padding:12px 4px;border:0;border-bottom:1px solid var(--border);border-radius:0;background:transparent;line-height:1.5;min-width:0}
++.commercial-shell .field-match strong {font-size:15px;font-weight:600;overflow-wrap:anywhere}
++.commercial-shell .field-match span {font-size:13px;color:var(--muted);overflow-wrap:anywhere}
++.commercial-shell .field-match-paging {display:flex;justify-content:space-between;gap:12px}
++.commercial-shell .field-identification>.field-tertiary {justify-self:start;text-align:left}
++.commercial-shell .field-extra-options {font-size:14px;color:var(--muted)}
++.commercial-shell .field-extra-options summary {min-height:44px;align-content:center;cursor:pointer}
++.commercial-shell .field-extra-options[open] {display:grid;gap:8px}
++.commercial-shell .commercial-product {border:0;border-bottom:1px solid var(--border);border-radius:0;padding:12px 4px}
++.commercial-shell .commercial-product[data-reviewed=true] {border-bottom-color:var(--accent)}
++.commercial-shell .commercial-products {gap:0}
++.commercial-shell .commercial-photo-picker {min-height:44px;padding:9px 12px;justify-content:flex-start;gap:8px;font-weight:500;justify-self:start}
++.commercial-shell .commercial-review-heading button {padding:8px 10px;background:transparent}
++@media(max-width:600px){
++ .commercial-shell .commercial-form-actions {border-radius:0 0 8px 8px}
++ .commercial-shell .commercial-form-actions button {flex:0 1 auto}
++ .commercial-shell .commercial-form-actions .primary {max-width:65%}
++ .commercial-shell .commercial-navigation {margin-block:8px 12px}
++}
++
++/* WebKit native menulists can ignore min-height; keep native select semantics. */
++.commercial-shell .commercial-fields select {appearance:none;-webkit-appearance:none;min-height:48px;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%231f303d' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
++@media(forced-colors:active){.commercial-shell .commercial-fields select {appearance:auto;background-image:none}}
++
++.commercial-shell .commercial-review-photos {display:flex;flex-wrap:wrap;gap:12px}
++.commercial-shell .commercial-review-photos img {width:72px;height:88px;object-fit:cover;display:block;border-radius:var(--field-radius)}
+--- before/src/features/commercial/FieldIcon.tsx
++++ after/src/features/commercial/FieldIcon.tsx
+@@ -0,0 +1,9 @@
++type Kind = 'next' | 'back' | 'plus' | 'camera' | 'close' | 'check'
++const paths: Record<Kind, string> = {
++  next: 'M3 8h10M9 4l4 4-4 4', back: 'M13 8H3m4-4L3 8l4 4',
++  plus: 'M8 3v10M3 8h10', camera: 'M2 5h3l1-2h4l1 2h3v8H2zm9 4a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
++  close: 'm4 4 8 8M12 4l-8 8', check: 'm3 8 3 3 7-7',
++}
++export function FieldIcon({ kind }: { kind: Kind }) {
++  return <svg className="field-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d={paths[kind]} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
++}
+--- before/src/features/commercial/PharmacyIdentifier.tsx
++++ after/src/features/commercial/PharmacyIdentifier.tsx
+@@ -0,0 +1,73 @@
++import { useEffect, useId, useRef, useState } from 'react'
++import type { Pharmacy } from './types'
++import { FieldIcon } from './FieldIcon'
++
++type Result = { query: string; items: Pharmacy[]; offset: number; hasMore: boolean; error?: string }
++type Props = {
++  pharmacy: Pharmacy | null; initialName: string; online: boolean
++  search: (name: string, offset?: number) => Promise<Pharmacy[]>
++  select: (pharmacy: Pharmacy) => void; clear: () => void; create: (name: string) => void
++}
++/** Identification belongs to the visit. Never select or merge by name or proximity. */
++export function PharmacyIdentifier({ pharmacy, initialName, online, search, select, clear, create }: Props) {
++  const [query, setQuery] = useState(pharmacy?.name ?? initialName), [result, setResult] = useState<Result | null>(null)
++  const [start, setStart] = useState(0), [loading, setLoading] = useState(false), [revision, setRevision] = useState(0)
++  const input = useRef<HTMLInputElement>(null), options = useRef<HTMLDivElement>(null), request = useRef({ sequence: 0 }), searchRef = useRef(search)
++  const normalized = query.trim(), current = result?.query === normalized ? result : null, id = useId()
++  useEffect(() => { searchRef.current = search }, [search])
++  useEffect(() => {
++    const pending = request.current, sequence = ++pending.sequence
++    if (pharmacy || normalized.length < 2) return
++    const timer = setTimeout(() => {
++      setLoading(true)
++      searchRef.current(normalized, 0).then(items => {
++        if (pending.sequence === sequence) { setResult({ query: normalized, items, offset: 0, hasMore: items.length === 25 }); setStart(0) }
++      }).catch(() => {
++        if (pending.sequence === sequence) setResult({ query: normalized, items: [], offset: 0, hasMore: false, error: 'No se pudieron consultar las coincidencias. Reintenta.' })
++      }).finally(() => { if (pending.sequence === sequence) setLoading(false) })
++    }, 250)
++    return () => { clearTimeout(timer); pending.sequence++ }
++  }, [normalized, pharmacy, revision])
++  async function next() {
++    if (!current || loading) return
++    const nextStart = start + 3, sequence = request.current.sequence
++    if (nextStart + 3 > current.items.length && current.hasMore) {
++      setLoading(true)
++      try {
++        const found = await searchRef.current(normalized, current.offset + 25)
++        if (request.current.sequence !== sequence) return
++        const items = [...new Map([...current.items, ...found].map(p => [p.id, p])).values()]
++        setResult({ query: normalized, items, offset: current.offset + 25, hasMore: found.length === 25 })
++        setStart(Math.min(nextStart, Math.max(0, items.length - 1)))
++      } catch {
++        if (request.current.sequence === sequence) setResult({ ...current, error: 'No se pudieron cargar más coincidencias. Puedes reintentar o precisar el nombre.' })
++      } finally { if (request.current.sequence === sequence) setLoading(false) }
++    } else if (nextStart < current.items.length) setStart(nextStart)
++  }
++  if (pharmacy) return <div className="commercial-selected-pharmacy">
++    <strong>{pharmacy.name}</strong><span>{pharmacy.city} · {pharmacy.chain_label}</span><span>{pharmacy.address || 'Sin dirección o referencia'}</span>
++    <button className="field-secondary" type="button" onClick={() => { setQuery(pharmacy.name); clear(); requestAnimationFrame(() => input.current?.focus()) }}>Cambiar farmacia</button>
++  </div>
++  const visible = current?.items.slice(start, start + 3) ?? []
++  return <div className="field-identification">
++    <label htmlFor={id}>Nombre de la farmacia</label>
++    <input ref={input} id={id} value={query} maxLength={160} autoComplete="off" enterKeyHint="next" aria-controls={id + '-matches'} aria-describedby={id + '-help'}
++      onChange={event => { request.current.sequence++; setQuery(event.target.value); setStart(0); setLoading(false) }}
++      onKeyDown={event => { if (event.key === 'Enter') event.preventDefault(); if (event.key === 'ArrowDown') { event.preventDefault(); options.current?.querySelector<HTMLButtonElement>('.field-match')?.focus() } }} />
++    <p className="commercial-help" id={id + '-help'}>{online ? 'Escribe el nombre y elige el establecimiento. No se selecciona automáticamente.' : 'Sin conexión: solo aparecen establecimientos ya consultados en este dispositivo.'}</p>
++    {normalized.length >= 2 && <div id={id + '-matches'} ref={options} className="field-matches" aria-label="Coincidencias de farmacias" aria-busy={loading || !current} onKeyDown={event => {
++      if (event.key === 'Escape') { event.preventDefault(); input.current?.focus() }
++      if (['ArrowDown', 'ArrowUp'].includes(event.key)) {
++        event.preventDefault(); const buttons = [...options.current?.querySelectorAll<HTMLButtonElement>('.field-match') ?? []], index = buttons.indexOf(document.activeElement as HTMLButtonElement)
++        buttons[(index + (event.key === 'ArrowDown' ? 1 : -1) + buttons.length) % buttons.length]?.focus()
++      }
++    }}>
++      {(loading || !current) && <p role="status">Consultando coincidencias…</p>}
++      {visible.map(p => <button className="field-match" key={p.id} type="button" data-pharmacy-id={p.id} onClick={() => select(p)}><strong>{p.name}</strong><span>{p.city} · {p.chain_label}</span><span>{p.address || 'Sin dirección o referencia'}</span></button>)}
++      {current?.error && <p role="alert">{current.error} <button className="field-tertiary" type="button" onClick={() => current.items.length ? void next() : setRevision(value => value + 1)}>Reintentar coincidencias</button></p>}
++      {!loading && current && !current.error && !current.items.length && <p role="status">No hay coincidencias con ese nombre.</p>}
++      {!!current?.items.length && <div className="field-match-paging"><button className="field-tertiary" type="button" disabled={loading || start === 0} onClick={() => setStart(Math.max(0, start - 3))}>Anteriores</button><span>{start + 1}–{Math.min(start + 3, current.items.length)}</span><button className="field-tertiary" type="button" disabled={loading || start + 3 >= current.items.length && !current.hasMore} onClick={() => void next()}>Más coincidencias</button></div>}
++    </div>}
++    <button className="field-tertiary" type="button" onClick={() => create(normalized)}><FieldIcon kind="plus" />Es un establecimiento nuevo</button>
++  </div>
++}

@@ -1,0 +1,10 @@
+{
+  "eslint.config.js": "072ac1027dc6d8c35098582669abd4e448c48f08284dcca0faceb73fbcad2fd1",
+  "tests/commercial/domain.test.tsx": "f75017d9fcb022624e67735567bb21a07caf6764c308cbcd19c574dfc12cb750",
+  "src/features/commercial/CommercialWorkspace.tsx": "897f3f57fee38e3852cc085ed162709309363689478dbcc666745ccf66ec7d9a",
+  "src/features/commercial/VisitForm.tsx": "051cdc0acdb2ca85ca58c0ae847f4765b69a3c1d73ddae53d2d2acfe9f13323d",
+  "src/features/commercial/VisitReview.tsx": "5ba2f0abc00db69fef81988cf778878eeead76335cff0d392a263769ebb05eb4",
+  "src/features/commercial/commercial.css": "4b067f7ff57a2a858f7fbb111622e892de479e28c6cca6ae6367b54884baf5f4",
+  "src/features/commercial/FieldIcon.tsx": "0069f6fe39dae50488c5d6cd45cd009238521f05b860a48d1df51e70e317cad4",
+  "src/features/commercial/PharmacyIdentifier.tsx": "33f079c1c1fe9e79b56715b8c7e257fade1bb98452bc792820f0c0053cbb2e37"
+}

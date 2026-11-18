@@ -1,0 +1,116 @@
+{
+  "physicalKeyboard": false,
+  "method": "Focused input with reduced layout viewport, plus synthetic visualViewport300px inset; not a physical phone keyboard.",
+  "evidence": [
+    {
+      "width": 320,
+      "height": 844,
+      "save": {
+        "x": 165.9375,
+        "y": 788,
+        "width": 125.0625,
+        "height": 44
+      },
+      "layoutKeyboardReduction": true
+    },
+    {
+      "width": 320,
+      "height": 420,
+      "save": {
+        "x": 165.9375,
+        "y": 364,
+        "width": 125.0625,
+        "height": 44
+      },
+      "layoutKeyboardReduction": true
+    },
+    {
+      "width": 375,
+      "height": 844,
+      "save": {
+        "x": 220.9375,
+        "y": 704.546875,
+        "width": 125.0625,
+        "height": 44
+      },
+      "layoutKeyboardReduction": true
+    },
+    {
+      "width": 375,
+      "height": 420,
+      "save": {
+        "x": 220.9375,
+        "y": 364,
+        "width": 125.0625,
+        "height": 44
+      },
+      "layoutKeyboardReduction": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "save": {
+        "x": 235.9375,
+        "y": 704.546875,
+        "width": 125.0625,
+        "height": 44
+      },
+      "layoutKeyboardReduction": true
+    },
+    {
+      "width": 390,
+      "height": 420,
+      "save": {
+        "x": 235.9375,
+        "y": 364,
+        "width": 125.0625,
+        "height": 44
+      },
+      "layoutKeyboardReduction": true
+    },
+    {
+      "width": 430,
+      "height": 844,
+      "save": {
+        "x": 275.9375,
+        "y": 705.15625,
+        "width": 125.0625,
+        "height": 44
+      },
+      "layoutKeyboardReduction": true
+    },
+    {
+      "width": 430,
+      "height": 420,
+      "save": {
+        "x": 275.9375,
+        "y": 364,
+        "width": 125.0625,
+        "height": 44
+      },
+      "layoutKeyboardReduction": true
+    },
+    {
+      "width": 768,
+      "height": 844,
+      "save": {
+        "x": 597.9375,
+        "y": 673.203125,
+        "width": 125.0625,
+        "height": 44
+      },
+      "layoutKeyboardReduction": true
+    },
+    {
+      "width": 768,
+      "height": 420,
+      "save": {
+        "x": 597.9375,
+        "y": 364,
+        "width": 125.0625,
+        "height": 44
+      },
+      "layoutKeyboardReduction": true
+    }
+  ]
+}

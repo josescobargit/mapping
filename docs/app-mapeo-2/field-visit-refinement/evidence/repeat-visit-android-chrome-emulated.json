@@ -1,0 +1,13 @@
+{
+  "visitIds": [
+    "f8a2e0c7-498c-44c5-9c36-d46c3372582e",
+    "91b6f4ef-8030-4762-9075-4f326123de92"
+  ],
+  "pharmacyId": "952ba153-360f-44fc-adb4-8f18d763ec50",
+  "distinctDates": true,
+  "independentGps": true,
+  "masterUnchanged": true,
+  "historyRetainsBoth": true,
+  "newPharmacyCreated": false,
+  "realLocalBackend": true
+}

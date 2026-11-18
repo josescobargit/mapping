@@ -17,7 +17,7 @@
 .commercial-steps li[aria-current] > span:first-child { background: var(--ink); color: var(--surface); }
 .commercial-context { display: flex; flex-direction: column; gap: 4px; padding: 14px 24px; background: var(--raised); font-size: 13px; }
 .commercial-context span { color: var(--muted); }
-.commercial-context strong, .commercial-results strong, .commercial-check span { overflow-wrap: anywhere; min-width: 0; }
+.commercial-context strong, .commercial-check span { overflow-wrap: anywhere; min-width: 0; }
 .commercial-fields { border: 0; margin: 0; padding: 24px; min-width: 0; display: grid; gap: 20px; }
 .commercial-fields > legend { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .commercial-fields h2 { font-size: 20px; letter-spacing: -.25px; }
@@ -28,14 +28,8 @@
 .commercial-fields input[type='checkbox'] { width: 22px; height: 22px; flex: 0 0 22px; accent-color: var(--ink); margin: 0; }
 .commercial-fields .commercial-check { display: flex; align-items: center; gap: 12px; min-height: 48px; font-weight: 450; cursor: pointer; }
 .commercial-optional { font-weight: 400; color: var(--muted); }
-.commercial-mode { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.commercial-mode button[aria-pressed='true'] { border-color: var(--ink); background: var(--active); font-weight: 650; }
 .commercial-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .commercial-help { font-size: 13px; line-height: 1.55; color: var(--muted); }
-.commercial-results { display: grid; gap: 8px; }
-.commercial-results button { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; padding: 14px; }
-.commercial-results button span { color: var(--muted); font-size: 13px; }
-.commercial-results button[aria-pressed='true'] { background: var(--accent-soft); border-color: var(--accent); }
 .commercial-gps { display: grid; gap: 14px; padding-top: 24px; border-top: 1px solid var(--border); }
 .commercial-gps button { justify-self: start; }
 .commercial-alert { background: var(--warning-soft); color: #66400e; padding: 16px; border-radius: 4px; overflow-wrap: anywhere; }
@@ -147,8 +141,6 @@
 .commercial-shell .commercial-notice {display:grid;gap:10px;margin-top:16px;line-height:1.5}
 .commercial-shell .commercial-notice p {margin:0}
 .commercial-shell .commercial-notice>div {display:flex;flex-wrap:wrap;gap:8px}
-.commercial-shell .commercial-results button {min-width:0;line-height:1.5}
-.commercial-shell .commercial-results button span {font-size:14px;overflow-wrap:anywhere}
 @media(max-width:600px){
  .commercial-shell .commercial-topbar {padding:12px 16px;gap:8px;flex-wrap:wrap}
  .commercial-shell .commercial-page {width:calc(100% - 24px);margin:20px auto}
@@ -168,3 +160,49 @@
 .commercial-shell .commercial-selected-pharmacy {display:grid;gap:6px;padding:16px;background:var(--raised);border-radius:var(--field-radius);line-height:1.5;overflow-wrap:anywhere}
 .commercial-shell .commercial-selected-pharmacy span {font-size:14px;color:var(--muted)}
 .commercial-shell .commercial-selected-pharmacy button {justify-self:start;margin-top:4px}
+
+/* Visit-first refinement. All rules stay inside the field workspace. */
+.commercial-shell {--field-radius:4px}
+.commercial-shell button,.commercial-shell .button {display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 14px;box-shadow:none;background-image:none}
+.commercial-shell .field-icon {width:16px;height:16px;flex:0 0 16px}
+.commercial-shell .field-secondary {background:transparent;border:1px solid var(--control);color:var(--ink);font-weight:500}
+.commercial-shell .field-tertiary {background:transparent;border:0;color:var(--muted);padding-inline:4px;font-weight:450}
+.commercial-shell .field-tertiary:hover:not(:disabled) {background:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.commercial-shell .commercial-navigation {border:0;margin:8px 0 16px;justify-content:flex-end}
+.commercial-shell .commercial-navigation button {border-bottom:0;padding:9px 4px}
+.commercial-shell .commercial-form-actions {justify-content:space-between;align-items:center}
+.commercial-shell .commercial-form-actions button {min-height:44px;min-width:0;flex:0 1 auto}
+.commercial-shell .commercial-form-actions .primary {margin-left:auto;padding-inline:18px}
+.commercial-shell .commercial-visit-form {border-radius:8px}
+.commercial-shell .commercial-steps {border-radius:8px 6px 0 0}
+.commercial-shell .commercial-selected-pharmacy {padding:0 0 16px;background:transparent;border-radius:0;border-bottom:1px solid var(--border)}
+.commercial-shell .commercial-selected-pharmacy strong {font-size:16px}
+.commercial-shell .commercial-selected-pharmacy button {margin-top:8px}
+.commercial-shell .field-identification {display:grid;gap:12px;min-width:0}
+.commercial-shell .field-matches {display:grid;border-top:1px solid var(--border)}
+.commercial-shell .field-match {width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:3px;padding:12px 4px;border:0;border-bottom:1px solid var(--border);border-radius:0;background:transparent;line-height:1.5;min-width:0}
+.commercial-shell .field-match strong {font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.commercial-shell .field-match span {font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.commercial-shell .field-match-paging {display:flex;justify-content:space-between;gap:12px}
+.commercial-shell .field-identification>.field-tertiary {justify-self:start;text-align:left}
+.commercial-shell .field-extra-options {font-size:14px;color:var(--muted)}
+.commercial-shell .field-extra-options summary {min-height:44px;align-content:center;cursor:pointer}
+.commercial-shell .field-extra-options[open] {display:grid;gap:8px}
+.commercial-shell .commercial-product {border:0;border-bottom:1px solid var(--border);border-radius:0;padding:12px 4px}
+.commercial-shell .commercial-product[data-reviewed=true] {border-bottom-color:var(--accent)}
+.commercial-shell .commercial-products {gap:0}
+.commercial-shell .commercial-photo-picker {min-height:44px;padding:9px 12px;justify-content:flex-start;gap:8px;font-weight:500;justify-self:start}
+.commercial-shell .commercial-review-heading button {padding:8px 10px;background:transparent}
+@media(max-width:600px){
+ .commercial-shell .commercial-form-actions {border-radius:0 0 8px 8px}
+ .commercial-shell .commercial-form-actions button {flex:0 1 auto}
+ .commercial-shell .commercial-form-actions .primary {max-width:65%}
+ .commercial-shell .commercial-navigation {margin-block:8px 12px}
+}
+
+/* WebKit native menulists can ignore min-height; keep native select semantics. */
+.commercial-shell .commercial-fields select {appearance:none;-webkit-appearance:none;min-height:48px;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%231f303d' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+@media(forced-colors:active){.commercial-shell .commercial-fields select {appearance:auto;background-image:none}}
+
+.commercial-shell .commercial-review-photos {display:flex;flex-wrap:wrap;gap:12px}
+.commercial-shell .commercial-review-photos img {width:72px;height:88px;object-fit:cover;display:block;border-radius:var(--field-radius)}

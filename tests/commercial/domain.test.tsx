@@ -85,9 +85,9 @@ describe('Impulsación · reglas confirmadas', () => {
   })
   it('pantalla de campo tiene tres pasos y no monta mapa, proximidad o coordenadas manuales', () => {
     const html = renderToStaticMarkup(<VisitForm catalogue={emptyCatalogue} search={async () => []} online save={async () => {}} savePharmacy={async () => {}} />)
-    expect(html).toContain('Farmacia y GPS'); expect(html).toContain('Actividad y cierre')
+    expect(html).toContain('Farmacia y GPS'); expect(html).toContain('Registro comercial'); expect(html).toContain('Revisar y guardar')
     expect(html).not.toContain('leaflet'); expect(html).not.toContain('Latitud'); expect(html).not.toContain('proximidad')
-    expect(html).toContain('Registrar nueva')
+    expect(html).toContain('Es un establecimiento nuevo'); expect(html).not.toContain('Buscar farmacia')
   })
 })
 describe('Fotografías opcionales', () => {

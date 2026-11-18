@@ -1,0 +1,11 @@
+{
+  "syntheticBranches": 31,
+  "serverOffsets": [
+    0,
+    25
+  ],
+  "maxVisible": 3,
+  "allUuidsReachableWithoutSkipping": true,
+  "keyboardExplicitSelection": true,
+  "noAutomaticSelection": true
+}

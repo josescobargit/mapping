@@ -1,4 +1,6 @@
 import { commercialErrorMessage } from './storage-errors'
+import { PharmacyIdentifier } from './PharmacyIdentifier'
+import { FieldIcon } from './FieldIcon'
 import { PhotoPreview } from './PhotoPreview'
 import { VisitReview } from './VisitReview'
 import { useFieldViewport } from './useFieldViewport'
@@ -18,8 +20,6 @@ const productLabel = (p: { name: string; variant: string; presentation: string }
 
 export function VisitForm({ catalogue, search, online, save, savePharmacy, preview = false }: Props) {
   const [step, setStep] = useState(1)
-  const [query, setQuery] = useState(''), [results, setResults] = useState<Pharmacy[]>([])
-  const [searched, setSearched] = useState(false), [offset, setOffset] = useState(0), [hasMore, setHasMore] = useState(false)
   const [selected, setSelected] = useState<Pharmacy | null>(null), [creating, setCreating] = useState(false)
   const [form, setForm] = useState<NewForm>(emptyPharmacy)
   const [pharmacyId, setPharmacyId] = useState(() => crypto.randomUUID()), [visitId, setVisitId] = useState(() => crypto.randomUUID())
@@ -32,7 +32,7 @@ export function VisitForm({ catalogue, search, online, save, savePharmacy, previ
   const [photos, setPhotos] = useState<LocalPhoto[]>([])
   const [busy, setBusy] = useState(false), [busyLabel, setBusyLabel] = useState('Procesando…'), [error, setError] = useState('')
   const viewportRef = useFieldViewport(), errorRef = useRef<HTMLParagraphElement>(null)
-  const heading = useRef<HTMLHeadingElement>(null), submitting = useRef(false), searchSequence = useRef(0)
+  const heading = useRef<HTMLHeadingElement>(null), submitting = useRef(false)
   useEffect(() => { heading.current?.focus() }, [step])
   useEffect(() => { if (!error) return; const frame = requestAnimationFrame(() => { errorRef.current?.focus(); errorRef.current?.scrollIntoView({ block: 'center', behavior: 'instant' }) }); return () => cancelAnimationFrame(frame) }, [error])
 
@@ -42,10 +42,18 @@ export function VisitForm({ catalogue, search, online, save, savePharmacy, previ
       chain_id: ['independent', 'other'].includes(form.chain) ? null : form.chain,
       chain_proposal: form.chain === 'other' ? form.chain_proposal.trim() : '', initial_location: gps }
   }
+  function visitSubmission(): Submission | null {
+    if (!gps || !creating && !selected) return null
+    const reviewed: Review[] = Object.entries(reviews).map(([product_id, availability]) => ({ product_id, availability: availability as Availability, proposal: null }))
+    if (other) reviewed.push({ product_id: null, proposal: { name: proposal.name.trim(), variant: proposal.variant.trim(), presentation: proposal.presentation.trim() }, availability: otherAvailability as Availability })
+    return { visit_id: visitId, pharmacy_id: creating ? pharmacyId : selected!.id,
+      new_pharmacy: creating ? newPharmacy() : selected?.pending_creation ?? null, gps, recorded_at: new Date().toISOString(), reviews: reviewed, activity_ids: activityIds,
+      observation: { category_id: categoryId || null, comment: comment.trim() }, photos: photos.map(({ id, mime, bytes, sha256 }) => ({ id, mime, bytes, sha256 })) }
+  }
   function next() {
     setError('')
     if (step === 1) {
-      if (!creating && !selected) { setError('Busca y selecciona una farmacia o registra una nueva.'); return }
+      if (!creating && !selected) { setError('Identifica la farmacia o registra un establecimiento nuevo.'); return }
       if (creating) {
         const problem = validatePharmacy({ ...newPharmacy(), initial_location: null })
         if (problem) { setError(problem); return }
@@ -56,20 +64,8 @@ export function VisitForm({ catalogue, search, online, save, savePharmacy, previ
     if (step === 2 && (Object.values(reviews).some(value => !value) || (other && (!otherAvailability || proposal.name.trim().length < 2)))) {
       setError('Indica disponibilidad de cada producto marcado y completa el producto propuesto.'); return
     }
+    if (step === 2) { const value = visitSubmission(); const problem = value ? validateSubmission(value) : 'Identifica la farmacia y confirma el GPS.'; if (problem) { setError(problem); return } }
     setStep(step + 1)
-  }
-  async function find(more = false) {
-    if (query.trim().length < 2) { setError('Escribe al menos dos letras del nombre de la farmacia.'); return }
-    const sequence = ++searchSequence.current
-    setError(''); setBusyLabel('Buscando farmacias…'); setBusy(true)
-    try {
-      const page = more ? offset + 25 : 0
-      const found = await search(query.trim(), page)
-      if (sequence !== searchSequence.current) return
-      setResults(current => more ? [...current, ...found] : found)
-      setOffset(page); setHasMore(found.length === 25); setSearched(true)
-    } catch (e) { if (sequence === searchSequence.current) setError(e instanceof Error ? e.message : 'No se pudo buscar. Reintenta.') }
-    finally { if (sequence === searchSequence.current) setBusy(false) }
   }
   async function locate() {
     setError(''); setBusyLabel('Obteniendo ubicación…'); setBusy(true); setGps(null)
@@ -95,16 +91,13 @@ export function VisitForm({ catalogue, search, online, save, savePharmacy, previ
     if (!creating && !selected) { setError('Selecciona una farmacia.'); setStep(1); return }
     if (Object.values(reviews).some(value => !value) || (other && !otherAvailability)) { setError('Completa disponibilidad de los productos revisados.'); setStep(2); return }
     submitting.current = true; setBusyLabel('Guardando en este dispositivo…'); setBusy(true); setError('')
-    const reviewed: Review[] = Object.entries(reviews).map(([product_id, availability]) => ({ product_id, availability: availability as Availability, proposal: null }))
-    if (other) reviewed.push({ product_id: null, proposal: { name: proposal.name.trim(), variant: proposal.variant.trim(), presentation: proposal.presentation.trim() }, availability: otherAvailability as Availability })
-    const submission: Submission = { visit_id: visitId, pharmacy_id: creating ? pharmacyId : selected!.id,
-      new_pharmacy: creating ? newPharmacy() : selected?.pending_creation ?? null, gps, recorded_at: new Date().toISOString(), reviews: reviewed, activity_ids: activityIds,
-      observation: { category_id: categoryId || null, comment: comment.trim() }, photos: photos.map(({ id, mime, bytes, sha256 }) => ({ id, mime, bytes, sha256 })) }
+    const submission = visitSubmission()
+    if (!submission) { setError('Identifica la farmacia y confirma el GPS.'); setStep(1); submitting.current = false; setBusy(false); return }
     const validation = validateSubmission(submission)
     if (validation) { setError(validation); submitting.current = false; setBusy(false); return }
     try {
       await save(submission, photos, creating ? form.name.trim() : selected!.name)
-      setQuery(''); setResults([]); setSearched(false); setSelected(null); setCreating(false); setForm(emptyPharmacy()); setGps(null)
+      setSelected(null); setCreating(false); setForm(emptyPharmacy()); setGps(null)
       setReviews({}); setOther(false); setProposal({ name: '', variant: '', presentation: '' }); setOtherAvailability('')
       setActivityIds([]); setCategoryId(''); setComment(''); setPhotos([]); setPharmacyId(crypto.randomUUID()); setVisitId(crypto.randomUUID()); setStep(1)
     } catch (e) { setError(commercialErrorMessage(e, 'No se pudo guardar. Conservamos los campos; reintenta.')) }
@@ -125,7 +118,7 @@ export function VisitForm({ catalogue, search, online, save, savePharmacy, previ
     finally { submitting.current = false; setBusy(false) }
   }
   return <div className="commercial-visit-form" ref={viewportRef} aria-busy={busy}>
-    <ol className="commercial-steps" aria-label="Pasos de la visita">{['Farmacia y GPS', 'Productos', 'Actividad y cierre'].map((name, index) =>
+    <ol className="commercial-steps" aria-label="Pasos de la visita">{['Farmacia y GPS', 'Registro comercial', 'Revisar y guardar'].map((name, index) =>
       <li key={name} aria-current={step === index + 1 ? 'step' : undefined}><span>{index + 1}</span><span>{name}</span></li>)}</ol>
     <div className="commercial-context"><span className="commercial-step-label">Paso {step} de 3</span><strong>{creating ? form.name || 'Farmacia nueva' : selected?.name || 'Selecciona una farmacia'}</strong>
       {selected && !creating && <p className="commercial-context-location">{selected.city} · {selected.chain_label}{selected.address ? ` · ${selected.address}` : ''}</p>}
@@ -133,29 +126,23 @@ export function VisitForm({ catalogue, search, online, save, savePharmacy, previ
     <form onSubmit={event => { event.preventDefault(); if (step === 3) void submit(); else next() }}>
       <fieldset disabled={busy} className="commercial-fields">
         <legend className="visually-hidden">Registro de visita</legend>
-        <h2 ref={heading} tabIndex={-1}>{step === 1 ? '¿Qué farmacia visitas?' : step === 2 ? '¿Qué productos revisaste?' : '¿Qué hiciste en la visita?'}</h2>
+        <h2 ref={heading} tabIndex={-1}>{step === 1 ? '¿Qué farmacia visitas?' : step === 2 ? 'Registro comercial' : 'Revisar y guardar'}</h2>
         {busy && <p role="status" className="commercial-progress">{busyLabel}</p>}
         {error && <p role="alert" className="commercial-alert" tabIndex={-1} ref={errorRef}>{error}</p>}
         {step === 1 && <>
-          <div className="commercial-mode"><button type="button" aria-pressed={!creating} onClick={() => { setCreating(false); setError('') }}>Buscar farmacia</button>
-            <button type="button" aria-pressed={creating} onClick={() => { searchSequence.current++; setCreating(true); setSelected(null); setGps(null); setError('') }}>Registrar nueva</button></div>
-          {!creating ? <>
-            <label>Nombre de la farmacia<input value={query} maxLength={160} autoComplete="off" enterKeyHint="search" onChange={e => { searchSequence.current++; setQuery(e.target.value); setSearched(false); setHasMore(false) }} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); void find() } }} /></label>
-            <button type="button" onClick={() => void find()}>Buscar</button>
-            {!online && <p className="commercial-help">Sin conexión: la búsqueda incluye solo farmacias consultadas anteriormente en este dispositivo. Puedes registrar una nueva si no la encuentras.</p>}
-            {selected && !searched && <div className="commercial-selected-pharmacy"><strong>{selected.name}</strong><span>{selected.city} · {selected.chain_label}</span><span>{selected.address || 'Sin dirección o referencia'}</span><button type="button" onClick={() => setSearched(true)}>Cambiar farmacia</button></div>}
-            {searched && <div className="commercial-results" aria-label="Resultados de farmacias">{results.map(p => <button type="button" key={p.id} aria-pressed={selected?.id === p.id} onClick={() => { setSelected(p); setSearched(false); setGps(null); setError('') }}><strong>{p.name}</strong><span>{p.city}, {p.province}</span><span>{p.address || 'Sin dirección o referencia'} · {p.chain_label}</span></button>)}
-              {!results.length && <p>No encontramos farmacias con ese nombre. Puedes registrar una nueva.</p>}
-              {hasMore && <button type="button" onClick={() => void find(true)}>Ver más resultados</button>}</div>}
-          </> : <>
-            <p>Puedes crear la farmacia junto con la visita o guardar solo su ficha. Puede haber varios establecimientos muy cercanos; cada uno conserva su propia ficha.</p>
+          {!creating ? <PharmacyIdentifier pharmacy={selected} initialName={form.name} online={online} search={search}
+            select={pharmacy => { setSelected(pharmacy); setGps(null); setError('') }}
+            clear={() => { setSelected(null); setGps(null); setError('') }}
+            create={name => { setCreating(true); setSelected(null); setGps(null); setForm(current => ({ ...current, name: name || current.name })); setError('') }} /> : <>
+            <button className="field-tertiary" type="button" onClick={() => { setCreating(false); setGps(null); setError('') }}><FieldIcon kind="back" />Usar un establecimiento existente</button>
+            <p className="commercial-help">Este establecimiento se dará de alta junto con la visita. La cercanía con otra farmacia no las convierte en la misma sucursal.</p>
             <label>Nombre<input required minLength={2} maxLength={160} value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} /></label>
             <div className="commercial-two"><label>Provincia<input required minLength={2} maxLength={120} value={form.province} onChange={e => setForm({ ...form, province: e.target.value })} /></label>
               <label>Ciudad<input required minLength={2} maxLength={120} value={form.city} onChange={e => setForm({ ...form, city: e.target.value })} /></label></div>
             <label>Dirección o referencia <span className="commercial-optional">(opcional)</span><input maxLength={500} value={form.address} onChange={e => setForm({ ...form, address: e.target.value })} /></label>
             <label>Cadena<select value={form.chain} onChange={e => setForm({ ...form, chain: e.target.value })}><option value="independent">Independiente</option>{catalogue.chains.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}<option value="other">Otra: proponer nombre</option></select></label>
             {form.chain === 'other' && <label>Nombre de cadena propuesta<input required minLength={2} maxLength={160} value={form.chain_proposal} onChange={e => setForm({ ...form, chain_proposal: e.target.value })} /><small>Queda en esta ficha para revisión; no cambia el catálogo.</small></label>}
-            <div className="commercial-section"><button type="button" disabled={preview} onClick={() => void saveOnlyPharmacy()}>Guardar solo farmacia</button><p className="commercial-help">Puedes guardar la ficha sin GPS. Para completar una visita sí necesitarás obtener y confirmar ubicación.</p></div>
+            <details className="field-extra-options"><summary>Opciones del establecimiento</summary><button className="field-tertiary" type="button" disabled={preview} onClick={() => void saveOnlyPharmacy()}>Guardar solo farmacia</button><p className="commercial-help">Esta opción guarda únicamente la ficha. La visita siempre necesita un GPS confirmado.</p></details>
           </>}
           {(creating || selected) && <section className="commercial-gps" aria-label="Ubicación de esta visita"><h3>Ubicación de esta visita</h3>
             <p>{preview ? 'Lectura ficticia para revisar la pantalla; no utiliza la ubicación del dispositivo.' : 'Captura el GPS desde la farmacia y confirma la lectura.'}</p><button type="button" onClick={() => void locate()}>{busy && busyLabel === 'Obteniendo ubicación…' ? busyLabel : preview ? 'Usar GPS ficticio' : gps ? 'Obtener otra lectura' : 'Obtener ubicación'}</button>
@@ -167,6 +154,7 @@ export function VisitForm({ catalogue, search, online, save, savePharmacy, previ
           </section>}
         </>}
         {step === 2 && <>
+          <section className="commercial-section"><h3>Productos revisados</h3>
           <p>Marca solo lo que revisaste y elige su disponibilidad. Lo demás queda sin información.</p>
           {!catalogue.products.length && <p className="commercial-help">Aún no hay productos configurados. Puedes proponer uno en «Otro» o continuar para registrar una actividad.</p>}
           <p className="commercial-selection-count" role="status">{Object.keys(reviews).length + Number(other)} seleccionados para revisar</p>
@@ -178,9 +166,8 @@ export function VisitForm({ catalogue, search, online, save, savePharmacy, previ
           {other && <div className="commercial-proposal"><label>Producto propuesto<input required minLength={2} maxLength={160} value={proposal.name} onChange={e => setProposal({ ...proposal, name: e.target.value })} /></label>
             <div className="commercial-two"><label>Sabor o variante <span className="commercial-optional">(opcional)</span><input maxLength={160} value={proposal.variant} onChange={e => setProposal({ ...proposal, variant: e.target.value })} /></label><label>Presentación <span className="commercial-optional">(opcional)</span><input maxLength={160} value={proposal.presentation} onChange={e => setProposal({ ...proposal, presentation: e.target.value })} /></label></div>
             <label>Disponibilidad del producto propuesto<select required value={otherAvailability} onChange={e => setOtherAvailability(e.target.value as Availability)}><option value="">Selecciona disponibilidad</option>{Object.entries(availabilityLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label><p className="commercial-help">La propuesta queda vinculada a esta visita para revisión administrativa.</p></div>}
-          <p className="commercial-help">Puedes continuar sin productos si registrarás al menos una actividad.</p>
-        </>}
-        {step === 3 && <>
+          <p className="commercial-help">Puedes registrar una visita sin productos si realizaste al menos una actividad.</p>
+          </section>
           <section className="commercial-section"><h3>Actividades realizadas</h3>{catalogue.activities.map(activity => <label className="commercial-check" key={activity.id}><input type="checkbox" checked={activityIds.includes(activity.id)} onChange={e => setActivityIds(current => e.target.checked ? [...current, activity.id] : current.filter(id => id !== activity.id))} />{activity.name}</label>)}
             {!catalogue.activities.length && <p>Administración aún no configuró actividades. Para guardar, debes haber revisado al menos un producto.</p>}</section>
           <section className="commercial-section"><h3>Observación <span className="commercial-optional">(opcional)</span></h3>
@@ -188,13 +175,15 @@ export function VisitForm({ catalogue, search, online, save, savePharmacy, previ
             {categoryId && <><label>Comentario <span className="commercial-optional">(opcional)</span><textarea aria-describedby="visit-comment-count" rows={4} maxLength={2000} value={comment} onChange={e => setComment(e.target.value)} /></label><small id="visit-comment-count" className="commercial-help">{comment.length} de 2000 caracteres</small></>}
             {!catalogue.categories.length && <p className="commercial-help">Las categorías están pendientes de configuración. Puedes guardar sin observación.</p>}</section>
           <section className="commercial-section"><h3>Fotografías privadas <span className="commercial-optional">(opcional)</span></h3>
-            <label className="commercial-photo-picker">Tomar fotografía<input aria-label="Tomar fotografía" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onChange={e => { void addPhotos(e.target.files); e.target.value = '' }} /></label><label className="commercial-photo-picker">Agregar fotografías<input aria-label="Agregar fotografías" type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={e => { void addPhotos(e.target.files); e.target.value = '' }} /></label><p className="commercial-help">Hasta 5 fotos JPEG, PNG o WebP de 5 MiB cada una.</p>
-            {photos.map((photo, index) => <div className="commercial-photo-row" key={photo.id}><PhotoPreview photo={photo} number={index + 1} /><div><span>Foto {index + 1} · {(photo.bytes / 1024).toFixed(0)} KiB</span><button type="button" onClick={() => setPhotos(current => current.filter(p => p.id !== photo.id))}>Quitar foto {index + 1}</button></div></div>)}</section>
-          <VisitReview pharmacy={creating ? { name: form.name, city: form.city, address: form.address, chain_label: form.chain === 'independent' ? 'Independiente' : form.chain === 'other' ? form.chain_proposal : catalogue.chains.find(c => c.id === form.chain)?.name || 'Cadena registrada' } : selected!} catalogue={catalogue} reviews={reviews} proposal={proposal} other={other} otherAvailability={otherAvailability} activityIds={activityIds} categoryId={categoryId} comment={comment} gps={gps} photoCount={photos.length} edit={value => { setStep(value); setError('') }} />
+            <label className="commercial-photo-picker"><FieldIcon kind="camera" />Tomar fotografía<input aria-label="Tomar fotografía" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onChange={e => { void addPhotos(e.target.files); e.target.value = '' }} /></label><label className="commercial-photo-picker"><FieldIcon kind="plus" />Agregar fotografías<input aria-label="Agregar fotografías" type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={e => { void addPhotos(e.target.files); e.target.value = '' }} /></label><p className="commercial-help">Hasta 5 fotos JPEG, PNG o WebP de 5 MiB cada una.</p>
+            {photos.map((photo, index) => <div className="commercial-photo-row" key={photo.id}><PhotoPreview photo={photo} number={index + 1} /><div><span>Foto {index + 1} · {(photo.bytes / 1024).toFixed(0)} KiB</span><button className="field-tertiary" type="button" onClick={() => setPhotos(current => current.filter(p => p.id !== photo.id))}><FieldIcon kind="close" />Quitar foto {index + 1}</button></div></div>)}</section>
+        </>}
+        {step === 3 && <>
+          <VisitReview pharmacy={creating ? { name: form.name, city: form.city, address: form.address, chain_label: form.chain === 'independent' ? 'Independiente' : form.chain === 'other' ? form.chain_proposal : catalogue.chains.find(c => c.id === form.chain)?.name || 'Cadena registrada' } : selected!} catalogue={catalogue} reviews={reviews} proposal={proposal} other={other} otherAvailability={otherAvailability} activityIds={activityIds} categoryId={categoryId} comment={comment} gps={gps} photos={photos} edit={value => { setStep(value); setError('') }} />
           {preview && <p role="status">Evaluación visual: el envío está deshabilitado y no hay conexión a una base de datos.</p>}
         </>}
-        <div className="commercial-form-actions">{step > 1 && <button type="button" onClick={() => { setStep(step - 1); setError('') }}>Anterior</button>}
-          <button className="button primary" type="submit" disabled={busy || (step === 3 && preview)}>{busy ? busyLabel : step < 3 ? 'Continuar' : 'Guardar visita'}</button></div>
+        <div className="commercial-form-actions">{step > 1 && <button className="field-secondary" type="button" onClick={() => { setStep(step - 1); setError('') }}><FieldIcon kind="back" />Volver</button>}
+          <button className="button primary" type="submit" disabled={busy || (step === 3 && preview)}>{busy ? busyLabel : step < 3 ? 'Continuar' : 'Guardar visita'}{!busy && <FieldIcon kind={step < 3 ? 'next' : 'check'} />}</button></div>
       </fieldset>
     </form>
   </div>

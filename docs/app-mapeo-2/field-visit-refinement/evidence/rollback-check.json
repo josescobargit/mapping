@@ -1,0 +1,16 @@
+{
+  "read_only_check": true,
+  "restorable_files": [
+    "eslint.config.js",
+    "tests/commercial/domain.test.tsx",
+    "src/features/commercial/CommercialWorkspace.tsx",
+    "src/features/commercial/VisitForm.tsx",
+    "src/features/commercial/VisitReview.tsx",
+    "src/features/commercial/commercial.css"
+  ],
+  "new_ui_files_removed_only_with_apply": [
+    "src/features/commercial/FieldIcon.tsx",
+    "src/features/commercial/PharmacyIdentifier.tsx"
+  ],
+  "no_changes_made": true
+}

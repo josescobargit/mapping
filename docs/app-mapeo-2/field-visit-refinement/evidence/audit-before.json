@@ -1,0 +1,48 @@
+[
+  {
+    "engine": "chromium",
+    "separateSearchModeButtons": 1,
+    "searchSubmitButtons": 1,
+    "rowsBeforeTyping": 0,
+    "oldStep2": {
+      "activityHeadings": 0,
+      "photoPickers": 0
+    },
+    "oldStep3EditableActivity": 1,
+    "oldStep3PhotoInputs": 1,
+    "buttons": {
+      "save": {
+        "radius": "8px",
+        "height": 48
+      },
+      "remove": {
+        "radius": "8px",
+        "border": "1px",
+        "height": 44
+      }
+    }
+  },
+  {
+    "engine": "webkit",
+    "separateSearchModeButtons": 1,
+    "searchSubmitButtons": 1,
+    "rowsBeforeTyping": 0,
+    "oldStep2": {
+      "activityHeadings": 0,
+      "photoPickers": 0
+    },
+    "oldStep3EditableActivity": 1,
+    "oldStep3PhotoInputs": 1,
+    "buttons": {
+      "save": {
+        "radius": "8px",
+        "height": 48
+      },
+      "remove": {
+        "radius": "8px",
+        "border": "1px",
+        "height": 44
+      }
+    }
+  }
+]
