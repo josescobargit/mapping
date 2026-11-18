@@ -1,0 +1,11 @@
+{
+  "purpose": "APP_MAPEO_VISUAL_PREVIEW",
+  "engine_id": "1de3d1bc-d956-410c-bd2e-01085bba18c5",
+  "run_id": "991a5d0cac6f",
+  "project": "mapeo-visual-991a5d0cac6f",
+  "origin": "http://127.0.0.1:5251",
+  "lan_enabled": false,
+  "cloud_deployments": false,
+  "cloud_writes": false,
+  "shared_previous_volumes": false
+}

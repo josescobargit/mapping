@@ -1,53 +1,79 @@
 ---
 name: "APP MAPEO 2.0"
-description: "Sistema visual existente y extensión comercial de oficina de Fase 2."
+description: "Oficina verde Operate; sistema heredado conservado y delimitado."
 colors:
-  accent: "#245f88"
-  accent-soft: "#eef5fa"
-  ground: "#f1f5f7"
-  surface: "#ffffff"
-  raised: "#f7f9fa"
-  ink: "#20303e"
-  muted: "#526473"
-  active: "#e3eaee"
-  border: "#e2e8ed"
-  control: "#a5b4c0"
-  warning: "#80551b"
-  warning-soft: "#fbf1dd"
-  positive: "#286246"
-  positive-soft: "#e8f3ed"
-  office-missing: "#687681"
-  office-out: "#95621b"
-  office-not-sold: "#984948"
+  accent: "#105c46"
+  accent-soft: "#e8f3ee"
+  ground: "#f5f7f6"
+  surface: "#fff"
+  raised: "#f8faf9"
+  ink: "#1c2924"
+  muted: "#596760"
+  active: "#e8f3ee"
+  border: "#e4eae6"
+  control: "#a4b3aa"
+  positive: "#17684c"
+  positive-soft: "#e8f3ee"
+  office-missing: "#64716a"
+  office-out: "#936113"
+  office-not-sold: "#a34444"
+  search-hover: "#0b4937"
+  out-soft: "#fbf2e2"
+  not-sold-soft: "#fbedeb"
+  legacy-accent: "#245f88"
+  legacy-accent-soft: "#eef5fa"
+  legacy-ground: "#f1f5f7"
+  legacy-surface: "#ffffff"
+  legacy-raised: "#f7f9fa"
+  legacy-ink: "#20303e"
+  legacy-muted: "#526473"
+  legacy-active: "#e3eaee"
+  legacy-border: "#e2e8ed"
+  legacy-control: "#a5b4c0"
+  legacy-warning: "#80551b"
+  legacy-warning-soft: "#fbf1dd"
+  legacy-positive: "#286246"
+  legacy-positive-soft: "#e8f3ed"
+  legacy-office-missing: "#687681"
+  legacy-office-out: "#95621b"
+  legacy-office-not-sold: "#984948"
 typography:
   headline:
     fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
-    fontSize: "24px"
+    fontSize: "26px"
     fontWeight: 650
-    lineHeight: 1.3
-    letterSpacing: "-.5px"
-  entry-headline:
-    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
-    fontSize: "28px"
-    fontWeight: 650
-    lineHeight: 1.3
-    letterSpacing: "-.5px"
+    lineHeight: 1.2
+    letterSpacing: "-.65px"
   mobile-headline:
     fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
     fontSize: "22px"
     fontWeight: 650
-    lineHeight: 1.3
+    lineHeight: 1.25
     letterSpacing: "-.5px"
-  section-title:
+  compact-headline:
     fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
-    fontSize: "16px"
-    fontWeight: 600
-    lineHeight: 1.5
+    fontSize: "21px"
+    fontWeight: 650
+    lineHeight: 1.25
+    letterSpacing: "-.5px"
   detail-title:
     fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
-    fontSize: "19px"
+    fontSize: "20px"
     fontWeight: 600
-    lineHeight: 1.4
+    lineHeight: 1.35
+    letterSpacing: "-.02em"
+  section-title:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    fontSize: "17px"
+    fontWeight: 600
+    lineHeight: 1.5
+    letterSpacing: "-.02em"
+  feed-title:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    fontSize: "15px"
+    fontWeight: 600
+    lineHeight: 1.5
+    letterSpacing: "-.2px"
   body:
     fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
     fontSize: "14px"
@@ -63,60 +89,113 @@ typography:
     fontSize: "13px"
     fontWeight: 500
     lineHeight: 1.5
-  office-metric:
+  metric:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    fontSize: "26px"
+    fontWeight: 600
+    lineHeight: 1.3
+  legacy-headline:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    fontSize: "24px"
+    fontWeight: 650
+    lineHeight: 1.3
+    letterSpacing: "-.5px"
+  legacy-entry-headline:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    fontSize: "28px"
+    fontWeight: 650
+    lineHeight: 1.3
+    letterSpacing: "-.5px"
+  legacy-mobile-headline:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    fontSize: "22px"
+    fontWeight: 650
+    lineHeight: 1.3
+    letterSpacing: "-.5px"
+  legacy-section-title:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    fontSize: "16px"
+    fontWeight: 600
+    lineHeight: 1.5
+  legacy-detail-title:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    fontSize: "19px"
+    fontWeight: 600
+    lineHeight: 1.4
+  legacy-body:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    fontSize: "14px"
+    fontWeight: 400
+    lineHeight: 1.5
+  legacy-data:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    fontSize: "13px"
+    fontWeight: 400
+    lineHeight: 1.5
+  legacy-field-label:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    fontSize: "13px"
+    fontWeight: 500
+    lineHeight: 1.5
+  legacy-office-metric:
     fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
     fontSize: "26px"
     fontWeight: 500
     lineHeight: 1.25
-  office-metric-leading:
+  legacy-office-metric-leading:
     fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
     fontSize: "34px"
     fontWeight: 500
     lineHeight: 1
 rounded:
-  control: "4px"
-  panel: "8px"
-  sheet: "16px"
-spacing:
-  tight: "4px"
-  label: "6px"
   control: "8px"
-  compact: "12px"
-  section: "16px"
-  panel: "20px"
-  gap: "24px"
-  tabs: "28px"
+  panel: "12px"
+  dialog: "16px"
+  legacy-control: "4px"
+  legacy-panel: "8px"
+  legacy-sheet: "16px"
+spacing:
+  1: "4px"
+  2: "8px"
+  3: "12px"
+  4: "16px"
+  5: "20px"
+  6: "24px"
+  legacy-tight: "4px"
+  legacy-label: "6px"
+  legacy-control: "8px"
+  legacy-compact: "12px"
+  legacy-section: "16px"
+  legacy-panel: "20px"
+  legacy-gap: "24px"
+  legacy-tabs: "28px"
 components:
-  button-primary:
-    backgroundColor: "{colors.ink}"
+  button-search:
+    backgroundColor: "{colors.accent}"
     textColor: "{colors.surface}"
     typography: "{typography.body}"
     rounded: "{rounded.control}"
     padding: "8px 12px"
-  button-primary-shared:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.surface}"
-    typography: "{typography.body}"
-    rounded: "{rounded.control}"
-    padding: "10px 16px"
-  button-primary-shared-hover:
-    backgroundColor: "#30485b"
+  button-search-hover:
+    backgroundColor: "{colors.search-hover}"
   button-secondary:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     typography: "{typography.body}"
     rounded: "{rounded.control}"
     padding: "8px 12px"
-  input-office:
+  input-search:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     typography: "{typography.body}"
     rounded: "{rounded.control}"
-    padding: "8px 10px"
-  nav-office-active:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink}"
-    padding: "10px 0"
+    padding: "8px 10px 8px 38px"
+  nav-active:
+    backgroundColor: "{colors.active}"
+    textColor: "{colors.accent}"
+    typography: "{typography.body}"
+    rounded: "{rounded.control}"
+    padding: "10px 12px"
   filter-chip:
     backgroundColor: "{colors.raised}"
     textColor: "{colors.ink}"
@@ -126,134 +205,195 @@ components:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     rounded: "{rounded.panel}"
+  account-dialog:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.dialog}"
     padding: "20px"
-  office-sheet:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.sheet}"
-    padding: "24px"
-  office-tooltip:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
+  status-available:
+    backgroundColor: "{colors.positive-soft}"
+    textColor: "{colors.positive}"
+    padding: "3px 7px"
+  cluster:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.surface}"
+    width: "36px"
+    height: "36px"
     typography: "{typography.data}"
+  legacy-button-primary:
+    backgroundColor: "{colors.legacy-ink}"
+    textColor: "{colors.legacy-surface}"
+    typography: "{typography.legacy-body}"
+    rounded: "{rounded.legacy-control}"
+    padding: "8px 12px"
+  legacy-button-primary-shared:
+    backgroundColor: "{colors.legacy-ink}"
+    textColor: "{colors.legacy-surface}"
+    typography: "{typography.legacy-body}"
+    rounded: "{rounded.legacy-control}"
+    padding: "10px 16px"
+  legacy-button-primary-shared-hover:
+    backgroundColor: "#30485b"
+  legacy-button-secondary:
+    backgroundColor: "{colors.legacy-surface}"
+    textColor: "{colors.legacy-ink}"
+    typography: "{typography.legacy-body}"
+    rounded: "{rounded.legacy-control}"
+    padding: "8px 12px"
+  legacy-input-office:
+    backgroundColor: "{colors.legacy-surface}"
+    textColor: "{colors.legacy-ink}"
+    typography: "{typography.legacy-body}"
+    rounded: "{rounded.legacy-control}"
+    padding: "8px 10px"
+  legacy-nav-office-active:
+    backgroundColor: "transparent"
+    textColor: "{colors.legacy-ink}"
+    padding: "10px 0"
+  legacy-filter-chip:
+    backgroundColor: "{colors.legacy-raised}"
+    textColor: "{colors.legacy-ink}"
+    rounded: "{rounded.legacy-control}"
+    padding: "4px 8px"
+  legacy-panel:
+    backgroundColor: "{colors.legacy-surface}"
+    textColor: "{colors.legacy-ink}"
+    rounded: "{rounded.legacy-panel}"
+    padding: "20px"
+  legacy-office-sheet:
+    backgroundColor: "{colors.legacy-surface}"
+    textColor: "{colors.legacy-ink}"
+    rounded: "{rounded.legacy-sheet}"
+    padding: "24px"
+  legacy-office-tooltip:
+    backgroundColor: "{colors.legacy-surface}"
+    textColor: "{colors.legacy-ink}"
+    typography: "{typography.legacy-data}"
 ---
 # Design System: APP MAPEO 2.0
-
 ## Overview
 
-**Creative North Star: "Plano de trabajo claro"**
+**Creative North Star: "Centro de inteligencia comercial geográfica"**
 
-El sistema existente presenta una hoja blanca enmarcada sobre un fondo frío, con texto pizarra, bordes discretos y controles familiares. La extensión de oficina conserva esa identidad y emplea la densidad para comparar registros y abrir evidencia, sin añadir una identidad de campaña.
+La oficina es un plano de trabajo verde grisáceo: mapa real dominante, superficies blancas, tinta oscura y selección verde contenida. La jerarquía permite consultar durante sesiones largas y enlazar una recepción con su farmacia, visita y evidencia exactas. La identidad conserva APP MAPEO 2.0 y utiliza geometría SVG propia para marca e iconos.
 
-El azul orienta enlaces, foco y gráficos; los botones de acción principales usan tinta oscura. El relieve se reserva al menú que se superpone a otros controles. Esta es una extracción del código implementado, no una nueva propuesta visual ni una concept-seed aprobada.
+Este mundo corresponde al rediseño aprobado, code-led y modo Operate: la familia sans del sistema es una decisión explícita, sin fuente remota ni display independiente. Su ámbito es `.visual-office` para administrador/supervisor; campo, acceso, cuentas y administración de catálogos mantienen el sistema anterior. Los tokens `legacy-*` conservan sus valores previos y describen ese ámbito, no variantes verdes intercambiables.
 
 **Key Characteristics:**
-- Superficies claras con bordes discretos y un plano de trabajo principal.
-- Sistema sans, cifras tabulares y jerarquía compacta.
-- Disponibilidad con texto, forma y color; neutralidad antes de seleccionar variante.
-- Adaptación móvil con controles táctiles y cambio explícito de mapa/lista.
+- Verde profundo para acción y selección; mapa general neutral sin variante.
+- Navegación lateral en escritorio y tres destinos inferiores en móvil.
+- Densidad compacta, cifras tabulares y filas con dos tiempos distinguibles.
+- Bordes suaves y profundidad reservada a marcadores y superposiciones.
 
-Fuente de extracción: `src/styles.css`, `src/features/commercial/commercial.css`, `src/features/commercial-office/office.css`, `AuthScreen.tsx`, `CommercialOfficeWorkspace.tsx`, `FilterSelect.tsx` y el tooltip de `node_modules/leaflet/dist/leaflet.css`. Registro del sistema heredado y su extensión terminada; no sustituye una aceptación física ni el dictamen visual independiente. Las cifras del frontmatter son normativas; el CSS sigue siendo la fuente de implementación. No había un DESIGN.md previo que reemplazar.
+Extracción final del código y de once capturas locales abiertas en esta pasada; no es una propuesta pendiente. La autorización del rediseño permite reconciliar el DESIGN azul anterior conservando las decisiones heredadas bajo prefijo explícito. Referencia de alcance: `.impeccable/surfaces/src-features-commercial-office.md`. La relación de evidencia y sus límites está en `docs/app-mapeo-2/visual-refresh/SISTEMA_VISUAL.md`.
 
 ## Colors
 
-Paleta fría de superficies blancas y pizarra, con azul funcional y colores de estado contenidos.
+Verde corporativo profundo sobre blancos ligeramente verdosos, con tinta de alto contraste y estados comerciales separados.
 
 ### Primary
-- **Azul de orientación** (`accent`): enlaces, foco, barras de datos y acentos existentes.
-- **Azul suave** (`accent-soft`): selección contextual en resultados del registro móvil.
+- **Verde de acción** (`accent`): Buscar, selección de navegación, foco y elementos activos.
+- **Verde de selección** (`accent-soft`, `active`): fondos suaves de navegación, selección y hover contextual.
+- **Verde de acción presionada por puntero** (`search-hover`): hover exclusivo del botón Buscar.
 
 ### Secondary
-- **Verde de confirmación** (`positive`, `positive-soft`): resultado positivo y disponibilidad declarada.
-- **Ámbar de advertencia** (`warning`, `warning-soft`): recuperación, conexión y avisos; no sustituye el ámbar específico de agotado.
-- **Ámbar de agotado** (`office-out`): estado Agotado y sus barras.
-- **Rojo apagado de no comercializa** (`office-not-sold`): estado No comercializa y sus barras.
+- **Verde de disponibilidad** (`positive`, `positive-soft`): estado Disponible; se acompaña de texto y círculo.
+- **Ámbar de agotado** (`office-out`, `out-soft`): Agotado con rombo y etiqueta.
+- **Rojo de no comercializa** (`office-not-sold`, `not-sold-soft`): No comercializa con cuadrado y etiqueta.
 
 ### Neutral
-- **Fondo frío** (`ground`): exterior de la hoja.
-- **Blanco de superficie** (`surface`): hoja, controles y evidencia.
-- **Blanco elevado** (`raised`): fondos secundarios, hover de fila y chips.
-- **Tinta pizarra** (`ink`): texto principal, acción primaria, navegación activa y marcador general.
-- **Pizarra secundaria** (`muted`): contexto y etiquetas secundarias.
-- **Selección gris azulada** (`active`): navegación seleccionada y selección de texto.
-- **Línea suave** (`border`): divisiones internas y contenedores.
-- **Línea de control** (`control`): borde de campo y estados deshabilitados.
-- **Gris de información ausente** (`office-missing`): Sin información; marcador hueco con contorno.
+- **Plano de trabajo** (`ground`): fondo continuo del área y rail.
+- **Superficie** (`surface`): mapa, filtros, filas, paneles y campos.
+- **Superficie secundaria** (`raised`): selección de visita, altas y hover general.
+- **Tinta** (`ink`): texto principal, marcadores generales y clusters.
+- **Contexto** (`muted`): etiquetas y texto secundario.
+- **División** (`border`): uniones, filas y bordes de panel.
+- **Contorno** (`control`): campos y botones secundarios.
+- **Información ausente** (`office-missing`): círculo hueco Sin información.
 
-**The Accent Has a Job Rule.** El azul orienta enlaces, foco y datos; la acción principal se reconoce por tinta sobre blanco.
+**The Scoped World Rule.** Aplicar el mundo verde dentro de la oficina; conservar el sistema heredado en acceso, campo, cuentas y catálogos.
+
+Los aliases `active`, `positive-soft` y `accent-soft` coinciden por implementación; no implican una nueva rampa. `--accent-secondary` está declarado pero sin consumo en los componentes inspeccionados: no se convierte en token normativo de uso. Los colores `legacy-*` conservan el azul, pizarra y estados previos de `src/styles.css` y de la base heredada; no deben teñir el mapa verde ni usarse como sustituciones automáticas. Los rótulos de atribución y escala de Leaflet conservan algunos literales de tinta heredada; son integración cartográfica, no otro acento de marca.
 
 ## Typography
 
-**Body Font:** sistema sans de la plataforma, con Segoe UI y sans-serif como alternativas. No se carga una fuente externa. Los encabezados usan esa misma familia; no existe una tipografía display independiente. El identificador técnico de visita conserva la etiqueta HTML `code`, sin convertirla en una nueva familia de marca.
+**Body Font:** sans de sistema de la plataforma, compartida con títulos y controles. La pila exacta está en el frontmatter y corresponde a `--office-font`. No hay fuentes remotas, familia display independiente ni nueva dependencia. El identificador técnico de visita puede conservar `code` sin convertir monospace en una familia de marca.
 
-**Character:** lectura compacta y jerarquía por tamaño, peso y espacio. Los valores comparables emplean cifras tabulares.
+**Character:** compacta, operativa y legible; jerarquía por tamaño, peso y separación. Datos comparables y cantidades usan cifras tabulares.
 
 ### Hierarchy
-- **Headline / Entry headline / Mobile headline:** título de pantalla, acceso y ajuste móvil, respectivamente.
-- **Section title / Detail title:** secciones de consulta y nombre de farmacia seleccionada.
-- **Body:** texto general y controles.
-- **Data / Field label:** hechos, estado, leyenda, historial, tooltip y etiquetas de filtro.
-- **Office metric / Office metric leading:** indicadores secundarios y farmacia única como primer indicador; en móvil se reducen a (24 px) y (30 px), respectivamente.
+- **Headline / Mobile headline / Compact headline:** título de pantalla y ajustes en los tramos móvil y estrecho.
+- **Detail title:** nombre de farmacia y título del diálogo.
+- **Section title / Feed title:** indicadores y cabeceras de consulta; el feed aumenta en móvil.
+- **Body:** texto general, controles y nombre de la farmacia recibida.
+- **Data / Field label:** hechos, tiempos, búsqueda, período, filas y etiquetas principales.
+- **Metric:** indicadores compactos; en móvil adoptan el tamaño de `compact-headline` y en el tramo más estrecho el de `detail-title`, conservando su peso propio.
 
-**The Evidence Is Readable Rule.** Los hechos principales de farmacia, estado e historia y el tooltip usan la escala de datos; el texto auxiliar menor no autoriza reducir nuevos hechos principales.
+**The Evidence Is Readable Rule.** Los hechos operativos usan la escala de datos o superior; el texto auxiliar pequeño existente no define una escala para nuevos hechos.
 
-No canonizado: aún hay texto auxiliar de (11–12 px), incluidos atribución cartográfica, ayudas, chips, fechas secundarias y algunos rótulos responsive. Se registra como límite de legibilidad pendiente de valorar por el revisor, no como nueva escala de datos para heredar. El uso de system sans es incumbente y funcional; no se promueve una familia de sistema como nueva voz display.
+No canonizado como nueva escala: existen rótulos de (11–12 px), incluidos descriptor de marca, navegación auxiliar, pie cartográfico y algunos estados/etiquetas de detalle. Las variables `--office-type-caption` y `--office-type-meta` registran esa implementación, pero no autorizan nuevos hechos operativos pequeños. La decisión sans operativa fue pedida; no se presenta una tipografía de sistema como voz display expresiva. Las jerarquías `legacy-*` describen exclusivamente la interfaz previa.
 
 ## Layout
 
-El marco compartido dispone navegación lateral de (216 px), cabecera de (64 px) y hoja con margen exterior de (8 px). A (1100 px) se repliega la navegación; a (640 px) desaparecen el borde y las esquinas de la hoja móvil. El registro de campo limita su columna a (760 px); el acceso usa una columna de formulario de (420 px).
+Escritorio: rail adhesivo de (224 px), área flexible y gutters de (24 px). A (1440 px), los (1216 px) de trabajo dejan (1168 px) útiles: mapa de (812 px), separación de (20 px) y consulta de (336 px). La cabecera, búsqueda y período preceden a una sola franja de cuatro métricas. Visitas y Farmacias ocultan esa franja para dar lugar a registros; Indicadores conserva los valores y distribuye sus paneles en dos columnas.
 
-La oficina tiene cabecera de (60 px), una hoja con espacio interior de la escala `gap`, cuatro indicadores divididos y una retícula de filtros de cinco columnas. El mapa y la columna de consulta comparten bordes de contenedor: columna lateral de (360 px), separación de la escala `section`, mapa de (410 px) de alto. Desde (1600 px), lateral de (410 px) y mapa de (480 px). Hasta (1100 px), lateral de (310 px), filtros en tres columnas y padding de hoja de la escala `panel`. Hasta (800 px), mapa/listado se apilan. Hasta (600 px), filtros e indicadores se distribuyen en dos columnas, mapa de (340 px), hoja sin esquinas ni margen lateral y controles de al menos (44 px). Mapa/listado alternan explícitamente y el detalle ofrece retorno. El dashboard pasa de tres columnas a dos y después a una; su última columna se redistribuye en el tramo intermedio.
+A (1100 px) o menos, el rail se sustituye por cabecera y menú de cuenta; el lateral pasa a (310 px). A (900 px) se apilan mapa y consulta y se elimina el scroll interior del feed. A (600 px) aparece la barra inferior fija Mapa/Visitas/Farmacias, con inset seguro y padding de contenido que reserva su altura. Se usan gutters de (16 px), reducidos a (12 px) hasta (360 px); búsqueda ocupa la fila y período comparte la siguiente con filtros y limpiar. Los indicadores forman dos columnas. Los detalles regresan a la vista/panel de origen y recuperan el foco.
 
-La escala de espacio extraída combina agrupaciones cortas con separaciones de sección. Usa anchuras mínimas flexibles, quiebre de datos largos y reflujo de barras/leyenda. El tooltip tiene anchura intrínseca y un máximo limitado por el viewport; no se fuerza una caja estrecha que corte el nombre.
+El mapa usa `clamp(390px,56dvh,660px)` en escritorio, (380 px) en el tramo apilado y (310 px) en móvil. La escala de espacios se extrae de `--office-space-1` a `--office-space-6`; sobreviven ajustes locales de geometría, no un segundo sistema de separación. Los aliases `--office-radius`, `--office-control-radius` y `--office-space` conservan los mismos valores consolidados.
+
+Legado: acceso/campo/cuenta/catálogos conservan el marco y controles anteriores. La base compartida mantiene rail de (216 px), cabecera de (64 px), hoja con margen de (8 px), columna de registro de (760 px) y formulario de acceso de (420 px), según su superficie. No aplicarles los quiebres o el rail de oficina por inferencia.
 
 ## Elevation & Depth
 
-La profundidad principal depende de tono, borde y separación. La hoja, los indicadores, las filas y el mapa no requieren una sombra decorativa. El menú de opciones superpuesto conserva una sombra suave observada en el código; los controles de Leaflet eliminan su sombra de caja y el texto de escala elimina su sombra de texto. El tooltip conserva además la sombra compacta propia de Leaflet. No se declara una prohibición global de toda sombra: otras superficies heredadas pueden contener profundidad propia.
+La profundidad combina tono y borde suave. Paneles, métricas y filas permanecen planos; clusters, tooltip y diálogo se elevan sobre cartografía o contenido. Los valores exactos están en `extensions.shadows` del sidecar, extraídos de variables reales; el selector avanzado conserva su sombra heredada. No existe prohibición de sombra global.
 
 ### Shadow Vocabulary
-- **Menú superpuesto**: sombra exacta conservada en `extensions.shadows` del sidecar; delimita el selector encima de otros controles.
-- **Tooltip Leaflet**: sombra compacta heredada de la dependencia; separa una etiqueta temporal de la cartografía, sin convertirla en sombra de panel.
+- **Marker:** sombra corta para cluster cartográfico.
+- **Tooltip:** sombra compacta para etiqueta temporal.
+- **Dialog:** sombra amplia bajo el menú modal, con backdrop oscuro translúcido.
+- **Select popup:** sombra heredada del selector buscable; no redefine el panel principal.
 
-**The Flat Work Surface Rule.** La hoja, los indicadores y las filas se separan con borde, espacio o tono; la sombra del selector indica superposición.
+**The Working Plane Rule.** Separar superficies de trabajo con borde y tono; reservar la sombra para un elemento elevado sobre otro plano.
 
 ## Shapes
 
-Controles y miniaturas usan esquinas pequeñas (`control`); paneles y contenedores de mapa/detalle usan `panel`; el marco de escritorio usa `sheet`. Las pestañas, las filas y las barras preservan uniones rectas. Bordes de un píxel separan superficies sin cajas anidadas innecesarias.
+Esquinas moderadas: controles `control`, paneles `panel` y diálogo `dialog`. Las pestañas y filas comparables conservan borde recto; los chips de estado tienen un ajuste local de (5 px), las regiones del mapa de (6 px) y las marcas semánticas mantienen sus propias geometrías. No convertir esos ajustes en una escala de contenedores nueva. Bordes de (1 px) y líneas internas organizan sin cajas decorativas anidadas.
 
-Los marcadores disponibles son circulares, agotado usa rombo, no comercializa usa cuadrado y sin información usa círculo hueco. Los grupos son círculos con cantidad tabular; no representan una nueva farmacia ni fusionan identidades. La silueta es semántica y siempre tiene una etiqueta textual equivalente.
+Disponible usa círculo, Agotado rombo, No comercializa cuadrado y Sin información círculo hueco. El cluster es circular y muestra cantidad; la selección añade anillo verde y no cambia coordenadas. Los iconos son SVG de trazo redondeado consistente; la marca es geometría de mapa propia, no copia del referente.
 
 ## Components
 
 ### Buttons
-Acción sobria y reconocible. Primario de tinta con texto de superficie; secundario blanco con borde de control. Los controles de oficina parten de (38 px) de alto y llegan a (44 px) en móvil; el registro de campo usa (48 px). Hover de oficina oscurece el borde; foco compartido con contorno de azul de (3 px) y separación de (3 px). La variante primaria global, usada en acceso/campo, cambia a `#30485b` en hover; es una variante existente, no un segundo token de marca general. Deshabilitado usa superficie elevada, texto secundario y cursor de indisponibilidad.
+Buscar usa verde y texto blanco, con hover más oscuro; Actualizar, Limpiar y acciones de fila usan superficie clara y contorno. La base de oficina conserva padding (8 px 12 px), mínimo general de (44 px), radio `control` y foco verde de (3 px) con separación de (3 px). Algunas acciones compactas desktop declaran (40 px); en móvil llegan a (44 px). Los chips de filtro heredan también el mínimo general de oficina. El botón de aplicar filtros heredado conserva tinta; no todo botón es verde.
+
+Las transiciones se limitan a color de fondo, borde y texto: duración y curva exactas en `extensions.motion`. `prefers-reduced-motion` elimina transición, animación y desplazamiento suave dentro de oficina. No se añade movimiento continuo al mapa.
 
 ### Chips
-Filtros aplicados compactos sobre superficie elevada, borde suave y botón de quitar con SVG. Se pueden partir y ocupar varias líneas; su texto auxiliar existente no define la escala de datos. El control de limpiar todo conserva subrayado. En móvil heredan el mínimo táctil de oficina.
+Filtros aplicados sobre `raised`, borde suave y SVG de quitar, con reflujo de etiquetas. La etiqueta de disponibilidad combina fondo de estado, texto y geometría. Su texto pequeño existente no se promueve a escala principal de datos.
 
 ### Cards / Containers
-La hoja reúne el trabajo; los paneles blancos usan borde discreto. Lista y detalle comparten un contenedor de consulta, con cabecera adhesiva en escritorio y flujo normal en móvil. Los indicadores se separan con líneas internas; no son una colección de tarjetas flotantes.
+Paneles blancos con borde `border` y radio `panel`. El padding depende del contenido: consulta, filtros e indicadores comparten el ritmo, pero no un único interior universal. Métricas forman una franja subdividida; los paneles del dashboard reúnen grupos comparables. No convertir cada número o fila en tarjeta elevada.
 
 ### Inputs / Fields
-Campo claro con borde de control, etiqueta explícita y caret azul. El selector buscable conserva el mismo contorno; el menú superpuesto tiene lista desplazable, opción seleccionada con tono activo y peso reforzado. La selección se refleja en texto, no solo en color. Escape devuelve el foco al disparador; los errores tienen texto y una ruta de reintento. La búsqueda espera (180 ms) antes de consultar; es comportamiento de datos, no un token de animación.
+Fondo blanco, texto de tinta y contorno de control. Búsqueda incorpora icono propio y espacio lateral; selectores conservan etiqueta visible y caret de acento. En móvil búsqueda/período usan (16 px) para evitar zoom de foco. El selector avanzado mantiene popup, búsqueda, selección y Escape; deshabilitado usa tono secundario. Carga, error y ausencia se mantienen distinguibles en texto.
 
 ### Navigation
-Pestañas de oficina con texto secundario y borde inferior activo de tinta; separaciones abiertas sin pastillas decorativas. La navegación heredada usa fondo activo y peso mayor. El acceso autenticado conserva el formulario existente y los estados de verificación, denegación y recuperación; no implica una nueva identidad visual ni autenticación productiva desplegada.
+Rail con icono/texto, selección suave y verde, cuatro destinos reales y gestión separada. En móvil, Mapa/Visitas/Farmacias abajo; Indicadores y cuenta en menú. Solo admin ve Equipo y catálogos, que abre administración existente. No hay funciones nuevas implícitas. Las pestañas locales usan subrayado verde, con foco visible. El diálogo nativo conserva cierre y navegación por teclado.
 
-### Pharmacy state and evidence
-Un punto maestro estable y una etiqueta de variante verificada separan identidad y observación. El mapa inicia neutral sin producto/sabor. El historial se despliega en filas con fecha, actor y hechos legibles; las fotos privadas se presentan dentro de su visita, ajustadas al ancho. Estado vacío, consulta y error son mensajes distintos; el error no se dibuja como cero. La cartografía conserva atribución visible. No se añade motion decorativo; el CSS de oficina respeta reducción de movimiento al desactivar desplazamiento suave.
+### Reception, map and evidence
+La fila de recepción distingue Visita y Recibida y ofrece Ver en mapa y Ver detalles. En escritorio compara columnas; en móvil se apila. La selección enlaza UUID de farmacia/visita con el punto maestro y la evidencia privada exacta; regreso describe el destino y restaura contexto/foco, con fallback lógico. El mapa general permanece neutral sin variante; los clusters agrupan establecimientos, sin fusionar sus identidades. Fotos conservan proporción, radio de control y contorno interior tenue, dentro de su visita autorizada.
 
 ## Do's and Don'ts
 
 ### Do:
-- Do conservar los tokens compartidos al extender la interfaz de oficina.
-- Do acompañar cada estado de disponibilidad con su etiqueta y su forma.
-- Do usar cifras tabulares en indicadores, fechas y cantidades comparables.
-- Do mantener el foco visible y los controles de oficina de al menos 44 px en móvil.
-- Do dejar crecer nombres y datos largos y permitir el retorno del detalle al listado.
+- Do mantener el verde de acción y selección dentro del ámbito de oficina.
+- Do acompañar disponibilidad con texto y geometría, conservando el estado general neutral.
+- Do usar cifras tabulares y separar fecha de visita de recepción.
+- Do conservar foco visible, regreso al contexto y navegación móvil Mapa/Visitas/Farmacias.
+- Do permitir que nombres largos y filas móviles crezcan sin desplazamiento horizontal.
 
 ### Don't:
-- Don't usar color como única señal de disponibilidad.
-- Don't convertir el estado general en una disponibilidad inferida.
-- Don't propagar texto auxiliar de 11–12 px a hechos principales, historia o tooltips.
-- Don't promover a regla global las composiciones locales de mapa/lista o la procedencia Taste.
+- Don't atribuir el mundo verde a campo, acceso, cuentas o catálogos.
+- Don't convertir disponibilidad en inventario, ventas o porcentajes sin denominador.
+- Don't promover rótulos auxiliares pequeños a la escala de hechos principales.
+- Don't reproducir una marca ajena ni convertir la fotografía de ensayo en asset del producto.

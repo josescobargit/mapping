@@ -28,3 +28,14 @@ describe('PWA del ensayo autenticado',()=>{
   try{const{registerOfflineShell}=await import('../src/features/offline/pwa');vi.stubEnv('MODE','mobile-trial');await registerOfflineShell();expect(register).toHaveBeenCalledOnce();register.mockClear();vi.stubEnv('MODE','demo');await registerOfflineShell();expect(register).not.toHaveBeenCalled()}finally{vi.unstubAllEnvs();vi.unstubAllGlobals()}
  })
 })
+
+// Explicitly approved visual-preview loopback; all same-origin checks still apply.
+describe('Vista previa visual aislada',()=>{
+ it('admite solo el origen local aprobado con allowlist y navegador coincidentes',()=>{
+  const value='http://127.0.0.1:5251'
+  expect(authTarget(value,buildEnvironment('pilot-lab',value,value,[value]))).toBe(value)
+  expect(()=>authTarget(value,buildEnvironment('pilot-lab',value,value,[]))).toThrow()
+  expect(()=>authTarget(value,buildEnvironment('pilot-lab',value,'http://127.0.0.1:5241',[value]))).toThrow()
+  for(const other of ['http://localhost:5251','http://127.0.0.1:5253','http://example.invalid:5251'])expect(()=>authTarget(other,buildEnvironment('pilot-lab',other,other,[other]))).toThrow()
+ })
+})

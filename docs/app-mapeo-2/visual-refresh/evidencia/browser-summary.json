@@ -1,0 +1,170 @@
+{
+  "origin": "http://127.0.0.1:5251",
+  "stats": {
+    "startTime": "2026-11-10T21:43:47.603Z",
+    "duration": 34637.682,
+    "expected": 14,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "title": "impulsador registra; administrador encuentra recepción, centra maestro, abre visita y foto sin filtros",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 3989
+        }
+      ]
+    },
+    {
+      "title": "impulsador registra; administrador encuentra recepción, centra maestro, abre visita y foto sin filtros",
+      "project": "iphone-webkit-emulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 4797
+        }
+      ]
+    },
+    {
+      "title": "búsqueda directa, fechas sin ocultar mapa, navegación e indicadores responsive",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 5735
+        }
+      ]
+    },
+    {
+      "title": "búsqueda directa, fechas sin ocultar mapa, navegación e indicadores responsive",
+      "project": "iphone-webkit-emulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1943
+        }
+      ]
+    },
+    {
+      "title": "actualización por foco consulta de nuevo actividad y no permite oficina al impulsador",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2283
+        }
+      ]
+    },
+    {
+      "title": "actualización por foco consulta de nuevo actividad y no permite oficina al impulsador",
+      "project": "iphone-webkit-emulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2548
+        }
+      ]
+    },
+    {
+      "title": "ficha sin coordenadas abre detalle explicativo sin inventar marcador",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1226
+        }
+      ]
+    },
+    {
+      "title": "ficha sin coordenadas abre detalle explicativo sin inventar marcador",
+      "project": "iphone-webkit-emulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1420
+        }
+      ]
+    },
+    {
+      "title": "navegación móvil directa, menú con teclado y selección persistente del maestro",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1371
+        }
+      ]
+    },
+    {
+      "title": "navegación móvil directa, menú con teclado y selección persistente del maestro",
+      "project": "iphone-webkit-emulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1604
+        }
+      ]
+    },
+    {
+      "title": "errores recuperables y supervisión sin administración de cuentas",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1241
+        }
+      ]
+    },
+    {
+      "title": "errores recuperables y supervisión sin administración de cuentas",
+      "project": "iphone-webkit-emulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1513
+        }
+      ]
+    },
+    {
+      "title": "regreso por teclado recupera vista, filtros y foco desde visita, farmacia y marcador",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1443
+        }
+      ]
+    },
+    {
+      "title": "regreso por teclado recupera vista, filtros y foco desde visita, farmacia y marcador",
+      "project": "iphone-webkit-emulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1773
+        }
+      ]
+    }
+  ],
+  "physical_device": false,
+  "synthetic_gps_and_photos": true,
+  "cloud_writes": false
+}

@@ -1,0 +1,28 @@
+{
+  "origin": "http://127.0.0.1:5251",
+  "states": [
+    {
+      "width": 1440,
+      "mobile_header_visible": false,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "mobile_header_visible": true,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "mobile_header_visible": true,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "mobile_header_visible": true,
+      "overflow": false
+    }
+  ],
+  "physical_device": false,
+  "gps_in_captures": "synthetic",
+  "cloud_writes": false
+}

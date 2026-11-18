@@ -1,0 +1,94 @@
+{
+  "at": "2026-11-10T21:20:35.272Z",
+  "origin": "http://127.0.0.1:5251",
+  "checks": [
+    {
+      "role": "admin",
+      "office_exact_allowed": true
+    },
+    {
+      "role": "supervisor",
+      "office_exact_allowed": true
+    },
+    {
+      "role": "field",
+      "rpc": "commercial_office_recent",
+      "denied": true,
+      "code": "42501"
+    },
+    {
+      "role": "field",
+      "rpc": "commercial_office_new_pharmacies",
+      "denied": true,
+      "code": "42501"
+    },
+    {
+      "role": "field",
+      "rpc": "commercial_office_visit",
+      "denied": true,
+      "code": "42501"
+    },
+    {
+      "role": "anonymous",
+      "rpc": "commercial_office_recent",
+      "denied": true,
+      "code": "42501"
+    },
+    {
+      "role": "anonymous",
+      "rpc": "commercial_office_new_pharmacies",
+      "denied": true,
+      "code": "42501"
+    },
+    {
+      "role": "anonymous",
+      "rpc": "commercial_office_visit",
+      "denied": true,
+      "code": "42501"
+    },
+    {
+      "date_filter_preserves_map": true,
+      "reception_filter_applied": true
+    },
+    {
+      "private_bucket": true
+    },
+    {
+      "seed_master_unchanged": true
+    },
+    {
+      "role": "field",
+      "rpc": "commercial_office_overview",
+      "denied": true
+    },
+    {
+      "role": "field",
+      "rpc": "commercial_office_map",
+      "denied": true
+    },
+    {
+      "role": "anonymous",
+      "rpc": "commercial_office_overview",
+      "denied": true
+    },
+    {
+      "role": "anonymous",
+      "rpc": "commercial_office_map",
+      "denied": true
+    },
+    {
+      "role": "foreign_field",
+      "foreign_photo_path_denied": true,
+      "foreign_photo_sign_denied": true
+    },
+    {
+      "role": "anonymous",
+      "foreign_photo_path_denied": true,
+      "foreign_photo_sign_denied": true
+    },
+    {
+      "authorized_private_photo_sha256_verified": true
+    }
+  ],
+  "complete": true
+}

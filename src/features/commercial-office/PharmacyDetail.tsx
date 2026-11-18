@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { dateTime, labels, number } from './domain'
 import type { OfficeRepository, OfficeVisit, Page, PharmacyDetail as Detail } from './types'
 
-type Props = { selectedVisitId?: string; revision?: number; onLocated?: (latitude:number|null,longitude:number|null)=>void; id: string; asOf?: string; repo: OfficeRepository; back: () => void; denied: (error: unknown) => void }
-export function PharmacyDetail({ id, asOf, repo, back, denied, selectedVisitId, revision = 0, onLocated }: Props) {
+type Props = { backLabel?: string; selectedVisitId?: string; revision?: number; onLocated?: (latitude:number|null,longitude:number|null)=>void; id: string; asOf?: string; repo: OfficeRepository; back: () => void; denied: (error: unknown) => void }
+export function PharmacyDetail({ backLabel='Volver a farmacias', id, asOf, repo, back, denied, selectedVisitId, revision = 0, onLocated }: Props) {
   const [detail, setDetail] = useState<Detail | null>(null), [history, setHistory] = useState<Page<OfficeVisit> | null>(null)
   const [loading, setLoading] = useState(true), [moreBusy, setMoreBusy] = useState(false), [error, setError] = useState(''), [retry, setRetry] = useState(0)
   const [selectedVisit,setSelectedVisit]=useState<OfficeVisit|null>(null)
@@ -16,8 +16,9 @@ export function PharmacyDetail({ id, asOf, repo, back, denied, selectedVisitId, 
     }).catch(e => { if (!abort.signal.aborted) { denied(e); setError('No se pudo consultar esta farmacia. Vuelve a intentar.') } }).finally(() => { if (!abort.signal.aborted) setLoading(false) })
     return () => abort.abort()
   }, [id, asOf, repo, denied, retry, selectedVisitId, revision])
+  const [focusOrigin]=useState(()=>document.activeElement)
   const focusedId = detail?.pharmacy.id
-  useEffect(() => { if (focusedId) heading.current?.focus() }, [focusedId])
+  useEffect(() => { if (focusedId&&(document.activeElement===document.body||document.activeElement===focusOrigin)) heading.current?.focus() }, [focusedId,focusOrigin])
   async function moreHistory() {
     if (!history?.has_more || moreBusy) return
     setMoreBusy(true); setError('')
@@ -37,7 +38,7 @@ export function PharmacyDetail({ id, asOf, repo, back, denied, selectedVisitId, 
   const pharmacy = detail?.pharmacy
   useEffect(()=>{if(pharmacy)onLocated?.(pharmacy.latitude,pharmacy.longitude)},[pharmacy,onLocated])
   return <section className="office-detail" aria-label="Detalle de farmacia" aria-busy={loading}>
-    <div className="office-side-heading"><button onClick={back}>Volver a farmacias</button></div>
+    <div className="office-side-heading"><button onClick={back}>{backLabel}</button></div>
     {loading && <div className="office-detail-loading" role="status">Consultando establecimiento e historial…</div>}
     {error && <div className="office-error" role="alert"><p>{error}</p><button onClick={() => setRetry(value => value + 1)}>Reintentar detalle</button></div>}
     {detail && pharmacy && <>

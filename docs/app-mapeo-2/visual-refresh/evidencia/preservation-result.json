@@ -1,0 +1,63 @@
+{
+  "at": "2026-11-10T21:55:07.078301+00:00",
+  "base_source_files_preserved": 1517,
+  "inherited_files_unchanged_in_new_branch": 1504,
+  "intentional_changed_paths": [
+    ".impeccable/design.json",
+    ".impeccable/surfaces/src-features-commercial-office.md",
+    ".taste-skill/direction.json",
+    "DESIGN.md",
+    "eslint.config.js",
+    "src/features/auth/environment.ts",
+    "src/features/commercial-office/NationalMap.tsx",
+    "src/features/commercial-office/OperationsWorkspace.tsx",
+    "src/features/commercial-office/PharmacyDetail.tsx",
+    "tests/environment.test.tsx",
+    "tools/cloud/migrations.mjs",
+    "tools/cloud/prepare.mjs",
+    "tools/cloud/secrets.mjs"
+  ],
+  "field_offline_server_sql_api_unchanged": true,
+  "prior_worktrees": [
+    {
+      "name": "NEXXT",
+      "head_unchanged": true,
+      "git_state_unchanged": true
+    },
+    {
+      "name": "app-mapeo-2-admin-map-ux",
+      "head_unchanged": true,
+      "git_state_unchanged": true
+    },
+    {
+      "name": "app-mapeo-2-fase-1",
+      "head_unchanged": true,
+      "git_state_unchanged": true
+    },
+    {
+      "name": "app-mapeo-2-fase-2",
+      "head_unchanged": true,
+      "git_state_unchanged": true
+    },
+    {
+      "name": "app-mapeo-2-fase-3",
+      "head_unchanged": true,
+      "git_state_unchanged": true
+    },
+    {
+      "name": "app-mapeo-2-online-pilot",
+      "head_unchanged": true,
+      "git_state_unchanged": true
+    },
+    {
+      "name": "app-mapeo-functional-rc2",
+      "head_unchanged": true,
+      "git_state_unchanged": true
+    }
+  ],
+  "recovery_sha256": "6e79efa1126866333c1830b8758ea376315ba518297b0eb7dcd43c4554038ba3",
+  "cloud_writes": false,
+  "cloud_deployments": false,
+  "commits_created": false,
+  "push_performed": false
+}

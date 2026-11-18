@@ -1,10 +1,262 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-09T23:57:10.990686+00:00",
+  "generatedAt": "2026-11-10T21:52:06.306197+00:00",
   "title": "Design System: APP MAPEO 2.0",
   "extensions": {
     "colorMeta": {
       "accent": {
+        "role": "primary",
+        "displayName": "Accent",
+        "tonalRamp": [
+          "oklch(15% 0.0279 168.18)",
+          "oklch(26% 0.0518 168.18)",
+          "oklch(38% 0.0677 168.18)",
+          "oklch(49% 0.0797 168.18)",
+          "oklch(61% 0.0797 168.18)",
+          "oklch(72% 0.0677 168.18)",
+          "oklch(84% 0.0478 168.18)",
+          "oklch(95% 0.0159 168.18)"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Accent soft",
+        "tonalRamp": [
+          "oklch(15% 0.0047 167.17)",
+          "oklch(26% 0.0087 167.17)",
+          "oklch(38% 0.0114 167.17)",
+          "oklch(49% 0.0134 167.17)",
+          "oklch(61% 0.0134 167.17)",
+          "oklch(72% 0.0114 167.17)",
+          "oklch(84% 0.0080 167.17)",
+          "oklch(95% 0.0027 167.17)"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "tonalRamp": [
+          "oklch(15% 0.0009 165.08)",
+          "oklch(26% 0.0016 165.08)",
+          "oklch(38% 0.0021 165.08)",
+          "oklch(49% 0.0025 165.08)",
+          "oklch(61% 0.0025 165.08)",
+          "oklch(72% 0.0021 165.08)",
+          "oklch(84% 0.0015 165.08)",
+          "oklch(95% 0.0005 165.08)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.00)",
+          "oklch(26% 0.0000 0.00)",
+          "oklch(38% 0.0000 0.00)",
+          "oklch(49% 0.0000 0.00)",
+          "oklch(61% 0.0000 0.00)",
+          "oklch(72% 0.0000 0.00)",
+          "oklch(84% 0.0000 0.00)",
+          "oklch(95% 0.0000 0.00)"
+        ]
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Raised",
+        "tonalRamp": [
+          "oklch(15% 0.0009 165.08)",
+          "oklch(26% 0.0016 165.08)",
+          "oklch(38% 0.0021 165.08)",
+          "oklch(49% 0.0025 165.08)",
+          "oklch(61% 0.0025 165.08)",
+          "oklch(72% 0.0021 165.08)",
+          "oklch(84% 0.0015 165.08)",
+          "oklch(95% 0.0005 165.08)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0071 169.12)",
+          "oklch(26% 0.0131 169.12)",
+          "oklch(38% 0.0171 169.12)",
+          "oklch(49% 0.0202 169.12)",
+          "oklch(61% 0.0202 169.12)",
+          "oklch(72% 0.0171 169.12)",
+          "oklch(84% 0.0121 169.12)",
+          "oklch(95% 0.0040 169.12)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "tonalRamp": [
+          "oklch(15% 0.0071 164.03)",
+          "oklch(26% 0.0132 164.03)",
+          "oklch(38% 0.0173 164.03)",
+          "oklch(49% 0.0203 164.03)",
+          "oklch(61% 0.0203 164.03)",
+          "oklch(72% 0.0173 164.03)",
+          "oklch(84% 0.0122 164.03)",
+          "oklch(95% 0.0041 164.03)"
+        ]
+      },
+      "active": {
+        "role": "primary",
+        "displayName": "Active",
+        "tonalRamp": [
+          "oklch(15% 0.0047 167.17)",
+          "oklch(26% 0.0087 167.17)",
+          "oklch(38% 0.0114 167.17)",
+          "oklch(49% 0.0134 167.17)",
+          "oklch(61% 0.0134 167.17)",
+          "oklch(72% 0.0114 167.17)",
+          "oklch(84% 0.0080 167.17)",
+          "oklch(95% 0.0027 167.17)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Border",
+        "tonalRamp": [
+          "oklch(15% 0.0029 157.08)",
+          "oklch(26% 0.0054 157.08)",
+          "oklch(38% 0.0071 157.08)",
+          "oklch(49% 0.0083 157.08)",
+          "oklch(61% 0.0083 157.08)",
+          "oklch(72% 0.0071 157.08)",
+          "oklch(84% 0.0050 157.08)",
+          "oklch(95% 0.0017 157.08)"
+        ]
+      },
+      "control": {
+        "role": "neutral",
+        "displayName": "Control",
+        "tonalRamp": [
+          "oklch(15% 0.0073 159.58)",
+          "oklch(26% 0.0136 159.58)",
+          "oklch(38% 0.0178 159.58)",
+          "oklch(49% 0.0210 159.58)",
+          "oklch(61% 0.0210 159.58)",
+          "oklch(72% 0.0178 159.58)",
+          "oklch(84% 0.0126 159.58)",
+          "oklch(95% 0.0042 159.58)"
+        ]
+      },
+      "positive": {
+        "role": "secondary",
+        "displayName": "Positive",
+        "tonalRamp": [
+          "oklch(15% 0.0310 164.84)",
+          "oklch(26% 0.0576 164.84)",
+          "oklch(38% 0.0753 164.84)",
+          "oklch(49% 0.0886 164.84)",
+          "oklch(61% 0.0886 164.84)",
+          "oklch(72% 0.0753 164.84)",
+          "oklch(84% 0.0531 164.84)",
+          "oklch(95% 0.0177 164.84)"
+        ]
+      },
+      "positive-soft": {
+        "role": "secondary",
+        "displayName": "Positive soft",
+        "tonalRamp": [
+          "oklch(15% 0.0047 167.17)",
+          "oklch(26% 0.0087 167.17)",
+          "oklch(38% 0.0114 167.17)",
+          "oklch(49% 0.0134 167.17)",
+          "oklch(61% 0.0134 167.17)",
+          "oklch(72% 0.0114 167.17)",
+          "oklch(84% 0.0080 167.17)",
+          "oklch(95% 0.0027 167.17)"
+        ]
+      },
+      "office-missing": {
+        "role": "neutral",
+        "displayName": "Office missing",
+        "tonalRamp": [
+          "oklch(15% 0.0067 162.27)",
+          "oklch(26% 0.0124 162.27)",
+          "oklch(38% 0.0162 162.27)",
+          "oklch(49% 0.0190 162.27)",
+          "oklch(61% 0.0190 162.27)",
+          "oklch(72% 0.0162 162.27)",
+          "oklch(84% 0.0114 162.27)",
+          "oklch(95% 0.0038 162.27)"
+        ]
+      },
+      "office-out": {
+        "role": "secondary",
+        "displayName": "Office out",
+        "tonalRamp": [
+          "oklch(15% 0.0377 71.77)",
+          "oklch(26% 0.0700 71.77)",
+          "oklch(38% 0.0915 71.77)",
+          "oklch(49% 0.1076 71.77)",
+          "oklch(61% 0.1076 71.77)",
+          "oklch(72% 0.0915 71.77)",
+          "oklch(84% 0.0646 71.77)",
+          "oklch(95% 0.0215 71.77)"
+        ]
+      },
+      "office-not-sold": {
+        "role": "secondary",
+        "displayName": "Office not sold",
+        "tonalRamp": [
+          "oklch(15% 0.0443 22.59)",
+          "oklch(26% 0.0822 22.59)",
+          "oklch(38% 0.1075 22.59)",
+          "oklch(49% 0.1265 22.59)",
+          "oklch(61% 0.1265 22.59)",
+          "oklch(72% 0.1075 22.59)",
+          "oklch(84% 0.0759 22.59)",
+          "oklch(95% 0.0253 22.59)"
+        ]
+      },
+      "search-hover": {
+        "role": "primary",
+        "displayName": "Search hover",
+        "tonalRamp": [
+          "oklch(15% 0.0238 168.20)",
+          "oklch(26% 0.0441 168.20)",
+          "oklch(38% 0.0577 168.20)",
+          "oklch(49% 0.0679 168.20)",
+          "oklch(61% 0.0679 168.20)",
+          "oklch(72% 0.0577 168.20)",
+          "oklch(84% 0.0407 168.20)",
+          "oklch(95% 0.0136 168.20)"
+        ]
+      },
+      "out-soft": {
+        "role": "secondary",
+        "displayName": "Out soft",
+        "tonalRamp": [
+          "oklch(15% 0.0081 82.12)",
+          "oklch(26% 0.0151 82.12)",
+          "oklch(38% 0.0198 82.12)",
+          "oklch(49% 0.0232 82.12)",
+          "oklch(61% 0.0232 82.12)",
+          "oklch(72% 0.0198 82.12)",
+          "oklch(84% 0.0139 82.12)",
+          "oklch(95% 0.0046 82.12)"
+        ]
+      },
+      "not-sold-soft": {
+        "role": "secondary",
+        "displayName": "Not sold soft",
+        "tonalRamp": [
+          "oklch(15% 0.0054 27.28)",
+          "oklch(26% 0.0100 27.28)",
+          "oklch(38% 0.0131 27.28)",
+          "oklch(49% 0.0155 27.28)",
+          "oklch(61% 0.0155 27.28)",
+          "oklch(72% 0.0131 27.28)",
+          "oklch(84% 0.0093 27.28)",
+          "oklch(95% 0.0031 27.28)"
+        ]
+      },
+      "legacy-accent": {
         "role": "primary",
         "displayName": "Azul de orientación",
         "tonalRamp": [
@@ -18,7 +270,7 @@
           "oklch(95% 0.0180 242.65)"
         ]
       },
-      "accent-soft": {
+      "legacy-accent-soft": {
         "role": "primary",
         "displayName": "Azul suave",
         "tonalRamp": [
@@ -32,7 +284,7 @@
           "oklch(95% 0.0020 238.51)"
         ]
       },
-      "ground": {
+      "legacy-ground": {
         "role": "neutral",
         "displayName": "Fondo frío",
         "tonalRamp": [
@@ -46,7 +298,7 @@
           "oklch(95% 0.0010 228.82)"
         ]
       },
-      "surface": {
+      "legacy-surface": {
         "role": "neutral",
         "displayName": "Blanco de superficie",
         "tonalRamp": [
@@ -60,7 +312,7 @@
           "oklch(95% 0.0000 89.88)"
         ]
       },
-      "raised": {
+      "legacy-raised": {
         "role": "neutral",
         "displayName": "Blanco elevado",
         "tonalRamp": [
@@ -74,7 +326,7 @@
           "oklch(95% 0.0005 228.78)"
         ]
       },
-      "ink": {
+      "legacy-ink": {
         "role": "neutral",
         "displayName": "Tinta pizarra",
         "tonalRamp": [
@@ -88,7 +340,7 @@
           "oklch(95% 0.0066 245.61)"
         ]
       },
-      "muted": {
+      "legacy-muted": {
         "role": "neutral",
         "displayName": "Pizarra secundaria",
         "tonalRamp": [
@@ -102,7 +354,7 @@
           "oklch(95% 0.0065 243.61)"
         ]
       },
-      "active": {
+      "legacy-active": {
         "role": "neutral",
         "displayName": "Selección gris azulada",
         "tonalRamp": [
@@ -116,7 +368,7 @@
           "oklch(95% 0.0019 232.37)"
         ]
       },
-      "border": {
+      "legacy-border": {
         "role": "neutral",
         "displayName": "Línea suave",
         "tonalRamp": [
@@ -130,7 +382,7 @@
           "oklch(95% 0.0019 242.84)"
         ]
       },
-      "control": {
+      "legacy-control": {
         "role": "neutral",
         "displayName": "Línea de control",
         "tonalRamp": [
@@ -144,7 +396,7 @@
           "oklch(95% 0.0048 241.99)"
         ]
       },
-      "warning": {
+      "legacy-warning": {
         "role": "secondary",
         "displayName": "Ámbar de advertencia",
         "tonalRamp": [
@@ -158,7 +410,7 @@
           "oklch(95% 0.0183 70.02)"
         ]
       },
-      "warning-soft": {
+      "legacy-warning-soft": {
         "role": "secondary",
         "displayName": "Ámbar suave",
         "tonalRamp": [
@@ -172,7 +424,7 @@
           "oklch(95% 0.0057 84.59)"
         ]
       },
-      "positive": {
+      "legacy-positive": {
         "role": "secondary",
         "displayName": "Verde de confirmación",
         "tonalRamp": [
@@ -186,7 +438,7 @@
           "oklch(95% 0.0154 159.92)"
         ]
       },
-      "positive-soft": {
+      "legacy-positive-soft": {
         "role": "secondary",
         "displayName": "Verde suave",
         "tonalRamp": [
@@ -200,7 +452,7 @@
           "oklch(95% 0.0028 162.47)"
         ]
       },
-      "office-missing": {
+      "legacy-office-missing": {
         "role": "neutral",
         "displayName": "Gris de información ausente",
         "tonalRamp": [
@@ -214,7 +466,7 @@
           "oklch(95% 0.0048 241.65)"
         ]
       },
-      "office-out": {
+      "legacy-office-out": {
         "role": "secondary",
         "displayName": "Ámbar de agotado",
         "tonalRamp": [
@@ -228,7 +480,7 @@
           "oklch(95% 0.0211 69.93)"
         ]
       },
-      "office-not-sold": {
+      "legacy-office-not-sold": {
         "role": "secondary",
         "displayName": "Rojo apagado de no comercializa",
         "tonalRamp": [
@@ -246,204 +498,202 @@
     "typographyMeta": {
       "headline": {
         "displayName": "Headline",
-        "purpose": "Rol tipográfico extraído del CSS existente."
-      },
-      "entry-headline": {
-        "displayName": "Entry Headline",
-        "purpose": "Rol tipográfico extraído del CSS existente."
+        "purpose": "Jerarquía operativa de oficina; ver Typography en DESIGN.md."
       },
       "mobile-headline": {
-        "displayName": "Mobile Headline",
-        "purpose": "Rol tipográfico extraído del CSS existente."
+        "displayName": "Mobile headline",
+        "purpose": "Jerarquía operativa de oficina; ver Typography en DESIGN.md."
       },
-      "section-title": {
-        "displayName": "Section Title",
-        "purpose": "Rol tipográfico extraído del CSS existente."
+      "compact-headline": {
+        "displayName": "Compact headline",
+        "purpose": "Jerarquía operativa de oficina; ver Typography en DESIGN.md."
       },
       "detail-title": {
-        "displayName": "Detail Title",
-        "purpose": "Rol tipográfico extraído del CSS existente."
+        "displayName": "Detail title",
+        "purpose": "Jerarquía operativa de oficina; ver Typography en DESIGN.md."
+      },
+      "section-title": {
+        "displayName": "Section title",
+        "purpose": "Jerarquía operativa de oficina; ver Typography en DESIGN.md."
+      },
+      "feed-title": {
+        "displayName": "Feed title",
+        "purpose": "Jerarquía operativa de oficina; ver Typography en DESIGN.md."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Rol tipográfico extraído del CSS existente."
+        "purpose": "Jerarquía operativa de oficina; ver Typography en DESIGN.md."
       },
       "data": {
         "displayName": "Data",
-        "purpose": "Hechos principales, historia y tooltip."
+        "purpose": "Jerarquía operativa de oficina; ver Typography en DESIGN.md."
       },
       "field-label": {
-        "displayName": "Field Label",
-        "purpose": "Etiquetas de filtros."
+        "displayName": "Field label",
+        "purpose": "Jerarquía operativa de oficina; ver Typography en DESIGN.md."
       },
-      "office-metric": {
-        "displayName": "Office Metric",
-        "purpose": "Indicadores secundarios de oficina."
-      },
-      "office-metric-leading": {
-        "displayName": "Office Metric Leading",
-        "purpose": "Primer indicador de farmacia única."
+      "metric": {
+        "displayName": "Metric",
+        "purpose": "Jerarquía operativa de oficina; ver Typography en DESIGN.md."
       }
     },
     "shadows": [
       {
-        "name": "office-option-overlay",
-        "value": "0 6px 18px rgb(32 48 62 / .12)",
-        "purpose": "Menú de opciones por encima de campos; no sombra por defecto de paneles."
+        "name": "marker",
+        "value": "0 2px 5px rgb(0 0 0 / .16)",
+        "purpose": "Cluster elevado sobre cartografía."
       },
       {
-        "name": "leaflet-tooltip",
-        "value": "0 1px 3px rgba(0,0,0,0.4)",
-        "purpose": "Etiqueta cartográfica temporal; estilo heredado de Leaflet, no panel de trabajo."
+        "name": "tooltip",
+        "value": "0 3px 12px rgb(0 0 0 / .12)",
+        "purpose": "Etiqueta temporal sobre mapa."
+      },
+      {
+        "name": "dialog",
+        "value": "0 12px 48px rgb(0 0 0 / .18)",
+        "purpose": "Menú modal sobre contenido."
+      },
+      {
+        "name": "select-popup-legacy",
+        "value": "0 6px 18px rgb(32 48 62 / .12)",
+        "purpose": "Selector avanzado heredado, todavía cargado desde office.css."
       }
     ],
-    "motion": [],
+    "motion": [
+      {
+        "name": "office-fast",
+        "value": "120ms",
+        "purpose": "Cambios de color, borde y fondo de botones."
+      },
+      {
+        "name": "office-ease",
+        "value": "cubic-bezier(.2,0,0,1)",
+        "purpose": "Curva de transición breve; desactivada con reducción de movimiento."
+      }
+    ],
     "breakpoints": [
       {
-        "name": "office-mobile-max",
-        "value": "600px"
-      },
-      {
-        "name": "office-stack-max",
-        "value": "800px"
-      },
-      {
-        "name": "shared-navigation-and-office-compact-max",
+        "name": "rail-collapse",
         "value": "1100px"
       },
       {
-        "name": "office-wide-min",
-        "value": "1600px"
+        "name": "work-stack",
+        "value": "900px"
       },
       {
-        "name": "shared-mobile-max",
-        "value": "640px"
+        "name": "mobile",
+        "value": "600px"
       },
       {
-        "name": "shared-grid-stack-max",
-        "value": "1200px"
+        "name": "narrow",
+        "value": "360px"
       }
     ]
   },
   "components": [
     {
-      "name": "Acción primaria de oficina",
+      "name": "Buscar",
       "kind": "button",
-      "refersTo": "button-primary",
-      "description": "Aplicar filtros en oficina; variante de tinta existente.",
-      "html": "<button class=\"ds-primary\">Aplicar filtros</button>",
-      "css": ".ds-primary{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:14px;line-height:1.5;min-height:38px;border:1px solid var(--control,#a5b4c0);border-radius:4px;padding:8px 12px;cursor:pointer;background:var(--ink,#20303e);color:var(--surface,#ffffff);border-color:var(--ink,#20303e)}.ds-primary:hover{border-color:var(--ink,#20303e)}.ds-primary:focus-visible{outline:3px solid var(--accent,#245f88);outline-offset:3px;}.ds-primary:disabled{background:var(--raised,#f7f9fa);color:var(--muted,#526473);border-color:var(--control,#a5b4c0);cursor:not-allowed}@media(max-width:600px){.ds-primary{min-height:44px}}"
+      "refersTo": "button-search",
+      "description": "Acción verde de la búsqueda rápida.",
+      "html": "<button class=\"ds-search\">Buscar</button>",
+      "css": ".ds-search{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;font-size:14px;line-height:1.5;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid #a4b3aa;border-radius:8px;cursor:pointer;transition:background-color 120ms cubic-bezier(.2,0,0,1),border-color 120ms cubic-bezier(.2,0,0,1),color 120ms cubic-bezier(.2,0,0,1);background:#105c46;border-color:#105c46;color:#fff;font-weight:550}.ds-search:hover{background:#0b4937;border-color:#0b4937}.ds-search:focus-visible{outline:3px solid #105c46;outline-offset:3px;}@media(prefers-reduced-motion:reduce){[class^=\"ds-\"]{transition:none!important;animation:none!important;scroll-behavior:auto!important}}"
     },
     {
-      "name": "Acción secundaria de oficina",
+      "name": "Acción secundaria",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Consulta, actualización y recuperación.",
-      "html": "<button class=\"ds-secondary\">Actualizar datos</button>",
-      "css": ".ds-secondary{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:14px;line-height:1.5;min-height:38px;border:1px solid var(--control,#a5b4c0);border-radius:4px;padding:8px 12px;cursor:pointer;background:var(--surface,#ffffff);color:var(--ink,#20303e)}.ds-secondary:hover{border-color:var(--ink,#20303e)}.ds-secondary:focus-visible{outline:3px solid var(--accent,#245f88);outline-offset:3px;}.ds-secondary:disabled{background:var(--raised,#f7f9fa);color:var(--muted,#526473);cursor:not-allowed}@media(max-width:600px){.ds-secondary{min-height:44px}}"
+      "description": "Actualizar o una acción de fila; el destino lo aporta el producto.",
+      "html": "<button class=\"ds-secondary\">Ver detalles</button>",
+      "css": ".ds-secondary{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;font-size:14px;line-height:1.5;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid #a4b3aa;border-radius:8px;cursor:pointer;transition:background-color 120ms cubic-bezier(.2,0,0,1),border-color 120ms cubic-bezier(.2,0,0,1),color 120ms cubic-bezier(.2,0,0,1);background:#fff;color:#1c2924}.ds-secondary:hover{background:#f8faf9;border-color:#a4b3aa}.ds-secondary:focus-visible{outline:3px solid #105c46;outline-offset:3px;}@media(prefers-reduced-motion:reduce){[class^=\"ds-\"]{transition:none!important;animation:none!important;scroll-behavior:auto!important}}"
     },
     {
-      "name": "Campo de búsqueda",
+      "name": "Buscar farmacia",
       "kind": "input",
-      "refersTo": "input-office",
-      "description": "Campo claro con etiqueta y foco compartido.",
-      "html": "<label class=\"ds-field\">Farmacia<input class=\"ds-input\" placeholder=\"Buscar opciones\" /></label>",
-      "css": ".ds-field{display:grid;gap:6px;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:13px;font-weight:500;color:var(--ink,#20303e)}.ds-input{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:14px;line-height:1.5;min-height:38px;border:1px solid var(--control,#a5b4c0);border-radius:4px;padding:8px 10px;background:var(--surface,#fff);color:var(--ink,#20303e);caret-color:var(--accent,#245f88)}.ds-input::placeholder{color:var(--muted,#526473);opacity:1}.ds-input:focus-visible{outline:3px solid var(--accent,#245f88);outline-offset:3px;}@media(max-width:600px){.ds-input{min-height:44px}}"
+      "refersTo": "input-search",
+      "description": "Campo de búsqueda con etiqueta e icono, sin consulta inventada.",
+      "html": "<label class=\"ds-field\">Buscar farmacia<span class=\"ds-field-wrap\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" aria-hidden=\"true\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"m16 16 5 5\"/></svg><input placeholder=\"Nombre, ciudad, dirección o cadena\" /></span></label>",
+      "css": ".ds-field{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;font-size:14px;line-height:1.5;display:grid;gap:6px;color:#596760;font-size:13px;font-weight:500}.ds-field-wrap{position:relative;display:block}.ds-field-wrap svg{position:absolute;left:12px;top:13px}.ds-field input{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;font-size:14px;line-height:1.5;width:100%;min-height:44px;padding:8px 10px 8px 38px;background:#fff;color:#1c2924;border:1px solid #a4b3aa;border-radius:8px;caret-color:#105c46}.ds-field input:focus-visible{outline:3px solid #105c46;outline-offset:3px;}@media(prefers-reduced-motion:reduce){[class^=\"ds-\"]{transition:none!important;animation:none!important;scroll-behavior:auto!important}}"
     },
     {
-      "name": "Pestañas de oficina",
+      "name": "Destino seleccionado",
       "kind": "nav",
-      "refersTo": "nav-office-active",
-      "description": "Página activa por tinta, peso y línea inferior.",
-      "html": "<nav class=\"ds-tabs\" aria-label=\"Panel comercial\"><button aria-current=\"page\">Mapa y farmacias</button><button>Indicadores</button></nav>",
-      "css": ".ds-tabs{display:flex;gap:28px;border-bottom:1px solid var(--border,#e2e8ed)}.ds-tabs button{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:14px;line-height:1.5;min-height:38px;padding:10px 0;background:transparent;color:var(--muted,#526473);border:0;border-bottom:2px solid transparent;cursor:pointer}.ds-tabs button[aria-current]{border-bottom-color:var(--ink,#20303e);color:var(--ink,#20303e);font-weight:600}.ds-tabs button:hover{color:var(--ink,#20303e)}.ds-tabs button:focus-visible{outline:3px solid var(--accent,#245f88);outline-offset:3px;}@media(max-width:600px){.ds-tabs{gap:24px}.ds-tabs button{min-height:44px;font-size:13px}}"
+      "refersTo": "nav-active",
+      "description": "Botón del rail con selección real y geometría SVG propia.",
+      "html": "<nav aria-label=\"Operaciones\"><button class=\"ds-nav\" aria-current=\"page\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2Z\"/><path d=\"M9 3v16M15 5v16\"/></svg>Mapa nacional</button></nav>",
+      "css": ".ds-nav{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;font-size:14px;line-height:1.5;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid #a4b3aa;border-radius:8px;cursor:pointer;transition:background-color 120ms cubic-bezier(.2,0,0,1),border-color 120ms cubic-bezier(.2,0,0,1),color 120ms cubic-bezier(.2,0,0,1);justify-content:flex-start;background:#e8f3ee;border:0;color:#105c46;font-weight:600;gap:12px;padding:10px 12px}.ds-nav:hover{background:#e8f3ee;color:#1c2924}.ds-nav:focus-visible{outline:3px solid #105c46;outline-offset:3px;}@media(prefers-reduced-motion:reduce){[class^=\"ds-\"]{transition:none!important;animation:none!important;scroll-behavior:auto!important}}"
     },
     {
       "name": "Filtro aplicado",
       "kind": "chip",
       "refersTo": "filter-chip",
-      "description": "Chip auxiliar existente; su texto de 12 px no es la escala de datos.",
-      "html": "<button class=\"ds-chip\" aria-label=\"Quitar filtro Provincia\">Provincia: Pichincha<svg width=\"12\" height=\"12\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m4 4 8 8m0-8-8 8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></button>",
-      "css": ".ds-chip{display:inline-flex;align-items:center;gap:8px;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:12px;line-height:1.5;min-height:30px;padding:4px 8px;border:1px solid var(--border,#e2e8ed);border-radius:4px;background:var(--raised,#f7f9fa);color:var(--ink,#20303e);cursor:pointer;white-space:normal;overflow-wrap:anywhere;max-width:100%}.ds-chip svg{flex:none}.ds-chip:hover{border-color:var(--ink,#20303e)}.ds-chip:focus-visible{outline:3px solid var(--accent,#245f88);outline-offset:3px;}@media(max-width:600px){.ds-chip{min-height:44px}}"
+      "description": "Chip de filtro con acción de quitar por SVG.",
+      "html": "<button class=\"ds-chip\">Provincia seleccionada<svg viewBox=\"0 0 16 16\" width=\"12\" height=\"12\" stroke=\"currentColor\" fill=\"none\" aria-hidden=\"true\"><path d=\"m4 4 8 8M4 12l8-8\"/></svg></button>",
+      "css": ".ds-chip{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;font-size:14px;line-height:1.5;display:inline-flex;align-items:center;gap:8px;font-size:14px;min-height:44px;background:#f8faf9;color:#1c2924;border:1px solid #e4eae6;border-radius:8px;padding:4px 8px;cursor:pointer;transition:background-color 120ms cubic-bezier(.2,0,0,1),border-color 120ms cubic-bezier(.2,0,0,1),color 120ms cubic-bezier(.2,0,0,1);}.ds-chip:hover{background:#f8faf9;border-color:#a4b3aa}.ds-chip:focus-visible{outline:3px solid #105c46;outline-offset:3px;}@media(max-width:600px){.ds-chip{min-height:44px}}@media(prefers-reduced-motion:reduce){[class^=\"ds-\"]{transition:none!important;animation:none!important;scroll-behavior:auto!important}}"
     },
     {
-      "name": "Panel compartido",
+      "name": "Panel de indicadores",
       "kind": "card",
       "refersTo": "panel",
-      "description": "Contenedor heredado de borde suave y sin sombra decorativa.",
-      "html": "<section class=\"ds-panel\"><h2>Evidencia de visita</h2><p>Consulta los hechos registrados.</p></section>",
-      "css": ".ds-panel{padding:20px;border:1px solid var(--border,#e2e8ed);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#20303e);font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:14px;line-height:1.5}.ds-panel h2{margin:0;font-size:16px;font-weight:600}.ds-panel p{margin:12px 0 0;color:var(--muted,#526473)}@media(max-width:640px){.ds-panel{padding:16px}}"
+      "description": "Superficie del dashboard con separación por borde.",
+      "html": "<section class=\"ds-panel\"><h2>Disponibilidad declarada</h2><p>Estados por farmacia y variante.</p></section>",
+      "css": ".ds-panel{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;font-size:14px;line-height:1.5;padding:22px;background:#fff;border:1px solid #e4eae6;border-radius:12px;color:#1c2924}.ds-panel h2{font-size:17px;font-weight:600;letter-spacing:-.02em;margin:0 0 8px}.ds-panel p{font-size:12px;color:#596760;line-height:1.6;margin:0}@media(prefers-reduced-motion:reduce){[class^=\"ds-\"]{transition:none!important;animation:none!important;scroll-behavior:auto!important}}"
     },
     {
-      "name": "Hoja de oficina",
-      "kind": "card",
-      "refersTo": "office-sheet",
-      "description": "Marco del trabajo nacional, plano y con borde discreto.",
-      "html": "<main class=\"ds-sheet\"><h1>Cobertura comercial</h1><p>Farmacias registradas y disponibilidad verificada por el equipo.</p></main>",
-      "css": ".ds-sheet{margin:0 8px 8px;padding:24px;border:1px solid var(--border,#e2e8ed);border-radius:16px;background:var(--surface,#fff);color:var(--ink,#20303e);font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:14px;line-height:1.5}.ds-sheet h1{margin:0;font-size:24px;line-height:1.3;font-weight:650;letter-spacing:-.5px}.ds-sheet p{margin:4px 0 0;color:var(--muted,#526473)}@media(max-width:1100px){.ds-sheet{padding:20px}}@media(max-width:600px){.ds-sheet{margin:0;padding:20px 16px;border:0;border-top:1px solid var(--border,#e2e8ed);border-radius:0}.ds-sheet h1{font-size:22px}.ds-sheet p{font-size:13px}}"
-    },
-    {
-      "name": "Tooltip de farmacia",
+      "name": "Grupo cartográfico seleccionado",
       "kind": "custom",
-      "refersTo": "office-tooltip",
-      "description": "Anchura intrínseca; nombre legible, sin depender de una caja angosta.",
-      "html": "<div class=\"ds-tooltip\">Farmacia ENSAYO · Ecuador</div>",
-      "css": ".ds-tooltip{display:inline-block;white-space:normal;width:max-content;max-width:min(270px,calc(100vw - 80px));font:13px/1.5 -apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;color:var(--ink,#20303e);background:var(--surface,#fff);border:1px solid #fff;border-radius:3px;padding:6px;box-shadow:0 1px 3px rgba(0,0,0,.4)}"
+      "refersTo": "cluster",
+      "description": "Cantidad de farmacias agrupadas; geometría y selección sin mapa simulado.",
+      "html": "<button class=\"ds-cluster\" aria-label=\"Grupo de farmacias seleccionado\">3</button>",
+      "css": ".ds-cluster{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;font-size:14px;line-height:1.5;display:grid;place-items:center;width:36px;height:36px;padding:0;background:#1c2924;color:#fff;border:2px solid white;border-radius:50%;outline:3px solid #105c46;outline-offset:4px;box-shadow:0 2px 5px rgb(0 0 0 / .16);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer}.ds-cluster:hover{outline-width:2px}.ds-cluster:focus-visible{outline:3px solid #105c46;outline-offset:3px;}@media(prefers-reduced-motion:reduce){[class^=\"ds-\"]{transition:none!important;animation:none!important;scroll-behavior:auto!important}}"
     },
     {
-      "name": "Acción primaria compartida",
-      "kind": "button",
-      "refersTo": "button-primary-shared",
-      "description": "Variante existente en acceso y registro móvil; hover compartido.",
-      "html": "<button class=\"ds-shared-primary\">Ingresar</button>",
-      "css": ".ds-shared-primary{display:inline-flex;align-items:center;justify-content:center;gap:12px;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:14px;line-height:1.5;min-height:44px;padding:10px 16px;border:1px solid var(--ink,#20303e);border-radius:4px;background:var(--ink,#20303e);color:var(--surface,#fff);cursor:pointer}.ds-shared-primary:hover{background:#30485b}.ds-shared-primary:focus-visible{outline:3px solid var(--accent,#245f88);outline-offset:3px;}.ds-shared-primary:disabled{background:var(--raised,#f7f9fa);border-color:var(--control,#a5b4c0);color:var(--muted,#526473);cursor:not-allowed}"
-    },
-    {
-      "name": "Estados de farmacia",
-      "kind": "custom",
-      "description": "Texto y silueta distinguen las cuatro disponibilidades; muestra la geometría implementada.",
-      "html": "<div class=\"ds-states\"><span><i class=\"ds-point ds-available\" aria-hidden=\"true\"></i>Disponible</span><span><i class=\"ds-point ds-out\" aria-hidden=\"true\"></i>Agotado</span><span><i class=\"ds-point ds-not-sold\" aria-hidden=\"true\"></i>No comercializa</span><span><i class=\"ds-point ds-missing\" aria-hidden=\"true\"></i>Sin información</span></div>",
-      "css": ".ds-states{display:flex;flex-wrap:wrap;gap:12px 18px;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:13px;line-height:1.5;color:var(--ink,#20303e)}.ds-states>span{display:inline-flex;align-items:center;gap:8px}.ds-point{display:inline-block;flex:none;box-sizing:border-box;width:12px;height:12px;border:2px solid var(--surface,#fff);border-radius:50%}.ds-available{background:var(--positive,#286246);outline:1px solid var(--positive,#286246)}.ds-out{background:var(--office-out,#95621b);outline:1px solid var(--office-out,#95621b);transform:rotate(45deg);border-radius:2px}.ds-not-sold{background:var(--office-not-sold,#984948);outline:1px solid var(--office-not-sold,#984948);border-radius:1px}.ds-missing{background:var(--surface,#fff);border-color:var(--office-missing,#687681);outline:1px solid var(--surface,#fff)}"
+      "name": "Disponibilidad",
+      "kind": "chip",
+      "refersTo": "status-available",
+      "description": "Etiqueta de estado con símbolo y texto.",
+      "html": "<span class=\"ds-status\"><span class=\"ds-point\" aria-hidden=\"true\"></span>Disponible</span>",
+      "css": ".ds-status{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;font-size:14px;line-height:1.5;display:inline-flex;align-items:center;gap:7px;font-size:12px;background:#e8f3ee;color:#17684c;border-radius:5px;padding:3px 7px}.ds-point{width:12px;height:12px;background:#17684c;border:2px solid #fff;outline:1px solid #17684c;border-radius:50%}@media(prefers-reduced-motion:reduce){[class^=\"ds-\"]{transition:none!important;animation:none!important;scroll-behavior:auto!important}}"
     }
   ],
   "narrative": {
-    "northStar": "Plano de trabajo claro",
-    "overview": "El sistema existente presenta una hoja blanca enmarcada sobre un fondo frío, con texto pizarra, bordes discretos y controles familiares. La extensión de oficina conserva esa identidad y emplea la densidad para comparar registros y abrir evidencia, sin añadir una identidad de campaña.\n\nEl azul orienta enlaces, foco y gráficos; los botones de acción principales usan tinta oscura. El relieve se reserva al menú que se superpone a otros controles. Esta es una extracción del código implementado, no una nueva propuesta visual ni una concept-seed aprobada.",
+    "northStar": "Centro de inteligencia comercial geográfica",
+    "overview": "La oficina es un plano de trabajo verde grisáceo: mapa real dominante, superficies blancas, tinta oscura y selección verde contenida. La jerarquía permite consultar durante sesiones largas y enlazar una recepción con su farmacia, visita y evidencia exactas. La identidad conserva APP MAPEO 2.0 y utiliza geometría SVG propia para marca e iconos.\n\nEste mundo corresponde al rediseño aprobado, code-led y modo Operate: la familia sans del sistema es una decisión explícita, sin fuente remota ni display independiente. Su ámbito es `.visual-office` para administrador/supervisor; campo, acceso, cuentas y administración de catálogos mantienen el sistema anterior. Los tokens `legacy-*` conservan sus valores previos y describen ese ámbito, no variantes verdes intercambiables.",
     "keyCharacteristics": [
-      "Superficies claras con bordes discretos y un plano de trabajo principal.",
-      "Sistema sans, cifras tabulares y jerarquía compacta.",
-      "Disponibilidad con texto, forma y color; neutralidad antes de seleccionar variante.",
-      "Adaptación móvil con controles táctiles y cambio explícito de mapa/lista."
+      "Verde profundo para acción y selección; mapa general neutral sin variante.",
+      "Navegación lateral en escritorio y tres destinos inferiores en móvil.",
+      "Densidad compacta, cifras tabulares y filas con dos tiempos distinguibles.",
+      "Bordes suaves y profundidad reservada a marcadores y superposiciones."
     ],
     "rules": [
       {
-        "name": "The Accent Has a Job Rule",
-        "body": "El azul orienta enlaces, foco y datos; la acción principal se reconoce por tinta sobre blanco.",
+        "name": "The Scoped World Rule",
+        "body": "Aplicar el mundo verde dentro de la oficina; conservar el sistema heredado en acceso, campo, cuentas y catálogos.",
         "section": "colors"
       },
       {
         "name": "The Evidence Is Readable Rule",
-        "body": "Los hechos principales de farmacia, estado e historia y el tooltip usan la escala de datos; el texto auxiliar menor no autoriza reducir nuevos hechos principales.",
+        "body": "Los hechos operativos usan la escala de datos o superior; el texto auxiliar pequeño existente no define una escala para nuevos hechos.",
         "section": "typography"
       },
       {
-        "name": "The Flat Work Surface Rule",
-        "body": "La hoja, los indicadores y las filas se separan con borde, espacio o tono; la sombra del selector indica superposición.",
+        "name": "The Working Plane Rule",
+        "body": "Separar superficies de trabajo con borde y tono; reservar la sombra para un elemento elevado sobre otro plano.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do conservar los tokens compartidos al extender la interfaz de oficina.",
-      "Do acompañar cada estado de disponibilidad con su etiqueta y su forma.",
-      "Do usar cifras tabulares en indicadores, fechas y cantidades comparables.",
-      "Do mantener el foco visible y los controles de oficina de al menos 44 px en móvil.",
-      "Do dejar crecer nombres y datos largos y permitir el retorno del detalle al listado."
+      "Do mantener el verde de acción y selección dentro del ámbito de oficina.",
+      "Do acompañar disponibilidad con texto y geometría, conservando el estado general neutral.",
+      "Do usar cifras tabulares y separar fecha de visita de recepción.",
+      "Do conservar foco visible, regreso al contexto y navegación móvil Mapa/Visitas/Farmacias.",
+      "Do permitir que nombres largos y filas móviles crezcan sin desplazamiento horizontal."
     ],
     "donts": [
-      "Don't usar color como única señal de disponibilidad.",
-      "Don't convertir el estado general en una disponibilidad inferida.",
-      "Don't propagar texto auxiliar de 11–12 px a hechos principales, historia o tooltips.",
-      "Don't promover a regla global las composiciones locales de mapa/lista o la procedencia Taste."
+      "Don't atribuir el mundo verde a campo, acceso, cuentas o catálogos.",
+      "Don't convertir disponibilidad en inventario, ventas o porcentajes sin denominador.",
+      "Don't promover rótulos auxiliares pequeños a la escala de hechos principales.",
+      "Don't reproducir una marca ajena ni convertir la fotografía de ensayo en asset del producto."
     ]
   }
 }

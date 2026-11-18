@@ -1,0 +1,27 @@
+{
+  "baseline": {
+    ".js": {
+      "files": 7,
+      "bytes": 1111331,
+      "gzip_bytes": 317354
+    },
+    ".css": {
+      "files": 3,
+      "bytes": 92840,
+      "gzip_bytes": 22382
+    }
+  },
+  "visual_refresh": {
+    ".js": {
+      "files": 7,
+      "bytes": 1119533,
+      "gzip_bytes": 319620
+    },
+    ".css": {
+      "files": 3,
+      "bytes": 118505,
+      "gzip_bytes": 25861
+    }
+  },
+  "method": "All JS/CSS files, gzip separately. Same inherited dependencies. Not a national load test."
+}

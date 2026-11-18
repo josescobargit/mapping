@@ -1,0 +1,7 @@
+import {chromium} from '@playwright/test'
+import {mkdirSync} from 'node:fs'
+import {lab,runtime} from './common.mjs'
+import {credentials} from './vault.mjs'
+const dir=runtime+'/before';mkdirSync(dir,{recursive:true,mode:0o700})
+const browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',args:['--disable-background-networking','--no-first-run','--disable-gpu']})
+try{for(const width of [1440,768,390]){const page=await browser.newPage({viewport:{width,height:844},locale:'es-EC',reducedMotion:'reduce'});try{await page.route('https://tile.openstreetmap.org/**',r=>r.abort());await page.goto(lab.origin);const c=credentials().admin;await page.getByLabel('Usuario',{exact:true}).fill(c.username);await page.getByLabel('Contraseña',{exact:true}).fill(c.password);await page.getByRole('button',{name:'Ingresar',exact:true}).click();await page.getByRole('heading',{name:'Cobertura comercial',exact:true}).waitFor();await page.locator('.office-list-loading').waitFor({state:'hidden'});await page.locator('.office-map-marker,.office-map-cluster').first().waitFor();await page.waitForFunction(()=>!globalThis.document.querySelector('.office-value-loading'));await page.screenshot({path:dir+'/'+width+'.png',fullPage:false,animations:'disabled'})}finally{await page.close()}}console.log('Before captures: 1440, 768, 390; real disposable Supabase, OSM tiles blocked.')}finally{await browser.close()}

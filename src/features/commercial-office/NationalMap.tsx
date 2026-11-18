@@ -3,16 +3,27 @@ import type * as Leaflet from 'leaflet'
 import type { GeoJsonObject } from 'geojson'
 import 'leaflet/dist/leaflet.css'
 import { ecuador, expandedBounds, galapagos, labels, mainland, markerDescription, number, stateOrder } from './domain'
-import type { Bounds, Filters, MapResult, OfficeRepository } from './types'
+import type { Bounds, Filters, MapFeature, MapResult, OfficeRepository } from './types'
 
-type Props = { focusZoom?: number; repo: OfficeRepository; filters: Filters; revision: number; focusBounds: Bounds | null; select: (id: string) => void; area: (bounds: Bounds) => void; denied: (error: unknown) => void }
+type Props = { selectedId?: string; focusZoom?: number; repo: OfficeRepository; filters: Filters; revision: number; focusBounds: Bounds | null; select: (id: string) => void; area: (bounds: Bounds) => void; denied: (error: unknown) => void }
+type MapSelection={id:string|undefined;bounds:Bounds|null}
+function selectedFeature(feature:MapFeature,selection:MapSelection){
+ if(!selection.id)return false
+ if(feature.id===selection.id)return true
+ if(feature.count<=1||!selection.bounds)return false
+ const latitude=(selection.bounds.south+selection.bounds.north)/2,longitude=(selection.bounds.west+selection.bounds.east)/2,b=feature.bounds
+ return latitude>=b.south&&latitude<=b.north&&longitude>=b.west&&longitude<=b.east
+}
 type Runtime = { L: typeof Leaflet; map: Leaflet.Map; markers: Leaflet.LayerGroup }
-export function NationalMap({ focusZoom = 13, repo, filters, revision, focusBounds, select, area, denied }: Props) {
+export function NationalMap({ selectedId, focusZoom = 13, repo, filters, revision, focusBounds, select, area, denied }: Props) {
   const element = useRef<HTMLDivElement>(null), actions = useRef({ select, area })
   const chosenFrame = useRef<Bounds | null>(null)
+  const selected = useRef<MapSelection>({id:selectedId,bounds:focusBounds})
+  const markerFeatures=useRef(new Map<Leaflet.Marker,MapFeature>())
   const [runtime, setRuntime] = useState<Runtime | null>(null), [view, setView] = useState<{ bounds: Bounds; zoom: number } | null>(null)
   const [result, setResult] = useState<MapResult | null>(null), [busy, setBusy] = useState(true), [error, setError] = useState(''), [retry, setRetry] = useState(0)
   const [tilesFailed, setTilesFailed] = useState(false), [referenceLoaded, setReferenceLoaded] = useState(false)
+  useEffect(() => { selected.current={id:selectedId,bounds:focusBounds};for(const [marker,feature] of markerFeatures.current)marker.getElement()?.classList.toggle('office-marker-selected',selectedFeature(feature,selected.current)) }, [selectedId,focusBounds])
   useEffect(() => { actions.current = { select, area } }, [select, area])
   useEffect(() => {
     let live = true, map: Leaflet.Map | undefined, observer: ResizeObserver | undefined, timer: ReturnType<typeof setTimeout> | undefined
@@ -78,7 +89,7 @@ export function NationalMap({ focusZoom = 13, repo, filters, revision, focusBoun
   useEffect(() => {
     if (!runtime || !view) return
     const abort = new AbortController()
-    runtime.markers.clearLayers()
+    runtime.markers.clearLayers();markerFeatures.current.clear()
     queueMicrotask(() => { if (!abort.signal.aborted) { setBusy(true); setResult(null); setError('') } })
     repo.map(filters, view.bounds, view.zoom, abort.signal).then(data => {
       if (abort.signal.aborted) return
@@ -92,13 +103,16 @@ export function NationalMap({ focusZoom = 13, repo, filters, revision, focusBoun
         const description = cluster ? `Grupo de ${number(feature.count)} farmacias` : markerDescription(status, feature.name ?? 'Farmacia', feature.verified_product, feature.verified_at)
         const title = cluster ? description : `Abrir farmacia ${feature.name}`
         const marker = L.marker([feature.latitude, feature.longitude], { title, keyboard: true,
-          icon: L.divIcon({ className: cluster ? 'office-map-cluster' : 'office-map-marker', html, iconSize: cluster ? [40, 40] : [28, 28], iconAnchor: cluster ? [20, 20] : [14, 14] }) }).addTo(markers)
+          icon: L.divIcon({ className: (cluster ? 'office-map-cluster' : 'office-map-marker')+(selectedFeature(feature,selected.current)?' office-marker-selected':''), html, iconSize: cluster ? [40, 40] : [28, 28], iconAnchor: cluster ? [20, 20] : [14, 14] }) }).addTo(markers)
+        markerFeatures.current.set(marker,feature)
         const tooltip = document.createElement('div'); tooltip.textContent = description
         if (cluster && (filters.product || filters.variant)) {
           for (const state of stateOrder) if (feature.states[state]) { const line = document.createElement('div'); line.textContent = `${labels[state]}: ${number(feature.states[state])}`; tooltip.appendChild(line) }
         }
         marker.bindTooltip(tooltip, { direction: 'top' })
         marker.getElement()?.setAttribute('aria-label', title)
+        marker.getElement()?.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();marker.fire('click')}})
+        if(feature.id)marker.getElement()?.setAttribute('data-pharmacy-id',feature.id)
         marker.on('click', () => {
           if (!cluster && feature.id) { actions.current.select(feature.id); return }
           if (map.getZoom() >= 18) { actions.current.area(expandedBounds(feature.bounds)); return }
