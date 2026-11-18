@@ -21,6 +21,18 @@ export function createOfficeRepository(client: SupabaseClient): OfficeRepository
   function filters(value: Filters) { const problem = filterProblem(value); if (problem) throw new OfficeError(problem); return cleanFilters(value) }
   function page<T>(value: Page<T>): Page<T> { if (!Array.isArray(value.items) || typeof value.has_more !== 'boolean') throw new OfficeError('Página incompleta. Vuelve a intentar.'); return value }
   return {
+    async productMatch(f,signal){
+      // Existing SELECT grant/RLS includes inactive historical catalogue rows
+      // for office roles. Exact count is server-side, independent of the limit.
+      let request=client.from('commercial_products').select('name,variant,presentation',{count:'exact'}).limit(1)
+      if(f.product)request=request.eq('name',f.product)
+      if(f.variant)request=request.eq('variant',f.variant)
+      const {data,error,count}=await (signal?request.abortSignal(signal):request)
+      if(signal?.aborted)throw new DOMException('Consulta cancelada','AbortError')
+      if(error||count===null)throw new OfficeError('No se pudo verificar la variante. Actualiza los datos.',error?.code==='42501')
+      const item=data?.[0]
+      return {count,label:count===1&&item?[item.name,item.variant,item.presentation].filter(Boolean).join(' · '):null}
+    },
     async overview(f, signal) { const value = await rpc<Overview>('commercial_office_overview', { filters: filters(f) }, signal); if (!Number.isFinite(value.pharmacies) || !Array.isArray(value.activity) || !value.product_states) throw new OfficeError('Indicadores incompletos. Vuelve a intentar.'); return value },
     async pharmacies(f, cursor = null, bounds = null, signal) { return page(await rpc('commercial_office_pharmacies', { filters: filters(f), cursor, bounds, page_size: 20 }, signal)) },
     async map(f, bounds, zoom, signal) { const value = await rpc<MapResult>('commercial_office_map', { filters: filters(f), bounds, zoom }, signal); if (!Array.isArray(value.features) || !Number.isFinite(value.total)) throw new OfficeError('Puntos incompletos. Vuelve a intentar.'); return value },

@@ -1,0 +1,28 @@
+/* Map-only refinement: circular coordinates and truthful composition rings. */
+.visual-office .office-pin,.visual-office .office-pin svg {width:32px;height:32px}
+.visual-office .office-map-marker.office-marker-located::after {left:12px;top:12px}
+.visual-office .office-state-cluster {display:grid;place-items:center;width:48px;min-width:48px;height:48px;padding:0;border-radius:50%;border:1.5px solid var(--ink);outline:2px solid var(--surface);background:var(--surface);box-shadow:var(--office-shadow-marker)}
+.visual-office .office-state-cluster::before {content:none}
+.visual-office .office-state-cluster svg {position:absolute;inset:0;width:48px;height:48px;overflow:visible}
+.visual-office .office-state-cluster circle {fill:none;stroke-width:6;stroke-linecap:butt}
+.visual-office .office-cluster-colored {border-color:transparent}
+.visual-office .office-ring-disponible {stroke:var(--positive)}
+.visual-office .office-ring-agotado {stroke:var(--office-out)}
+.visual-office .office-ring-no_comercializa {stroke:var(--office-not-sold)}
+.visual-office .office-ring-sin_informacion {stroke:var(--office-missing)}
+.visual-office .office-cluster-count {position:relative;font-size:16px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1;color:var(--ink);letter-spacing:-.03em}
+.visual-office .office-cluster-count-long {font-size:13px;letter-spacing:-.04em}
+.visual-office .office-marker-selected .office-state-cluster {outline:3px solid var(--accent);outline-offset:3px;background:var(--surface)}
+.visual-office .office-map-cluster:hover .office-state-cluster {box-shadow:var(--office-shadow-tooltip)}
+.visual-office .office-map-cluster:focus-visible .office-state-cluster {outline:3px solid var(--accent);outline-offset:3px}
+.visual-office .operations-quick {grid-template-columns:repeat(4,minmax(0,1fr))}
+.visual-office .operations-quick:where(:has(.quick-availability)) {grid-template-columns:repeat(5,minmax(0,1fr))}
+.visual-office .quick-product-context {grid-column:1/-1;margin:0;font-size:13px;line-height:1.5;color:var(--muted);max-width:75ch}
+.visual-office .office-map-neutral {font-size:13px}
+@media(max-width:1100px){.visual-office .operations-quick{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){
+ .visual-office .operations-quick {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .visual-office .quick-availability {grid-column:1/-1}
+ .visual-office .quick-availability select {min-height:44px}
+ .visual-office .quick-product-context {font-size:13px}
+}

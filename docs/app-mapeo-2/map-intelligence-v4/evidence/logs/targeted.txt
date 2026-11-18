@@ -1,0 +1,17 @@
+
+Running 8 tests using 1 worker
+
+(node:64064) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chrome] › tools/intelligence-lab/intelligence.browser.test.ts:7:1 › producto amplio permanece neutral; variante exacta colorea automáticamente y solo agotados conserva la variante (2.8s)
+  ✓  2 [desktop-chrome] › tools/intelligence-lab/intelligence.browser.test.ts:15:1 › composición 20/15/5/10 es un anillo proporcional con contador 50, accesible sin abrir fichas (2.3s)
+  ✓  3 [desktop-chrome] › tools/intelligence-lab/intelligence.browser.test.ts:22:1 › una página de catálogo con dos coincidencias totales no se confunde con una variante única; errores conservan neutralidad (9.3s)
+  ✓  4 [desktop-chrome] › tools/intelligence-lab/intelligence.browser.test.ts:29:1 › colores y áreas táctiles se conservan en 320, 390, 768 y 1440 sin solapamiento de objetivos (2.4s)
+(node:64094) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [iphone-webkit-emulated] › tools/intelligence-lab/intelligence.browser.test.ts:7:1 › producto amplio permanece neutral; variante exacta colorea automáticamente y solo agotados conserva la variante (3.2s)
+  ✓  6 [iphone-webkit-emulated] › tools/intelligence-lab/intelligence.browser.test.ts:15:1 › composición 20/15/5/10 es un anillo proporcional con contador 50, accesible sin abrir fichas (2.5s)
+  ✓  7 [iphone-webkit-emulated] › tools/intelligence-lab/intelligence.browser.test.ts:22:1 › una página de catálogo con dos coincidencias totales no se confunde con una variante única; errores conservan neutralidad (10.0s)
+  ✓  8 [iphone-webkit-emulated] › tools/intelligence-lab/intelligence.browser.test.ts:29:1 › colores y áreas táctiles se conservan en 320, 390, 768 y 1440 sin solapamiento de objetivos (2.6s)
+
+  8 passed (36.9s)

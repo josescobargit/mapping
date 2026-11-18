@@ -1,0 +1,11 @@
+
+Running 2 tests using 1 worker
+
+(node:64767) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chrome] › tools/intelligence-lab/intelligence.browser.test.ts:29:1 › colores y áreas táctiles se conservan en 320, 390, 768 y 1440 sin solapamiento de objetivos (2.0s)
+(node:64783) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [iphone-webkit-emulated] › tools/intelligence-lab/intelligence.browser.test.ts:29:1 › colores y áreas táctiles se conservan en 320, 390, 768 y 1440 sin solapamiento de objetivos (3.1s)
+
+  2 passed (6.5s)

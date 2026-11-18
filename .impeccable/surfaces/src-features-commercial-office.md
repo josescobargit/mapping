@@ -19,3 +19,5 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 
 V3 status: pending user review; V2 was not visually approved by the user. Functional priority is document-owned page scroll, pointed geographical pins, truthful clustering, discoverable scoped filters, and viewport/focus restoration. Mobile uses a compact heading, two quick filters and a region selector; the KPI strip stays in Indicators. Deliver textual Problem/Change/Result/Verification per screen, no comparison galleries.
+
+V4: user-approved circular markers, neutral initial state and automatic state colors for an unambiguous catalogue variant. True server aggregate composition rings, count-safe and page-independent. Product and flavor are quick controls. Ambiguous presentations remain neutral with a clear explanation, because current RPC filters cannot distinguish them. Preserve all V3 scroll and viewport fixes. No database/API/RLS/field changes, no commit/push/deployment. Textual Before/Now/Benefit/Verification delivery.

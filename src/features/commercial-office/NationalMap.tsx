@@ -8,9 +8,12 @@ import { ClusterExplorer } from './ClusterExplorer'
 import { insideFeature, layoutMapFeatures } from './map-layout'
 import type { DisplayFeature } from './map-layout'
 import { pharmacySymbol } from './map-symbol'
+import {clusterSymbol,clusterDescription,clusterSegments} from './cluster-symbol'
+import {contextMessage} from './product-context'
+import type {ProductContext} from './product-context'
 
 export type MapViewport={latitude:number;longitude:number;zoom:number}
-type Props = { modernMarkers?:boolean; restoreViewport?:MapViewport|null; rememberViewport?:(viewport:MapViewport)=>void; selectedId?: string; focusZoom?: number; repo: OfficeRepository; filters: Filters; revision: number; focusBounds: Bounds | null; select: (id: string) => void; area: (bounds: Bounds) => void; denied: (error: unknown) => void }
+type Props = { productContext?:ProductContext; modernMarkers?:boolean; restoreViewport?:MapViewport|null; rememberViewport?:(viewport:MapViewport)=>void; selectedId?: string; focusZoom?: number; repo: OfficeRepository; filters: Filters; revision: number; focusBounds: Bounds | null; select: (id: string) => void; area: (bounds: Bounds) => void; denied: (error: unknown) => void }
 type MapSelection={id:string|undefined;bounds:Bounds|null}
 function selectedFeature(feature:DisplayFeature,selection:MapSelection){
  if(!selection.id)return false
@@ -20,7 +23,7 @@ function selectedFeature(feature:DisplayFeature,selection:MapSelection){
  return insideFeature(latitude,longitude,feature)
 }
 type Runtime = { L: typeof Leaflet; map: Leaflet.Map; markers: Leaflet.LayerGroup }
-export function NationalMap({ modernMarkers=false, restoreViewport, rememberViewport, selectedId, focusZoom = 13, repo, filters, revision, focusBounds, select, area, denied }: Props) {
+export function NationalMap({ productContext, modernMarkers=false, restoreViewport, rememberViewport, selectedId, focusZoom = 13, repo, filters, revision, focusBounds, select, area, denied }: Props) {
   const element = useRef<HTMLDivElement>(null), actions = useRef({ select, area, rememberViewport })
   const chosenFrame = useRef<Bounds | null>(null)
   const selected = useRef<MapSelection>({id:selectedId,bounds:focusBounds})
@@ -32,6 +35,8 @@ export function NationalMap({ modernMarkers=false, restoreViewport, rememberView
   const [cluster,setCluster]=useState<DisplayFeature|null>(null),[showReference,setShowReference]=useState(true),[clusterFilters,setClusterFilters]=useState<Filters>(filters)
   const [runtime, setRuntime] = useState<Runtime | null>(null), [view, setView] = useState<{ bounds: Bounds; zoom: number } | null>(null)
   const [result, setResult] = useState<MapResult | null>(null), [busy, setBusy] = useState(true), [error, setError] = useState(''), [retry, setRetry] = useState(0)
+  const resultFilters=useRef('')
+  const colorReady=modernMarkers?productContext?.mode==='ready':!!(filters.product||filters.variant)
   const [tilesFailed, setTilesFailed] = useState(false), [referenceLoaded, setReferenceLoaded] = useState(false)
   useEffect(() => {
     if(lastSelected.current!==selectedId){pulseUntil.current=selectedId?Date.now()+1800:0;lastSelected.current=selectedId}
@@ -110,27 +115,32 @@ export function NationalMap({ modernMarkers=false, restoreViewport, rememberView
     const abort = new AbortController()
     runtime.markers.clearLayers();markerFeatures.current.clear()
     queueMicrotask(() => { if (!abort.signal.aborted) { setBusy(true); setResult(null); setError('');if(!clusterContext.current)setCluster(null);else if(!selected.current.id&&clusterContext.current.signature!==JSON.stringify(filters)){clusterContext.current=null;setCluster(null)} } })
-    repo.map(filters, view.bounds, view.zoom, abort.signal).then(data => {
-      if (abort.signal.aborted) return
+    repo.map(filters, view.bounds, view.zoom, abort.signal).then(data => {if(!abort.signal.aborted){resultFilters.current=JSON.stringify(filters);setResult(data)}}).catch(e => { if (!abort.signal.aborted) { denied(e); setError('No se pudieron consultar los puntos. Reintenta o consulta las farmacias del listado.') } }).finally(() => { if (!abort.signal.aborted) setBusy(false) })
+    return () => abort.abort()
+  }, [runtime, view, repo, filters, revision, retry, denied])
+  useEffect(()=>{
+      if(!runtime||!result||resultFilters.current!==JSON.stringify(filters))return
+      const data=result
+      runtime.markers.clearLayers();markerFeatures.current.clear()
       const { L, markers } = runtime
-      const features=layoutMapFeatures(data.features,f=>{const p=runtime.map.latLngToContainerPoint([f.latitude,f.longitude]);return {x:p.x,y:p.y-(f.count===1&&modernMarkers?16:0)}})
+      const features=layoutMapFeatures(data.features,f=>{const p=runtime.map.latLngToContainerPoint([f.latitude,f.longitude]);return {x:p.x,y:p.y}},modernMarkers?52:36,modernMarkers)
       const selectionBounds=selected.current.bounds,selectionId=selected.current.id
       const reference=!!selectionId&&!!selectionBounds&&!features.some(f=>selectedFeature(f,selected.current))
       if(reference&&selectionBounds){const latitude=(selectionBounds.south+selectionBounds.north)/2,longitude=(selectionBounds.west+selectionBounds.east)/2;features.push({key:'selection:'+selectionId,id:selectionId!,name:'Farmacia seleccionada',count:1,latitude,longitude,status:'general',verified_at:null,verified_product:null,states:{disponible:0,agotado:0,no_comercializa:0,sin_informacion:0},bounds:selectionBounds,members:[selectionBounds]})}
-      setSelectionReference(reference)
+      queueMicrotask(()=>setSelectionReference(reference))
       for (const feature of features) {
         const cluster = feature.count > 1
-        const status = feature.status === 'cluster' ? 'general' : feature.status
-        const html = !cluster&&modernMarkers?pharmacySymbol(status):document.createElement('span')
-        if(cluster)html.className='office-cluster-mark';else if(!modernMarkers)html.className=`office-point office-point-${status}`
-        if (cluster) {html.textContent=number(feature.count);html.style.minWidth=`${Math.max(36,html.textContent.length*9+14)}px`}
-        const description = cluster ? `Grupo de ${number(feature.count)} farmacias únicas. Toca o pulsa Enter para explorarlas.` : feature.key.startsWith('selection:')?'Ubicación maestra de la farmacia seleccionada. Los filtros y sus conteos no cambian.':markerDescription(status, feature.name ?? 'Farmacia', feature.verified_product, feature.verified_at)
-        const title = cluster ? description : `Abrir farmacia ${feature.name}`
+        const status = !colorReady||feature.status === 'cluster' ? 'general' : feature.status
+        const html = modernMarkers?(cluster?clusterSymbol(feature.count,feature.states,colorReady):pharmacySymbol(status)):document.createElement('span')
+        if(cluster&&!modernMarkers)html.className='office-cluster-mark';else if(!cluster&&!modernMarkers)html.className=`office-point office-point-${status}`
+        if (cluster&&!modernMarkers) {html.textContent=number(feature.count);html.style.minWidth=`${Math.max(36,html.textContent.length*9+14)}px`}
+        const description = cluster ? clusterDescription(feature.count,feature.states,colorReady) : feature.key.startsWith('selection:')?'Ubicación maestra de la farmacia seleccionada. Los filtros y sus conteos no cambian.':markerDescription(status, feature.name ?? 'Farmacia', feature.verified_product, feature.verified_at)
+        const title = cluster ? description : `Abrir farmacia ${feature.name}${modernMarkers?' · '+description:''}`
         const marker = L.marker([feature.latitude, feature.longitude], { title, keyboard: true,
-          icon: L.divIcon({ className: (cluster ? 'office-map-cluster' : 'office-map-marker')+(selectedFeature(feature,selected.current)?' office-marker-selected'+(Date.now()<pulseUntil.current?' office-marker-located':''):''), html, iconSize: cluster ? [48, 48] : modernMarkers?[44, 48]:[44,44], iconAnchor: cluster ? [24, 24] : modernMarkers?[22, 42]:[22,22] }) }).addTo(markers)
+          icon: L.divIcon({ className: (cluster ? 'office-map-cluster' : 'office-map-marker')+(selectedFeature(feature,selected.current)?' office-marker-selected'+(Date.now()<pulseUntil.current?' office-marker-located':''):''), html, iconSize: cluster ? modernMarkers?[52,52]:[48,48] : [44,44], iconAnchor: cluster ? modernMarkers?[26,26]:[24,24] : [22,22] }) }).addTo(markers)
         markerFeatures.current.set(marker,feature)
         const tooltip = document.createElement('div'); tooltip.textContent = description
-        if (cluster && (filters.product || filters.variant)) {
+        if (cluster && colorReady && clusterSegments(feature.states,feature.count)) {
           for (const state of stateOrder) if (feature.states[state]) { const line = document.createElement('div'); line.textContent = `${labels[state]}: ${number(feature.states[state])}`; tooltip.appendChild(line) }
         }
         marker.bindTooltip(tooltip, { direction: 'top',offset:[0,-12] })
@@ -145,11 +155,8 @@ export function NationalMap({ modernMarkers=false, restoreViewport, rememberView
           marker.closeTooltip();setCluster(feature)
         })
       }
-      setResult(data)
       if(clusterContext.current&&!selected.current.id)requestAnimationFrame(()=>{const button=clusterPanel.current?.querySelector<HTMLElement>(`[data-cluster-pharmacy-id="${clusterContext.current?.id}"]`);button?.scrollIntoView({block:'nearest',behavior:'instant'});button?.focus({preventScroll:true})})
-    }).catch(e => { if (!abort.signal.aborted) { denied(e); setError('No se pudieron consultar los puntos. Reintenta o consulta las farmacias del listado.') } }).finally(() => { if (!abort.signal.aborted) setBusy(false) })
-    return () => abort.abort()
-  }, [runtime, view, repo, filters, revision, retry, denied,modernMarkers])
+  },[runtime,result,filters,modernMarkers,colorReady])
   function closeCluster(){clusterContext.current=null;setCluster(null);const target=clusterOrigin.current?.isConnected?clusterOrigin.current:element.current;requestAnimationFrame(()=>{target?.scrollIntoView({block:'nearest',behavior:'instant'});target?.focus({preventScroll:true})})}
   function zoomCluster(){if(!runtime||!cluster)return;const b=expandedBounds(cluster.bounds);chosenFrame.current=b;runtime.map.fitBounds([[b.south,b.west],[b.north,b.east]],{padding:[45,45],maxZoom:Math.min(19,runtime.map.getZoom()+3),animate:!window.matchMedia('(prefers-reduced-motion: reduce)').matches,duration:.3});closeCluster()}
   function frame(b: Bounds) { chosenFrame.current = b; runtime?.map.fitBounds([[b.south, b.west], [b.north, b.east]], { padding: [24, 24], maxZoom: 12, animate: false }) }
@@ -167,6 +174,6 @@ export function NationalMap({ modernMarkers=false, restoreViewport, rememberView
     </div>
     <div className="office-map-foot"><span>{tilesFailed ? referenceLoaded&&showReference ? 'Teselas OSM no disponibles · contorno de referencia local' : 'Teselas OSM no disponibles · usa el listado' : 'OpenStreetMap'}</span><a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Reportar un problema del mapa</a></div>
     {selectedId&&selectionReference&&!busy&&<p className="office-selection-reference">Ubicación seleccionada como referencia. Los filtros y sus conteos se conservan.</p>}
-    {(filters.product || filters.variant) ? <div className="office-map-legend" aria-label="Leyenda de disponibilidad">{stateOrder.map(state => <span key={state}><i className={`office-point office-point-${state}`} aria-hidden="true" />{labels[state]}</span>)}<p>Color: última variante coincidente verificada{filters.to ? ` hasta ${filters.to}` : ''}. No representa un estado global de todas sus variantes. Los grupos cuentan farmacias únicas.</p></div> : <p className="office-map-neutral"><i className="office-point office-point-general" aria-hidden="true" />Marcadores neutrales. Selecciona producto o sabor para ver disponibilidad.</p>}
+    {colorReady ? <div className="office-map-legend" aria-label="Leyenda de disponibilidad">{stateOrder.map(state => <span key={state}><i className={`office-point office-point-${state}`} aria-hidden="true" />{labels[state]}</span>)}<p>{modernMarkers?productContext?.label:'Última variante coincidente'} · última revisión conocida{filters.to ? ` hasta ${filters.to}` : ''}. Cada farmacia cuenta una vez. Los segmentos del anillo muestran la composición exacta del grupo.</p></div> : <p className="office-map-neutral"><i className="office-point office-point-general" aria-hidden="true" />{modernMarkers&&productContext?contextMessage(productContext):'Marcadores neutrales. Selecciona producto o sabor para ver disponibilidad.'}</p>}
   </section>
 }

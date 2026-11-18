@@ -1,0 +1,74 @@
+{
+  "branch": "codex/app-mapeo-2-map-intelligence-v4",
+  "recovery_verified_files": 1733,
+  "archive_sha256": "458b4e9a5459591357b18c6e1d840c1b7aa289ea818fa32c191d5f47a037dd09",
+  "prior_worktrees": [
+    {
+      "worktree": "/Users/joseescobar/Documents/NEXXT",
+      "source_files": 232,
+      "head_status_and_hashes_unchanged": true
+    },
+    {
+      "worktree": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-admin-map-ux",
+      "source_files": 1516,
+      "head_status_and_hashes_unchanged": true
+    },
+    {
+      "worktree": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-fase-1",
+      "source_files": 1177,
+      "head_status_and_hashes_unchanged": true
+    },
+    {
+      "worktree": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-fase-2",
+      "source_files": 1264,
+      "head_status_and_hashes_unchanged": true
+    },
+    {
+      "worktree": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-fase-3",
+      "source_files": 1384,
+      "head_status_and_hashes_unchanged": true
+    },
+    {
+      "worktree": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-map-ux-polish-v3",
+      "source_files": 1733,
+      "head_status_and_hashes_unchanged": true
+    },
+    {
+      "worktree": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-online-pilot",
+      "source_files": 1457,
+      "head_status_and_hashes_unchanged": true
+    },
+    {
+      "worktree": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-visual-refinement-v2",
+      "source_files": 1690,
+      "head_status_and_hashes_unchanged": true
+    },
+    {
+      "worktree": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-visual-refresh",
+      "source_files": 1583,
+      "head_status_and_hashes_unchanged": true
+    },
+    {
+      "worktree": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-functional-rc2",
+      "source_files": 1112,
+      "head_status_and_hashes_unchanged": true
+    }
+  ],
+  "changed_existing_source_files": [
+    ".impeccable/surfaces/src-features-commercial-office.md",
+    "DESIGN.md",
+    "eslint.config.js",
+    "src/features/commercial-office/NationalMap.tsx",
+    "src/features/commercial-office/OfficeFilters.tsx",
+    "src/features/commercial-office/OperationsWorkspace.tsx",
+    "src/features/commercial-office/QuickFilters.tsx",
+    "src/features/commercial-office/map-layout.ts",
+    "src/features/commercial-office/map-symbol.ts",
+    "src/features/commercial-office/repository.ts",
+    "src/features/commercial-office/types.ts"
+  ],
+  "database_api_rls_migrations_unchanged": true,
+  "auth_gps_field_offline_photos_unchanged": true,
+  "package_dependencies_unchanged": true,
+  "cloud_commit_push_deploy": false
+}

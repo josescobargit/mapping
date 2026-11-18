@@ -40,7 +40,9 @@ export type OfficeVisit = {
 export type OptionKind = 'province' | 'city' | 'chain' | 'actor' | 'product' | 'variant'
 export type Choice = { value: string; label: string }
 export type Options = { items: Choice[]; has_more: boolean; cursor: string | null }
+export type ProductMatch = { count: number; label: string | null }
 export interface OfficeRepository {
+  productMatch?(filters: Filters, signal?: AbortSignal): Promise<ProductMatch>
   overview(filters: Filters, signal?: AbortSignal): Promise<Overview>
   pharmacies(filters: Filters, cursor?: Cursor | null, bounds?: Bounds | null, signal?: AbortSignal): Promise<Page<PharmacyRow>>
   map(filters: Filters, bounds: Bounds, zoom: number, signal?: AbortSignal): Promise<MapResult>

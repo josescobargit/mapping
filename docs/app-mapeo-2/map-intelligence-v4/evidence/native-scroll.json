@@ -1,0 +1,812 @@
+{
+  "baseline": {
+    "inner": {
+      "width": 1440,
+      "height": 900
+    },
+    "outer": {
+      "width": 1100,
+      "height": 700
+    },
+    "visualHeight": 900,
+    "scrollY": 319,
+    "scrollHeight": 1219,
+    "lastBottom": 881.78125,
+    "lastVisible": true,
+    "domCheckPassesButNativeWindowClips": true
+  },
+  "native": [
+    {
+      "screen": "map",
+      "wheel": {
+        "inner": {
+          "width": 1280,
+          "height": 673
+        },
+        "outer": {
+          "width": 1280,
+          "height": 760
+        },
+        "visualHeight": 673,
+        "scrollY": 2961.5,
+        "scrollHeight": 3634,
+        "lastBottom": 654.9921875,
+        "lastVisible": true
+      },
+      "keyboard": {
+        "inner": {
+          "width": 1280,
+          "height": 673
+        },
+        "outer": {
+          "width": 1280,
+          "height": 760
+        },
+        "visualHeight": 673,
+        "scrollY": 2961.5,
+        "scrollHeight": 3634,
+        "lastBottom": 654.9921875,
+        "lastVisible": true
+      }
+    },
+    {
+      "screen": "dashboard",
+      "wheel": {
+        "inner": {
+          "width": 1280,
+          "height": 673
+        },
+        "outer": {
+          "width": 1280,
+          "height": 760
+        },
+        "visualHeight": 673,
+        "scrollY": 565,
+        "scrollHeight": 1238,
+        "lastBottom": 654.9765625,
+        "lastVisible": true
+      },
+      "keyboard": {
+        "inner": {
+          "width": 1280,
+          "height": 673
+        },
+        "outer": {
+          "width": 1280,
+          "height": 760
+        },
+        "visualHeight": 673,
+        "scrollY": 565,
+        "scrollHeight": 1238,
+        "lastBottom": 654.9765625,
+        "lastVisible": true
+      }
+    },
+    {
+      "screen": "pharmacy-detail",
+      "wheel": {
+        "inner": {
+          "width": 1280,
+          "height": 673
+        },
+        "outer": {
+          "width": 1280,
+          "height": 760
+        },
+        "visualHeight": 673,
+        "scrollY": 1660,
+        "scrollHeight": 2333,
+        "lastBottom": 581.9140625,
+        "lastVisible": true
+      },
+      "keyboard": {
+        "inner": {
+          "width": 1280,
+          "height": 673
+        },
+        "outer": {
+          "width": 1280,
+          "height": 760
+        },
+        "visualHeight": 673,
+        "scrollY": 1660,
+        "scrollHeight": 2333,
+        "lastBottom": 581.9140625,
+        "lastVisible": true
+      }
+    },
+    {
+      "screen": "visits-history",
+      "wheel": {
+        "inner": {
+          "width": 1280,
+          "height": 673
+        },
+        "outer": {
+          "width": 1280,
+          "height": 760
+        },
+        "visualHeight": 673,
+        "scrollY": 1509,
+        "scrollHeight": 2182,
+        "lastBottom": 502.1640625,
+        "lastVisible": true
+      },
+      "keyboard": {
+        "inner": {
+          "width": 1280,
+          "height": 673
+        },
+        "outer": {
+          "width": 1280,
+          "height": 760
+        },
+        "visualHeight": 673,
+        "scrollY": 1509,
+        "scrollHeight": 2182,
+        "lastBottom": 502.1640625,
+        "lastVisible": true
+      }
+    },
+    {
+      "screen": "pharmacies",
+      "wheel": {
+        "inner": {
+          "width": 1280,
+          "height": 673
+        },
+        "outer": {
+          "width": 1280,
+          "height": 760
+        },
+        "visualHeight": 673,
+        "scrollY": 2426,
+        "scrollHeight": 3099,
+        "lastBottom": 655.1953125,
+        "lastVisible": true
+      },
+      "keyboard": {
+        "inner": {
+          "width": 1280,
+          "height": 673
+        },
+        "outer": {
+          "width": 1280,
+          "height": 760
+        },
+        "visualHeight": 673,
+        "scrollY": 2426,
+        "scrollHeight": 3099,
+        "lastBottom": 655.1953125,
+        "lastVisible": true
+      }
+    },
+    {
+      "screen": "administration",
+      "wheel": {
+        "inner": {
+          "width": 1280,
+          "height": 673
+        },
+        "outer": {
+          "width": 1280,
+          "height": 760
+        },
+        "visualHeight": 673,
+        "scrollY": 279,
+        "scrollHeight": 952,
+        "lastBottom": 640.1796875,
+        "lastVisible": true
+      },
+      "keyboard": {
+        "inner": {
+          "width": 1280,
+          "height": 673
+        },
+        "outer": {
+          "width": 1280,
+          "height": 760
+        },
+        "visualHeight": 673,
+        "scrollY": 279,
+        "scrollHeight": 952,
+        "lastBottom": 640.1796875,
+        "lastVisible": true
+      }
+    },
+    {
+      "screen": "catalogues",
+      "wheel": {
+        "inner": {
+          "width": 1280,
+          "height": 673
+        },
+        "outer": {
+          "width": 1280,
+          "height": 760
+        },
+        "visualHeight": 673,
+        "scrollY": 399.5,
+        "scrollHeight": 1072,
+        "lastBottom": 640.0859375,
+        "lastVisible": true
+      },
+      "keyboard": {
+        "inner": {
+          "width": 1280,
+          "height": 673
+        },
+        "outer": {
+          "width": 1280,
+          "height": 760
+        },
+        "visualHeight": 673,
+        "scrollY": 399.5,
+        "scrollHeight": 1072,
+        "lastBottom": 640.0859375,
+        "lastVisible": true
+      }
+    },
+    {
+      "screen": "account",
+      "wheel": {
+        "inner": {
+          "width": 1280,
+          "height": 673
+        },
+        "outer": {
+          "width": 1280,
+          "height": 760
+        },
+        "visualHeight": 673,
+        "scrollY": 67.5,
+        "scrollHeight": 740,
+        "lastBottom": 639.8828125,
+        "lastVisible": true
+      },
+      "keyboard": {
+        "inner": {
+          "width": 1280,
+          "height": 673
+        },
+        "outer": {
+          "width": 1280,
+          "height": 760
+        },
+        "visualHeight": 673,
+        "scrollY": 54.5,
+        "scrollHeight": 740,
+        "lastBottom": 652.8828125,
+        "lastVisible": true
+      }
+    },
+    {
+      "screen": "map",
+      "wheel": {
+        "inner": {
+          "width": 900,
+          "height": 553
+        },
+        "outer": {
+          "width": 900,
+          "height": 640
+        },
+        "visualHeight": 553,
+        "scrollY": 3787.5,
+        "scrollHeight": 4340,
+        "lastBottom": 528.890625,
+        "lastVisible": true
+      },
+      "keyboard": {
+        "inner": {
+          "width": 900,
+          "height": 553
+        },
+        "outer": {
+          "width": 900,
+          "height": 640
+        },
+        "visualHeight": 553,
+        "scrollY": 3787.5,
+        "scrollHeight": 4340,
+        "lastBottom": 528.890625,
+        "lastVisible": true
+      }
+    },
+    {
+      "screen": "dashboard",
+      "wheel": {
+        "inner": {
+          "width": 900,
+          "height": 553
+        },
+        "outer": {
+          "width": 900,
+          "height": 640
+        },
+        "visualHeight": 553,
+        "scrollY": 777,
+        "scrollHeight": 1330,
+        "lastBottom": 528.7734375,
+        "lastVisible": true
+      },
+      "keyboard": {
+        "inner": {
+          "width": 900,
+          "height": 553
+        },
+        "outer": {
+          "width": 900,
+          "height": 640
+        },
+        "visualHeight": 553,
+        "scrollY": 777,
+        "scrollHeight": 1330,
+        "lastBottom": 528.7734375,
+        "lastVisible": true
+      }
+    },
+    {
+      "screen": "pharmacy-detail",
+      "wheel": {
+        "inner": {
+          "width": 900,
+          "height": 553
+        },
+        "outer": {
+          "width": 900,
+          "height": 640
+        },
+        "visualHeight": 553,
+        "scrollY": 2342.5,
+        "scrollHeight": 2895,
+        "lastBottom": 455.921875,
+        "lastVisible": true
+      },
+      "keyboard": {
+        "inner": {
+          "width": 900,
+          "height": 553
+        },
+        "outer": {
+          "width": 900,
+          "height": 640
+        },
+        "visualHeight": 553,
+        "scrollY": 2342.5,
+        "scrollHeight": 2895,
+        "lastBottom": 455.921875,
+        "lastVisible": true
+      }
+    },
+    {
+      "screen": "visits-history",
+      "wheel": {
+        "inner": {
+          "width": 900,
+          "height": 553
+        },
+        "outer": {
+          "width": 900,
+          "height": 640
+        },
+        "visualHeight": 553,
+        "scrollY": 1741,
+        "scrollHeight": 2294,
+        "lastBottom": 408.9296875,
+        "lastVisible": true
+      },
+      "keyboard": {
+        "inner": {
+          "width": 900,
+          "height": 553
+        },
+        "outer": {
+          "width": 900,
+          "height": 640
+        },
+        "visualHeight": 553,
+        "scrollY": 1741,
+        "scrollHeight": 2294,
+        "lastBottom": 408.9296875,
+        "lastVisible": true
+      }
+    },
+    {
+      "screen": "pharmacies",
+      "wheel": {
+        "inner": {
+          "width": 900,
+          "height": 553
+        },
+        "outer": {
+          "width": 900,
+          "height": 640
+        },
+        "visualHeight": 553,
+        "scrollY": 2698.5,
+        "scrollHeight": 3251,
+        "lastBottom": 529.1953125,
+        "lastVisible": true
+      },
+      "keyboard": {
+        "inner": {
+          "width": 900,
+          "height": 553
+        },
+        "outer": {
+          "width": 900,
+          "height": 640
+        },
+        "visualHeight": 553,
+        "scrollY": 2698.5,
+        "scrollHeight": 3251,
+        "lastBottom": 529.1953125,
+        "lastVisible": true
+      }
+    },
+    {
+      "screen": "administration",
+      "wheel": {
+        "inner": {
+          "width": 900,
+          "height": 553
+        },
+        "outer": {
+          "width": 900,
+          "height": 640
+        },
+        "visualHeight": 553,
+        "scrollY": 1035.5,
+        "scrollHeight": 1588,
+        "lastBottom": 520.0859375,
+        "lastVisible": true
+      },
+      "keyboard": {
+        "inner": {
+          "width": 900,
+          "height": 553
+        },
+        "outer": {
+          "width": 900,
+          "height": 640
+        },
+        "visualHeight": 553,
+        "scrollY": 1035.5,
+        "scrollHeight": 1588,
+        "lastBottom": 520.0859375,
+        "lastVisible": true
+      }
+    },
+    {
+      "screen": "catalogues",
+      "wheel": {
+        "inner": {
+          "width": 900,
+          "height": 553
+        },
+        "outer": {
+          "width": 900,
+          "height": 640
+        },
+        "visualHeight": 553,
+        "scrollY": 1003.5,
+        "scrollHeight": 1556,
+        "lastBottom": 520.0859375,
+        "lastVisible": true
+      },
+      "keyboard": {
+        "inner": {
+          "width": 900,
+          "height": 553
+        },
+        "outer": {
+          "width": 900,
+          "height": 640
+        },
+        "visualHeight": 553,
+        "scrollY": 1003.5,
+        "scrollHeight": 1556,
+        "lastBottom": 520.0859375,
+        "lastVisible": true
+      }
+    },
+    {
+      "screen": "account",
+      "wheel": {
+        "inner": {
+          "width": 900,
+          "height": 553
+        },
+        "outer": {
+          "width": 900,
+          "height": 640
+        },
+        "visualHeight": 553,
+        "scrollY": 187.5,
+        "scrollHeight": 740,
+        "lastBottom": 519.8828125,
+        "lastVisible": true
+      },
+      "keyboard": {
+        "inner": {
+          "width": 900,
+          "height": 553
+        },
+        "outer": {
+          "width": 900,
+          "height": 640
+        },
+        "visualHeight": 553,
+        "scrollY": 187.5,
+        "scrollHeight": 740,
+        "lastBottom": 519.8828125,
+        "lastVisible": true
+      }
+    },
+    {
+      "screen": "map",
+      "wheel": {
+        "inner": {
+          "width": 500,
+          "height": 633
+        },
+        "outer": {
+          "width": 500,
+          "height": 720
+        },
+        "visualHeight": 633,
+        "scrollY": 3626.5,
+        "scrollHeight": 4259,
+        "lastBottom": 532.7890625,
+        "lastVisible": true
+      },
+      "keyboard": {
+        "inner": {
+          "width": 500,
+          "height": 633
+        },
+        "outer": {
+          "width": 500,
+          "height": 720
+        },
+        "visualHeight": 633,
+        "scrollY": 3626.5,
+        "scrollHeight": 4259,
+        "lastBottom": 532.7890625,
+        "lastVisible": true
+      }
+    },
+    {
+      "screen": "dashboard",
+      "wheel": {
+        "inner": {
+          "width": 500,
+          "height": 633
+        },
+        "outer": {
+          "width": 500,
+          "height": 720
+        },
+        "visualHeight": 633,
+        "scrollY": 1543.5,
+        "scrollHeight": 2176,
+        "lastBottom": 532.75,
+        "lastVisible": true
+      },
+      "keyboard": {
+        "inner": {
+          "width": 500,
+          "height": 633
+        },
+        "outer": {
+          "width": 500,
+          "height": 720
+        },
+        "visualHeight": 633,
+        "scrollY": 1543.5,
+        "scrollHeight": 2176,
+        "lastBottom": 532.75,
+        "lastVisible": true
+      }
+    },
+    {
+      "screen": "pharmacy-detail",
+      "wheel": {
+        "inner": {
+          "width": 500,
+          "height": 633
+        },
+        "outer": {
+          "width": 500,
+          "height": 720
+        },
+        "visualHeight": 633,
+        "scrollY": 2245.5,
+        "scrollHeight": 2878,
+        "lastBottom": 452.15625,
+        "lastVisible": true
+      },
+      "keyboard": {
+        "inner": {
+          "width": 500,
+          "height": 633
+        },
+        "outer": {
+          "width": 500,
+          "height": 720
+        },
+        "visualHeight": 633,
+        "scrollY": 2245.5,
+        "scrollHeight": 2878,
+        "lastBottom": 452.15625,
+        "lastVisible": true
+      }
+    },
+    {
+      "screen": "visits-history",
+      "wheel": {
+        "inner": {
+          "width": 500,
+          "height": 633
+        },
+        "outer": {
+          "width": 500,
+          "height": 720
+        },
+        "visualHeight": 633,
+        "scrollY": 2541,
+        "scrollHeight": 3174,
+        "lastBottom": 405,
+        "lastVisible": true
+      },
+      "keyboard": {
+        "inner": {
+          "width": 500,
+          "height": 633
+        },
+        "outer": {
+          "width": 500,
+          "height": 720
+        },
+        "visualHeight": 633,
+        "scrollY": 2541,
+        "scrollHeight": 3174,
+        "lastBottom": 405,
+        "lastVisible": true
+      }
+    },
+    {
+      "screen": "pharmacies",
+      "wheel": {
+        "inner": {
+          "width": 500,
+          "height": 633
+        },
+        "outer": {
+          "width": 500,
+          "height": 720
+        },
+        "visualHeight": 633,
+        "scrollY": 2970,
+        "scrollHeight": 3603,
+        "lastBottom": 533,
+        "lastVisible": true
+      },
+      "keyboard": {
+        "inner": {
+          "width": 500,
+          "height": 633
+        },
+        "outer": {
+          "width": 500,
+          "height": 720
+        },
+        "visualHeight": 633,
+        "scrollY": 2970,
+        "scrollHeight": 3603,
+        "lastBottom": 533,
+        "lastVisible": true
+      }
+    },
+    {
+      "screen": "administration",
+      "wheel": {
+        "inner": {
+          "width": 500,
+          "height": 633
+        },
+        "outer": {
+          "width": 500,
+          "height": 720
+        },
+        "visualHeight": 633,
+        "scrollY": 1288,
+        "scrollHeight": 1921,
+        "lastBottom": 612.875,
+        "lastVisible": true
+      },
+      "keyboard": {
+        "inner": {
+          "width": 500,
+          "height": 633
+        },
+        "outer": {
+          "width": 500,
+          "height": 720
+        },
+        "visualHeight": 633,
+        "scrollY": 1288,
+        "scrollHeight": 1921,
+        "lastBottom": 612.875,
+        "lastVisible": true
+      }
+    },
+    {
+      "screen": "catalogues",
+      "wheel": {
+        "inner": {
+          "width": 500,
+          "height": 633
+        },
+        "outer": {
+          "width": 500,
+          "height": 720
+        },
+        "visualHeight": 633,
+        "scrollY": 1127,
+        "scrollHeight": 1760,
+        "lastBottom": 613.078125,
+        "lastVisible": true
+      },
+      "keyboard": {
+        "inner": {
+          "width": 500,
+          "height": 633
+        },
+        "outer": {
+          "width": 500,
+          "height": 720
+        },
+        "visualHeight": 633,
+        "scrollY": 1127,
+        "scrollHeight": 1760,
+        "lastBottom": 613.078125,
+        "lastVisible": true
+      }
+    },
+    {
+      "screen": "account",
+      "wheel": {
+        "inner": {
+          "width": 500,
+          "height": 633
+        },
+        "outer": {
+          "width": 500,
+          "height": 720
+        },
+        "visualHeight": 633,
+        "scrollY": 161.5,
+        "scrollHeight": 794,
+        "lastBottom": 612.78125,
+        "lastVisible": true
+      },
+      "keyboard": {
+        "inner": {
+          "width": 500,
+          "height": 633
+        },
+        "outer": {
+          "width": 500,
+          "height": 720
+        },
+        "visualHeight": 633,
+        "scrollY": 161.5,
+        "scrollHeight": 794,
+        "lastBottom": 612.78125,
+        "lastVisible": true
+      }
+    }
+  ]
+}

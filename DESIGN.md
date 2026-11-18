@@ -428,3 +428,14 @@ Filtros rápidos: Ciudad, Cadena, Producto y Disponibilidad en escritorio; Ciuda
 Móvil: cabecera de una línea y botón de actualizar con nombre accesible, sin repetir los KPI delante del mapa; los cuatro valores siguen en Indicadores. Acceso Indicadores junto al conteo y salto regional compacto. El detalle conserva filtros, búsqueda, centro/zoom de mapa, posición de documento y foco. Una ubicación seleccionada ausente de los puntos filtrados se marca solo como referencia neutral, sin sumarla ni cambiar filtros.
 
 Dashboard: barras comparativas, paneles que ajustan al contenido y padding proporcionado. No series temporales, inventario ni métricas nuevas. El último dato queda por encima de la navegación móvil con espacio seguro. La corrección no modifica autenticación, GPS, RLS, sincronización o fotografías privadas. Evidencia textual y pruebas: docs/app-mapeo-2/map-ux-polish-v3/INFORME.md.
+
+
+## V4 — mapa inteligente, pendiente de revisión del usuario
+
+La nueva dirección aprobada pide marcadores circulares. La variante moderna usa SVG de 32×32 con objetivo44×44 y anclaje[22,22]; la coordenada coincide con su centro. Los símbolos interiores y los colores existentes conservan Disponible, Agotado, No comercializa y Sin información. La oficina anterior no activa esta variante.
+
+Las agrupaciones muestran centro numérico tabular y un círculo de48px en objetivo52×52. Con variante inequívoca, el anillo SVG de radio20 y trazo6 representa proporciones exactas de farmacias por estado; sin contexto es neutral. Se comprueba suma de estados=count y valores enteros no negativos: datos incompletos no dibujan un anillo. La coalescencia moderna usa intersección de objetivos cuadrados de52px para impedir solapamientos diagonales. El centro ponderado pertenece al grupo; GPS y UUID maestros no cambian.
+
+Producto y Sabor quedan visibles en filtros rápidos; Disponibilidad aparece en móvil al elegirlos. Una consulta SELECT ya autorizada por RLS obtiene el conteo exacto del catálogo, incluidos históricos inactivos para oficina, con una fila como descriptor. Solo count=1 permite colorear y filtrar estado. Si coinciden varios sabores se requiere precisar uno; si aún coinciden presentaciones, se mantiene neutral y se explica el límite. El contrato actual no permite separar esas presentaciones: no se adivina ni se cambian APIs/DB. Chips, búsqueda, período general y regreso se preservan. Se hereda la corrección de scroll y viewport:null de la ventana de revisión.
+
+Evidencia textual: docs/app-mapeo-2/map-intelligence-v4/INFORME.md. Ninguna captura comparativa es entregable principal. No cambia el mundo visual de dashboard, campo o administración; no hay nuevas librerías ni animaciones continuas.

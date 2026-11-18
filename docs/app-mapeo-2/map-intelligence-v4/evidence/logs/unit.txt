@@ -1,0 +1,13 @@
+
+> app-mapeo@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.11 /Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-map-intelligence-v4
+
+
+ Test Files  23 passed (23)
+      Tests  300 passed (300)
+   Start at  11:41:41
+   Duration  3.68s (transform 1.96s, setup 0ms, import 4.08s, tests 4.97s, environment 2.36s)
+
