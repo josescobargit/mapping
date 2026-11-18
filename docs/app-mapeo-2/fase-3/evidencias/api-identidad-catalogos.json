@@ -1,0 +1,8 @@
+{
+  "run_id": "bcf71f785a42",
+  "real_auth": true,
+  "real_postgrest": true,
+  "passwords_plaintext_in_evidence": false,
+  "subject_id": "902239a9-97d1-41f9-861e-6acdba37a59c",
+  "checks": 15
+}

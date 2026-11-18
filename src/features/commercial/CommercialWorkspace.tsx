@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Brand } from '../../components/Brand'
 import { VisitForm } from './VisitForm'
@@ -11,10 +12,10 @@ const defaultStore = new CommercialIndexedStore()
 const date = (value: string) => new Date(value).toLocaleString('es-EC', { timeZone: 'America/Guayaquil' })
 const errorText = (error: unknown) => error instanceof Error ? error.message : 'No se pudo completar la operación. Reintenta.'
 type Props = {
-  owner: string; expiresAt: number; repo: CommercialRepository; logout: () => void
+  accountLinks?: ReactNode; owner: string; expiresAt: number; repo: CommercialRepository; logout: () => void
   store?: CommercialStore; preview?: boolean; sessionUnverified?: boolean; verify?: () => void
 }
-export function CommercialWorkspace({ owner, expiresAt, repo, logout, store = defaultStore, preview = false, sessionUnverified = false, verify }: Props) {
+export function CommercialWorkspace({ owner, expiresAt, repo, logout, accountLinks, store = defaultStore, preview = false, sessionUnverified = false, verify }: Props) {
   const [networkOnline, setNetworkOnline] = useState(() => globalThis.navigator?.onLine !== false)
   const online = networkOnline && !sessionUnverified
   const [catalogue, setCatalogue] = useState<Catalogue | null>(null), [cache, setCache] = useState<Pharmacy[]>([])
@@ -95,7 +96,7 @@ export function CommercialWorkspace({ owner, expiresAt, repo, logout, store = de
   if (expired) return <main className="commercial-page"><Brand /><h1>Verifica tu sesión</h1><p>La autorización local venció. Los pendientes siguen en este dispositivo y no se enviarán hasta verificar tu cuenta.</p><button onClick={logout}>Volver a ingresar</button></main>
   return <div className="commercial-shell">
     <a className="skip-link" href="#commercial-main" onClick={event => { event.preventDefault(); document.getElementById('commercial-main')?.focus() }}>Saltar al contenido</a>
-    <header className="commercial-topbar"><Brand /><button onClick={logout}>{preview ? 'Salir de evaluación' : 'Cerrar sesión'}</button></header>
+    <header className="commercial-topbar"><Brand />{accountLinks}<button onClick={logout}>{preview ? 'Salir de evaluación' : 'Cerrar sesión'}</button></header>
     <main id="commercial-main" className="commercial-page" tabIndex={-1}>
       {preview && <p className="commercial-preview" role="status">Evaluación visual · Datos ficticios · Sin conexión a una base de datos</p>}
       {sessionUnverified && <div className="commercial-alert" role="status"><p>No se pudo verificar la sesión con el servidor. Puedes conservar trabajo local mientras siga vigente tu autorización de este dispositivo. El envío espera una nueva verificación.</p><button onClick={verify}>Verificar sesión</button></div>}
@@ -107,7 +108,7 @@ export function CommercialWorkspace({ owner, expiresAt, repo, logout, store = de
       <div hidden={tab !== 'new'}>{catalogue && <VisitForm catalogue={catalogue} search={search} online={online} preview={preview} savePharmacy={async pharmacy => {
         if (preview || Date.now() >= expiresAt) throw Error('Verifica tu sesión antes de guardar.')
         await enqueuePharmacy(store, owner, pharmacy)
-        setNotice('Ficha guardada en este dispositivo. Pendiente de enviar. Para registrar la visita, confirma su GPS.')
+        setNotice('Ficha guardada en este dispositivo. Consulta su estado de envío en Mis visitas. Para registrar la visita, confirma su GPS.')
         void readQueue().catch(e => { if (mounted.current) setError(errorText(e)) })
         if (authorization.current.online) void sync()
       }} save={async (submission, photos, name) => {
@@ -115,7 +116,7 @@ export function CommercialWorkspace({ owner, expiresAt, repo, logout, store = de
         if (Date.now() >= expiresAt) throw Error('Verifica tu sesión antes de guardar. Los campos se conservan.')
         await enqueueVisit(store, owner, submission, photos, name)
         void readQueue().catch(e => { if (mounted.current) setError(errorText(e)) })
-        setNotice('Visita guardada en este dispositivo. Pendiente de enviar; consulta el estado en Mis visitas.')
+        setNotice('Visita guardada en este dispositivo. Consulta su estado de envío en Mis visitas.')
         setHistoryLoaded(false)
         if (authorization.current.online) void sync()
       }} />}</div>

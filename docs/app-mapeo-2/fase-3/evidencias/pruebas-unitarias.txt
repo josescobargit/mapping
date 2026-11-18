@@ -1,0 +1,13 @@
+
+> app-mapeo@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.11 /Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-fase-3
+
+
+ Test Files  17 passed (17)
+      Tests  274 passed (274)
+   Start at  00:13:43
+   Duration  3.28s (transform 1.71s, setup 0ms, import 3.32s, tests 4.27s, environment 930ms)
+

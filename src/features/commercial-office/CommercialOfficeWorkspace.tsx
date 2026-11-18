@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Brand } from '../../components/Brand'
 import { NationalMap } from './NationalMap'
@@ -10,7 +11,7 @@ import type { Bounds, Filters, OfficeRepository, Overview, Page, PharmacyRow } f
 import './office.css'
 
 const filterNames: Record<string, string> = { province: 'Provincia', city: 'Ciudad', pharmacy: 'Farmacia', chain: 'Cadena', actor: 'Impulsador', product: 'Producto', variant: 'Sabor', availability: 'Disponibilidad', from: 'Desde', to: 'Hasta' }
-export function CommercialOfficeWorkspace({ repo, role, logout }: { repo: OfficeRepository; role: 'admin' | 'supervisor'; logout: () => void }) {
+export function CommercialOfficeWorkspace({ repo, role, logout, accountLinks }: { accountLinks?:ReactNode; repo: OfficeRepository; role: 'admin' | 'supervisor'; logout: () => void }) {
   const [filters, setFilters] = useState<Filters>({}), [filterLabels, setFilterLabels] = useState<Record<string, string>>({}), [revision, setRevision] = useState(0)
   const [tab, setTab] = useState<'map' | 'dashboard'>('map'), [mobilePane, setMobilePane] = useState<'map' | 'list'>('map')
   const [overview, setOverview] = useState<Overview | null>(null), [rows, setRows] = useState<Page<PharmacyRow> | null>(null)
@@ -55,7 +56,7 @@ export function CommercialOfficeWorkspace({ repo, role, logout }: { repo: Office
   if (deniedAccess) return <main className="entry office-denied"><Brand /><h1>Acceso comercial no autorizado</h1><p>La sesión perdió autorización para consultar información nacional. Vuelve a ingresar para verificar tu perfil.</p><button onClick={logout}>Cerrar sesión</button></main>
   return <div className="office-shell">
     <a className="skip-link" href="#office-main" onClick={event => { event.preventDefault(); document.getElementById('office-main')?.focus() }}>Saltar al contenido</a>
-    <header className="office-topbar"><Brand /><span>Ecuador <span aria-hidden="true">/</span> {role === 'admin' ? 'Administración' : 'Supervisión'}</span><button onClick={logout}>Cerrar sesión</button></header>
+    <header className="office-topbar"><Brand /><span>Ecuador <span aria-hidden="true">/</span> {role === 'admin' ? 'Administración' : 'Supervisión'}</span>{accountLinks}<button onClick={logout}>Cerrar sesión</button></header>
     <main id="office-main" className="office-sheet" tabIndex={-1}>
       <div className="office-heading"><div><h1>Cobertura comercial</h1><p>Farmacias registradas y disponibilidad verificada por el equipo.</p></div><button onClick={() => setRevision(value => value + 1)}>Actualizar datos</button></div>
       <nav className="office-tabs" aria-label="Panel comercial"><button aria-current={tab === 'map' ? 'page' : undefined} onClick={() => setTab('map')}>Mapa y farmacias</button><button aria-current={tab === 'dashboard' ? 'page' : undefined} onClick={() => setTab('dashboard')}>Indicadores</button></nav>

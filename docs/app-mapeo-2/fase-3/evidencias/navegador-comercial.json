@@ -1,0 +1,14 @@
+{
+  "run_id": "bcf71f785a42",
+  "ids": {
+    "online_visit": "e4e8fe4b-8dcc-49a2-b29b-1bab5bf8f81b",
+    "online_pharmacy": "a736d631-e878-4938-a35b-eafcc620c38f",
+    "later_visit": "7d41cc5b-0063-4de0-956f-4deeb1bd4ab5",
+    "offline_visit": "76f01cb8-da6d-4f80-93b0-4cdf251175b7",
+    "identity_pending_visit": "94cf0e75-2482-4a7a-ab98-53e0395e147b"
+  },
+  "physical_gps": false,
+  "physical_camera": false,
+  "browser_geolocation_emulated": true,
+  "at": "2026-11-10T05:12:53.093Z"
+}

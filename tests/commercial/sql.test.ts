@@ -27,8 +27,8 @@ async function asPostgres() { await db.exec("RESET ROLE; SELECT set_config('requ
 beforeAll(async () => {
   await db.exec(`
     CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role BYPASSRLS; CREATE ROLE supabase_storage_admin;
-    CREATE SCHEMA auth; CREATE SCHEMA storage;
-    CREATE TABLE auth.users(id uuid PRIMARY KEY,email text,raw_user_meta_data jsonb DEFAULT '{}'::jsonb,raw_app_meta_data jsonb DEFAULT '{}'::jsonb,deleted_at timestamptz,is_anonymous boolean DEFAULT false);
+    CREATE SCHEMA auth; CREATE SCHEMA storage; CREATE SCHEMA extensions;
+    CREATE TABLE auth.users(id uuid PRIMARY KEY,email text,encrypted_password text DEFAULT '',raw_user_meta_data jsonb DEFAULT '{}'::jsonb,raw_app_meta_data jsonb DEFAULT '{}'::jsonb,deleted_at timestamptz,is_anonymous boolean DEFAULT false);
     CREATE TABLE auth.sessions(id uuid PRIMARY KEY,user_id uuid REFERENCES auth.users,not_after timestamptz,created_at timestamptz DEFAULT now());
     CREATE TABLE storage.buckets(id text PRIMARY KEY,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);
     CREATE TABLE storage.objects(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),bucket_id text REFERENCES storage.buckets,name text,metadata jsonb,UNIQUE(bucket_id,name));

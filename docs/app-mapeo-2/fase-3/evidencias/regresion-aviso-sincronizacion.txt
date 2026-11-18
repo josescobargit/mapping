@@ -1,0 +1,10 @@
+
+Running 3 tests using 1 worker
+
+(node:11258) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tools/pilot-lab/capture.browser.test.ts:48:1 › registro completo online con GPS emulado, foto privada e historial propio (3.7s)
+  ✓  2 tools/pilot-lab/capture.browser.test.ts:115:1 › sin conexión conserva Blob y UUID tras recargar; reconexión sincroniza automáticamente una sola vez (2.4s)
+  ✓  3 tools/pilot-lab/capture.browser.test.ts:148:1 › cambio de cuenta en el mismo dispositivo no muestra ni envía pendientes ajenos; campo no abre mapa (4.1s)
+
+  3 passed (11.3s)

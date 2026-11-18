@@ -1,3 +1,4 @@
+import { createPilotRepository } from '../pilot/repository'
 import { createPersonnelRepository } from '../personnel/repository'
 import { createCommercialRepository } from '../commercial/repository'
 import { createOfficeRepository } from '../commercial-office/repository'
@@ -24,6 +25,7 @@ export function browserAuthPort(url: string, publicKey: string, storage: Storage
   const client = createClient(origin, publicKey,{global:{fetch:fetchWithDeadline},auth:{storage,storageKey:AUTH_STORAGE_KEY,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}})
   async function rpc(name: string) { const {data,error}=await client.rpc(name); if(error)throw Object.assign(Error('No se pudo verificar la operación de sesión'),{accessDenied:error.code==='42501'}); return data }
   return {
+    ...(environment.kind==='pilot-lab'?{pilot:createPilotRepository(client,origin)}:{}),
     commercial:createCommercialRepository(client),
     commercialOffice:createOfficeRepository(client),
     personnel:createPersonnelRepository(client,origin,publicKey),
@@ -34,7 +36,7 @@ export function browserAuthPort(url: string, publicKey: string, storage: Storage
     execution:createExecutionRepository(client),
     reviews:createReviewRepository(client),
     async session() { const {data,error}=await client.auth.getSession(); if(error)throw error; return data.session?{userId:data.session.user.id}:null },
-    async login(code) { const {error}=await client.auth.verifyOtp({token_hash:code,type:'magiclink'}); if(error)throw error },
+    async login(code,password) { if(environment.kind==='pilot-lab'){if(typeof password!=='string')throw Error('Usuario y contraseña requeridos.');const response=await fetchWithDeadline(origin+'/pilot/auth/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({username:code,password})});const result=await response.json();if(!response.ok||!result.session)throw Error('No se pudo iniciar sesión.');const signed=await client.auth.setSession(result.session);if(signed.error)throw Error('No se pudo iniciar sesión.');return} const {error}=await client.auth.verifyOtp({token_hash:code,type:'magiclink'}); if(error)throw error },
     async register(){ await rpc('start_session') },
     async access(){ return parseAccess(await rpc('my_access')) },
     async activity(){ await rpc('touch_session') },

@@ -5,9 +5,9 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 
 export default tseslint.config(
-  { ignores: ['evidence/**', 'dist/**', 'dist-auth/**', 'dist-trial/**', 'dist-functional/**', '.taste-skill/**', '.impeccable/**', 'node_modules', 'dist-operation/**', 'dist-commercial-preview/**', 'dist-commercial-lab/**', 'dist-commercial-office-lab/**', '**/.local/**'] },
+  { ignores: ['evidence/**', 'dist/**', 'dist-auth/**', 'dist-trial/**', 'dist-functional/**', '.taste-skill/**', '.impeccable/**', 'node_modules', 'dist-operation/**', 'dist-operational/**', 'dist-commercial-preview/**', 'dist-commercial-lab/**', 'dist-commercial-office-lab/**', 'dist-pilot-lab/**', 'dist-pilot-restore/**', '**/.local/**'] },
   js.configs.recommended,
-  { files: ['backend/**/*.mjs'], languageOptions: { globals: { ...globals.node, ...globals.worker, __RPC_LIST__: 'readonly', __STATIC_LIST__: 'readonly' } } },
+  { files: ['backend/**/*.mjs', 'server/**/*.mjs', 'tools/pilot-lab/**/*.mjs'], languageOptions: { globals: { ...globals.node, ...globals.worker, __RPC_LIST__: 'readonly', __STATIC_LIST__: 'readonly' } } },
   ...tseslint.configs.recommended,
   {
     files: ['**/*.{ts,tsx}'],

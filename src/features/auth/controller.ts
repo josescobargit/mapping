@@ -63,15 +63,15 @@ export class AuthController {
       if (this.running && sequence === this.sequence) this.set({status:'error',message:'No se pudo verificar la sesión. Reintenta o cierra sesión.'})
     }
   }
-  async login(code: string) {
+  async login(code: string,password?: string) {
     if (!this.running || this.busy) return
     this.busy = true; this.sequence++; this.set({status:'checking'})
     try {
-      await this.port.login(code)
+      await (password===undefined?this.port.login(code):this.port.login(code,password))
       this.lastActivity = this.now(); this.storage.setItem('mapeo.lastActivity',String(this.lastActivity))
       await this.refresh()
     } catch {
-      this.clearLocal(); this.set({status:'signedOut',message:'Código inválido, vencido o ya utilizado.'})
+      this.clearLocal(); this.set({status:'signedOut',message:password===undefined?'Código inválido, vencido o ya utilizado.':'Usuario o contraseña incorrectos, cuenta no habilitada o conexión no disponible. Reintenta o consulta a administración.'})
     } finally { this.busy = false }
   }
   async logout(message?: string) {
@@ -89,7 +89,9 @@ export class AuthController {
     if (!this.activityTimer) this.activityTimer = setTimeout(() => {
       this.activityTimer = undefined
       if (!this.running || this.state.status !== 'authorized') return
+      const activitySequence=this.sequence
       void this.port.activity().catch(error => {
+        if(!this.running||this.state.status!=='authorized'||this.sequence!==activitySequence)return
         this.sequence++
         const denied=error!==null&&typeof error==='object'&&'accessDenied' in error&&error.accessDenied===true
         this.set(denied?{status:'blocked',message:'La sesión expiró o ya no está autorizada. Vuelve a ingresar.'}:{status:'error',message:'No se pudo verificar la sesión con el servidor. Reintenta con conexión.'})

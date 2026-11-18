@@ -35,7 +35,15 @@
     "office-lab:code": "node tools/commercial-office-lab/access-code.mjs",
     "office-lab:test:api": "vitest run --config tools/commercial-office-lab/vitest.config.ts",
     "office-lab:test:browser": "playwright test --config tools/commercial-office-lab/playwright.config.ts",
-    "office-lab:preservation": "python3 tools/commercial-office-lab/preservation.py"
+    "office-lab:preservation": "python3 tools/commercial-office-lab/preservation.py",
+    "pilot:build": "tsc -b && node tools/pilot-lab/build.mjs",
+    "pilot:serve": "node tools/pilot-lab/serve.mjs",
+    "pilot:status": "python3 tools/pilot-lab/control.py status",
+    "pilot:test:api": "vitest run --config tools/pilot-lab/vitest.config.ts",
+    "pilot:test:browser": "playwright test --config tools/pilot-lab/playwright.config.ts",
+    "pilot:credentials": "node tools/pilot-lab/credentials.mjs",
+    "pilot:preservation": "python3 tools/pilot-lab/preservation.py",
+    "pilot:recover": "python3 tools/pilot-lab/recovery.py"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.118.0",

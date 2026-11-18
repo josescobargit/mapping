@@ -1,0 +1,7 @@
+import {test,expect} from '@playwright/test'
+import {credentials} from './vault.mjs'
+import {evidenceRoot,lab,target} from './common.mjs'
+test('entorno restaurado permite mapa e historia con foto privada a administración',async({page})=>{
+ expect(target).toBe('restore');await page.route('https://tile.openstreetmap.org/**',route=>route.abort('blockedbyclient'));const account=credentials().admin
+ await page.goto(lab.origin);await page.getByLabel('Usuario',{exact:true}).fill(account.username);await page.getByLabel('Contraseña',{exact:true}).fill(account.password);await page.getByRole('button',{name:'Ingresar',exact:true}).click();await expect(page.getByRole('heading',{name:'Cobertura comercial',exact:true})).toBeVisible();await page.locator('.office-filters > summary').click();await page.getByLabel('Farmacia',{exact:true}).fill('La Alameda');await page.getByRole('button',{name:'Aplicar filtros',exact:true}).click();await expect(page.locator('.office-pharmacy-row')).toHaveCount(1);await page.locator('.office-pharmacy-row').click();await expect(page.getByRole('heading',{name:'ENSAYO · Farmacia La Alameda',exact:true})).toBeVisible();const summary=page.locator('.office-visit').filter({hasText:'1 fotos'}).first();await summary.locator('summary').click();await summary.getByRole('button',{name:'Ver fotografía privada 1',exact:true}).click();await expect.poll(()=>summary.locator('img').evaluate((i:HTMLImageElement)=>i.naturalWidth)).toBe(240);await page.screenshot({path:evidenceRoot()+'/pilot-recovery-private-photo.png',fullPage:true,animations:'disabled'})
+})

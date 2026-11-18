@@ -1,0 +1,13 @@
+
+> app-mapeo@0.1.0 pilot:test:api
+> vitest run --config tools/pilot-lab/vitest.config.ts
+
+
+ RUN  v4.1.11 /Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-fase-3
+
+
+ Test Files  3 passed (3)
+      Tests  50 passed (50)
+   Start at  19:42:39
+   Duration  23.78s (transform 61ms, setup 0ms, import 148ms, tests 23.31s, environment 0ms)
+

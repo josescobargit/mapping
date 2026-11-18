@@ -1,3 +1,4 @@
+import type { PilotRepository } from '../pilot/types'
 import type { PersonnelRepository } from '../personnel/types'
 import type { CommercialRepository } from '../commercial/types'
 import type { OfficeRepository } from '../commercial-office/types'
@@ -19,6 +20,7 @@ export function commercialFieldSessionAllowed(state: AuthState, disconnected: bo
   return state.status === 'error' || state.status === 'checking' || (disconnected && state.status === 'initializing')
 }
 export interface AuthPort {
+  pilot?: PilotRepository
   commercial?: CommercialRepository
   commercialOffice?: OfficeRepository
   personnel?: PersonnelRepository
@@ -29,7 +31,7 @@ export interface AuthPort {
   execution?: ExecutionRepository
   reviews?: ReviewRepository
   session(): Promise<SessionRef | null>
-  login(code: string): Promise<void>
+  login(code: string,password?: string): Promise<void>
   register(): Promise<void>
   access(): Promise<Access>
   activity(): Promise<void>

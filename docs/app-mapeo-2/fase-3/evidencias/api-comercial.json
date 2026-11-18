@@ -1,0 +1,13 @@
+{
+  "run_id": "bcf71f785a42",
+  "executed_at": "2026-11-10T00:42:58.245Z",
+  "ids": {
+    "first_visit": "61262e60-161c-49fa-887d-d06485b13709",
+    "repeat_visit": "fa123cd6-99a1-43ba-9ff3-f88070b690a8",
+    "photo_id": "874bba5b-a5ca-4a89-b2a0-94b7ded575c8",
+    "photo_path": "5cf27112-d359-4cea-acef-22083b67d59d/fb9df95a-8777-40b8-8f29-0165771c1268/874bba5b-a5ca-4a89-b2a0-94b7ded575c8.png",
+    "photo_visit": "fb9df95a-8777-40b8-8f29-0165771c1268",
+    "ambiguous_retry_visit": "ff55ee89-69a6-42b9-93f4-fc29dc5da205"
+  },
+  "physical_gps_camera": false
+}

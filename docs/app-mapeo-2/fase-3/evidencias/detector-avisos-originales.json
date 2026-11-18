@@ -1,0 +1,34 @@
+[
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-fase-3/src/features/pilot/pilot.css",
+    "line": 27,
+    "snippet": "font-size: 17px is off the DESIGN.md type ramp",
+    "advisory": true,
+    "ignoreValue": "17px",
+    "importedBy": [
+      "PilotLogin.tsx",
+      "PilotWorkspace.tsx"
+    ]
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-fase-3/src/features/pilot/pilot.css",
+    "line": 28,
+    "snippet": "font-size: 15px is off the DESIGN.md type ramp",
+    "advisory": true,
+    "ignoreValue": "15px",
+    "importedBy": [
+      "PilotLogin.tsx",
+      "PilotWorkspace.tsx"
+    ]
+  }
+]

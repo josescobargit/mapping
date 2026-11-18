@@ -1,0 +1,23 @@
+{
+  "at": "2026-11-10T01:00:45.448Z",
+  "target_engine": "28c6001a-459a-477d-a809-67425dc870b3",
+  "real_auth_password_accounts_verified": 4,
+  "same_account_ids": true,
+  "roles_verified": [
+    "admin",
+    "supervisor",
+    "fieldA",
+    "fieldB"
+  ],
+  "office_denied_to_field": true,
+  "private_photo_sha256_verified": true,
+  "authorized_photo_roles": [
+    "admin",
+    "supervisor",
+    "owner"
+  ],
+  "foreign_field_and_anonymous_photo_denied": true,
+  "all_six_catalogues_queryable": true,
+  "new_jwt_secret_isolation": true,
+  "physical_device_accepted": false
+}

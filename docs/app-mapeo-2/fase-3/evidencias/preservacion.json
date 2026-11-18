@@ -1,0 +1,31 @@
+{
+  "at": "2026-11-10T05:14:57.989654+00:00",
+  "prior_worktrees": [
+    {
+      "worktree": "app-mapeo-2-fase-2",
+      "head": "c7787e0ec415e6d357f1d3a8d4936f53378b618e",
+      "branch": "codex/app-mapeo-2-fase-2",
+      "unchanged_files": 1264
+    },
+    {
+      "worktree": "app-mapeo-2-fase-1",
+      "head": "c7787e0ec415e6d357f1d3a8d4936f53378b618e",
+      "branch": "codex/app-mapeo-2-fase-1",
+      "unchanged_files": 1177
+    },
+    {
+      "worktree": "NEXXT",
+      "head": "44ea862cdca5f5dd78646b9a62933f55fd75c4ef",
+      "clean": true
+    },
+    {
+      "worktree": "app-mapeo-functional-rc2",
+      "head": "1e208e7e4fb5e273274bb129d126c92a5a95ce55",
+      "clean": true
+    }
+  ],
+  "initial_phase3_accounts_disjoint": true,
+  "prior_databases_contacted": false,
+  "prior_volumes_modified": false,
+  "no_commit_push_deployment": true
+}

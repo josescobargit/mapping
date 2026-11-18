@@ -1,0 +1,64 @@
+{
+  "at": "2026-11-10T05:13:47.805509+00:00",
+  "targets": {
+    "source": {
+      "engine_id": "5d5348d1-8863-4c34-9d9a-a092bca4976a",
+      "project": "mapeo3-bcf71f785a42",
+      "database": "postgres",
+      "origin": "http://127.0.0.1:5231",
+      "https_loopback": "https://127.0.0.1:5443",
+      "healthy_services": [
+        "auth",
+        "db",
+        "mail",
+        "rest",
+        "storage"
+      ],
+      "counts": {
+        "users": 11,
+        "ready_accounts": 11,
+        "pharmacies": 41,
+        "visits": 93,
+        "reviews": 42,
+        "photos": 19,
+        "storage_objects": 19,
+        "application_migrations": 48,
+        "storage_migrations": 3,
+        "private_bucket": true
+      },
+      "https_chain_verified_with_private_ca": true,
+      "lan_listener_enabled": false
+    },
+    "restore": {
+      "engine_id": "28c6001a-459a-477d-a809-67425dc870b3",
+      "project": "mapeo3-704d6dc3a70b",
+      "database": "mapeo_recovery",
+      "origin": "http://127.0.0.1:5232",
+      "https_loopback": "https://127.0.0.1:5444",
+      "healthy_services": [
+        "auth",
+        "db",
+        "mail",
+        "rest",
+        "storage"
+      ],
+      "counts": {
+        "users": 8,
+        "ready_accounts": 8,
+        "pharmacies": 33,
+        "visits": 74,
+        "reviews": 38,
+        "photos": 11,
+        "storage_objects": 11,
+        "application_migrations": 48,
+        "storage_migrations": 3,
+        "private_bucket": true
+      },
+      "https_chain_verified_with_private_ca": true,
+      "lan_listener_enabled": false
+    }
+  },
+  "physical_android_accepted": false,
+  "git_branch": "codex/app-mapeo-2-fase-3",
+  "head": "c7787e0ec415e6d357f1d3a8d4936f53378b618e"
+}

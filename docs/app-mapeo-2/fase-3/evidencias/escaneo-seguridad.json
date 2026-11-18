@@ -1,0 +1,9 @@
+{
+  "at": "2026-11-10T05:14:30.030Z",
+  "source_files_scanned": 1384,
+  "bundle_files_scanned": 1728,
+  "privileged_keys_and_current_fixture_password_matches": 0,
+  "matched_paths": [],
+  "plaintext_credentials_exported": false,
+  "scope": "Known Phase 3 privileged values and current encrypted-vault fixture passwords; not a full penetration test"
+}
