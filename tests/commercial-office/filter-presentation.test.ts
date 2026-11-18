@@ -1,0 +1,7 @@
+import {describe,it,expect} from 'vitest'
+import {activeFilterEntries,withoutFilter} from '../../src/features/commercial-office/filter-presentation'
+describe('Presentación de filtros sin alterar su contrato',()=>{
+ it('cuenta búsqueda y actividad explícita, sin contar visibilidad general ni valores vacíos',()=>{expect(activeFilterEntries({visibility:'all',search:'',city:undefined})).toEqual([]);const entries=activeFilterEntries({visibility:'activity',search:'Quito',availability:'agotado',product:'A'},{product:'Producto aprobado'});expect(entries).toHaveLength(4);expect(entries.find(x=>x.key==='availability')?.value).toBe('Agotado');expect(entries.find(x=>x.key==='product')?.value).toBe('Producto aprobado')})
+ it('quitar producto elimina dependencias, conservando búsqueda, período y cadena',()=>{const filters={search:'Quito',from:'2026-11-01',to:'2026-11-10',chain:'Cadena',product:'Producto',variant:'Sabor',availability:'disponible'};expect(withoutFilter(filters,'product')).toEqual({search:'Quito',from:'2026-11-01',to:'2026-11-10',chain:'Cadena'});expect(filters.variant).toBe('Sabor')})
+ it('quitar sabor conserva disponibilidad si queda producto, y quitar actividad recupera mapa general',()=>{expect(withoutFilter({product:'A',variant:'B',availability:'agotado'},'variant')).toEqual({product:'A',availability:'agotado'});expect(withoutFilter({variant:'B',availability:'agotado'},'variant')).toEqual({});expect(withoutFilter({visibility:'activity',from:'2026-11-01'},'visibility')).toEqual({visibility:'all',from:'2026-11-01'})})
+})

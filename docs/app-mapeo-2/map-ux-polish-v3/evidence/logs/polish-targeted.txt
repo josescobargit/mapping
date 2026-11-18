@@ -1,0 +1,16 @@
+
+Running 10 tests using 1 worker
+
+  ✓   1 [desktop-chrome] › tools/polish-lab/polish.browser.test.ts:8:1 › scroll de documento alcanza última fila, indicador y acción en 320/390/768/1440 (20.1s)
+  ✓   2 [desktop-chrome] › tools/polish-lab/polish.browser.test.ts:17:1 › filtros rápidos, chips, limpieza, búsqueda y disponibilidad coherentes al abrir ficha (2.2s)
+  ✓   3 [desktop-chrome] › tools/polish-lab/polish.browser.test.ts:24:1 › al regresar se conserva el encuadre y el foco, también después de abrir indicadores (2.3s)
+  ✓   4 [desktop-chrome] › tools/polish-lab/polish.browser.test.ts:30:1 › menú, filtros extensos y teclado no dejan bloqueo residual de página (1.9s)
+  ✓   5 [desktop-chrome] › tools/polish-lab/polish.browser.test.ts:34:1 › gestos táctiles nativos recorren el análisis largo sin que la barra tape el final (8.3s)
+  ✓   6 [iphone-webkit-emulated] › tools/polish-lab/polish.browser.test.ts:8:1 › scroll de documento alcanza última fila, indicador y acción en 320/390/768/1440 (13.1s)
+  ✓   7 [iphone-webkit-emulated] › tools/polish-lab/polish.browser.test.ts:17:1 › filtros rápidos, chips, limpieza, búsqueda y disponibilidad coherentes al abrir ficha (2.8s)
+  ✓   8 [iphone-webkit-emulated] › tools/polish-lab/polish.browser.test.ts:24:1 › al regresar se conserva el encuadre y el foco, también después de abrir indicadores (2.6s)
+  ✓   9 [iphone-webkit-emulated] › tools/polish-lab/polish.browser.test.ts:30:1 › menú, filtros extensos y teclado no dejan bloqueo residual de página (2.4s)
+  -  10 [iphone-webkit-emulated] › tools/polish-lab/polish.browser.test.ts:34:1 › gestos táctiles nativos recorren el análisis largo sin que la barra tape el final
+
+  1 skipped
+  9 passed (57.6s)

@@ -1,0 +1,23 @@
+{
+  "INFORME.md": "fc83bae3f8d4ab39f6ae34add356c72b07ae68c9884215087cabeb0f446540bd",
+  "SCROLL.md": "b26ff2823c812460ed9aa448dadfd185b4cf011d92fdc330a4f71a089a657f81",
+  "VALIDACION.md": "a9b8e315748f9059b8e18c948ab1c52113b862c0853a59674f0e0cdfe45ac789",
+  "evidence/browser-results.json": "165929fb0e348492f908a1c02a7fb2b50e5f10a76fa1e1f6afd3f11514e202cb",
+  "evidence/design-detector.json": "a5fad5939eea3aaafc22e0e909b6aad4a2c16839f6c5267d916ef38deacdf009",
+  "evidence/logs/browser-final.txt": "57c838a229dabd5e58488053dce36343593469c5c0b3311d0a3e7ff8d72fa4a2",
+  "evidence/logs/build-main.txt": "375856294057efe868500112f56171fab13b4534adc79729ef192dc51b2054ae",
+  "evidence/logs/build-pilot.txt": "75fda2e22a87e4603b69f596588ebb89a7d6609b6f4fa134a40ebff246d8398e",
+  "evidence/logs/lint-scroll.txt": "858a998fb5272459edbba003dc224a70d0180e3fb62c9b0bd3fe6cea3779e50b",
+  "evidence/logs/lint.txt": "858a998fb5272459edbba003dc224a70d0180e3fb62c9b0bd3fe6cea3779e50b",
+  "evidence/logs/native-scroll.txt": "e59112ad88e89d6817f15cbc4fdb00ad20b332d7af4fd6c47c2d214b0682d23f",
+  "evidence/logs/polish-targeted.txt": "abd805e7755a21a2e8c52e04c5ff319a2e8e5e0bfad4771d1347fcfea0241539",
+  "evidence/logs/unit.txt": "2c8598a0a93320aebcd4136f4b7d175a71260b0f912570b09ac98c8ff1c240d8",
+  "evidence/native-scroll.json": "b6091788d6f6be31e9c7583c13bf6d3360972b8c445280b44b980a6658c45bd8",
+  "evidence/performance.json": "c4474aeb40492b49d037f16a48f139331cdeb55a6f30be2eef4acf7f4a228a55",
+  "evidence/preservation.json": "669adafe9c020fa2e3521881db1938dcf1b4464d392bbc9181fb6732bb377177",
+  "evidence/scroll-baseline.json": "7ad8b155a696e03bc33d2b1aeae6c966c5c0426e7e6fac378896cf1a4e0e808e",
+  "evidence/scroll-final.json": "ff152d3d02713fd59e983c9762fc1a51360899f7b34f9375a797091456cbeac7",
+  "evidence/scroll-regression-desktop-chrome.json": "05ad751bed0dd0e364ebe43ccb914d372d02631f2047ece1844d27e457614499",
+  "evidence/scroll-regression-iphone-webkit-emulated.json": "05ad751bed0dd0e364ebe43ccb914d372d02631f2047ece1844d27e457614499",
+  "evidence/security.json": "4e3f7208c789054f548889b9b4366611ce64ba23fa2bba9ca7b506e5666d4e22"
+}

@@ -46,9 +46,9 @@ typography:
     letterSpacing: "-.65px"
   mobile-headline:
     fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
-    fontSize: "22px"
+    fontSize: "20px"
     fontWeight: 650
-    lineHeight: 1.25
+    lineHeight: 1.3
     letterSpacing: "-.5px"
   compact-headline:
     fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
@@ -94,6 +94,11 @@ typography:
     fontSize: "26px"
     fontWeight: 600
     lineHeight: 1.3
+  map-count:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    fontSize: "16px"
+    fontWeight: 600
+    lineHeight: 1
   legacy-headline:
     fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
     fontSize: "24px"
@@ -215,11 +220,11 @@ components:
     textColor: "{colors.positive}"
     padding: "3px 7px"
   cluster:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.surface}"
-    width: "30px"
-    height: "30px"
-    typography: "{typography.data}"
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    width: "36px"
+    height: "34px"
+    typography: "{typography.map-count}"
   legacy-button-primary:
     backgroundColor: "{colors.legacy-ink}"
     textColor: "{colors.legacy-surface}"
@@ -277,7 +282,7 @@ components:
 
 La oficina es un plano de trabajo verde grisáceo: mapa real dominante, superficies blancas, tinta oscura y selección verde contenida. La jerarquía permite consultar durante sesiones largas y enlazar una recepción con su farmacia, visita y evidencia exactas. La identidad conserva APP MAPEO 2.0 y utiliza geometría SVG propia para marca e iconos.
 
-Este mundo corresponde al rediseño aprobado, code-led y modo Operate: la familia sans del sistema es una decisión explícita, sin fuente remota ni display independiente. Su ámbito es `.visual-office` para administrador/supervisor; campo, acceso, cuentas y administración de catálogos mantienen el sistema anterior. Los tokens `legacy-*` conservan sus valores previos y describen ese ámbito, no variantes verdes intercambiables.
+Este mundo corresponde a la base de diseño en revisión, code-led y modo Operate; la V2 no cuenta con aprobación visual del usuario: la familia sans del sistema es una decisión explícita, sin fuente remota ni display independiente. Su ámbito es `.visual-office` para administrador/supervisor; campo, acceso, cuentas y administración de catálogos mantienen el sistema anterior. Los tokens `legacy-*` conservan sus valores previos y describen ese ámbito, no variantes verdes intercambiables.
 
 **Key Characteristics:**
 - Verde profundo para acción y selección; mapa general neutral sin variante.
@@ -410,3 +415,16 @@ La selección conserva contorno verde y aria-pressed; solo su localización pued
 Capas es un disclosure con Mapa claro OSM y un checkbox funcional para los contornos locales existentes. Oscuro y densidad se identifican como evaluación pendiente, sin controles falsamente habilitados. Los gráficos siguen siendo barras comparativas con cifras accesibles y acciones de filtro explícitas; no se agrega una serie temporal sin contrato.
 
 Evidencia, revisión independiente, métricas, comparación y reversión: docs/app-mapeo-2/visual-refinement-v2/INFORME.md.
+
+
+## V3 — pulido funcional y cartográfico, pendiente de revisión del usuario
+
+La página es propietaria del scroll de actividad, altas, listados y ficha: no max-height ni overflow auto/contain en esos paneles. La sidebar, las opciones de listbox y el diálogo conservan únicamente su desplazamiento necesario. El mapa mantiene interacción propia y el documento conserva acceso al último dato y acción.
+
+Pin individual: SVG geométrico propio de 32×38 px, con punta geográfica y objetivo 44×48 px; anclaje Leaflet [22,42] coincidente con la punta. Silueta neutra para mapa general. Círculo/check Disponible, rombo/guion Agotado, cuadrado/barra No comercializa y círculo hueco/interrogación Sin información al filtrar producto/sabor. Contorno de selección persistente sin cambiar el color comercial. Clusters: contador tabular de 16 px sobre superficie clara con contorno y dos planos, objetivo48 px, cara mínima36×34 px ampliable según cifras. La colisión utiliza el centro visual del pin; no cambia GPS ni conteos.
+
+Filtros rápidos: Ciudad, Cadena, Producto y Disponibilidad en escritorio; Ciudad y Producto en móvil. Período sigue separado. Provincia, impulsador, sabor, fechas y modalidad de actividad permanecen en el panel avanzado. Chips incluyen búsqueda y visibilidad de actividad; se eliminan individualmente con sus dependencias explícitas. El resultado proviene de overview, incluidos establecimientos sin coordenadas. No se ofrecen sectores sin contrato.
+
+Móvil: cabecera de una línea y botón de actualizar con nombre accesible, sin repetir los KPI delante del mapa; los cuatro valores siguen en Indicadores. Acceso Indicadores junto al conteo y salto regional compacto. El detalle conserva filtros, búsqueda, centro/zoom de mapa, posición de documento y foco. Una ubicación seleccionada ausente de los puntos filtrados se marca solo como referencia neutral, sin sumarla ni cambiar filtros.
+
+Dashboard: barras comparativas, paneles que ajustan al contenido y padding proporcionado. No series temporales, inventario ni métricas nuevas. El último dato queda por encima de la navegación móvil con espacio seguro. La corrección no modifica autenticación, GPS, RLS, sincronización o fotografías privadas. Evidencia textual y pruebas: docs/app-mapeo-2/map-ux-polish-v3/INFORME.md.

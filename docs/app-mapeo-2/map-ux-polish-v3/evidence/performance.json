@@ -1,0 +1,169 @@
+{
+  "method": "Local Chrome; 3 cold contexts per build. Real auth/read queries; tiles deliberately blocked. No CPU/network throttling. Synthetic stress replies intercepted only in browser, no database inserts.",
+  "before": {
+    "bundle": {
+      "raw": 1252083,
+      "gzip": 346386,
+      "office": [
+        {
+          "type": "js",
+          "raw": 57287,
+          "gzip": 16208
+        },
+        {
+          "type": "css",
+          "raw": 60141,
+          "gzip": 10251
+        }
+      ]
+    },
+    "runs": [
+      {
+        "loginScreenMs": 105.08941699999991,
+        "authenticatedMapMs": 1349.719708,
+        "filterMs": 60.892875000000004,
+        "domContentLoaded": 46.600000001490116,
+        "fcp": 112,
+        "stress": [
+          {
+            "serverFeatures": 1000,
+            "pharmacies": 1000,
+            "renderMs": 42.89704100000017,
+            "renderedSymbols": 1
+          },
+          {
+            "serverFeatures": 1000,
+            "pharmacies": 5000,
+            "renderMs": 25.286334000000352,
+            "renderedSymbols": 1
+          }
+        ]
+      },
+      {
+        "loginScreenMs": 88.88491699999986,
+        "authenticatedMapMs": 1334.516333,
+        "filterMs": 45.74195799999961,
+        "domContentLoaded": 37.29999999701977,
+        "fcp": 88,
+        "stress": [
+          {
+            "serverFeatures": 1000,
+            "pharmacies": 1000,
+            "renderMs": 25.908957999999984,
+            "renderedSymbols": 1
+          },
+          {
+            "serverFeatures": 1000,
+            "pharmacies": 5000,
+            "renderMs": 29.21312500000022,
+            "renderedSymbols": 1
+          }
+        ]
+      },
+      {
+        "loginScreenMs": 106.0459579999997,
+        "authenticatedMapMs": 830.4848750000001,
+        "filterMs": 53.08245799999986,
+        "domContentLoaded": 39.600000001490116,
+        "fcp": 112,
+        "stress": [
+          {
+            "serverFeatures": 1000,
+            "pharmacies": 1000,
+            "renderMs": 26.722917000000052,
+            "renderedSymbols": 1
+          },
+          {
+            "serverFeatures": 1000,
+            "pharmacies": 5000,
+            "renderMs": 29.536999999999352,
+            "renderedSymbols": 1
+          }
+        ]
+      }
+    ]
+  },
+  "after": {
+    "bundle": {
+      "raw": 1266585,
+      "gzip": 349613,
+      "office": [
+        {
+          "type": "js",
+          "raw": 64459,
+          "gzip": 18372
+        },
+        {
+          "type": "css",
+          "raw": 67471,
+          "gzip": 11309
+        }
+      ]
+    },
+    "runs": [
+      {
+        "loginScreenMs": 90.46812500000033,
+        "authenticatedMapMs": 832.9257079999998,
+        "filterMs": 55.487333000000035,
+        "domContentLoaded": 35.5,
+        "fcp": 84,
+        "stress": [
+          {
+            "serverFeatures": 1000,
+            "pharmacies": 1000,
+            "renderMs": 37.3720830000002,
+            "renderedSymbols": 1
+          },
+          {
+            "serverFeatures": 1000,
+            "pharmacies": 5000,
+            "renderMs": 29.641999999999825,
+            "renderedSymbols": 1
+          }
+        ]
+      },
+      {
+        "loginScreenMs": 82.49362500000007,
+        "authenticatedMapMs": 826.3917089999995,
+        "filterMs": 45.46008299999994,
+        "domContentLoaded": 33.29999999701977,
+        "fcp": 80,
+        "stress": [
+          {
+            "serverFeatures": 1000,
+            "pharmacies": 1000,
+            "renderMs": 24.19695900000079,
+            "renderedSymbols": 1
+          },
+          {
+            "serverFeatures": 1000,
+            "pharmacies": 5000,
+            "renderMs": 29.348249999999098,
+            "renderedSymbols": 1
+          }
+        ]
+      },
+      {
+        "loginScreenMs": 90.06549999999879,
+        "authenticatedMapMs": 827.8970420000005,
+        "filterMs": 34.179833000000144,
+        "domContentLoaded": 34.80000000447035,
+        "fcp": 96,
+        "stress": [
+          {
+            "serverFeatures": 1000,
+            "pharmacies": 1000,
+            "renderMs": 23.170124999998734,
+            "renderedSymbols": 1
+          },
+          {
+            "serverFeatures": 1000,
+            "pharmacies": 5000,
+            "renderMs": 27.647541000000274,
+            "renderedSymbols": 1
+          }
+        ]
+      }
+    ]
+  }
+}

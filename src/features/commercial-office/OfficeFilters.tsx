@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { FilterSelect } from './FilterSelect'
+import { activeFilterEntries } from './filter-presentation'
 import { cleanFilters, filterProblem, labels, stateOrder } from './domain'
 import type { Choice, Filters, OfficeRepository, OptionKind } from './types'
 type Props = { children?:ReactNode; compactCount?:boolean; summaryLabel?: string; filters: Filters; displayLabels?: Record<string, string>; repo: OfficeRepository; apply: (filters: Filters, display: Record<string, string>) => void; denied: (error: unknown) => void }
@@ -22,9 +23,9 @@ export function OfficeFilters({ children, compactCount=false, summaryLabel='Filt
     if (problem) { setError(problem); return }
     setError(''); apply(cleanFilters(value), display); if (details.current) details.current.open = false
   }
-  const filterCount=Object.keys(filters).filter(k=>!['search','visibility'].includes(k)).length
+  const filterCount=activeFilterEntries(filters).length
   return <details className="office-filters" ref={details}>
-    <summary>{summaryLabel}{filterCount > 0 && <span>{compactCount?`(${filterCount})`:`${filterCount} filtros activos`}</span>}</summary>
+    <summary aria-label={filterCount ? summaryLabel+", "+filterCount+" filtros activos" : summaryLabel}>{summaryLabel}{filterCount > 0 && <span>{compactCount?`(${filterCount})`:`${filterCount} filtros activos`}</span>}</summary>
     <form onSubmit={event => { event.preventDefault(); submit(draft) }}>
       <div className="office-filter-grid">
         {([['province', 'Provincia'], ['city', 'Ciudad'], ['chain', 'Cadena'], ['actor', 'Impulsador'], ['product', 'Producto'], ['variant', 'Sabor']] as const).map(([kind, label]) =>

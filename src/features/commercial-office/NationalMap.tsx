@@ -7,8 +7,10 @@ import type { Bounds, Filters, MapResult, OfficeRepository } from './types'
 import { ClusterExplorer } from './ClusterExplorer'
 import { insideFeature, layoutMapFeatures } from './map-layout'
 import type { DisplayFeature } from './map-layout'
+import { pharmacySymbol } from './map-symbol'
 
-type Props = { selectedId?: string; focusZoom?: number; repo: OfficeRepository; filters: Filters; revision: number; focusBounds: Bounds | null; select: (id: string) => void; area: (bounds: Bounds) => void; denied: (error: unknown) => void }
+export type MapViewport={latitude:number;longitude:number;zoom:number}
+type Props = { modernMarkers?:boolean; restoreViewport?:MapViewport|null; rememberViewport?:(viewport:MapViewport)=>void; selectedId?: string; focusZoom?: number; repo: OfficeRepository; filters: Filters; revision: number; focusBounds: Bounds | null; select: (id: string) => void; area: (bounds: Bounds) => void; denied: (error: unknown) => void }
 type MapSelection={id:string|undefined;bounds:Bounds|null}
 function selectedFeature(feature:DisplayFeature,selection:MapSelection){
  if(!selection.id)return false
@@ -18,14 +20,15 @@ function selectedFeature(feature:DisplayFeature,selection:MapSelection){
  return insideFeature(latitude,longitude,feature)
 }
 type Runtime = { L: typeof Leaflet; map: Leaflet.Map; markers: Leaflet.LayerGroup }
-export function NationalMap({ selectedId, focusZoom = 13, repo, filters, revision, focusBounds, select, area, denied }: Props) {
-  const element = useRef<HTMLDivElement>(null), actions = useRef({ select, area })
+export function NationalMap({ modernMarkers=false, restoreViewport, rememberViewport, selectedId, focusZoom = 13, repo, filters, revision, focusBounds, select, area, denied }: Props) {
+  const element = useRef<HTMLDivElement>(null), actions = useRef({ select, area, rememberViewport })
   const chosenFrame = useRef<Bounds | null>(null)
   const selected = useRef<MapSelection>({id:selectedId,bounds:focusBounds})
   const markerFeatures=useRef(new Map<Leaflet.Marker,DisplayFeature>())
   const referenceLayer=useRef<Leaflet.GeoJSON|null>(null), pulseUntil=useRef(0), lastSelected=useRef<string|undefined>(undefined)
   const clusterOrigin=useRef<HTMLElement|null>(null),layerControl=useRef<HTMLDetailsElement>(null)
   const clusterContext=useRef<{id:string;signature:string}|null>(null),clusterPanel=useRef<HTMLDivElement>(null)
+  const [selectionReference,setSelectionReference]=useState(false)
   const [cluster,setCluster]=useState<DisplayFeature|null>(null),[showReference,setShowReference]=useState(true),[clusterFilters,setClusterFilters]=useState<Filters>(filters)
   const [runtime, setRuntime] = useState<Runtime | null>(null), [view, setView] = useState<{ bounds: Bounds; zoom: number } | null>(null)
   const [result, setResult] = useState<MapResult | null>(null), [busy, setBusy] = useState(true), [error, setError] = useState(''), [retry, setRetry] = useState(0)
@@ -38,7 +41,7 @@ export function NationalMap({ selectedId, focusZoom = 13, repo, filters, revisio
     return()=>clearTimeout(timer)
   }, [selectedId,focusBounds])
   useEffect(()=>{if(!runtime||!referenceLayer.current)return;const pane=runtime.map.getPane('office-reference');if(pane)pane.hidden=!showReference;if(showReference)referenceLayer.current.addTo(runtime.map);else referenceLayer.current.remove()},[runtime,showReference,referenceLoaded])
-  useEffect(() => { actions.current = { select, area } }, [select, area])
+  useEffect(() => { actions.current = { select, area, rememberViewport } }, [select, area, rememberViewport])
   useEffect(() => {
     let live = true, map: Leaflet.Map | undefined, observer: ResizeObserver | undefined, timer: ReturnType<typeof setTimeout> | undefined
     const abort = new AbortController()
@@ -63,7 +66,8 @@ export function NationalMap({ selectedId, focusZoom = 13, repo, filters, revisio
         timer = setTimeout(() => {
           if (!live) return
           if (current.getSize().x <= 0 || current.getSize().y <= 0) return
-          const bounds = current.getBounds()
+          const bounds = current.getBounds(),center=current.getCenter()
+          actions.current.rememberViewport?.({latitude:center.lat,longitude:center.lng,zoom:current.getZoom()})
           setView({ bounds: { west: Math.max(-180, bounds.getWest()), east: Math.min(180, bounds.getEast()), south: Math.max(-85.0511, bounds.getSouth()), north: Math.min(85.0511, bounds.getNorth()) }, zoom: Math.max(2, Math.min(19, Math.round(current.getZoom()))) })
         }, 180)
       }
@@ -94,6 +98,7 @@ export function NationalMap({ selectedId, focusZoom = 13, repo, filters, revisio
     }).catch(() => { if (live) { setError('No se pudo iniciar el mapa. Recarga la página o consulta el listado.'); setBusy(false) } })
     return () => { live = false; abort.abort(); clearTimeout(timer); observer?.disconnect(); map?.remove() }
   }, [])
+  useEffect(()=>{if(runtime&&restoreViewport){runtime.map.setView([restoreViewport.latitude,restoreViewport.longitude],restoreViewport.zoom,{animate:false});const b=runtime.map.getBounds();chosenFrame.current={west:b.getWest(),east:b.getEast(),south:b.getSouth(),north:b.getNorth()}}},[runtime,restoreViewport])
   useEffect(() => {
     if (!runtime || !focusBounds) return
     const b = expandedBounds(focusBounds)
@@ -108,16 +113,21 @@ export function NationalMap({ selectedId, focusZoom = 13, repo, filters, revisio
     repo.map(filters, view.bounds, view.zoom, abort.signal).then(data => {
       if (abort.signal.aborted) return
       const { L, markers } = runtime
-      for (const feature of layoutMapFeatures(data.features,f=>runtime.map.latLngToContainerPoint([f.latitude,f.longitude]))) {
+      const features=layoutMapFeatures(data.features,f=>{const p=runtime.map.latLngToContainerPoint([f.latitude,f.longitude]);return {x:p.x,y:p.y-(f.count===1&&modernMarkers?16:0)}})
+      const selectionBounds=selected.current.bounds,selectionId=selected.current.id
+      const reference=!!selectionId&&!!selectionBounds&&!features.some(f=>selectedFeature(f,selected.current))
+      if(reference&&selectionBounds){const latitude=(selectionBounds.south+selectionBounds.north)/2,longitude=(selectionBounds.west+selectionBounds.east)/2;features.push({key:'selection:'+selectionId,id:selectionId!,name:'Farmacia seleccionada',count:1,latitude,longitude,status:'general',verified_at:null,verified_product:null,states:{disponible:0,agotado:0,no_comercializa:0,sin_informacion:0},bounds:selectionBounds,members:[selectionBounds]})}
+      setSelectionReference(reference)
+      for (const feature of features) {
         const cluster = feature.count > 1
         const status = feature.status === 'cluster' ? 'general' : feature.status
-        const html = document.createElement('span')
-        html.className = cluster ? 'office-cluster-mark' : `office-point office-point-${status}`
-        if (cluster) {html.textContent=number(feature.count);html.style.minWidth=`${Math.max(30,html.textContent.length*8+10)}px`}
-        const description = cluster ? `Grupo de ${number(feature.count)} farmacias únicas. Toca o pulsa Enter para explorarlas.` : markerDescription(status, feature.name ?? 'Farmacia', feature.verified_product, feature.verified_at)
+        const html = !cluster&&modernMarkers?pharmacySymbol(status):document.createElement('span')
+        if(cluster)html.className='office-cluster-mark';else if(!modernMarkers)html.className=`office-point office-point-${status}`
+        if (cluster) {html.textContent=number(feature.count);html.style.minWidth=`${Math.max(36,html.textContent.length*9+14)}px`}
+        const description = cluster ? `Grupo de ${number(feature.count)} farmacias únicas. Toca o pulsa Enter para explorarlas.` : feature.key.startsWith('selection:')?'Ubicación maestra de la farmacia seleccionada. Los filtros y sus conteos no cambian.':markerDescription(status, feature.name ?? 'Farmacia', feature.verified_product, feature.verified_at)
         const title = cluster ? description : `Abrir farmacia ${feature.name}`
         const marker = L.marker([feature.latitude, feature.longitude], { title, keyboard: true,
-          icon: L.divIcon({ className: (cluster ? 'office-map-cluster' : 'office-map-marker')+(selectedFeature(feature,selected.current)?' office-marker-selected'+(Date.now()<pulseUntil.current?' office-marker-located':''):''), html, iconSize: cluster ? [48, 48] : [44, 44], iconAnchor: cluster ? [24, 24] : [22, 22] }) }).addTo(markers)
+          icon: L.divIcon({ className: (cluster ? 'office-map-cluster' : 'office-map-marker')+(selectedFeature(feature,selected.current)?' office-marker-selected'+(Date.now()<pulseUntil.current?' office-marker-located':''):''), html, iconSize: cluster ? [48, 48] : modernMarkers?[44, 48]:[44,44], iconAnchor: cluster ? [24, 24] : modernMarkers?[22, 42]:[22,22] }) }).addTo(markers)
         markerFeatures.current.set(marker,feature)
         const tooltip = document.createElement('div'); tooltip.textContent = description
         if (cluster && (filters.product || filters.variant)) {
@@ -130,7 +140,7 @@ export function NationalMap({ selectedId, focusZoom = 13, repo, filters, revisio
         marker.getElement()?.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();marker.fire('click')}})
         if(feature.id)marker.getElement()?.setAttribute('data-pharmacy-id',feature.id)
         marker.on('click', () => {
-          if (!cluster && feature.id) { actions.current.select(feature.id); return }
+          if (!cluster && feature.id) {const center=runtime.map.getCenter();actions.current.rememberViewport?.({latitude:center.lat,longitude:center.lng,zoom:runtime.map.getZoom()});actions.current.select(feature.id); return }
           clusterOrigin.current=marker.getElement()??null;clusterContext.current=null;setClusterFilters(filters)
           marker.closeTooltip();setCluster(feature)
         })
@@ -139,23 +149,24 @@ export function NationalMap({ selectedId, focusZoom = 13, repo, filters, revisio
       if(clusterContext.current&&!selected.current.id)requestAnimationFrame(()=>{const button=clusterPanel.current?.querySelector<HTMLElement>(`[data-cluster-pharmacy-id="${clusterContext.current?.id}"]`);button?.scrollIntoView({block:'nearest',behavior:'instant'});button?.focus({preventScroll:true})})
     }).catch(e => { if (!abort.signal.aborted) { denied(e); setError('No se pudieron consultar los puntos. Reintenta o consulta las farmacias del listado.') } }).finally(() => { if (!abort.signal.aborted) setBusy(false) })
     return () => abort.abort()
-  }, [runtime, view, repo, filters, revision, retry, denied])
+  }, [runtime, view, repo, filters, revision, retry, denied,modernMarkers])
   function closeCluster(){clusterContext.current=null;setCluster(null);const target=clusterOrigin.current?.isConnected?clusterOrigin.current:element.current;requestAnimationFrame(()=>{target?.scrollIntoView({block:'nearest',behavior:'instant'});target?.focus({preventScroll:true})})}
   function zoomCluster(){if(!runtime||!cluster)return;const b=expandedBounds(cluster.bounds);chosenFrame.current=b;runtime.map.fitBounds([[b.south,b.west],[b.north,b.east]],{padding:[45,45],maxZoom:Math.min(19,runtime.map.getZoom()+3),animate:!window.matchMedia('(prefers-reduced-motion: reduce)').matches,duration:.3});closeCluster()}
   function frame(b: Bounds) { chosenFrame.current = b; runtime?.map.fitBounds([[b.south, b.west], [b.north, b.east]], { padding: [24, 24], maxZoom: 12, animate: false }) }
   return <section className="office-map-section" aria-label="Mapa nacional de farmacias" aria-busy={busy}>
-    <div className="office-map-toolbar"><div className="office-map-regions" aria-label="Región del mapa"><button onClick={() => frame(ecuador)}>Todo Ecuador</button><button onClick={() => frame(mainland)}>Continente</button><button onClick={() => frame(galapagos)}>Galápagos</button></div><small role="status">{busy ? 'Consultando puntos…' : result ? `${number(result.total)} farmacias en esta vista` : 'Mapa'}</small></div>
+    <div className="office-map-toolbar">{modernMarkers&&<select className="office-map-region-select" aria-label="Región del mapa" value="choose" onChange={e=>frame(e.target.value==='mainland'?mainland:e.target.value==='galapagos'?galapagos:ecuador)}><option value="choose" disabled>Ir a región…</option><option value="ecuador">Todo Ecuador</option><option value="mainland">Continente</option><option value="galapagos">Galápagos</option></select>}<div className="office-map-regions" aria-label="Región del mapa"><button onClick={() => frame(ecuador)}>Todo Ecuador</button><button onClick={() => frame(mainland)}>Continente</button><button onClick={() => frame(galapagos)}>Galápagos</button></div><small role="status"><span className="office-map-count-long">{busy ? 'Consultando puntos…' : result ? `${number(result.total)} farmacias en esta vista` : 'Mapa'}</span>{modernMarkers&&<span className="office-map-count-short">{busy?'Consultando…':result?`${number(result.total)} farmacias`:'Mapa'}</span>}</small></div>
     <div className="office-map-frame"><div ref={element} className="office-national-map" role="region" aria-label="Mapa interactivo de Ecuador" tabIndex={0} />
       <details ref={layerControl} className="office-map-layers" onKeyDown={e=>{if(e.key==='Escape'&&layerControl.current){layerControl.current.open=false;layerControl.current.querySelector('summary')?.focus();e.stopPropagation()}}}>
         <summary aria-label="Capas del mapa"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg><span>Capas</span></summary>
         <div><strong>Mapa claro</strong><p>OpenStreetMap · vista principal</p><label><input type="checkbox" checked={showReference} disabled={!referenceLoaded} onChange={e=>setShowReference(e.target.checked)}/>Contornos de referencia</label><p className="office-help">Mapa oscuro y densidad: pendientes de evaluación.</p></div>
       </details>
-      {cluster&&<div ref={clusterPanel} hidden={!!selectedId}><ClusterExplorer key={cluster.key} feature={cluster} repo={repo} filters={clusterFilters} select={id=>{clusterContext.current={id,signature:JSON.stringify(clusterFilters)};actions.current.select(id)}} close={closeCluster} zoom={zoomCluster} canZoom={!!runtime&&runtime.map.getZoom()<19} denied={denied}/></div>}
+      {cluster&&<div ref={clusterPanel} hidden={!!selectedId}><ClusterExplorer key={cluster.key} feature={cluster} repo={repo} filters={clusterFilters} select={id=>{if(runtime){const center=runtime.map.getCenter();actions.current.rememberViewport?.({latitude:center.lat,longitude:center.lng,zoom:runtime.map.getZoom()})}clusterContext.current={id,signature:JSON.stringify(clusterFilters)};actions.current.select(id)}} close={closeCluster} zoom={zoomCluster} canZoom={!!runtime&&runtime.map.getZoom()<19} denied={denied}/></div>}
 
       {error && <div className="office-map-notice" role="alert"><p>{error}</p><button onClick={() => setRetry(n => n + 1)}>Reintentar puntos</button></div>}
-      {!busy && result?.total === 0 && !error && <p className="office-map-empty" role="status">No hay farmacias con coordenadas en esta vista.</p>}
+      {!busy && result?.total === 0 && !error && <p className="office-map-empty" role="status">{selectionReference?'No hay resultados del filtro en esta vista. La selección es una referencia.':'No hay farmacias con coordenadas en esta vista.'}</p>}
     </div>
     <div className="office-map-foot"><span>{tilesFailed ? referenceLoaded&&showReference ? 'Teselas OSM no disponibles · contorno de referencia local' : 'Teselas OSM no disponibles · usa el listado' : 'OpenStreetMap'}</span><a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Reportar un problema del mapa</a></div>
-    {(filters.product || filters.variant) ? <div className="office-map-legend" aria-label="Leyenda de disponibilidad">{stateOrder.map(state => <span key={state}><i className={`office-point office-point-${state}`} aria-hidden="true" />{labels[state]}</span>)}<p>Color: última variante coincidente verificada{filters.to ? ` hasta ${filters.to}` : ''}. Los grupos cuentan farmacias únicas.</p></div> : <p className="office-map-neutral"><i className="office-point office-point-general" aria-hidden="true" />Marcadores neutrales. Selecciona producto o sabor para ver disponibilidad.</p>}
+    {selectedId&&selectionReference&&!busy&&<p className="office-selection-reference">Ubicación seleccionada como referencia. Los filtros y sus conteos se conservan.</p>}
+    {(filters.product || filters.variant) ? <div className="office-map-legend" aria-label="Leyenda de disponibilidad">{stateOrder.map(state => <span key={state}><i className={`office-point office-point-${state}`} aria-hidden="true" />{labels[state]}</span>)}<p>Color: última variante coincidente verificada{filters.to ? ` hasta ${filters.to}` : ''}. No representa un estado global de todas sus variantes. Los grupos cuentan farmacias únicas.</p></div> : <p className="office-map-neutral"><i className="office-point office-point-general" aria-hidden="true" />Marcadores neutrales. Selecciona producto o sabor para ver disponibilidad.</p>}
   </section>
 }

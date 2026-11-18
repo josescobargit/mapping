@@ -94,11 +94,11 @@
 .visual-office .office-map-marker:hover .office-point,.visual-office .office-map-cluster:hover .office-cluster-mark {outline-width:2px}
 .visual-office .office-national-map .leaflet-tooltip {border-radius:var(--office-radius-control);border:0;padding:10px 12px;box-shadow:var(--office-shadow-tooltip)}
 .visual-office .operations-map-hint {font-size:var(--office-type-meta);line-height:1.6;margin-top:10px}
-.visual-office .operations-aside {border:1px solid var(--border);border-radius:var(--office-radius-panel);background:var(--surface);max-height:none;overflow:hidden}
+.visual-office .operations-aside {border:1px solid var(--border);border-radius:var(--office-radius-panel);background:var(--surface);max-height:none;overflow:visible}
 .visual-office .operations-panel-tabs {padding:0 16px;gap:var(--office-space-5);position:static}
 .visual-office .operations-panel-tabs button {background:transparent;font-size:var(--office-type-data);min-height:48px}
 .visual-office .operations-panel-tabs button[aria-current] {color:var(--accent);border-bottom-color:var(--accent)}
-.visual-office .operations-feed {padding:18px 16px;max-height:41dvh;overflow:auto}
+.visual-office .operations-feed {padding:18px 16px;max-height:none;overflow:visible}
 .visual-office .operations-aside h2 {font-size:var(--office-type-subhead);letter-spacing:-.2px;margin-bottom:6px}
 .visual-office .operations-help {font-size:var(--office-type-meta);line-height:1.6}
 .visual-office .operations-recent-row {padding:18px 0;border-bottom:1px solid var(--border);min-width:0}
@@ -113,12 +113,12 @@
 .visual-office .operations-row-actions button {background:transparent;border-color:var(--border);font-size:var(--office-type-meta);min-height:40px;padding:6px 8px;gap:6px}
 .visual-office .operations-row-actions button:last-child {color:var(--accent)}
 .visual-office .operations-row-actions .office-icon {width:15px;height:15px}
-.visual-office .operations-new {padding:var(--office-space-4);max-height:26dvh;overflow:auto;background:var(--raised)}
+.visual-office .operations-new {padding:var(--office-space-4);max-height:none;overflow:visible;background:var(--raised)}
 .visual-office .operations-pharmacy-row {background:transparent}
 .visual-office .operations-pharmacy-row:hover {background:var(--accent-soft)}
 .visual-office .operations-pharmacy-row strong {font-size:var(--office-type-data);line-height:1.5;overflow-wrap:anywhere}
 .visual-office .operations-pharmacy-row span,.visual-office .operations-pharmacy-row small {font-size:var(--office-type-meta)}
-.visual-office .operations-aside.operations-detail-open {max-height:calc(100dvh - 32px);overflow:auto}
+.visual-office .operations-aside.operations-detail-open {max-height:none;overflow:visible}
 .visual-office .office-side-heading {background:var(--surface);padding:12px 16px}
 .visual-office .office-side-heading button {font-size:var(--office-type-data);border-color:transparent;color:var(--accent)}
 .visual-office .office-detail-heading {padding:20px 18px 16px}
@@ -175,14 +175,14 @@
  .visual-office .operations-sheet {padding:24px 20px;min-height:calc(100dvh - 76px)}
  .visual-office .operations-layout {grid-template-columns:minmax(0,1fr) 310px}
  .visual-office .operations-metrics>div {display:flex}
- .visual-office .operations-aside.operations-detail-open {max-height:80dvh}
+ .visual-office .operations-aside.operations-detail-open {max-height:none}
 }
 @media(max-width:900px){
  .visual-office .operations-layout {grid-template-columns:minmax(0,1fr)}
  .visual-office .operations-map {position:static}
  .visual-office .operations-map .office-national-map {height:380px}
  .visual-office .operations-feed {max-height:none;overflow:visible}
- .visual-office .operations-new {max-height:280px}
+ .visual-office .operations-new {max-height:none}
  .visual-office .operations-aside.operations-detail-open {max-height:none;overflow:visible}
  .visual-office .operations-jump {display:flex;font-size:var(--office-type-data)}
  .visual-office .operations-list-view .operations-recent-row {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -343,3 +343,92 @@
 @media(prefers-reduced-motion:reduce){.visual-office .office-marker-located::after{display:none}.visual-office *{animation:none!important;transition:none!important}}
 
 .visual-office .office-bar-list .office-point-sin_informacion {background:var(--surface)}
+
+/* V3 P0: the document owns the administrative page scroll. Map interaction,
+   listbox options and the native modal retain only their necessary scroll area. */
+.visual-office .operations-aside,
+.visual-office .operations-feed,
+.visual-office .operations-new,
+.visual-office .operations-aside>section[aria-label="Búsqueda de farmacias"],
+.visual-office .operations-aside.operations-detail-open {max-height:none;overflow:visible;overscroll-behavior:auto;min-height:0}
+.visual-office .operations-sheet {min-height:100dvh;min-width:0}
+.visual-office .office-account-menu {overflow-y:auto;overscroll-behavior:contain;scroll-padding-block:16px}
+@media(max-width:600px){
+ .visual-office .operations-sheet {padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+ .visual-office .operations-footer {padding-bottom:8px}
+}
+
+/* V3 working controls and true, pointed geographical symbols. */
+.visual-office .operations-tools {margin-bottom:12px}
+.visual-office .operations-quick {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.visual-office .operations-quick .quick-secondary {min-width:0}
+.visual-office .operations-quick>label {display:grid;gap:6px;color:var(--muted);font-size:13px;font-weight:500}
+.visual-office .operations-quick .office-field-label {color:var(--muted);font-size:13px;font-weight:500}
+.visual-office .operations-quick select {width:100%;background:var(--surface);color:var(--ink)}
+.visual-office .operations-filter-context {display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px;font-size:13px;color:var(--muted)}
+.visual-office .operations-filter-context strong {color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.visual-office .operations-active-filters {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.visual-office .operations-active-filters button {min-height:36px;font-size:12px;gap:10px;padding:6px 10px;background:var(--accent-soft);color:var(--accent);border-color:transparent;max-width:100%;text-align:left}
+.visual-office .operations-active-filters strong {font-weight:500;overflow-wrap:anywhere}
+.visual-office .operations-active-filters .office-icon {width:14px;height:14px}
+.visual-office .office-selection-reference {font-size:13px;padding:10px 14px;background:var(--accent-soft);color:var(--accent)}
+.visual-office .office-pin {position:absolute;left:6px;top:6px;width:32px;height:38px;--pin-ink:var(--ink)}
+.visual-office .office-pin svg {display:block;width:32px;height:38px;overflow:visible;filter:drop-shadow(0 2px 2px rgb(0 0 0 / .18))}
+.visual-office .office-pin-outline {fill:none;stroke:var(--surface);stroke-width:4;stroke-linejoin:round}
+.visual-office .office-pin-body {fill:var(--pin-ink);stroke:var(--pin-ink);stroke-width:1}
+.visual-office .office-pin-glyph {stroke:var(--surface)}
+.visual-office .office-pin-disponible {--pin-ink:var(--positive)}
+.visual-office .office-pin-agotado {--pin-ink:var(--office-out)}
+.visual-office .office-pin-no_comercializa {--pin-ink:var(--office-not-sold)}
+.visual-office .office-pin-sin_informacion .office-pin-body {fill:var(--surface);stroke:var(--office-missing);stroke-width:1.8;stroke-dasharray:2 1}
+.visual-office .office-pin-sin_informacion .office-pin-glyph {stroke:var(--office-missing)}
+.visual-office .office-marker-selected .office-pin-outline {stroke:var(--accent);stroke-width:6}
+.visual-office .office-marker-selected .office-pin-body {stroke:var(--surface);stroke-width:1.5}
+.visual-office .office-map-marker:hover .office-pin-outline {stroke:var(--accent-soft)}
+.visual-office .office-marker-selected:hover .office-pin-outline {stroke:var(--accent)}
+.visual-office .office-cluster-mark {position:relative;min-width:36px;width:auto;height:34px;padding:0 7px;isolation:isolate;background:var(--surface);color:var(--ink);border:1.5px solid var(--ink);outline:2px solid var(--surface);border-radius:11px;font-size:16px;box-shadow:0 2px 4px rgb(0 0 0 / .14)}
+.visual-office .office-cluster-mark::before {content:'';position:absolute;inset:3px -4px -3px 4px;z-index:-1;background:var(--raised);border:1px solid var(--control);border-radius:11px}
+.visual-office .office-marker-selected .office-cluster-mark {background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.visual-office .office-map-marker.office-marker-located::after {inset:auto;width:20px;height:20px;left:12px;top:32px}
+.visual-office .office-dashboard {align-items:start}
+.visual-office .office-dashboard-column {align-content:start}
+.visual-office .office-dashboard>section,.visual-office .office-dashboard-column>section {padding:18px 20px}
+.visual-office .office-dashboard header>p {max-width:70ch;font-size:13px;line-height:1.6;margin-top:6px}
+.visual-office .office-location-share {margin-block:18px 14px;height:10px}
+@media(max-width:600px){
+ .visual-office .operations-quick {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+ .visual-office .operations-quick>.quick-secondary {display:none}
+ .visual-office .operations-tools {gap:8px}
+ .visual-office .operations-reset {font-size:12px;padding-inline:8px}
+ .visual-office .operations-filter-context {margin-bottom:10px;font-size:12px}
+ .visual-office .operations-filter-context>p>span {white-space:nowrap}
+ .visual-office .operations-active-filters {gap:6px;margin-bottom:12px}
+ .visual-office .operations-active-filters button {min-height:44px;font-size:12px}
+ .visual-office .operations-view-map .operations-metrics>div:nth-child(n+3) {display:none}
+ .visual-office .operations-view-map .operations-metrics {padding-block:10px;gap:0}
+ .visual-office .operations-view-map .operations-metrics dd {min-height:26px}
+ .visual-office .operations-quick input,.visual-office .operations-quick select {font-size:16px}
+ .visual-office .office-dashboard>section,.visual-office .office-dashboard-column>section {padding:16px}
+}
+.visual-office .operations-mobile-analysis,.visual-office .office-map-region-select,.visual-office .office-map-count-short {display:none}
+.visual-office .operations-view-dashboard .operations-quick,.visual-office .operations-view-visits .operations-quick {display:none}
+@media(max-width:600px){
+ .visual-office .operations-heading {margin-bottom:12px}
+ .visual-office .operations-heading h1 {font-size:20px;line-height:1.3}
+ .visual-office .operations-heading h1 span {display:inline}
+ .visual-office .operations-heading>button {width:44px;min-width:44px;padding:10px}
+ .visual-office .operations-heading>button>span {display:none}
+ .visual-office .operations-heading>button>.office-icon {display:block}
+ .visual-office .operations-view-map .operations-metrics,.visual-office .operations-view-map .operations-view {display:none}
+ .visual-office .operations-view-map .operations-mobile-analysis {display:inline-flex;min-height:36px;padding:4px 0;border:0;border-bottom-color:transparent;background:transparent;color:var(--accent);font-size:13px}
+ .visual-office .operations-filter-context {align-items:center;flex-wrap:nowrap;gap:8px}
+ .visual-office .operations-filter-context p>span {white-space:normal}
+ .visual-office .office-map-toolbar {flex-wrap:nowrap;min-height:56px;padding:6px 10px;gap:10px}
+ .visual-office .office-map-regions,.visual-office .office-map-count-long {display:none}
+ .visual-office .office-map-region-select {display:block;flex:0 1 150px;width:150px;max-width:55%;font-size:14px;padding:8px}
+ .visual-office .office-map-count-short {display:inline}
+ .visual-office .office-map-toolbar small {width:auto;padding:0;text-align:right;font-size:12px}
+}
+
+.visual-office .operations-mobile-analysis:hover:not(:disabled) {border-color:transparent;background:transparent}
+@media(max-width:600px){.visual-office .office-filters input,.visual-office .office-filters select,.visual-office .office-map-region-select {font-size:16px}}

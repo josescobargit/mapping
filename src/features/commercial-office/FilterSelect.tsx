@@ -8,7 +8,7 @@ export function FilterSelect({ label, value, display, kind, scope = '', repo, ch
   const trigger = useRef<HTMLButtonElement>(null), input = useRef<HTMLInputElement>(null), popup = useRef<HTMLDivElement>(null)
   const id = useId(), controller = useRef<AbortController | null>(null)
   useEffect(() => {
-    if (!open) return
+    if (!open) { controller.current?.abort(); return }
     const abort = new AbortController(); controller.current = abort
     const timer = setTimeout(() => {
       setBusy(true); setError('')
@@ -36,14 +36,15 @@ export function FilterSelect({ label, value, display, kind, scope = '', repo, ch
       event.preventDefault()
       const options = [...popup.current?.querySelectorAll<HTMLButtonElement>('[role="option"]') ?? []]
       const index = options.indexOf(document.activeElement as HTMLButtonElement)
-      options[(index + (event.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length]?.focus()
+      const next=index<0?(event.key==='ArrowDown'?0:options.length-1):(index+(event.key==='ArrowDown'?1:-1)+options.length)%options.length
+      options[next]?.focus()
     }
   }}>
     <span id={id + '-label'} className="office-field-label">{label}</span>
     <button type="button" ref={trigger} aria-labelledby={id + '-label ' + id + '-value'} aria-haspopup="listbox" aria-expanded={open} aria-controls={id} onClick={() => { setSearch(''); setData(null); setOpen(!open) }}>
       <span id={id + '-value'}>{value ? display || value : 'Todos'}</span><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
     </button>
-    {open && <div className="office-select-popup" ref={popup}>
+    {open && <div className="office-select-popup" ref={popup} onMouseDown={event=>{if((event.target as HTMLElement).closest('button'))event.preventDefault()}}>
       <label className="visually-hidden" htmlFor={id + '-search'}>Buscar {label.toLowerCase()}</label>
       <input id={id + '-search'} ref={input} value={search} onChange={e => setSearch(e.target.value)} autoComplete="off" placeholder="Buscar opciones" />
       <div id={id} role="listbox" aria-labelledby={id + '-label'} aria-busy={busy}>

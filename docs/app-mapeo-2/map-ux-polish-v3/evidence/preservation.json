@@ -1,0 +1,80 @@
+{
+  "branch": "codex/app-mapeo-2-map-ux-polish-v3",
+  "archive_sha256": "82c180b76ccd294c39aff0dbeebb1e2cc09a93641a89c99a52d8d4888974439f",
+  "restored_source_files": 1690,
+  "recovery_verified": true,
+  "previous_worktrees_preserved": [
+    {
+      "worktree": "/Users/joseescobar/Documents/NEXXT",
+      "files": 232,
+      "head_and_status_unchanged": true
+    },
+    {
+      "worktree": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-admin-map-ux",
+      "files": 1516,
+      "head_and_status_unchanged": true
+    },
+    {
+      "worktree": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-fase-1",
+      "files": 1177,
+      "head_and_status_unchanged": true
+    },
+    {
+      "worktree": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-fase-2",
+      "files": 1264,
+      "head_and_status_unchanged": true
+    },
+    {
+      "worktree": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-fase-3",
+      "files": 1384,
+      "head_and_status_unchanged": true
+    },
+    {
+      "worktree": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-online-pilot",
+      "files": 1457,
+      "head_and_status_unchanged": true
+    },
+    {
+      "worktree": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-visual-refinement-v2",
+      "files": 1690,
+      "head_and_status_unchanged": true
+    },
+    {
+      "worktree": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-visual-refresh",
+      "files": 1583,
+      "head_and_status_unchanged": true
+    },
+    {
+      "worktree": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-functional-rc2",
+      "files": 1112,
+      "head_and_status_unchanged": true
+    }
+  ],
+  "changed_existing_source_files": [
+    ".impeccable/surfaces/src-features-commercial-office.md",
+    "DESIGN.md",
+    "eslint.config.js",
+    "src/features/commercial-office/FilterSelect.tsx",
+    "src/features/commercial-office/NationalMap.tsx",
+    "src/features/commercial-office/OfficeFilters.tsx",
+    "src/features/commercial-office/OfficeNavigation.tsx",
+    "src/features/commercial-office/OperationsWorkspace.tsx",
+    "src/features/commercial-office/visual-refresh.css"
+  ],
+  "protected_unchanged": [
+    "auth",
+    "commercial field form",
+    "offline sync",
+    "GPS",
+    "RLS/migrations",
+    "server/worker",
+    "pilot admin data contracts",
+    "private photos",
+    "OfficeRepository/domain/types",
+    "package.json",
+    "package-lock.json"
+  ],
+  "operational_data_changes": false,
+  "cloud_operations": false,
+  "commit_push_deploy": false
+}
