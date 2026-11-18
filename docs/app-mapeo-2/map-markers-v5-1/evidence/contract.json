@@ -1,0 +1,145 @@
+{
+  "method": "Read-only real local RPC/SELECT/RLS. Complete server aggregates compared against fully paged distinct pharmacies, never a partial page.",
+  "checks": [
+    {
+      "role": "admin",
+      "serverCatalogueCount": 2,
+      "returnedRows": 1,
+      "familyMatches": 2,
+      "exactMatches": 1,
+      "metadataUsesExactCount": true
+    },
+    {
+      "role": "admin",
+      "filters": {
+        "product": "ENSAYO · Producto A",
+        "variant": "Sabor naranja de prueba",
+        "product_id": "7711de1c-69c4-405f-99fb-d94e1a337a90"
+      },
+      "located": 96,
+      "states": {
+        "disponible": 76,
+        "agotado": 7,
+        "no_comercializa": 5,
+        "sin_informacion": 8
+      },
+      "uniquePharmacies": true,
+      "completeAggregateMatchesAllPages": true,
+      "lastKnownReviewMatchesDetail": true
+    },
+    {
+      "role": "admin",
+      "filters": {
+        "product": "ENSAYO · Producto A",
+        "variant": "Sabor naranja de prueba",
+        "product_id": "7711de1c-69c4-405f-99fb-d94e1a337a90",
+        "availability": "agotado"
+      },
+      "located": 7,
+      "states": {
+        "disponible": 0,
+        "agotado": 7,
+        "no_comercializa": 0,
+        "sin_informacion": 0
+      },
+      "uniquePharmacies": true,
+      "completeAggregateMatchesAllPages": true,
+      "lastKnownReviewMatchesDetail": true
+    },
+    {
+      "role": "admin",
+      "filters": {
+        "product": "ENSAYO · Producto A",
+        "variant": "Sabor naranja de prueba",
+        "product_id": "7711de1c-69c4-405f-99fb-d94e1a337a90",
+        "from": "2099-01-01",
+        "to": "2099-01-02",
+        "visibility": "all"
+      },
+      "located": 96,
+      "states": {
+        "disponible": 76,
+        "agotado": 7,
+        "no_comercializa": 5,
+        "sin_informacion": 8
+      },
+      "uniquePharmacies": true,
+      "completeAggregateMatchesAllPages": true,
+      "lastKnownReviewMatchesDetail": true
+    },
+    {
+      "role": "admin",
+      "neutralDefault": true
+    },
+    {
+      "role": "supervisor",
+      "serverCatalogueCount": 2,
+      "returnedRows": 1,
+      "familyMatches": 2,
+      "exactMatches": 1,
+      "metadataUsesExactCount": true
+    },
+    {
+      "role": "supervisor",
+      "filters": {
+        "product": "ENSAYO · Producto A",
+        "variant": "Sabor naranja de prueba",
+        "product_id": "7711de1c-69c4-405f-99fb-d94e1a337a90"
+      },
+      "located": 96,
+      "states": {
+        "disponible": 76,
+        "agotado": 7,
+        "no_comercializa": 5,
+        "sin_informacion": 8
+      },
+      "uniquePharmacies": true,
+      "completeAggregateMatchesAllPages": true,
+      "lastKnownReviewMatchesDetail": true
+    },
+    {
+      "role": "supervisor",
+      "filters": {
+        "product": "ENSAYO · Producto A",
+        "variant": "Sabor naranja de prueba",
+        "product_id": "7711de1c-69c4-405f-99fb-d94e1a337a90",
+        "availability": "agotado"
+      },
+      "located": 7,
+      "states": {
+        "disponible": 0,
+        "agotado": 7,
+        "no_comercializa": 0,
+        "sin_informacion": 0
+      },
+      "uniquePharmacies": true,
+      "completeAggregateMatchesAllPages": true,
+      "lastKnownReviewMatchesDetail": true
+    },
+    {
+      "role": "supervisor",
+      "filters": {
+        "product": "ENSAYO · Producto A",
+        "variant": "Sabor naranja de prueba",
+        "product_id": "7711de1c-69c4-405f-99fb-d94e1a337a90",
+        "from": "2099-01-01",
+        "to": "2099-01-02",
+        "visibility": "all"
+      },
+      "located": 96,
+      "states": {
+        "disponible": 76,
+        "agotado": 7,
+        "no_comercializa": 5,
+        "sin_informacion": 8
+      },
+      "uniquePharmacies": true,
+      "completeAggregateMatchesAllPages": true,
+      "lastKnownReviewMatchesDetail": true
+    },
+    {
+      "role": "supervisor",
+      "neutralDefault": true
+    }
+  ]
+}

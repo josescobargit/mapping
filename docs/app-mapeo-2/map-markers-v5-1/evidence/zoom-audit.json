@@ -1,0 +1,425 @@
+{
+  "method": "Real installed Leaflet fitBounds with actual unchanged V5 map dimensions and 32px padding. Existing public cartography extents and explicitly named review frames.",
+  "results": [
+    {
+      "width": 1440,
+      "map": {
+        "width": 1318,
+        "height": 488.609375
+      },
+      "scenarios": [
+        {
+          "name": "Guayaquil",
+          "bounds": [
+            [
+              -3.064261,
+              -80.4660412
+            ],
+            [
+              -1.9622343,
+              -79.7123873
+            ]
+          ],
+          "kind": "existing-cartography-extent",
+          "zoom": 9,
+          "viewportMetersPerPixel": 305.4539896979757
+        },
+        {
+          "name": "Quito",
+          "bounds": [
+            [
+              -0.5956779,
+              -78.9476819
+            ],
+            [
+              0.2562735,
+              -78.1649035
+            ]
+          ],
+          "kind": "existing-cartography-extent",
+          "zoom": 9,
+          "viewportMetersPerPixel": 305.7467719636437
+        },
+        {
+          "name": "Quito urbano",
+          "bounds": [
+            [
+              -0.34,
+              -78.59
+            ],
+            [
+              0.02,
+              -78.37
+            ]
+          ],
+          "kind": "urban-review-frame",
+          "zoom": 10,
+          "viewportMetersPerPixel": 152.87346049477625
+        },
+        {
+          "name": "Guayaquil urbano",
+          "bounds": [
+            [
+              -2.3,
+              -80.03
+            ],
+            [
+              -2.02,
+              -79.77
+            ]
+          ],
+          "kind": "urban-review-frame",
+          "zoom": 11,
+          "viewportMetersPerPixel": 76.38271736173289
+        },
+        {
+          "name": "Ecuador continental",
+          "bounds": [
+            [
+              -5.2,
+              -81.3
+            ],
+            [
+              1.7,
+              -75
+            ]
+          ],
+          "kind": "national",
+          "zoom": 6,
+          "viewportMetersPerPixel": 2444.8399280722037
+        },
+        {
+          "name": "Sierra centro",
+          "bounds": [
+            [
+              -2,
+              -79.4
+            ],
+            [
+              0.5,
+              -77.2
+            ]
+          ],
+          "kind": "regional",
+          "zoom": 7,
+          "viewportMetersPerPixel": 1222.8876259573067
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "map": {
+        "width": 734,
+        "height": 438.609375
+      },
+      "scenarios": [
+        {
+          "name": "Guayaquil",
+          "bounds": [
+            [
+              -3.064261,
+              -80.4660412
+            ],
+            [
+              -1.9622343,
+              -79.7123873
+            ]
+          ],
+          "kind": "existing-cartography-extent",
+          "zoom": 8,
+          "viewportMetersPerPixel": 610.9079793959514
+        },
+        {
+          "name": "Quito",
+          "bounds": [
+            [
+              -0.5956779,
+              -78.9476819
+            ],
+            [
+              0.2562735,
+              -78.1649035
+            ]
+          ],
+          "kind": "existing-cartography-extent",
+          "zoom": 9,
+          "viewportMetersPerPixel": 305.7467719636437
+        },
+        {
+          "name": "Quito urbano",
+          "bounds": [
+            [
+              -0.34,
+              -78.59
+            ],
+            [
+              0.02,
+              -78.37
+            ]
+          ],
+          "kind": "urban-review-frame",
+          "zoom": 10,
+          "viewportMetersPerPixel": 152.87346049477625
+        },
+        {
+          "name": "Guayaquil urbano",
+          "bounds": [
+            [
+              -2.3,
+              -80.03
+            ],
+            [
+              -2.02,
+              -79.77
+            ]
+          ],
+          "kind": "urban-review-frame",
+          "zoom": 10,
+          "viewportMetersPerPixel": 152.76543472346577
+        },
+        {
+          "name": "Ecuador continental",
+          "bounds": [
+            [
+              -5.2,
+              -81.3
+            ],
+            [
+              1.7,
+              -75
+            ]
+          ],
+          "kind": "national",
+          "zoom": 6,
+          "viewportMetersPerPixel": 2444.8399280722037
+        },
+        {
+          "name": "Sierra centro",
+          "bounds": [
+            [
+              -2,
+              -79.4
+            ],
+            [
+              0.5,
+              -77.2
+            ]
+          ],
+          "kind": "regional",
+          "zoom": 7,
+          "viewportMetersPerPixel": 1222.8876259573067
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "map": {
+        "width": 364,
+        "height": 321.125
+      },
+      "scenarios": [
+        {
+          "name": "Guayaquil",
+          "bounds": [
+            [
+              -3.064261,
+              -80.4660412
+            ],
+            [
+              -1.9622343,
+              -79.7123873
+            ]
+          ],
+          "kind": "existing-cartography-extent",
+          "zoom": 8,
+          "viewportMetersPerPixel": 610.9079793959514
+        },
+        {
+          "name": "Quito",
+          "bounds": [
+            [
+              -0.5956779,
+              -78.9476819
+            ],
+            [
+              0.2562735,
+              -78.1649035
+            ]
+          ],
+          "kind": "existing-cartography-extent",
+          "zoom": 8,
+          "viewportMetersPerPixel": 611.4935439272874
+        },
+        {
+          "name": "Quito urbano",
+          "bounds": [
+            [
+              -0.34,
+              -78.59
+            ],
+            [
+              0.02,
+              -78.37
+            ]
+          ],
+          "kind": "urban-review-frame",
+          "zoom": 9,
+          "viewportMetersPerPixel": 305.7469209895525
+        },
+        {
+          "name": "Guayaquil urbano",
+          "bounds": [
+            [
+              -2.3,
+              -80.03
+            ],
+            [
+              -2.02,
+              -79.77
+            ]
+          ],
+          "kind": "urban-review-frame",
+          "zoom": 10,
+          "viewportMetersPerPixel": 152.76543472346577
+        },
+        {
+          "name": "Ecuador continental",
+          "bounds": [
+            [
+              -5.2,
+              -81.3
+            ],
+            [
+              1.7,
+              -75
+            ]
+          ],
+          "kind": "national",
+          "zoom": 5,
+          "viewportMetersPerPixel": 4889.6798561444075
+        },
+        {
+          "name": "Sierra centro",
+          "bounds": [
+            [
+              -2,
+              -79.4
+            ],
+            [
+              0.5,
+              -77.2
+            ]
+          ],
+          "kind": "regional",
+          "zoom": 7,
+          "viewportMetersPerPixel": 1222.8876259573067
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "map": {
+        "width": 294,
+        "height": 306.125
+      },
+      "scenarios": [
+        {
+          "name": "Guayaquil",
+          "bounds": [
+            [
+              -3.064261,
+              -80.4660412
+            ],
+            [
+              -1.9622343,
+              -79.7123873
+            ]
+          ],
+          "kind": "existing-cartography-extent",
+          "zoom": 8,
+          "viewportMetersPerPixel": 610.9079793959514
+        },
+        {
+          "name": "Quito",
+          "bounds": [
+            [
+              -0.5956779,
+              -78.9476819
+            ],
+            [
+              0.2562735,
+              -78.1649035
+            ]
+          ],
+          "kind": "existing-cartography-extent",
+          "zoom": 8,
+          "viewportMetersPerPixel": 611.4935439272874
+        },
+        {
+          "name": "Quito urbano",
+          "bounds": [
+            [
+              -0.34,
+              -78.59
+            ],
+            [
+              0.02,
+              -78.37
+            ]
+          ],
+          "kind": "urban-review-frame",
+          "zoom": 9,
+          "viewportMetersPerPixel": 305.7469209895525
+        },
+        {
+          "name": "Guayaquil urbano",
+          "bounds": [
+            [
+              -2.3,
+              -80.03
+            ],
+            [
+              -2.02,
+              -79.77
+            ]
+          ],
+          "kind": "urban-review-frame",
+          "zoom": 10,
+          "viewportMetersPerPixel": 152.76543472346577
+        },
+        {
+          "name": "Ecuador continental",
+          "bounds": [
+            [
+              -5.2,
+              -81.3
+            ],
+            [
+              1.7,
+              -75
+            ]
+          ],
+          "kind": "national",
+          "zoom": 5,
+          "viewportMetersPerPixel": 4889.6798561444075
+        },
+        {
+          "name": "Sierra centro",
+          "bounds": [
+            [
+              -2,
+              -79.4
+            ],
+            [
+              0.5,
+              -77.2
+            ]
+          ],
+          "kind": "regional",
+          "zoom": 7,
+          "viewportMetersPerPixel": 1222.8876259573067
+        }
+      ]
+    }
+  ]
+}

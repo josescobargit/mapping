@@ -1,0 +1,127 @@
+{
+  "checks": [
+    {
+      "role": "admin",
+      "presentation": "370 ml",
+      "period": "current",
+      "exactUuid": true,
+      "sharedGpsDistinctUuids": true,
+      "completeRing": true,
+      "oppositeSkuStatus": true,
+      "lastKnownMatchesDetail": true
+    },
+    {
+      "role": "admin",
+      "presentation": "370 ml",
+      "period": "past",
+      "exactUuid": true,
+      "sharedGpsDistinctUuids": true,
+      "completeRing": true,
+      "oppositeSkuStatus": true,
+      "lastKnownMatchesDetail": true
+    },
+    {
+      "role": "admin",
+      "presentation": "370 ml",
+      "period": "future-period",
+      "exactUuid": true,
+      "sharedGpsDistinctUuids": true,
+      "completeRing": true,
+      "oppositeSkuStatus": true,
+      "lastKnownMatchesDetail": true
+    },
+    {
+      "role": "admin",
+      "presentation": "750 ml",
+      "period": "current",
+      "exactUuid": true,
+      "sharedGpsDistinctUuids": true,
+      "completeRing": true,
+      "oppositeSkuStatus": true,
+      "lastKnownMatchesDetail": true
+    },
+    {
+      "role": "admin",
+      "presentation": "750 ml",
+      "period": "past",
+      "exactUuid": true,
+      "sharedGpsDistinctUuids": true,
+      "completeRing": true,
+      "oppositeSkuStatus": true,
+      "lastKnownMatchesDetail": true
+    },
+    {
+      "role": "admin",
+      "presentation": "750 ml",
+      "period": "future-period",
+      "exactUuid": true,
+      "sharedGpsDistinctUuids": true,
+      "completeRing": true,
+      "oppositeSkuStatus": true,
+      "lastKnownMatchesDetail": true
+    },
+    {
+      "role": "supervisor",
+      "presentation": "370 ml",
+      "period": "current",
+      "exactUuid": true,
+      "sharedGpsDistinctUuids": true,
+      "completeRing": true,
+      "oppositeSkuStatus": true,
+      "lastKnownMatchesDetail": true
+    },
+    {
+      "role": "supervisor",
+      "presentation": "370 ml",
+      "period": "past",
+      "exactUuid": true,
+      "sharedGpsDistinctUuids": true,
+      "completeRing": true,
+      "oppositeSkuStatus": true,
+      "lastKnownMatchesDetail": true
+    },
+    {
+      "role": "supervisor",
+      "presentation": "370 ml",
+      "period": "future-period",
+      "exactUuid": true,
+      "sharedGpsDistinctUuids": true,
+      "completeRing": true,
+      "oppositeSkuStatus": true,
+      "lastKnownMatchesDetail": true
+    },
+    {
+      "role": "supervisor",
+      "presentation": "750 ml",
+      "period": "current",
+      "exactUuid": true,
+      "sharedGpsDistinctUuids": true,
+      "completeRing": true,
+      "oppositeSkuStatus": true,
+      "lastKnownMatchesDetail": true
+    },
+    {
+      "role": "supervisor",
+      "presentation": "750 ml",
+      "period": "past",
+      "exactUuid": true,
+      "sharedGpsDistinctUuids": true,
+      "completeRing": true,
+      "oppositeSkuStatus": true,
+      "lastKnownMatchesDetail": true
+    },
+    {
+      "role": "supervisor",
+      "presentation": "750 ml",
+      "period": "future-period",
+      "exactUuid": true,
+      "sharedGpsDistinctUuids": true,
+      "completeRing": true,
+      "oppositeSkuStatus": true,
+      "lastKnownMatchesDetail": true
+    }
+  ],
+  "invalidInputsRejected": true,
+  "unauthorizedRolesDenied": true,
+  "cloud": false
+}

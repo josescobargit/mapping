@@ -4,10 +4,14 @@ import { OfficeSkeleton } from './OfficeSkeleton'
 import { insideFeature } from './map-layout'
 import type { DisplayFeature } from './map-layout'
 import type { Filters, OfficeRepository, Page, PharmacyRow } from './types'
+import { CoincidentPharmacies } from './CoincidentPharmacies'
 
 type Props = { feature: DisplayFeature; repo: OfficeRepository; filters: Filters; select: (id:string)=>void; close:()=>void; zoom:()=>void; canZoom:boolean; denied:(error:unknown)=>void }
 /** Paged exploration preserves UUIDs, including independent shops at the same GPS. */
 export function ClusterExplorer({feature,repo,filters,select,close,zoom,canZoom,denied}:Props) {
+ return feature.overlapping?<CoincidentPharmacies key={feature.key} feature={feature} select={select} close={close}/>:<GroupedPharmacies feature={feature} repo={repo} filters={filters} select={select} close={close} zoom={zoom} canZoom={canZoom} denied={denied}/>
+}
+function GroupedPharmacies({feature,repo,filters,select,close,zoom,canZoom,denied}:Props) {
  const [data,setData]=useState<Page<PharmacyRow>|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(true),[retry,setRetry]=useState(0)
  const heading=useRef<HTMLHeadingElement>(null),controller=useRef<AbortController|null>(null)
  useEffect(()=>{

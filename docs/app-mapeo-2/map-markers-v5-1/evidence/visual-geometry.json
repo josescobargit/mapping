@@ -1,0 +1,46 @@
+[
+  {
+    "width": 1440,
+    "initialMap": {
+      "x": 101,
+      "y": 318.5,
+      "width": 1318,
+      "height": 488.609375
+    },
+    "overflow": false,
+    "choiceCount": 2
+  },
+  {
+    "width": 768,
+    "initialMap": {
+      "x": 17,
+      "y": 375.5,
+      "width": 734,
+      "height": 438.609375
+    },
+    "overflow": false,
+    "choiceCount": 2
+  },
+  {
+    "width": 390,
+    "initialMap": {
+      "x": 13,
+      "y": 355.5,
+      "width": 364,
+      "height": 321.125
+    },
+    "overflow": false,
+    "choiceCount": 2
+  },
+  {
+    "width": 320,
+    "initialMap": {
+      "x": 13,
+      "y": 355.5,
+      "width": 294,
+      "height": 306.125
+    },
+    "overflow": false,
+    "choiceCount": 2
+  }
+]

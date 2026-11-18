@@ -1,0 +1,390 @@
+{
+  ".impeccable/review/choices-1440.png": {
+    "bytes": 114742,
+    "sha256": "100a08557741f23c00f88e66066c8938d01f6da908b7b6681236666edaedf525"
+  },
+  ".impeccable/review/choices-320.png": {
+    "bytes": 54868,
+    "sha256": "a837a4922e249e24207fafc0bdd3c35fc6f72f916669dce4bf036eda0c5b9e78"
+  },
+  ".impeccable/review/choices-390.png": {
+    "bytes": 55422,
+    "sha256": "229cfb91369b124280618d11a645ffee52850f48ab1e04b08bb935b1089d755d"
+  },
+  ".impeccable/review/choices-768.png": {
+    "bytes": 111989,
+    "sha256": "36f50b0a8ea76c74b7d6c828d8f9011c6a6352a61412f9ef6da594e6727046b7"
+  },
+  ".impeccable/review/individual-1440.png": {
+    "bytes": 81439,
+    "sha256": "2614ee2acc1c54d1dfbba0c2037a6e9a69bf0e6d2ae9b8f799c6f351df42d7b6"
+  },
+  ".impeccable/review/individual-320.png": {
+    "bytes": 46092,
+    "sha256": "d7cca0a3ea0144d0b67d39bf311b265c570862165c650ef22aceb91fdb6f93e8"
+  },
+  ".impeccable/review/individual-390.png": {
+    "bytes": 49388,
+    "sha256": "8f7e3935ba9b94ddf846ec1e928d3c198e159387a9e3e528bfa63cc84b46bfd1"
+  },
+  ".impeccable/review/individual-768.png": {
+    "bytes": 79147,
+    "sha256": "00bc4ce0fb41e9caa0fbc98d11e751a4ecf90a0c59ec8c025a3a0739e75ba857"
+  },
+  ".impeccable/review/national-1440.png": {
+    "bytes": 90794,
+    "sha256": "65470b8530e62c52e2fdd415bc705af9f8545daaa525ae5ec36f91da1fe8c5f0"
+  },
+  ".impeccable/review/national-320.png": {
+    "bytes": 53731,
+    "sha256": "6fb50ad1257f833aaa9635fd99ab1c3e87e0a500f5230f0cc233cd0f74549981"
+  },
+  ".impeccable/review/national-390.png": {
+    "bytes": 55655,
+    "sha256": "50e008c95be24c605dc4d97ad75f4b670270dbd896166cb2efa781e150b31d44"
+  },
+  ".impeccable/review/national-768.png": {
+    "bytes": 75187,
+    "sha256": "4f470c34e7a9877387a11e1c6fbbed96a970a583dd32398cd03c268c48196640"
+  },
+  ".impeccable/review/osm-city.png": {
+    "bytes": 773232,
+    "sha256": "7465bb0b01bbfc9a128a1285694a76e67dda4cbace681dda9eec9dfc46ce12f0"
+  },
+  "docs/app-mapeo-2/map-markers-v5-1/CONTRATO_Y_ZOOM.md": {
+    "bytes": 5427,
+    "sha256": "8daca7157df5362d46f6134542a3f51d9a3922198f60939e8dc3319bf6956054"
+  },
+  "docs/app-mapeo-2/map-markers-v5-1/INFORME.md": {
+    "bytes": 7714,
+    "sha256": "f85f9a5d246ae54768b68c80acc465a0f611e80e147c1d88a5d6020271822d81"
+  },
+  "docs/app-mapeo-2/map-markers-v5-1/VALIDACION.md": {
+    "bytes": 8335,
+    "sha256": "27e91495b6fc7a4b375658b45ed01ce1eaed4fb38b1b9d182ea34cd66fc46b93"
+  },
+  "docs/app-mapeo-2/map-markers-v5-1/evidence/browser-results.json": {
+    "bytes": 76447,
+    "sha256": "f884b3ee5b5d7168cfbc2212dea8d43de39315277d602eb36cd391ab4e5a6294"
+  },
+  "docs/app-mapeo-2/map-markers-v5-1/evidence/browser.txt": {
+    "bytes": 13287,
+    "sha256": "0eddc1ad512357dee27c2d05fd5d85deee00792ba8f3ef75a22072c46feb5660"
+  },
+  "docs/app-mapeo-2/map-markers-v5-1/evidence/build-default.txt": {
+    "bytes": 458,
+    "sha256": "6310b0d05a45ef9114c02e7b4b9a345fc44e98b48c174475b4389be740f04200"
+  },
+  "docs/app-mapeo-2/map-markers-v5-1/evidence/build-preview.txt": {
+    "bytes": 1716,
+    "sha256": "e7fb1baf66d3f0354d2e2bd4d0de70e6b0e262f56660a5b9378824af4c18d98d"
+  },
+  "docs/app-mapeo-2/map-markers-v5-1/evidence/contract.json": {
+    "bytes": 3883,
+    "sha256": "fffc2b4dc71944d84da75d972913ed8efe2b18ad08328bea7311d6e0f58db571"
+  },
+  "docs/app-mapeo-2/map-markers-v5-1/evidence/design-detector.json": {
+    "bytes": 1875,
+    "sha256": "5e182500b27d69e943db44f36a6e46bc75472b849e24fc319d64a08d5a84c7e9"
+  },
+  "docs/app-mapeo-2/map-markers-v5-1/evidence/lint.txt": {
+    "bytes": 36,
+    "sha256": "858a998fb5272459edbba003dc224a70d0180e3fb62c9b0bd3fe6cea3779e50b"
+  },
+  "docs/app-mapeo-2/map-markers-v5-1/evidence/native-scroll.json": {
+    "bytes": 17148,
+    "sha256": "f1692beb7c33f2f58337e01fb1ea4cc02ac3ea31672c3cf4b5caefc727f98297"
+  },
+  "docs/app-mapeo-2/map-markers-v5-1/evidence/native-scroll.txt": {
+    "bytes": 2193,
+    "sha256": "e59112ad88e89d6817f15cbc4fdb00ad20b332d7af4fd6c47c2d214b0682d23f"
+  },
+  "docs/app-mapeo-2/map-markers-v5-1/evidence/overlap-scroll.json": {
+    "bytes": 1109,
+    "sha256": "49483f77865a26161cde88a0fe42e73aa645591ce5b7bb74ea2cc466a995787f"
+  },
+  "docs/app-mapeo-2/map-markers-v5-1/evidence/performance.json": {
+    "bytes": 18211,
+    "sha256": "02e829317acb669cf2cfedde004f37f732b99637ce2cebfc23aa3325267034ca"
+  },
+  "docs/app-mapeo-2/map-markers-v5-1/evidence/performance.txt": {
+    "bytes": 12796,
+    "sha256": "11ebf72bb185d27496e64e009b66b69a76862ba48dcc3f5bf567f21fd37ad8a8"
+  },
+  "docs/app-mapeo-2/map-markers-v5-1/evidence/presentation-fixture-contract.json": {
+    "bytes": 3221,
+    "sha256": "180b6c7e9c1df8b6dffcaef2153e2d057ee3bcb6b612fb032eb84451ac82cf1e"
+  },
+  "docs/app-mapeo-2/map-markers-v5-1/evidence/preservation.json": {
+    "bytes": 3002,
+    "sha256": "cc0ca769643ca8eb9e69ae8eee01bbcc43d3c04aff6c78f9d851b197fa718baf"
+  },
+  "docs/app-mapeo-2/map-markers-v5-1/evidence/scroll-final.json": {
+    "bytes": 17811,
+    "sha256": "fea7304c81b55c5659f4ff211d0490db3f9627b30974f34820e0aa4f90415848"
+  },
+  "docs/app-mapeo-2/map-markers-v5-1/evidence/scroll-regression-desktop-chrome.json": {
+    "bytes": 220,
+    "sha256": "05ad751bed0dd0e364ebe43ccb914d372d02631f2047ece1844d27e457614499"
+  },
+  "docs/app-mapeo-2/map-markers-v5-1/evidence/scroll-regression-iphone-webkit-emulated.json": {
+    "bytes": 220,
+    "sha256": "05ad751bed0dd0e364ebe43ccb914d372d02631f2047ece1844d27e457614499"
+  },
+  "docs/app-mapeo-2/map-markers-v5-1/evidence/security.json": {
+    "bytes": 1963,
+    "sha256": "c80810b72a2ec8198c74f5393489a06420a5408aa1530ef8091bacd3b3ac2c23"
+  },
+  "docs/app-mapeo-2/map-markers-v5-1/evidence/tiles-review.json": {
+    "bytes": 91,
+    "sha256": "6783a8feed07433501430ef17e7db0ec5017636a17574e26759c3c739a7907ca"
+  },
+  "docs/app-mapeo-2/map-markers-v5-1/evidence/unit.txt": {
+    "bytes": 314,
+    "sha256": "83b813c67c00a339ca83100ee14cbe9299b1b4c0d8daa21b58b5d06506247a41"
+  },
+  "docs/app-mapeo-2/map-markers-v5-1/evidence/validation-summary.json": {
+    "bytes": 560,
+    "sha256": "fccf658beeb7a700685e90e8c3338cfb1b464201985958439375a80dd5e89c05"
+  },
+  "docs/app-mapeo-2/map-markers-v5-1/evidence/visual-geometry.json": {
+    "bytes": 712,
+    "sha256": "ca1cc8348ed3c3ae7b6abd5aea86b66afefa2f4d3a677b39fe106606d1f30242"
+  },
+  "docs/app-mapeo-2/map-markers-v5-1/evidence/zoom-audit.json": {
+    "bytes": 9151,
+    "sha256": "a270527048255f21378b8ee13a15edcf18ac54f3f10fb8007fd050080d9772a0"
+  },
+  "eslint.config.js": {
+    "bytes": 1475,
+    "sha256": "5146c50f5a981b1e551330ba543f2b4b7341787ddc2be8810195c98381ea7862"
+  },
+  "src/features/commercial-office/ClusterExplorer.tsx": {
+    "bytes": 4242,
+    "sha256": "77b2873b57f7dc204b65cced570e475ce119cf8a1708d1eea488ec1bee567ec6"
+  },
+  "src/features/commercial-office/CoincidentPharmacies.tsx": {
+    "bytes": 2000,
+    "sha256": "62028189bb84b1618680a934ca938073723559217642ce516a1fa0acf4eb117f"
+  },
+  "src/features/commercial-office/CommercialOfficeWorkspace.tsx": {
+    "bytes": 11587,
+    "sha256": "2b60447866521d389e28a39a1bf1fbc8fc9c6222fc0b6e552cfe097697478811"
+  },
+  "src/features/commercial-office/FilterSelect.tsx": {
+    "bytes": 4728,
+    "sha256": "68bec5433d1f915890e22fdb42662dd98b25196a7dd53fa90c52f69a04ee9363"
+  },
+  "src/features/commercial-office/NationalMap.tsx": {
+    "bytes": 25205,
+    "sha256": "30a1192d4e7dee40dc00134e3af9c1a130a586a08a313d09165581c442cea4dc"
+  },
+  "src/features/commercial-office/OfficeDashboard.tsx": {
+    "bytes": 4642,
+    "sha256": "dd774ad8a1bbd6261ecc8274d7d73d3decc96c2bb5dc638b067f02cd51c6b8cf"
+  },
+  "src/features/commercial-office/OfficeFilters.tsx": {
+    "bytes": 5156,
+    "sha256": "2f525d790f36011f018a047f8edfdecc3b41806ec96108a3575b005329b4881a"
+  },
+  "src/features/commercial-office/OfficeIcon.tsx": {
+    "bytes": 1748,
+    "sha256": "70627829cc215aafe99d6995ec5bfd12d998d1ad2c437606a3a643d57f88992e"
+  },
+  "src/features/commercial-office/OfficeNavigation.tsx": {
+    "bytes": 3705,
+    "sha256": "5ed7895c0a57b1a1bfd075da20675f3089855a89e28b5c14ce02bc942ddd72f1"
+  },
+  "src/features/commercial-office/OfficeSkeleton.tsx": {
+    "bytes": 807,
+    "sha256": "d39f11cbd92e42b93474cd98d2abaa0a3994f02ae9b358028ce75fe73f3f511d"
+  },
+  "src/features/commercial-office/OperationsWorkspace.tsx": {
+    "bytes": 27622,
+    "sha256": "57413e822cbbdc47caef25ce3362e7b4fac7a5989c623673bfa97c9a13bb269c"
+  },
+  "src/features/commercial-office/PharmacyDetail.tsx": {
+    "bytes": 13689,
+    "sha256": "e582f77f1fbe7c6b89d1eaace8f21308c81e40d52a901ee4ebaf77a9be35ca60"
+  },
+  "src/features/commercial-office/QuickFilters.tsx": {
+    "bytes": 3211,
+    "sha256": "6072bfc02a626baa831734e7f3cedfc8aea7a45d03c8f6d9ee251347289ae5a3"
+  },
+  "src/features/commercial-office/cluster-symbol.ts": {
+    "bytes": 2292,
+    "sha256": "244a6e4492bcff1323ee484b60ed254017f74cb4d6fdd6f63c8287e10f45e50e"
+  },
+  "src/features/commercial-office/domain.ts": {
+    "bytes": 2717,
+    "sha256": "b300e8e728aaeb4d13f7e47020e0be2231f34d19fc38aeda7f8d7c457e23930e"
+  },
+  "src/features/commercial-office/filter-presentation.ts": {
+    "bytes": 1235,
+    "sha256": "b7f474c1724b75084d26b54acfc1903caccb943e45767ec3c91f05ff101d4cda"
+  },
+  "src/features/commercial-office/geographic-explorer.css": {
+    "bytes": 15836,
+    "sha256": "294b91e616f627aa0be427bcebc73486a359e69619ac750e35df223741c5540a"
+  },
+  "src/features/commercial-office/individual-map.ts": {
+    "bytes": 2137,
+    "sha256": "da4e6b0789a73d2642cd3f4b93dac917e4009c7771ce15a1ca36ed3a5064c460"
+  },
+  "src/features/commercial-office/map-intelligence.css": {
+    "bytes": 2506,
+    "sha256": "088ca0d6bc3109aa0fdd66f6fa4af1d8010d76568d62d03d4a09ec32ee22f787"
+  },
+  "src/features/commercial-office/map-layout.ts": {
+    "bytes": 2656,
+    "sha256": "65150da94f7e00e79bddd87fa3fd305dab789f40ebf61eed09f1b413317904c6"
+  },
+  "src/features/commercial-office/map-symbol.ts": {
+    "bytes": 1304,
+    "sha256": "09f920f7508ae4db33bb80803a035cfaf862c51acfbcd9e735f30c59cac36ddb"
+  },
+  "src/features/commercial-office/marker-overlap.ts": {
+    "bytes": 1684,
+    "sha256": "43bf9ae812ce7e05b4b4b789aca741b13f2ef76f7f43f828ffdf9ec555e33454"
+  },
+  "src/features/commercial-office/office.css": {
+    "bytes": 21863,
+    "sha256": "99ed5330ef70c3a87641357bbe87c71dcd30d25ecd64d0fb92031ddf275399f6"
+  },
+  "src/features/commercial-office/operations-domain.ts": {
+    "bytes": 753,
+    "sha256": "20d3a7e561d2980ab2237d0d1ff3b5d90ca77cbbaa6fc8188ac4f7aba04a54e3"
+  },
+  "src/features/commercial-office/operations.css": {
+    "bytes": 9085,
+    "sha256": "6aa2be78c778969062b7be662cbc1f14988f66ee0f657cc8430dd8abd4c71f20"
+  },
+  "src/features/commercial-office/product-context.ts": {
+    "bytes": 2498,
+    "sha256": "1c09335a82dcc12638f3a2781e382466c38f22f1b9e30bee95752a09faddb4a8"
+  },
+  "src/features/commercial-office/repository.ts": {
+    "bytes": 6422,
+    "sha256": "6a5ea63167efc6b076890cdab8756a35f7a59a61eda0fc4c1c81888d1f5b9e0b"
+  },
+  "src/features/commercial-office/skeleton.css": {
+    "bytes": 1247,
+    "sha256": "7725ef6626169302cd4d39679e8056ae953b6305f2c6e58b2003edb8cf68b0c0"
+  },
+  "src/features/commercial-office/types.ts": {
+    "bytes": 4911,
+    "sha256": "3a39067af5f618c166c247eadfc293b279ba6433a59af2024bab2728901bbdf1"
+  },
+  "src/features/commercial-office/visual-refresh.css": {
+    "bytes": 41125,
+    "sha256": "6b2e3f571f5f15238950f050dcb1c4a22db0c57eab36029e80cfb59914de4556"
+  },
+  "supabase/migrations/20261112010000_explorer_exact_presentation.sql": {
+    "bytes": 5727,
+    "sha256": "60588184ec2ee93de606344fb8499463ab815207118523531a1eacbd223990bf"
+  },
+  "tests/commercial-office/individual-map.test.ts": {
+    "bytes": 4026,
+    "sha256": "28215a7d279c5de59f03d26cbbadc1374fb9de301249ffd99d897de0ad7ea0e9"
+  },
+  "tools/markers-lab/README.md": {
+    "bytes": 3426,
+    "sha256": "3d74f3e230e6ee02af4fd4909aac5c278b31fa2d47c87b7dc4299ceffacaf448"
+  },
+  "tools/markers-lab/build.mjs": {
+    "bytes": 645,
+    "sha256": "8b816a82f28149c1eae342fd54e9371de0d3a52b1c72bd8ab8b2751add94356f"
+  },
+  "tools/markers-lab/common.mjs": {
+    "bytes": 2397,
+    "sha256": "766752dc30baad44d3ccf6939361c8a8ac47204229d22a7be0dcfa4714e543dc"
+  },
+  "tools/markers-lab/contract.mjs": {
+    "bytes": 3202,
+    "sha256": "fa1e14c300989d45046743218fa4c7e0c6483409b10519965b09537ae70fb9cc"
+  },
+  "tools/markers-lab/explorer.browser.test.ts": {
+    "bytes": 8200,
+    "sha256": "ae3e26f34d574a827d055504d448adeb2c7964a0c58cd185bf2f268bd3496955"
+  },
+  "tools/markers-lab/inspect.mjs": {
+    "bytes": 3226,
+    "sha256": "df102c8d535776775663d24c334bf24ae4e0296f7d4f335f1b6b99c69b270597"
+  },
+  "tools/markers-lab/intelligence.browser.test.ts": {
+    "bytes": 6495,
+    "sha256": "ffae9c448ef6752bef42a7bf83c92e50dca8b6f7f7f3af41a456d77ac5bf17bd"
+  },
+  "tools/markers-lab/markers.browser.test.ts": {
+    "bytes": 10682,
+    "sha256": "db26503fdf24918e7dc0aaff90726004cdfd0148353c72090fd948dbbf2be1dc"
+  },
+  "tools/markers-lab/native-scroll.mjs": {
+    "bytes": 7949,
+    "sha256": "1bb34c9f6a2c7674b1d34e2b2e886db6f713a3836aebfe5b1ba3d72c6332c11e"
+  },
+  "tools/markers-lab/operations.browser.test.ts": {
+    "bytes": 19722,
+    "sha256": "a5981c51b61d66e219dfc4248c61942abb0c06c7022bfb5f4035210f44b1652a"
+  },
+  "tools/markers-lab/overlap-scroll.mjs": {
+    "bytes": 3531,
+    "sha256": "e88ae33d0e608567d141ca07c999abd058a2440a9b4e9ae01a4c59d7a551acd3"
+  },
+  "tools/markers-lab/performance.mjs": {
+    "bytes": 8507,
+    "sha256": "27c1b04cbbcbeb78a2b3d9cfcf6759a8d86972f4b16b34c50b7449a9a377e209"
+  },
+  "tools/markers-lab/playwright.config.ts": {
+    "bytes": 1127,
+    "sha256": "fe4e49a71a1dc360d14257fc48504214350331377e81d8e58176eb034c829b48"
+  },
+  "tools/markers-lab/polish.browser.test.ts": {
+    "bytes": 14681,
+    "sha256": "f01223d083aabfa443a62af9ecbab65d7fcbaf652940215481bc6ad7d2963f68"
+  },
+  "tools/markers-lab/presentation-fixture-contract.mjs": {
+    "bytes": 2962,
+    "sha256": "90d5d6e657dd50cd52beea4fc137a0723c54395ff559d3ad00fb3747ff0aaa27"
+  },
+  "tools/markers-lab/preservation.py": {
+    "bytes": 2206,
+    "sha256": "e556a4b96a0761169566d6538525268c8521ad6e32f019a7756845e393a4fb7a"
+  },
+  "tools/markers-lab/preview-window.mjs": {
+    "bytes": 574,
+    "sha256": "f0db556be96058490d87f37ac7091e8fb604d03563e42da5367e04c8725e69c5"
+  },
+  "tools/markers-lab/preview.mjs": {
+    "bytes": 819,
+    "sha256": "19c5017411cfcc9ff65a50b40732930c34ccc791ae487e18b192a012fe667eb7"
+  },
+  "tools/markers-lab/refinement.browser.test.ts": {
+    "bytes": 9077,
+    "sha256": "c2f1b66e443b77a2ccd5cb316cdb2288a41c0da3c88103dc0d748be82751ee07"
+  },
+  "tools/markers-lab/scroll-audit.mjs": {
+    "bytes": 5774,
+    "sha256": "39fa8b26434bdd610602e1b35b0069ee0f9f2758406c7838768dd0f47b26398a"
+  },
+  "tools/markers-lab/security.mjs": {
+    "bytes": 3640,
+    "sha256": "c56bc961a520a49fb19e081ca646497568720bf6065840a9439756920cf5bf68"
+  },
+  "tools/markers-lab/serve.mjs": {
+    "bytes": 3147,
+    "sha256": "c0048b59f99c452f038cac4564ed0bdca4432e5299bf563c8cb88ed147e952a1"
+  },
+  "tools/markers-lab/tiles-review.mjs": {
+    "bytes": 2119,
+    "sha256": "b91806800511c928fe937416cdf9617e154b2c1d20a08c79114465fdd79bef7b"
+  },
+  "tools/markers-lab/vault.mjs": {
+    "bytes": 572,
+    "sha256": "154b98634ddea37a58a8774b42fc0a742b63153a16822bec81c4bee82abb372d"
+  },
+  "tools/markers-lab/zoom-audit.mjs": {
+    "bytes": 2674,
+    "sha256": "5d32b7b0d9735fdb52a3ec3493ec596188dd7d29e367b32904613632b5c41af6"
+  }
+}

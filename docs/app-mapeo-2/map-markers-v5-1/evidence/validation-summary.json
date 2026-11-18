@@ -1,0 +1,21 @@
+{
+  "at": "2026-11-17T03:32:55.469413+00:00",
+  "unit_tests": 310,
+  "browser": {
+    "startTime": "2026-11-17T03:25:25.181Z",
+    "duration": 220873.31199999998,
+    "expected": 71,
+    "skipped": 1,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "performance_cases": 32,
+  "all_inside_5000_markers_verified_each_engine": true,
+  "scroll_combinations": 32,
+  "native_scroll_combinations": 24,
+  "overlap_scroll_combinations": 8,
+  "schema_migrations_applied": 0,
+  "v5_code_preserved": true,
+  "cloud_commit_push_deploy": false,
+  "user_approval_of_v51": false
+}

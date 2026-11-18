@@ -1,5 +1,5 @@
 import type { Bounds, MapFeature } from './types'
-export type DisplayFeature = MapFeature & { members: Bounds[] }
+export type DisplayFeature = MapFeature & { members: Bounds[]; overlapping?: MapFeature[] }
 type Point = { x: number; y: number }
 /** Merge overlapping symbols, never pharmacy identities or master coordinates.
  * Backend groups are disjoint. Counts/states add exactly; the only new position

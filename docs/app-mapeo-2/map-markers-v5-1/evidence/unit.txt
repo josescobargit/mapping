@@ -1,0 +1,13 @@
+
+> app-mapeo@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.11 /Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-map-markers-v5-1
+
+
+ Test Files  24 passed (24)
+      Tests  310 passed (310)
+   Start at  22:22:05
+   Duration  3.93s (transform 2.30s, setup 0ms, import 4.43s, tests 5.37s, environment 2.20s)
+

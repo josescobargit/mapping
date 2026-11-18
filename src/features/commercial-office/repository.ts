@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { CommercialError, createCommercialRepository } from '../commercial/repository'
 import { cleanFilters, filterProblem } from './domain'
+import { individualMap, individualMarkersAt } from './individual-map'
 import type { OfficeRepository, Filters, Page, MapResult, Overview, PharmacyDetail, Options } from './types'
 export class OfficeError extends Error {
   constructor(message: string, readonly denied = false) { super(message) }
@@ -36,7 +37,12 @@ export function createOfficeRepository(client: SupabaseClient): OfficeRepository
     },
     async overview(f, signal) { const value = await rpc<Overview>('commercial_office_overview', { filters: filters(f) }, signal); if (!Number.isFinite(value.pharmacies) || !Array.isArray(value.activity) || !value.product_states) throw new OfficeError('Indicadores incompletos. Vuelve a intentar.'); return value },
     async pharmacies(f, cursor = null, bounds = null, signal) { return page(await rpc('commercial_office_pharmacies', { filters: filters(f), cursor, bounds, page_size: 20 }, signal)) },
-    async map(f, bounds, zoom, signal) { const value = await rpc<MapResult>('commercial_office_map', { filters: filters(f), bounds, zoom }, signal); if (!Array.isArray(value.features) || !Number.isFinite(value.total)) throw new OfficeError('Puntos incompletos. Vuelve a intentar.'); return value },
+    async map(f, bounds, zoom, signal) {
+      const query=filters(f),value=await rpc<MapResult>('commercial_office_map',{filters:query,bounds,zoom},signal)
+      if(!Array.isArray(value.features)||!Number.isFinite(value.total))throw new OfficeError('Puntos incompletos. Vuelve a intentar.')
+      if(!individualMarkersAt(zoom))return value
+      return individualMap(async cursor=>page(await rpc('commercial_office_pharmacies',{filters:query,bounds,cursor,page_size:100},signal)),bounds,zoom,value.total,signal)
+    },
     detail(id, asOf, offset = 0, signal) { return rpc<PharmacyDetail>('commercial_office_detail', { pharmacy_id: id, as_of: asOf || null, product_offset: offset }, signal) },
     async history(id, cursor = null, signal) { return page(await rpc('commercial_office_history', { pharmacy_id: id, cursor, page_size: 20 }, signal)) },
     async options(kind, search = '', scope = '', after = '', signal) {

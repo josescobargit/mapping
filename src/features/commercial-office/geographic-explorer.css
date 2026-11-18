@@ -166,3 +166,9 @@
 .explorer-office.visual-office button,.explorer-office.visual-office summary,.explorer-office.visual-office select {min-height:44px}
 .explorer-office .office-map-regions button,.explorer-office .operations-row-actions button {min-height:44px}
 .explorer-office .leaflet-control-zoom a {width:44px;height:44px;line-height:44px}
+
+/* V5.1: individual symbols stay at master GPS even when their targets overlap. */
+.explorer-office .office-marker-coincidence {position:absolute;top:0;right:0;min-width:16px;height:16px;padding:0 3px;display:grid;place-items:center;border-radius:50%;background:var(--surface);color:var(--ink);border:1px solid var(--control);font-size:10px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1;pointer-events:none}
+.explorer-office .office-marker-choice-state {display:flex;align-items:center;gap:7px;color:var(--ink)}
+
+.explorer-office .office-marker-choices>header>button {display:none}

@@ -1,0 +1,26 @@
+vite v8.3.5 building client environment for pilot-lab...
+transforming...
+✓ 146 modules transformed.
+rendering chunks...
+computing gzip size...
+.local/dist-markers/index.html                                 0.68 kB │ gzip:   0.40 kB
+.local/dist-markers/assets/AuthenticatedApp-DQiQEOUd.css      27.85 kB │ gzip:   9.09 kB
+.local/dist-markers/assets/index-BQCRqt78.css                 37.63 kB │ gzip:   7.97 kB
+.local/dist-markers/assets/OperationsWorkspace-BCNQgCLi.css   84.94 kB │ gzip:  13.70 kB
+.local/dist-markers/assets/cityCartography-B2Cge69D.js         0.10 kB │ gzip:   0.11 kB
+.local/dist-markers/assets/rolldown-runtime-WkwZ5CU-.js        0.59 kB │ gzip:   0.36 kB
+.local/dist-markers/assets/OperationsWorkspace-CM4Qp0HJ.js    82.37 kB │ gzip:  23.53 kB
+.local/dist-markers/assets/leaflet-src-Cwq2at8A.js           148.61 kB │ gzip:  43.33 kB
+.local/dist-markers/assets/index-CQqJ5_B_.js                 221.65 kB │ gzip:  69.51 kB
+.local/dist-markers/assets/AuthenticatedApp-DOUdsOXB.js      701.01 kB │ gzip: 193.22 kB
+
+✓ built in 430ms
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/features/dashboard/cityCartography.ts is dynamically imported by src/features/dashboard/SupervisionMap.tsx but also statically imported by src/features/dashboard/MapWorkspace.tsx, dynamic import will not move module into another chunk.
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
