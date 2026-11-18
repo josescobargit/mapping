@@ -1,0 +1,7 @@
+
+Running 2 tests using 1 worker
+
+  ✓  1 [desktop-chrome] › tools/refinement-lab/refinement.browser.test.ts:35:1 › el centro visible de cada agrupación abre la cantidad correcta con toque o mouse (1.6s)
+  ✓  2 [iphone-webkit-emulated] › tools/refinement-lab/refinement.browser.test.ts:35:1 › el centro visible de cada agrupación abre la cantidad correcta con toque o mouse (2.3s)
+
+  2 passed (5.7s)

@@ -14,12 +14,12 @@ colors:
   control: "#a4b3aa"
   positive: "#17684c"
   positive-soft: "#e8f3ee"
-  office-missing: "#64716a"
-  office-out: "#936113"
-  office-not-sold: "#a34444"
+  office-missing: "#66716c"
+  office-out: "#b42332"
+  office-not-sold: "#475569"
   search-hover: "#0b4937"
-  out-soft: "#fbf2e2"
-  not-sold-soft: "#fbedeb"
+  out-soft: "#fff0f1"
+  not-sold-soft: "#edf1f5"
   legacy-accent: "#245f88"
   legacy-accent-soft: "#eef5fa"
   legacy-ground: "#f1f5f7"
@@ -217,8 +217,8 @@ components:
   cluster:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.surface}"
-    width: "36px"
-    height: "36px"
+    width: "30px"
+    height: "30px"
     typography: "{typography.data}"
   legacy-button-primary:
     backgroundColor: "{colors.legacy-ink}"
@@ -298,8 +298,8 @@ Verde corporativo profundo sobre blancos ligeramente verdosos, con tinta de alto
 
 ### Secondary
 - **Verde de disponibilidad** (`positive`, `positive-soft`): estado Disponible; se acompaña de texto y círculo.
-- **Ámbar de agotado** (`office-out`, `out-soft`): Agotado con rombo y etiqueta.
-- **Rojo de no comercializa** (`office-not-sold`, `not-sold-soft`): No comercializa con cuadrado y etiqueta.
+- **Coral de agotado** (`office-out`, `out-soft`): Agotado con rombo y etiqueta; el ámbar queda reservado para advertencias reales.
+- **Gris frío de no comercializa** (`office-not-sold`, `not-sold-soft`): No comercializa con cuadrado y etiqueta; no implica alerta.
 
 ### Neutral
 - **Plano de trabajo** (`ground`): fondo continuo del área y rail.
@@ -397,3 +397,16 @@ La fila de recepción distingue Visita y Recibida y ofrece Ver en mapa y Ver det
 - Don't convertir disponibilidad en inventario, ventas o porcentajes sin denominador.
 - Don't promover rótulos auxiliares pequeños a la escala de hechos principales.
 - Don't reproducir una marca ajena ni convertir la fotografía de ensayo en asset del producto.
+
+
+## Refinamiento visual v2
+
+Conserva el mundo Operate verde y sus rutas. Los cuatro estados comerciales conservan significado y cálculo: círculo verde Disponible, rombo coral Agotado, cuadrado gris frío No comercializa y círculo hueco Sin información. El ámbar solo se utiliza en advertencias heredadas con condición real.
+
+Los grupos usan una marca redondeada de 30 px (ancho adaptable a cifras largas) dentro de objetivo de 48 px; los puntos tienen objetivo de 44 px. La coalescencia de símbolos cercanos conserva las sumas de grupos disjuntos devueltos por servidor. Su centroide ponderado pertenece solo al símbolo agregado, nunca a un maestro. El explorador mantiene cada UUID, los límites originales, la paginación y el contexto al regresar de la ficha. No hay dispersión de coordenadas.
+
+La selección conserva contorno verde y aria-pressed; solo su localización puede emitir dos pulsos de 850 ms. Centrado máximo 300 ms y ausencia de movimiento con prefers-reduced-motion. Los skeletons estructurales tienen dos ciclos de 900 ms, cesan después y distinguen carga de error, ausencia y cero real. Su CSS se limita a office-shell para conservar la variante anterior de oficina.
+
+Capas es un disclosure con Mapa claro OSM y un checkbox funcional para los contornos locales existentes. Oscuro y densidad se identifican como evaluación pendiente, sin controles falsamente habilitados. Los gráficos siguen siendo barras comparativas con cifras accesibles y acciones de filtro explícitas; no se agrega una serie temporal sin contrato.
+
+Evidencia, revisión independiente, métricas, comparación y reversión: docs/app-mapeo-2/visual-refinement-v2/INFORME.md.

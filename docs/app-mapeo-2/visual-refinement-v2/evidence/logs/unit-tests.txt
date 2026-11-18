@@ -1,0 +1,13 @@
+
+> app-mapeo@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.11 /Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-visual-refinement-v2
+
+
+ Test Files  20 passed (20)
+      Tests  290 passed (290)
+   Start at  21:18:13
+   Duration  3.89s (transform 2.58s, setup 0ms, import 4.87s, tests 5.22s, environment 2.15s)
+

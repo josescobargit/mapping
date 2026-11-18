@@ -1,0 +1,51 @@
+[
+  {
+    "role": "Tinta",
+    "foreground": "#1c2924",
+    "background": "#ffffff",
+    "ratio": 15.09,
+    "AA_normal_text": true
+  },
+  {
+    "role": "Secundario",
+    "foreground": "#596760",
+    "background": "#f5f7f6",
+    "ratio": 5.52,
+    "AA_normal_text": true
+  },
+  {
+    "role": "Acción",
+    "foreground": "#ffffff",
+    "background": "#105c46",
+    "ratio": 7.95,
+    "AA_normal_text": true
+  },
+  {
+    "role": "Disponible",
+    "foreground": "#17684c",
+    "background": "#e8f3ee",
+    "ratio": 5.92,
+    "AA_normal_text": true
+  },
+  {
+    "role": "Agotado",
+    "foreground": "#b42332",
+    "background": "#fff0f1",
+    "ratio": 5.88,
+    "AA_normal_text": true
+  },
+  {
+    "role": "No comercializa",
+    "foreground": "#475569",
+    "background": "#edf1f5",
+    "ratio": 6.68,
+    "AA_normal_text": true
+  },
+  {
+    "role": "Sin información",
+    "foreground": "#66716c",
+    "background": "#f8faf9",
+    "ratio": 4.83,
+    "AA_normal_text": true
+  }
+]

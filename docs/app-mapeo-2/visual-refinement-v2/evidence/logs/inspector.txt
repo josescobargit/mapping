@@ -1,0 +1,23 @@
+TASTESKILL · INSPECT   https://127.0.0.1:5465/#/admin/comercial
+
+MEASURED (first viewport listed)
+  hero headline   "Centro de operaciones"  3 words · 1 line(s) · 26px (1.8vw) · -apple-system 650 · tracking -0.02em · leading 1.2
+  @768px          1 line(s) · 26px
+  @390px          2 line(s) · 22px
+  typefaces       -apple-system 100%
+  sizes in use    11 / 12 / 13 / 14 / 15 / 17 / 22 / 26 px   body 12px / 1.5
+  colour          page #f1f5f7 · sections #f5f7f6 #ffffff #edf3ef · button #ffffff
+  page            1.2 screens · 606 words · 15 images · hero media 40% canvas
+  headings        0 · longest 0 line(s) · median - words
+
+FINDINGS  none. Measurements are clean — now judge the pictures.
+LOOK AT THE RENDER — open these with your image viewer / Read tool before saying anything about quality:
+  desktop 1440px  docs/app-mapeo-2/visual-refinement-v2/evidence/inspector/desktop-fold.jpg
+                  docs/app-mapeo-2/visual-refinement-v2/evidence/inspector/desktop-page-01.jpg
+  tablet 768px    docs/app-mapeo-2/visual-refinement-v2/evidence/inspector/tablet-fold.jpg
+                  docs/app-mapeo-2/visual-refinement-v2/evidence/inspector/tablet-page-01.jpg
+  mobile 390px    docs/app-mapeo-2/visual-refinement-v2/evidence/inspector/mobile-fold.jpg
+                  docs/app-mapeo-2/visual-refinement-v2/evidence/inspector/mobile-page-01.jpg
+
+report: docs/app-mapeo-2/visual-refinement-v2/evidence/inspector/report.json
+RESULT: 0 FAIL, 0 WARN — measurements pass. Passing the meter is the floor, not the grade: score the screenshots with references/critique.md.

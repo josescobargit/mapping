@@ -1,0 +1,19 @@
+{
+  "matching_snapshot_metrics": true,
+  "metrics": [
+    "56 farmacias \u00fanicas",
+    "80 visitas",
+    "2 impulsadores",
+    "36 variantes disponibles"
+  ],
+  "before_screenshots": 14,
+  "after_screenshots": 14,
+  "viewport_widths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "horizontal_overflow": false,
+  "tiles_in_comparison": "blocked deliberately; separate real OSM evidence"
+}

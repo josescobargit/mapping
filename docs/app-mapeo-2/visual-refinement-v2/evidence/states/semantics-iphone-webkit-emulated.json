@@ -1,0 +1,22 @@
+[
+  {
+    "label": "Disponible",
+    "color": "rgb(23, 104, 76)",
+    "shape": "50%"
+  },
+  {
+    "label": "Agotado",
+    "color": "rgb(180, 35, 50)",
+    "shape": "2px"
+  },
+  {
+    "label": "No comercializa",
+    "color": "rgb(71, 85, 105)",
+    "shape": "2px"
+  },
+  {
+    "label": "Sin información",
+    "color": "rgb(255, 255, 255)",
+    "shape": "50%"
+  }
+]

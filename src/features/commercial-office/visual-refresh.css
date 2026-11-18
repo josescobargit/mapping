@@ -281,3 +281,65 @@
 @media(max-width:600px){.visual-office .operations-view-visits .operations-view,.visual-office .operations-view-pharmacies .operations-view {display:none}}
 
 .visual-office .office-marker-selected .office-cluster-mark {outline:3px solid var(--accent);outline-offset:4px}
+
+/* Refinement v2: brand, commercial states and warning meanings stay separate. */
+.visual-office {
+ --office-out:#b42332; --office-out-soft:#fff0f1;
+ --office-not-sold:#475569; --office-not-sold-soft:#edf1f5;
+ --office-missing:#66716c;
+}
+.visual-office .office-status-agotado {color:var(--office-out);background:var(--office-out-soft)}
+.visual-office .office-status-no_comercializa {color:var(--office-not-sold);background:var(--office-not-sold-soft)}
+.visual-office .office-status-sin_informacion {color:var(--office-missing);background:var(--raised);border:1px dashed var(--control)}
+.visual-office .office-point-no_comercializa {border-radius:2px}
+.visual-office .office-map-marker {position:absolute}
+.visual-office .office-map-marker .office-point {width:18px;height:18px;box-shadow:0 2px 4px rgb(0 0 0 / .15)}
+.visual-office .office-cluster-mark {width:30px;height:30px;min-width:30px;padding-inline:4px;border:2px solid var(--surface);outline:1px solid var(--ink);display:grid;place-items:center;line-height:1;font-size:14px;border-radius:10px}
+.visual-office .office-marker-selected .office-cluster-mark {outline:3px solid var(--accent);outline-offset:4px;background:var(--accent)}
+.visual-office .office-marker-selected .office-point {outline:3px solid var(--accent);outline-offset:5px}
+.visual-office .office-marker-located::after {content:'';position:absolute;inset:8px;border:2px solid var(--accent);border-radius:50%;pointer-events:none;animation:office-locate 850ms ease-out 2}
+@keyframes office-locate {from{transform:scale(.8);opacity:.65}to{transform:scale(2.1);opacity:0}}
+.visual-office .office-map-marker:focus-visible,.visual-office .office-map-cluster:focus-visible {outline:3px solid var(--accent);outline-offset:3px;border-radius:50%}
+.visual-office .office-national-map .leaflet-tooltip {font-family:var(--office-font);font-size:13px;line-height:1.6;color:var(--ink);max-width:270px}
+.visual-office .office-map-layers {position:absolute;z-index:850;top:12px;left:12px;max-width:calc(100% - 82px);font-size:13px}
+.visual-office .office-map-layers>summary {display:flex;align-items:center;gap:7px;list-style:none;min-height:44px;padding:8px 12px;background:var(--surface);border:1px solid var(--control);border-radius:8px;cursor:pointer;box-shadow:var(--office-shadow-marker);color:var(--ink)}
+.visual-office .office-map-layers>summary::-webkit-details-marker {display:none}
+.visual-office .office-map-layers[open]>summary {width:fit-content;background:var(--accent-soft)}
+.visual-office .office-map-layers>div {margin-top:8px;background:var(--surface);padding:16px;border-radius:12px;width:250px;max-width:100%;box-shadow:var(--office-shadow-tooltip)}
+.visual-office .office-map-layers p {margin:4px 0 12px;font-size:13px;line-height:1.5}
+.visual-office .office-map-layers label {display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.visual-office .office-map-layers input {width:18px;min-height:18px;accent-color:var(--accent);flex:none}
+.visual-office .office-cluster-explorer {position:absolute;left:12px;bottom:36px;z-index:950;width:320px;max-width:calc(100% - 24px);max-height:calc(100% - 100px);overflow:auto;overscroll-behavior:contain;padding:16px;border-radius:12px;background:var(--surface);box-shadow:var(--office-shadow-tooltip);font-size:13px}
+.visual-office .office-cluster-explorer header {display:flex;align-items:start;justify-content:space-between;gap:8px;margin-bottom:8px}
+.visual-office .office-cluster-explorer h3 {font-size:16px;line-height:1.4;margin:0 0 4px}
+.visual-office .office-cluster-explorer p {font-size:13px;line-height:1.5;color:var(--muted)}
+.visual-office .office-cluster-explorer header button {min-width:44px;padding:8px;font-size:13px}
+.visual-office .office-cluster-zoom {margin-block:12px;width:100%}
+.visual-office .office-cluster-list>button {display:flex;flex-direction:column;align-items:start;text-align:left;gap:3px;width:100%;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:12px 0;font-size:13px;overflow-wrap:anywhere}
+.visual-office .office-cluster-list>button>span {color:var(--muted)}
+.visual-office .office-cluster-list>button:hover {background:var(--accent-soft)}
+.visual-office .office-state-bar>span {display:flex;align-items:center;gap:10px}
+.visual-office .office-bar-list .office-point {width:10px;height:10px;position:static}
+.visual-office .office-state-agotado>i {background:var(--office-out)}
+.visual-office .office-state-no_comercializa>i {background:var(--office-not-sold)}
+.visual-office .office-chart-action {font-size:13px;color:var(--muted);margin:12px 0}
+.visual-office .office-ranking button,.visual-office .office-state-bar:not(:disabled) {transition:background-color 120ms ease-out,translate 120ms ease-out,box-shadow 120ms ease-out}
+.visual-office .office-ranking button[aria-pressed=true],.visual-office .office-state-bar[aria-pressed=true] {background:var(--accent-soft)}
+.visual-office .office-ranking button:active,.visual-office .office-state-bar:not(:disabled):active {background:var(--accent-soft)}
+@media(hover:hover){
+ .visual-office .office-ranking button:hover,.visual-office .office-state-bar:not(:disabled):hover {translate:0 -1px;box-shadow:0 2px 4px rgb(0 0 0 / .04)}
+}
+.visual-office .office-state-bar:disabled {cursor:default;opacity:1}
+.visual-office .operations-metrics dd {min-height:34px;display:flex;align-items:center}
+.visual-office .office-skeleton-value {display:block;width:56px;height:24px;background:var(--border);border-radius:4px;animation:office-loading 900ms ease-in-out 2}
+.visual-office .operations-recent-row time {font-variant-numeric:tabular-nums;white-space:nowrap}
+.visual-office .operations-recent-row dt {font-size:12px}
+.visual-office .office-side-heading {gap:8px}
+@media(max-width:600px){
+ .visual-office .office-cluster-explorer {position:relative;left:auto;bottom:auto;width:auto;max-width:none;max-height:340px;box-shadow:none;border-top:1px solid var(--border);border-radius:0;padding:16px}
+ .visual-office .operations-detail-open .office-side-heading {position:sticky;top:0;border-bottom:1px solid var(--border);z-index:3}
+ .visual-office .operations-detail-open {scroll-margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){.visual-office .office-marker-located::after{display:none}.visual-office *{animation:none!important;transition:none!important}}
+
+.visual-office .office-bar-list .office-point-sin_informacion {background:var(--surface)}

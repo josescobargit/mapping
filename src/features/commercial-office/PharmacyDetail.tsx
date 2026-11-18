@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { dateTime, labels, number } from './domain'
+import { OfficeSkeleton } from './OfficeSkeleton'
 import type { OfficeRepository, OfficeVisit, Page, PharmacyDetail as Detail } from './types'
 
 type Props = { backLabel?: string; selectedVisitId?: string; revision?: number; onLocated?: (latitude:number|null,longitude:number|null)=>void; id: string; asOf?: string; repo: OfficeRepository; back: () => void; denied: (error: unknown) => void }
@@ -39,7 +40,7 @@ export function PharmacyDetail({ backLabel='Volver a farmacias', id, asOf, repo,
   useEffect(()=>{if(pharmacy)onLocated?.(pharmacy.latitude,pharmacy.longitude)},[pharmacy,onLocated])
   return <section className="office-detail" aria-label="Detalle de farmacia" aria-busy={loading}>
     <div className="office-side-heading"><button onClick={back}>{backLabel}</button></div>
-    {loading && <div className="office-detail-loading" role="status">Consultando establecimiento e historial…</div>}
+    {loading && <OfficeSkeleton kind="detail" label={selectedVisitId?"Consultando establecimiento, visita seleccionada e historial…":"Consultando establecimiento e historial…"} rows={3}/>}
     {error && <div className="office-error" role="alert"><p>{error}</p><button onClick={() => setRetry(value => value + 1)}>Reintentar detalle</button></div>}
     {detail && pharmacy && <>
       <div className="office-detail-heading"><h2 ref={heading} tabIndex={-1}>{pharmacy.name}</h2><p>{pharmacy.city}, {pharmacy.province}</p><p>{pharmacy.chain_label}</p></div>
@@ -71,11 +72,11 @@ export function PharmacyDetail({ backLabel='Volver a farmacias', id, asOf, repo,
   </section>
 }
 function Visit({ visit, repo, denied, highlighted=false }: { highlighted?:boolean; visit: OfficeVisit; repo: OfficeRepository; denied: (error: unknown) => void }) {
-  return <details className="office-visit" data-visit-id={visit.id} open={highlighted||undefined}><summary><strong>{dateTime(visit.recorded_at)}</strong><span>{visit.worker_name}</span><span>{visit.reviews.length} revisiones · {visit.activities.length} actividades · {visit.photos.length} fotos</span></summary>
+  return <details className="office-visit" data-visit-id={visit.id} open={highlighted||undefined}><summary><strong><time dateTime={visit.recorded_at}>{dateTime(visit.recorded_at)}</time></strong><span>{visit.worker_name}</span><span>{visit.reviews.length} revisiones · {visit.activities.length} actividades · {visit.photos.length} fotos</span></summary>
     <div className="office-visit-body"><dl className="office-facts">
       <div><dt>Visita</dt><dd><code title={visit.id}>{visit.id.slice(0, 8)}</code></dd></div>
       <div><dt>GPS de esta visita</dt><dd>{visit.latitude.toFixed(6)}, {visit.longitude.toFixed(6)} · {number(Math.round(visit.accuracy))} m</dd></div>
-      <div><dt>Captura GPS</dt><dd>{dateTime(visit.captured_at)}</dd></div><div><dt>Recibida</dt><dd>{dateTime(visit.received_at)}</dd></div>
+      <div><dt>Captura GPS</dt><dd>{dateTime(visit.captured_at)}</dd></div><div><dt>Recibida</dt><dd><time dateTime={visit.received_at}>{dateTime(visit.received_at)}</time></dd></div>
     </dl>
     {visit.client_clock_suspect && <p className="office-clock-note">Hora del dispositivo por revisar. Se conserva la fecha declarada y la recepción del servidor.</p>}
     <h4>Productos revisados</h4>{visit.reviews.length ? <ul>{visit.reviews.map((review, index) => <li key={index}>{review.product_label}{review.proposal ? ' (propuesta)' : ''}<span className={`office-status office-status-${review.availability}`}>{labels[review.availability]}</span></li>)}</ul> : <p>No se revisaron productos en esta visita.</p>}

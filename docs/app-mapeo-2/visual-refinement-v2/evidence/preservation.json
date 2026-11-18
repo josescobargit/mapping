@@ -1,0 +1,33 @@
+{
+  "source_worktree_unchanged": true,
+  "source_files_verified": 1583,
+  "archive_verified": true,
+  "archive_sha256": "b527373eb543b6027b4c49ab7070f86deca1affa6991a3e282d3241f16c551d1",
+  "changed_from_visual_snapshot": [
+    "DESIGN.md",
+    "eslint.config.js",
+    "src/features/commercial-office/NationalMap.tsx",
+    "src/features/commercial-office/OfficeDashboard.tsx",
+    "src/features/commercial-office/OperationsWorkspace.tsx",
+    "src/features/commercial-office/PharmacyDetail.tsx",
+    "src/features/commercial-office/visual-refresh.css"
+  ],
+  "protected_paths_unchanged": [
+    "src/features/auth",
+    "src/features/commercial",
+    "src/features/offline",
+    "src/features/pilot",
+    "src/features/commercial-office/repository.ts",
+    "src/features/commercial-office/domain.ts",
+    "src/features/commercial-office/types.ts",
+    "supabase/migrations",
+    "backend",
+    "server",
+    "package.json",
+    "package-lock.json"
+  ],
+  "main_head": "44ea862cdca5f5dd78646b9a62933f55fd75c4ef",
+  "branch": "codex/app-mapeo-2-visual-refinement-v2",
+  "cloud_operations": false,
+  "commit_push_deploy": false
+}

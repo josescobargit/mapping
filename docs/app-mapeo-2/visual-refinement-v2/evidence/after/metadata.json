@@ -1,0 +1,148 @@
+{
+  "origin": "https://127.0.0.1:5465",
+  "results": [
+    {
+      "name": "overview-1440",
+      "metrics": [
+        "56",
+        "80",
+        "2",
+        "36"
+      ],
+      "overflow": false
+    },
+    {
+      "name": "history-1440",
+      "metrics": [
+        "56",
+        "80",
+        "2",
+        "36"
+      ],
+      "overflow": false
+    },
+    {
+      "name": "selection-1440",
+      "metrics": [
+        "56",
+        "80",
+        "2",
+        "36"
+      ],
+      "overflow": false
+    },
+    {
+      "name": "photo-1440",
+      "metrics": [
+        "56",
+        "80",
+        "2",
+        "36"
+      ],
+      "overflow": false
+    },
+    {
+      "name": "dashboard-1440",
+      "metrics": [
+        "56",
+        "80",
+        "2",
+        "36"
+      ],
+      "overflow": false
+    },
+    {
+      "name": "filters-1440",
+      "metrics": [
+        "56",
+        "80",
+        "2",
+        "36"
+      ],
+      "overflow": false
+    },
+    {
+      "name": "overview-768",
+      "metrics": [
+        "56",
+        "80",
+        "2",
+        "36"
+      ],
+      "overflow": false
+    },
+    {
+      "name": "overview-390",
+      "metrics": [
+        "56",
+        "80",
+        "2",
+        "36"
+      ],
+      "overflow": false
+    },
+    {
+      "name": "history-390",
+      "metrics": [
+        "56",
+        "80",
+        "2",
+        "36"
+      ],
+      "overflow": false
+    },
+    {
+      "name": "selection-390",
+      "metrics": [
+        "56",
+        "80",
+        "2",
+        "36"
+      ],
+      "overflow": false
+    },
+    {
+      "name": "photo-390",
+      "metrics": [
+        "56",
+        "80",
+        "2",
+        "36"
+      ],
+      "overflow": false
+    },
+    {
+      "name": "dashboard-390",
+      "metrics": [
+        "56",
+        "80",
+        "2",
+        "36"
+      ],
+      "overflow": false
+    },
+    {
+      "name": "filters-390",
+      "metrics": [
+        "56",
+        "80",
+        "2",
+        "36"
+      ],
+      "overflow": false
+    },
+    {
+      "name": "overview-320",
+      "metrics": [
+        "56",
+        "80",
+        "2",
+        "36"
+      ],
+      "overflow": false
+    }
+  ],
+  "tiles": "blocked deliberately; real local Natural Earth reference geometry",
+  "devices": "emulated",
+  "cloud": false
+}

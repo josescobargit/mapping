@@ -1,0 +1,12 @@
+.office-shell .office-skeleton {padding:4px 0}
+.office-shell .office-skeleton-row {display:flex;flex-direction:column;gap:10px;padding:18px 0;border-bottom:1px solid var(--border)}
+.office-shell .office-skeleton-row>span {display:block;height:12px;width:92%;background:var(--border);border-radius:4px;animation:office-loading 900ms ease-in-out 2}
+.office-shell .office-skeleton-row>.office-skeleton-title {height:16px;width:70%}
+.office-shell .office-skeleton-row>.office-skeleton-short {width:54%}
+.office-shell .office-skeleton-row>.office-skeleton-block {height:64px;width:100%;background:var(--raised);border:1px solid var(--border)}
+.office-shell .office-skeleton-detail {padding:0 18px}
+.office-shell .office-skeleton-dashboard>div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.office-shell .office-skeleton-dashboard .office-skeleton-row {padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:12px;min-height:200px}
+@keyframes office-loading {0%,100%{opacity:1}50%{opacity:.45}}
+@media(max-width:600px){.office-shell .office-skeleton-dashboard>div {grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.office-shell .office-skeleton *{animation:none!important}}

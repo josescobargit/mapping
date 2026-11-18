@@ -1,0 +1,196 @@
+{
+  "method": "Local Chrome; 3 cold contexts per build. Real auth/read queries; tiles deliberately blocked. No CPU/network throttling. Synthetic stress replies intercepted only in browser, no database inserts.",
+  "before": {
+    "bundle": {
+      "raw": 1235838,
+      "gzip": 342805,
+      "office": [
+        {
+          "type": "css",
+          "raw": 53017,
+          "gzip": 9038
+        },
+        {
+          "type": "js",
+          "raw": 48166,
+          "gzip": 13835
+        }
+      ]
+    },
+    "runs": [
+      {
+        "loginScreenMs": 165.61470899999995,
+        "authenticatedMapMs": 1344.5981669999999,
+        "filterMs": 52.031124999999975,
+        "domContentLoaded": 67.80000000447035,
+        "fcp": 128,
+        "stress": [
+          {
+            "serverFeatures": 1000,
+            "pharmacies": 1000,
+            "renderMs": 72.59266699999989,
+            "renderedSymbols": 1000
+          },
+          {
+            "serverFeatures": 1000,
+            "pharmacies": 5000,
+            "renderMs": 102.67145899999969,
+            "renderedSymbols": 1000
+          }
+        ]
+      },
+      {
+        "loginScreenMs": 87.3153339999999,
+        "authenticatedMapMs": 831.732833,
+        "filterMs": 52.95100000000002,
+        "domContentLoaded": 33.399999998509884,
+        "fcp": 84,
+        "stress": [
+          {
+            "serverFeatures": 1000,
+            "pharmacies": 1000,
+            "renderMs": 54.50616699999955,
+            "renderedSymbols": 1000
+          },
+          {
+            "serverFeatures": 1000,
+            "pharmacies": 5000,
+            "renderMs": 86.51337499999954,
+            "renderedSymbols": 1000
+          }
+        ]
+      },
+      {
+        "loginScreenMs": 95.08433400000013,
+        "authenticatedMapMs": 838.2104159999999,
+        "filterMs": 46.93683299999975,
+        "domContentLoaded": 35.100000001490116,
+        "fcp": 96,
+        "stress": [
+          {
+            "serverFeatures": 1000,
+            "pharmacies": 1000,
+            "renderMs": 67.32504199999948,
+            "renderedSymbols": 1000
+          },
+          {
+            "serverFeatures": 1000,
+            "pharmacies": 5000,
+            "renderMs": 103.26129200000014,
+            "renderedSymbols": 1000
+          }
+        ]
+      }
+    ]
+  },
+  "after": {
+    "bundle": {
+      "raw": 1252083,
+      "gzip": 346386,
+      "office": [
+        {
+          "type": "js",
+          "raw": 57287,
+          "gzip": 16208
+        },
+        {
+          "type": "css",
+          "raw": 60141,
+          "gzip": 10251
+        }
+      ]
+    },
+    "runs": [
+      {
+        "loginScreenMs": 86.42975000000024,
+        "authenticatedMapMs": 826.1130000000003,
+        "filterMs": 38.66387500000019,
+        "domContentLoaded": 35.399999998509884,
+        "fcp": 92,
+        "stress": [
+          {
+            "serverFeatures": 1000,
+            "pharmacies": 1000,
+            "renderMs": 21.692833000000064,
+            "renderedSymbols": 1
+          },
+          {
+            "serverFeatures": 1000,
+            "pharmacies": 5000,
+            "renderMs": 27.75916700000016,
+            "renderedSymbols": 1
+          }
+        ]
+      },
+      {
+        "loginScreenMs": 86.54720799999996,
+        "authenticatedMapMs": 833.8382090000005,
+        "filterMs": 38.763082999999824,
+        "domContentLoaded": 34.899999998509884,
+        "fcp": 92,
+        "stress": [
+          {
+            "serverFeatures": 1000,
+            "pharmacies": 1000,
+            "renderMs": 25.582291999999143,
+            "renderedSymbols": 1
+          },
+          {
+            "serverFeatures": 1000,
+            "pharmacies": 5000,
+            "renderMs": 29.935874999999214,
+            "renderedSymbols": 1
+          }
+        ]
+      },
+      {
+        "loginScreenMs": 81.23075000000063,
+        "authenticatedMapMs": 823.5959160000002,
+        "filterMs": 40.267667000000074,
+        "domContentLoaded": 33.69999999552965,
+        "fcp": 76,
+        "stress": [
+          {
+            "serverFeatures": 1000,
+            "pharmacies": 1000,
+            "renderMs": 22.641374999999243,
+            "renderedSymbols": 1
+          },
+          {
+            "serverFeatures": 1000,
+            "pharmacies": 5000,
+            "renderMs": 29.797042000000147,
+            "renderedSymbols": 1
+          }
+        ]
+      }
+    ]
+  },
+  "sparseAlgorithm": {
+    "input": 1000,
+    "output": 1000,
+    "samplesMs": [
+      9.719124999999991,
+      7.98991700000002,
+      11.623249999999985,
+      3.7473750000000052,
+      10.127958000000007,
+      6.768374999999992,
+      7.3983340000000055,
+      9.617958000000016,
+      11.96112500000001,
+      5.045083000000005,
+      3.674082999999996,
+      4.235582999999991,
+      4.439000000000021,
+      3.958500000000015,
+      3.319874999999996,
+      5.030083000000047,
+      7.903542000000016,
+      4.07854199999997,
+      2.7422500000000127,
+      3.473082999999974
+    ],
+    "method": "Node 26; isolated projected points, algorithm cost only, 20 runs; no DOM/network/database"
+  }
+}

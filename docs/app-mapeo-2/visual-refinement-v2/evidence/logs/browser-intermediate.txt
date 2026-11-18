@@ -1,0 +1,58 @@
+
+Running 26 tests using 1 worker
+
+  ✓   1 [desktop-chrome] › tools/refinement-lab/operations.browser.test.ts:11:1 › impulsador registra; administrador encuentra recepción, centra maestro, abre visita y foto sin filtros (4.2s)
+  ✓   2 [desktop-chrome] › tools/refinement-lab/operations.browser.test.ts:18:1 › búsqueda directa, fechas sin ocultar mapa, navegación e indicadores responsive (6.0s)
+  ✓   3 [desktop-chrome] › tools/refinement-lab/operations.browser.test.ts:21:1 › actualización por foco consulta de nuevo actividad y no permite oficina al impulsador (2.3s)
+  ✓   4 [desktop-chrome] › tools/refinement-lab/operations.browser.test.ts:25:1 › ficha sin coordenadas abre detalle explicativo sin inventar marcador (1.3s)
+  ✓   5 [desktop-chrome] › tools/refinement-lab/operations.browser.test.ts:29:1 › navegación móvil directa, menú con teclado y selección persistente del maestro (1.4s)
+  ✓   6 [desktop-chrome] › tools/refinement-lab/operations.browser.test.ts:40:1 › errores recuperables y supervisión sin administración de cuentas (1.3s)
+  ✓   7 [desktop-chrome] › tools/refinement-lab/operations.browser.test.ts:48:1 › regreso por teclado recupera vista, filtros y foco desde visita, farmacia y marcador (1.5s)
+  ✓   8 [desktop-chrome] › tools/refinement-lab/operations.browser.test.ts:60:1 › guardado sin conexión y recuperación conservan UUID y sincronización de campo (1.7s)
+  ✓   9 [desktop-chrome] › tools/refinement-lab/refinement.browser.test.ts:6:1 › agrupación por toque o teclado, UUIDs independientes, enfoque y regreso (1.5s)
+  ✓  10 [desktop-chrome] › tools/refinement-lab/refinement.browser.test.ts:15:1 › capas reales, foco con Escape y movimiento reducido (1.5s)
+  ✓  11 [desktop-chrome] › tools/refinement-lab/refinement.browser.test.ts:20:1 › carga estructural, error sin ceros y reintento funcional (1.3s)
+  ✓  12 [desktop-chrome] › tools/refinement-lab/refinement.browser.test.ts:28:1 › vacío por recepción conserva farmacias y semántica de disponibilidad (1.3s)
+  ✓  13 [desktop-chrome] › tools/refinement-lab/refinement.browser.test.ts:35:1 › el centro visible de cada agrupación abre la cantidad correcta con toque o mouse (1.5s)
+  ✓  14 [iphone-webkit-emulated] › tools/refinement-lab/operations.browser.test.ts:11:1 › impulsador registra; administrador encuentra recepción, centra maestro, abre visita y foto sin filtros (5.3s)
+  ✓  15 [iphone-webkit-emulated] › tools/refinement-lab/operations.browser.test.ts:18:1 › búsqueda directa, fechas sin ocultar mapa, navegación e indicadores responsive (2.2s)
+  ✓  16 [iphone-webkit-emulated] › tools/refinement-lab/operations.browser.test.ts:21:1 › actualización por foco consulta de nuevo actividad y no permite oficina al impulsador (2.6s)
+  ✓  17 [iphone-webkit-emulated] › tools/refinement-lab/operations.browser.test.ts:25:1 › ficha sin coordenadas abre detalle explicativo sin inventar marcador (1.4s)
+  ✓  18 [iphone-webkit-emulated] › tools/refinement-lab/operations.browser.test.ts:29:1 › navegación móvil directa, menú con teclado y selección persistente del maestro (1.6s)
+  ✓  19 [iphone-webkit-emulated] › tools/refinement-lab/operations.browser.test.ts:40:1 › errores recuperables y supervisión sin administración de cuentas (1.5s)
+  ✓  20 [iphone-webkit-emulated] › tools/refinement-lab/operations.browser.test.ts:48:1 › regreso por teclado recupera vista, filtros y foco desde visita, farmacia y marcador (1.7s)
+  ✓  21 [iphone-webkit-emulated] › tools/refinement-lab/operations.browser.test.ts:60:1 › guardado sin conexión y recuperación conservan UUID y sincronización de campo (2.0s)
+  ✓  22 [iphone-webkit-emulated] › tools/refinement-lab/refinement.browser.test.ts:6:1 › agrupación por toque o teclado, UUIDs independientes, enfoque y regreso (1.7s)
+  ✓  23 [iphone-webkit-emulated] › tools/refinement-lab/refinement.browser.test.ts:15:1 › capas reales, foco con Escape y movimiento reducido (1.7s)
+  ✓  24 [iphone-webkit-emulated] › tools/refinement-lab/refinement.browser.test.ts:20:1 › carga estructural, error sin ceros y reintento funcional (1.5s)
+  ✓  25 [iphone-webkit-emulated] › tools/refinement-lab/refinement.browser.test.ts:28:1 › vacío por recepción conserva farmacias y semántica de disponibilidad (1.6s)
+  ✘  26 [iphone-webkit-emulated] › tools/refinement-lab/refinement.browser.test.ts:35:1 › el centro visible de cada agrupación abre la cantidad correcta con toque o mouse (16.5s)
+
+
+  1) [iphone-webkit-emulated] › tools/refinement-lab/refinement.browser.test.ts:35:1 › el centro visible de cada agrupación abre la cantidad correcta con toque o mouse 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByRole('region', { name: 'Explorar agrupación', exact: true }).locator('h3')
+    Expected: "38 farmacias únicas"
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" getByRole('region', { name: 'Explorar agrupación', exact: true }).locator('h3') with timeout 15000ms
+      - waiting for getByRole('region', { name: 'Explorar agrupación', exact: true }).locator('h3')
+
+
+      35 | test('el centro visible de cada agrupación abre la cantidad correcta con toque o mouse',async({page})=>{
+      36 |  await enter(page);await expect(page.locator('.office-map-cluster').first()).toBeVisible();const groups=page.locator('.office-map-cluster'),count=await groups.count()
+    > 37 |  for(let i=0;i<count;i++){const group=groups.nth(i),label=await group.innerText();await group.scrollIntoViewIfNeeded();const box=(await group.boundingBox())!,x=box.x+box.width/2,y=box.y+box.height/2;if(page.context().browser()?.browserType().name()==='webkit')await page.touchscreen.tap(x,y);else await page.mouse.click(x,y);const explorer=page.getByRole('region',{name:'Explorar agrupación',exact:true});await expect(explorer.locator('h3')).toHaveText(label+' farmacias únicas');await explorer.getByRole('button',{name:'Cerrar agrupación',exact:true}).click();await expect(explorer).toHaveCount(0)}
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                           ^
+      38 | })
+      39 |
+        at /Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-visual-refinement-v2/tools/refinement-lab/refinement.browser.test.ts:37:443
+
+    Error Context: ../../visual-refinement-v2/browser-artifacts/refinement.browser-el-cent-07fff--correcta-con-toque-o-mouse-iphone-webkit-emulated/error-context.md
+
+  1 failed
+    [iphone-webkit-emulated] › tools/refinement-lab/refinement.browser.test.ts:35:1 › el centro visible de cada agrupación abre la cantidad correcta con toque o mouse 
+  25 passed (1.2m)
