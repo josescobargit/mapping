@@ -32,6 +32,25 @@ describe('Contingencia · IndexedDB real de prueba', () => {
   it('error de almacenamiento no confirma guardado', async () => {
     await expect(enqueueVisit(new CommercialIndexedStore(undefined), ids.owner, submission(), [], 'Prueba')).rejects.toThrow('almacenamiento')
   })
+  it('guarda fotos como bytes y recupera el contenido exacto sin depender de Blob en IndexedDB', async () => {
+    const factory = new IDBFactory(), first = new CommercialIndexedStore(factory)
+    const entry = await enqueueVisit(first, ids.owner, submission(), [], 'Prueba')
+    const payload = new Uint8Array([137, 80, 78, 71, 0, 255])
+    const photo = { id: ids.pharmacy, mime: 'image/png' as const, bytes: payload.length, sha256: 'a'.repeat(64), blob: new Blob([payload], { type: 'image/png' }) }
+    await first.put({ ...entry, photos: [photo] })
+    const db = await new Promise<IDBDatabase>((resolve, reject) => { const q = factory.open('mapeo-commercial-v1'); q.onsuccess = () => resolve(q.result); q.onerror = () => reject(q.error) })
+    const raw = await new Promise<{ photos: { buffer: ArrayBuffer; blob?: Blob }[] }>(resolve => { const q = db.transaction('visits').objectStore('visits').get(entry.id); q.onsuccess = () => resolve(q.result) })
+    expect(raw.photos[0]!.blob).toBeUndefined()
+    expect(new Uint8Array(raw.photos[0]!.buffer)).toEqual(payload)
+    const recovered = (await new CommercialIndexedStore(factory).list(ids.owner))[0]!.photos[0]!
+    expect(recovered.blob.type).toBe('image/png')
+    expect(new Uint8Array(await recovered.blob.arrayBuffer())).toEqual(payload)
+    // Simulate an older client record: the new reader still preserves it.
+    await new Promise<void>((resolve, reject) => { const tx = db.transaction('visits', 'readwrite'); tx.objectStore('visits').put({ ...entry, photos: [photo] }); tx.oncomplete = () => resolve(); tx.onabort = () => reject(tx.error) })
+    expect(new Uint8Array(await (await first.list(ids.owner))[0]!.photos[0]!.blob.arrayBuffer())).toEqual(payload)
+    db.close()
+    expect(await first.list(ids.other)).toEqual([])
+  })
   it('reintento reutiliza ID y contenido; no acepta editar un pendiente sellado', async () => {
     const entry = await enqueueVisit(store, ids.owner, submission(), [], 'Prueba')
     await store.put(entry)

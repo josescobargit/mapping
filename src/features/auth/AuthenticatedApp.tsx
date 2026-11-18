@@ -21,7 +21,7 @@ import { PlanningWorkspace } from '../planning/PlanningWorkspace'
 import { StoreWorkspace } from '../stores/StoreWorkspace'
 import { authorizedHome, commercialFieldSessionAllowed } from './types'
 
-const pilotEnabled=import.meta.env.MODE==='pilot-lab'
+const pilotEnabled=['pilot-lab','pilot-cloud'].includes(import.meta.env.MODE)
 // Phase 1 is opt-in and restricted to isolated local/trial builds.
 const commercialEnabled=import.meta.env.VITE_MAPEO_COMMERCIAL_PHASE1==='true'&&import.meta.env.MODE!=='operational'
 const officeEnabled=import.meta.env.VITE_MAPEO_COMMERCIAL_PHASE2==='true'&&import.meta.env.MODE!=='operational'
@@ -59,7 +59,7 @@ export function AuthenticatedApp() {
     return()=>{window.removeEventListener('offline',disconnected);window.removeEventListener('hashchange',changed);window.removeEventListener('focus',focus);window.removeEventListener('pointerdown',activity);window.removeEventListener('keydown',activity);window.removeEventListener('wheel',activity)}
   },[controller,offlineMode])
   useEffect(()=>{
-    document.title=pilotEnabled?'APP MAPEO · Preparación de piloto':import.meta.env.MODE==='commercial-office-lab'?'Ensayo comercial nacional · APP MAPEO':import.meta.env.MODE==='operational'?'APP MAPEO · Operación':['commercial-lab','mobile-trial','functional-trial'].includes(import.meta.env.MODE)?'Ensayo móvil ficticio · APP MAPEO':'Acceso local · APP MAPEO'
+    document.title=import.meta.env.MODE==='pilot-cloud'?'APP MAPEO · Piloto privado':pilotEnabled?'APP MAPEO · Preparación de piloto':import.meta.env.MODE==='commercial-office-lab'?'Ensayo comercial nacional · APP MAPEO':import.meta.env.MODE==='operational'?'APP MAPEO · Operación':['commercial-lab','mobile-trial','functional-trial'].includes(import.meta.env.MODE)?'Ensayo móvil ficticio · APP MAPEO':'Acceso local · APP MAPEO'
     if(state.status==='authorized'&&(!window.location.hash||window.location.hash==='#/login'))window.location.replace(commercialEnabled&&state.access.role==='field'?'#/field/comercial':officeEnabled&&state.access.role!=='field'?`#/${state.access.role}/comercial`:authorizedHome(state.access.role))
     if(state.status==='signedOut'&&window.location.hash!=='#/login')window.location.replace('#/login')
   },[state])

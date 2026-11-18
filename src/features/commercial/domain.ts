@@ -62,7 +62,9 @@ export function validateSubmission(value: Submission): string | null {
 export function captureGps(geolocation: Geolocation | undefined = globalThis.navigator?.geolocation): Promise<GpsReading> {
   if (!geolocation) return Promise.reject(Error('GPS no disponible. Abre la aplicación en un navegador con permiso de ubicación.'))
   return new Promise((resolve, reject) => geolocation.getCurrentPosition(position => {
-    if (!Number.isFinite(position.timestamp)) { reject(Error('La lectura GPS no tiene una fecha válida. Reintenta.')); return }
+    if (!Number.isFinite(position.timestamp) || Math.abs(position.timestamp - Date.now()) > 60000) {
+      reject(Error('La lectura GPS no tiene una fecha reciente válida. Revisa la fecha del dispositivo y vuelve a obtener ubicación.')); return
+    }
     const gps: GpsReading = { latitude: position.coords.latitude, longitude: position.coords.longitude,
       accuracy: position.coords.accuracy, captured_at: new Date(position.timestamp).toISOString(), confirmed_at: null }
     if (!validGps(gps)) reject(Error('La lectura GPS no es válida. Reintenta.'))

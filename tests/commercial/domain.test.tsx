@@ -66,6 +66,12 @@ describe('Impulsación · reglas confirmadas', () => {
     const getCurrentPosition = (_success: PositionCallback, error: PositionErrorCallback) => error({ code: 1 } as GeolocationPositionError)
     await expect(captureGps({ getCurrentPosition } as unknown as Geolocation)).rejects.toThrow('Permite')
   })
+  it('rechaza fecha GPS imposible o cacheada sin convertir ni inventar la captura', async () => {
+    for (const timestamp of [Date.now() * 1000, Date.now() - 120000, NaN]) {
+      const getCurrentPosition = (success: PositionCallback) => success({ coords: { latitude: 0, longitude: -78, accuracy: 8 }, timestamp } as GeolocationPosition)
+      await expect(captureGps({ getCurrentPosition } as Geolocation)).rejects.toThrow('fecha reciente válida')
+    }
+  })
   it('campo no tiene rutas de mapa/dashboard ni hereda rutas de oficina', () => {
     const field = { status: 'active', role: 'field', scope_mode: 'zones' } as const
     expect(authRoute('#/field/comercial', field)).toBe('comercial')

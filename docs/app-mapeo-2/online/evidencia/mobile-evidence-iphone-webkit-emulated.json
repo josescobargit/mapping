@@ -1,0 +1,36 @@
+{
+  "project": "iphone-webkit-emulated",
+  "engine": "webkit",
+  "url": "https://app-mapeo-2-piloto.jose-escobar-d54.workers.dev",
+  "physical_device": false,
+  "geolocation_emulated": true,
+  "synthetic_photo": true,
+  "results": [
+    {
+      "case": "online-ui",
+      "visit_id": "1f2e98a3-45e6-448c-a5ac-3c26342fb30a",
+      "pharmacy_name": "ENSAYO UI NUBE \u00b7 Farmacia b561c151",
+      "photo_loaded": true
+    },
+    {
+      "case": "offline-reload-reconnect",
+      "visit_id": "b61ee5a8-c667-41a1-937c-e9e785e5ae03",
+      "same_uuid": true,
+      "one_server_record": true,
+      "photo_preserved": true
+    }
+  ],
+  "full_suite_revision": "online-pilot-20261110-v3",
+  "followup": {
+    "revision": "online-pilot-20261110-v4",
+    "results": [
+      {
+        "case": "offline-reload-reconnect",
+        "visit_id": "cd268160-4e9c-4126-a174-d1cc1902d721",
+        "same_uuid": true,
+        "one_server_record": true,
+        "photo_preserved": true
+      }
+    ]
+  }
+}

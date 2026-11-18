@@ -1,0 +1,36 @@
+{
+  "project": "android-chromium-emulated",
+  "engine": "chromium",
+  "url": "https://app-mapeo-2-piloto.jose-escobar-d54.workers.dev",
+  "physical_device": false,
+  "geolocation_emulated": true,
+  "synthetic_photo": true,
+  "results": [
+    {
+      "case": "online-ui",
+      "visit_id": "a55b1799-9f07-40f4-844f-d33740ecd53e",
+      "pharmacy_name": "ENSAYO UI NUBE \u00b7 Farmacia cbb86493",
+      "photo_loaded": true
+    },
+    {
+      "case": "offline-reload-reconnect",
+      "visit_id": "ba26b13e-db72-48b0-8700-cbe83502a003",
+      "same_uuid": true,
+      "one_server_record": true,
+      "photo_preserved": true
+    }
+  ],
+  "full_suite_revision": "online-pilot-20261110-v3",
+  "followup": {
+    "revision": "online-pilot-20261110-v4",
+    "results": [
+      {
+        "case": "offline-reload-reconnect",
+        "visit_id": "ef7e8aca-2b51-406f-8323-c14d791c35c5",
+        "same_uuid": true,
+        "one_server_record": true,
+        "photo_preserved": true
+      }
+    ]
+  }
+}

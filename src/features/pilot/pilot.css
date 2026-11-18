@@ -49,3 +49,8 @@
 
 .pilot-list-heading { display:flex; justify-content:space-between; align-items:baseline; gap:16px; margin-bottom:16px; }.pilot-list-heading h2 { margin-bottom:0; }.pilot-mobile-back { display:none; }
 @media(max-width:900px) { .pilot-mobile-back { display:inline-flex; margin:0 0 16px; min-height:44px; } }
+
+/* Cloud pilot: safe areas and legible native controls, including iOS touch input. */
+html[data-cloud-pilot] body { padding: env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px); }
+html[data-cloud-pilot] .pilot-check { min-height:44px; align-items:center; }
+@media(pointer:coarse) { html[data-cloud-pilot] input:not([type='checkbox']):not([type='radio']), html[data-cloud-pilot] select, html[data-cloud-pilot] textarea { font-size:16px; } }

@@ -1,3 +1,4 @@
+import { commercialErrorMessage } from './storage-errors'
 import { useEffect, useRef, useState } from 'react'
 import { captureGps, gpsProblem, PHOTO_COUNT_LIMIT, prepareCommercialPhoto, validatePharmacy } from './domain'
 import type { Availability, Catalogue, GpsReading, LocalPhoto, NewPharmacy, Pharmacy, Review, Submission } from './types'
@@ -99,7 +100,7 @@ export function VisitForm({ catalogue, search, online, save, savePharmacy, previ
       setQuery(''); setResults([]); setSearched(false); setSelected(null); setCreating(false); setForm(emptyPharmacy()); setGps(null)
       setReviews({}); setOther(false); setProposal({ name: '', variant: '', presentation: '' }); setOtherAvailability('')
       setActivityIds([]); setCategoryId(''); setComment(''); setPhotos([]); setPharmacyId(crypto.randomUUID()); setVisitId(crypto.randomUUID()); setStep(1)
-    } catch (e) { setError(e instanceof Error ? e.message : 'No se pudo guardar. Conservamos los campos; reintenta.') }
+    } catch (e) { setError(commercialErrorMessage(e, 'No se pudo guardar. Conservamos los campos; reintenta.')) }
     finally { submitting.current = false; setBusy(false) }
   }
   async function saveOnlyPharmacy() {
@@ -113,7 +114,7 @@ export function VisitForm({ catalogue, search, online, save, savePharmacy, previ
       setSelected({ id: value.id, name: value.name, city: value.city, province: value.province, address: value.address,
         chain_label: form.chain === 'independent' ? 'Independiente' : form.chain === 'other' ? form.chain_proposal : catalogue.chains.find(c => c.id === form.chain)?.name ?? '', pending_creation: value })
       setCreating(false); setPharmacyId(crypto.randomUUID())
-    } catch (e) { setError(e instanceof Error ? e.message : 'No se pudo guardar. Conservamos los campos.') }
+    } catch (e) { setError(commercialErrorMessage(e, 'No se pudo guardar. Conservamos los campos.')) }
     finally { submitting.current = false; setBusy(false) }
   }
   return <div className="commercial-visit-form">
@@ -175,7 +176,7 @@ export function VisitForm({ catalogue, search, online, save, savePharmacy, previ
             {categoryId && <label>Comentario <span className="commercial-optional">(opcional)</span><textarea rows={4} maxLength={2000} value={comment} onChange={e => setComment(e.target.value)} /></label>}
             {!catalogue.categories.length && <p className="commercial-help">Las categorías están pendientes de configuración. Puedes guardar sin observación.</p>}</section>
           <section className="commercial-section"><h3>Fotografías privadas <span className="commercial-optional">(opcional)</span></h3>
-            <label>Agregar fotografías<input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={e => { void addPhotos(e.target.files); e.target.value = '' }} /></label><p className="commercial-help">Hasta 5 fotos JPEG, PNG o WebP de 5 MiB cada una.</p>
+            <label>Tomar fotografía<input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onChange={e => { void addPhotos(e.target.files); e.target.value = '' }} /></label><label>Agregar fotografías<input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={e => { void addPhotos(e.target.files); e.target.value = '' }} /></label><p className="commercial-help">Hasta 5 fotos JPEG, PNG o WebP de 5 MiB cada una.</p>
             {photos.map((photo, index) => <div className="commercial-photo-row" key={photo.id}><span>Foto {index + 1} · {(photo.bytes / 1024).toFixed(0)} KiB</span><button type="button" onClick={() => setPhotos(current => current.filter(p => p.id !== photo.id))}>Quitar foto {index + 1}</button></div>)}</section>
           <div className="commercial-review-summary"><strong>Resumen de la visita</strong><span>{Object.keys(reviews).length + Number(other)} productos revisados · {activityIds.length} actividades · {photos.length} fotos</span><p>Se guardará una visita nueva. Las visitas anteriores se conservan.</p></div>
           {preview && <p role="status">Evaluación visual: el envío está deshabilitado y no hay conexión a una base de datos.</p>}

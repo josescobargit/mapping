@@ -46,6 +46,8 @@
     "pilot:recover": "python3 tools/pilot-lab/recovery.py"
   },
   "dependencies": {
+    "@supabase/auth-js": "2.118.0",
+    "@supabase/postgrest-js": "2.118.0",
     "@supabase/supabase-js": "2.118.0",
     "leaflet": "1.9.4",
     "react": "19.3.1",
@@ -71,7 +73,8 @@
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.46.0",
     "vite": "8.3.5",
-    "vitest": "^4.0.0"
+    "vitest": "^4.0.0",
+    "wrangler": "^4.159.0"
   },
   "engines": {
     "node": ">=22.12.0"

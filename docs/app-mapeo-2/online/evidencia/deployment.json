@@ -1,0 +1,11 @@
+{
+  "url": "https://app-mapeo-2-piloto.jose-escobar-d54.workers.dev",
+  "project_ref": "pscextlnnehrzrzycijy",
+  "worker_name": "app-mapeo-2-piloto",
+  "revision": "online-pilot-20261110-v4",
+  "worker_version": "4cec711c-b7b3-4790-b412-1644c5a346a0",
+  "cloudflare_secrets_in_client": false,
+  "new_resources_only": true,
+  "no_commit": true,
+  "no_push": true
+}

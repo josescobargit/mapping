@@ -1,0 +1,13 @@
+{
+  "at": "2026-11-10T15:14:33.745Z",
+  "url": "https://app-mapeo-2-piloto.jose-escobar-d54.workers.dev",
+  "normal_interactive_session": 1,
+  "viewport_widths": [
+    1440,
+    390
+  ],
+  "osm_tiles_loaded": 15,
+  "attribution_visible": true,
+  "offline_tile_cache": false,
+  "physical_device": false
+}

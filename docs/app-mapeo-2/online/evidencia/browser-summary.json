@@ -1,0 +1,115 @@
+{
+  "url": "https://app-mapeo-2-piloto.jose-escobar-d54.workers.dev",
+  "full_suite_revision": "online-pilot-20261110-v3",
+  "active_revision": "online-pilot-20261110-v4",
+  "stats": {
+    "startTime": "2026-11-10T15:04:59.005Z",
+    "duration": 63880.267,
+    "expected": 8,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "title": "mapa, filtros, indicadores, historial y fotografía de Supabase real",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 7845
+        }
+      ]
+    },
+    {
+      "title": "acceso y administración responsive, catálogos y Mi cuenta en anchos móviles y tablet",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 3606
+        }
+      ]
+    },
+    {
+      "title": "alta desde interfaz y cambio de contraseña conservan el pendiente de su dueño",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 12418
+        }
+      ]
+    },
+    {
+      "title": "fallo de almacenamiento inyectado conserva campos y permite reintentar sin duplicar",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 5265
+        }
+      ]
+    },
+    {
+      "title": "farmacia y visita desde interfaz remota con productos, GPS emulado y fotografía privada",
+      "project": "android-chromium-emulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 7612
+        }
+      ]
+    },
+    {
+      "title": "farmacia y visita desde interfaz remota con productos, GPS emulado y fotografía privada",
+      "project": "iphone-webkit-emulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 7849
+        }
+      ]
+    },
+    {
+      "title": "sin conexión conserva registro y foto tras recarga; reconexión envía exactamente una visita",
+      "project": "android-chromium-emulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 7491
+        }
+      ]
+    },
+    {
+      "title": "sin conexión conserva registro y foto tras recarga; reconexión envía exactamente una visita",
+      "project": "iphone-webkit-emulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 8741
+        }
+      ]
+    }
+  ],
+  "followup": {
+    "startTime": "2026-11-10T15:18:49.377Z",
+    "duration": 23009.247,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "physical_devices_tested": false,
+  "geolocation_emulated": true,
+  "synthetic_photos": true,
+  "webkit_timestamp_fixture_only": true
+}

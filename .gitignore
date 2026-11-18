@@ -72,3 +72,8 @@ dist-commercial-office-lab/
 dist-pilot-lab/
 dist-pilot-restore/
 dist-operational/
+
+# Independent cloud pilot build and local tooling state.
+dist-online/
+.wrangler/
+.dev.vars

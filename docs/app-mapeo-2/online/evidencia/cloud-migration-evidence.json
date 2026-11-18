@@ -1,0 +1,9 @@
+{
+  "project_ref": "pscextlnnehrzrzycijy",
+  "at": "2026-11-10T05:55:24.336819+00:00",
+  "observed_via": "Supabase Cloud dashboard SQL Editor result table",
+  "migrations_applied": 51,
+  "copied_laboratory_accounts": false,
+  "copied_laboratory_photos": false,
+  "bundle_sha256": "bda33a4e2a07abf8ca5d44f8b8c4051269767689b750d8df5c010a37aec093d4"
+}

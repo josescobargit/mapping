@@ -1,0 +1,39 @@
+{
+  "at": "2026-11-10T15:20:28.365058+00:00",
+  "prior_worktrees": [
+    {
+      "worktree": "app-mapeo-2-fase-3",
+      "branch": "codex/app-mapeo-2-fase-3",
+      "head": "c7787e0ec415e6d357f1d3a8d4936f53378b618e",
+      "unchanged_files": 1384
+    },
+    {
+      "worktree": "app-mapeo-2-fase-2",
+      "branch": "codex/app-mapeo-2-fase-2",
+      "head": "c7787e0ec415e6d357f1d3a8d4936f53378b618e",
+      "unchanged_files": 1264
+    },
+    {
+      "worktree": "app-mapeo-2-fase-1",
+      "branch": "codex/app-mapeo-2-fase-1",
+      "head": "c7787e0ec415e6d357f1d3a8d4936f53378b618e",
+      "unchanged_files": 1177
+    },
+    {
+      "worktree": "NEXXT",
+      "head": "44ea862cdca5f5dd78646b9a62933f55fd75c4ef",
+      "clean": true
+    },
+    {
+      "worktree": "app-mapeo-functional-rc2",
+      "head": "1e208e7e4fb5e273274bb129d126c92a5a95ce55",
+      "clean": true
+    }
+  ],
+  "archive_sha256": "907462983eb6f91afe24bae5d149a8723461c4f161f1949d07e328e613e9d65d",
+  "prior_databases_contacted": false,
+  "prior_volumes_modified": false,
+  "commits_created": false,
+  "push_performed": false,
+  "deployment_scope": "new app-mapeo-2-piloto Worker and pscextlnnehrzrzycijy Supabase only"
+}

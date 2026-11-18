@@ -1,0 +1,115 @@
+{
+  "at": "2026-11-10T15:19:35.814Z",
+  "url": "https://app-mapeo-2-piloto.jose-escobar-d54.workers.dev",
+  "checks": [
+    {
+      "name": "HTTPS, CSP, HSTS and no cross-origin public API",
+      "passed": true
+    },
+    {
+      "name": "active release",
+      "passed": true,
+      "application": "APP MAPEO 2.0",
+      "environment": "private-fictional-pilot",
+      "revision": "online-pilot-20261110-v4"
+    },
+    {
+      "name": "PWA manifest and service worker published",
+      "passed": true,
+      "physical_installation_tested": false
+    },
+    {
+      "name": "unauthenticated restricted path",
+      "passed": true,
+      "path": "/pilot/admin/users",
+      "status": 404
+    },
+    {
+      "name": "unauthenticated restricted path",
+      "passed": true,
+      "path": "/rest/v1/rpc/commercial_office_overview",
+      "status": 401
+    },
+    {
+      "name": "unauthenticated restricted path",
+      "passed": true,
+      "path": "/storage/v1/object/public/mapeo-commercial/test.png",
+      "status": 404
+    },
+    {
+      "name": "built client contains neither server key nor test passwords",
+      "passed": true,
+      "files_scanned": 16
+    },
+    {
+      "name": "actual cloud private bucket",
+      "passed": true,
+      "bucket": "mapeo-commercial",
+      "public": false,
+      "max_bytes": 5242880
+    }
+  ],
+  "final_overview": {
+    "as_of": null,
+    "bounds": {
+      "east": -78.4678,
+      "west": -78.468,
+      "north": -0.1807,
+      "south": -0.181
+    },
+    "cities": 1,
+    "visits": 17,
+    "located": 5,
+    "workers": 4,
+    "activity": [
+      {
+        "id": "d0728faf-5d27-4c8d-a102-7aec689bf50d",
+        "name": "ENSAYO · fieldA",
+        "visits": 14,
+        "last_at": "2026-11-10T15:19:06.53+00:00",
+        "pharmacies": 5
+      },
+      {
+        "id": "100c2b56-2081-403c-b4b6-d5fccfc7dfa9",
+        "name": "ENSAYO UI NUBE · Cuenta ficticia",
+        "visits": 1,
+        "last_at": "2026-11-10T14:46:32.466+00:00",
+        "pharmacies": 1
+      },
+      {
+        "id": "53a27973-6c70-47dc-88a1-57c55a4f3da7",
+        "name": "ENSAYO UI NUBE · Cuenta ficticia",
+        "visits": 1,
+        "last_at": "2026-11-10T15:05:18.393+00:00",
+        "pharmacies": 1
+      },
+      {
+        "id": "d6aaf48f-8f43-4f51-b4b5-d415393d9447",
+        "name": "ENSAYO UI NUBE · Cuenta ficticia",
+        "visits": 1,
+        "last_at": "2026-11-10T14:57:33.499+00:00",
+        "pharmacies": 1
+      }
+    ],
+    "geography": [
+      {
+        "located": 5,
+        "province": "Pichincha",
+        "pharmacies": 5
+      }
+    ],
+    "provinces": 1,
+    "pharmacies": 5,
+    "generated_at": "2026-11-10T15:19:37.613179+00:00",
+    "product_states": {
+      "agotado": 0,
+      "disponible": 5,
+      "no_comercializa": 0,
+      "sin_informacion": 0
+    },
+    "without_location": 0,
+    "activity_has_more": false,
+    "geography_has_more": false
+  },
+  "complete": true
+}

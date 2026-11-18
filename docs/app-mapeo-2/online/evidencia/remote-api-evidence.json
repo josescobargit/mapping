@@ -1,0 +1,73 @@
+{
+  "at": "2026-11-10T06:28:40.118Z",
+  "url": "https://app-mapeo-2-piloto.jose-escobar-d54.workers.dev",
+  "project_ref": "pscextlnnehrzrzycijy",
+  "complete": true,
+  "checks": [
+    "HTTPS remoto y frontend real",
+    "Auth remoto y sesión administrativa activa",
+    "Cuatro cuentas nuevas y perfiles reales; sin cuentas de laboratorio",
+    "Seis catálogos ficticios configurados por administración",
+    "Registro de farmacia por impulsador a través de URL pública",
+    "Visita, producto, actividad, observación y foto privada persistidos; reintento idempotente",
+    "Foto privada descargada y SHA-256 comprobado por dueño, supervisor y administrador",
+    "RLS real: campo sin oficina, administración ni visitas/fotos ajenas; anónimo denegado",
+    "Visita posterior conserva punto maestro y última disponibilidad revisada",
+    "Mapa, indicadores e historial consultados contra la misma base remota",
+    "Recuperación administrativa conserva UUID y rechaza sesión anterior",
+    "Cambio propio con contraseña actual y revocación real de sesiones",
+    "Storage privado y alta pública deshabilitada en Supabase Cloud"
+  ],
+  "physical_gps": false,
+  "physical_camera": false,
+  "pharmacy_id": "59ccfab4-0198-4317-804b-b559d30fcfe6",
+  "visit_id": "8876be56-c43c-4b0d-8be1-4d334113beb5",
+  "photo_id": "1d8e17e4-7940-4ffb-9fd3-e4b4db49f8aa",
+  "office_before": {
+    "as_of": null,
+    "bounds": {
+      "east": -78.4678,
+      "west": -78.4678,
+      "north": -0.1807,
+      "south": -0.1807
+    },
+    "cities": 1,
+    "visits": 1,
+    "located": 1,
+    "workers": 1,
+    "activity": [
+      {
+        "id": "d0728faf-5d27-4c8d-a102-7aec689bf50d",
+        "name": "ENSAYO · fieldA",
+        "visits": 1,
+        "last_at": "2026-11-10T06:28:52.239+00:00",
+        "pharmacies": 1
+      }
+    ],
+    "geography": [
+      {
+        "located": 1,
+        "province": "Pichincha",
+        "pharmacies": 1
+      }
+    ],
+    "provinces": 1,
+    "pharmacies": 1,
+    "generated_at": "2026-11-10T06:29:00.109646+00:00",
+    "product_states": {
+      "agotado": 0,
+      "disponible": 1,
+      "no_comercializa": 0,
+      "sin_informacion": 0
+    },
+    "without_location": 0,
+    "activity_has_more": false,
+    "geography_has_more": false
+  },
+  "map_features": 1,
+  "map_pharmacies": 1,
+  "bucket_private": true,
+  "signup_disabled": true,
+  "checks_count": 13,
+  "finished_at": "2026-11-10T06:29:07.314Z"
+}

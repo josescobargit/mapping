@@ -1,3 +1,4 @@
+import { commercialErrorMessage } from './storage-errors'
 import type { ReactNode } from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Brand } from '../../components/Brand'
@@ -10,7 +11,7 @@ import './commercial.css'
 
 const defaultStore = new CommercialIndexedStore()
 const date = (value: string) => new Date(value).toLocaleString('es-EC', { timeZone: 'America/Guayaquil' })
-const errorText = (error: unknown) => error instanceof Error ? error.message : 'No se pudo completar la operación. Reintenta.'
+const errorText = commercialErrorMessage
 type Props = {
   accountLinks?: ReactNode; owner: string; expiresAt: number; repo: CommercialRepository; logout: () => void
   store?: CommercialStore; preview?: boolean; sessionUnverified?: boolean; verify?: () => void
@@ -87,7 +88,7 @@ export function CommercialWorkspace({ owner, expiresAt, repo, logout, accountLin
     if (preview) return
     setHistoryBusy(true); setError('')
     try {
-      if (!online) throw Error('El historial del servidor necesita conexión. Los pendientes de este dispositivo se muestran arriba.')
+      if (!online) throw Error('El historial del servidor necesita conexión. Consulta los pendientes en «En este dispositivo».')
       const rows = await repo.history(more ? history.length : 0)
       if (mounted.current) { setHistory(current => more ? [...current, ...rows] : rows); setHasMoreHistory(rows.length === 25); setHistoryLoaded(true) }
     } catch (e) { if (mounted.current) setError(errorText(e)) }
@@ -141,7 +142,7 @@ export function CommercialWorkspace({ owner, expiresAt, repo, logout, accountLin
           {hasMoreHistory && <button disabled={historyBusy || !online} onClick={() => void loadHistory(true)}>Cargar más visitas propias</button>}</section>
       </div>}
     </main>
-    <footer className="commercial-footer">APP MAPEO 2.0 · {preview ? 'Evaluación visual' : 'Prueba aislada · Acceso temporal RC2'}</footer>
+    <footer className="commercial-footer">APP MAPEO 2.0 · {preview ? 'Evaluación visual' : import.meta.env.MODE==='pilot-cloud' ? 'Piloto privado · Datos ficticios · Aceptación física pendiente' : 'Prueba aislada · Acceso temporal RC2'}</footer>
   </div>
 }
 function PrivatePhoto({ id, number, ready, repo }: { id: string; number: number; ready: boolean; repo: CommercialRepository }) {
