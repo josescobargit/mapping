@@ -1,0 +1,345 @@
+{
+  "phase": "1.1",
+  "collected_at": "2026-11-09T02:11:28.144Z",
+  "field_ready": false,
+  "branch": "codex/app-mapeo-2-fase-1",
+  "worktree": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-fase-1",
+  "root": {
+    "head": "44ea862cdca5f5dd78646b9a62933f55fd75c4ef",
+    "status": ""
+  },
+  "rc2": {
+    "head": "1e208e7e4fb5e273274bb129d126c92a5a95ce55",
+    "status": ""
+  },
+  "lab": {
+    "run_id": "3c9426464603",
+    "project": "mapeo11-3c9426464603",
+    "engine_id": "4abbac66-f601-4383-addf-724b9fa8e712",
+    "origin": "http://127.0.0.1:5211",
+    "services": [
+      {
+        "Service": "auth",
+        "Name": "mapeo11-3c9426464603-auth-1",
+        "State": "running",
+        "Health": "healthy",
+        "Ports": "127.0.0.1:55431->9999/tcp"
+      },
+      {
+        "Service": "db",
+        "Name": "mapeo11-3c9426464603-db-1",
+        "State": "running",
+        "Health": "healthy",
+        "Ports": "127.0.0.1:55434->5432/tcp"
+      },
+      {
+        "Service": "mail",
+        "Name": "mapeo11-3c9426464603-mail-1",
+        "State": "running",
+        "Health": "healthy",
+        "Ports": "1025/tcp, 1110/tcp, 127.0.0.1:55435->8025/tcp"
+      },
+      {
+        "Service": "rest",
+        "Name": "mapeo11-3c9426464603-rest-1",
+        "State": "running",
+        "Health": "healthy",
+        "Ports": "127.0.0.1:55432->3000/tcp"
+      },
+      {
+        "Service": "storage",
+        "Name": "mapeo11-3c9426464603-storage-1",
+        "State": "running",
+        "Health": "healthy",
+        "Ports": "127.0.0.1:55433->5000/tcp"
+      }
+    ],
+    "database": {
+      "version": "PostgreSQL 17.6 on aarch64-unknown-linux-gnu, compiled by gcc (GCC) 15.2.0, 64-bit",
+      "core_migrations": 40,
+      "storage_migrations": 3,
+      "accounts": 4,
+      "only_fictional_accounts": true,
+      "pharmacies": 12,
+      "visits": 37,
+      "ready_photos": 14,
+      "pending_photos": 0,
+      "private_bucket": true
+    },
+    "images": {
+      "db": "supabase/postgres:17.6.1.136@sha256:f371b5f3f2ac0a05703f33d6e6134515fb2498cab708fb948a0aeb7481467c00",
+      "mail": "axllent/mailpit:v1.31.3@sha256:ed9b00c609e77e99c79b93f1178255ebc271868920f2c69a8d166bd5634ed10d",
+      "auth": "supabase/gotrue:v2.197.0@sha256:1736a63078f5922b198c4cbe50f80ab9a2d3b54fe8b7b6cfb2e9dc5dbbc12c6b",
+      "rest": "postgrest/postgrest:v14.18@sha256:c7cd7e265a85b05248abf53f4473fcec7e327c282d0bd0cf60f1551996d09fcf",
+      "storage": "supabase/storage-api:v1.81.0@sha256:98ffec5d0678803783c30e404c27f4ec65e97efbe014088f2a86b4b8b54b9f54"
+    },
+    "backup": {
+      "run_id": "3c9426464603",
+      "created_at": 1794189841.87747,
+      "private": true,
+      "files": [
+        {
+          "path": "/Users/joseescobar/Documents/NEXXT/.local/l11-20261108/accepted-lab-backup.sql",
+          "sha256": "a14e38c57c8cd645382185493d456f9487b6766619d5d0531d3487470c1378ce"
+        },
+        {
+          "path": "/Users/joseescobar/Documents/NEXXT/.local/l11-20261108/accepted-lab-objects.tar",
+          "sha256": "8d51a5baa458d3a2f8cd39dd4f4c4bda6f7f95d5710e7bb14131a5d52d403caf"
+        }
+      ]
+    },
+    "recovery": {
+      "run_id": "3c9426464603",
+      "before": "2026-11-09T02:04:35.219Z",
+      "after": "2026-11-09T02:06:17.671Z",
+      "vm_restart": "passed",
+      "database_and_object_persistence": "passed",
+      "photo_sha256": "471ebb59b0ae5dcc1f6413ca9c74ea0de372e3f405ded372bd21667fe61c5509",
+      "visit_count_preserved": 37,
+      "photo_count_preserved": 14,
+      "migrations_unchanged": true,
+      "pharmacy_locations_unchanged": true,
+      "backup_restore_drill": "pending"
+    }
+  },
+  "checks": {
+    "unit": {
+      "files": 16,
+      "passed": 261
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "builds": [
+      "production",
+      "supabase",
+      "commercial-preview",
+      "commercial-lab"
+    ],
+    "api": {
+      "passed": 18,
+      "failed": 0,
+      "cases": [
+        {
+          "title": "migración deja permisos efectivos y restaura el límite del rol técnico sin privilegios de superusuario",
+          "status": "passed",
+          "duration_ms": 1262.346041
+        },
+        {
+          "title": "Auth emite sesiones reales y PostgREST reconoce los cuatro perfiles ficticios",
+          "status": "passed",
+          "duration_ms": 155.83712500000001
+        },
+        {
+          "title": "anónimo y JWT manipulado no reciben acceso comercial",
+          "status": "passed",
+          "duration_ms": 5.639834000000064
+        },
+        {
+          "title": "campo busca todas las farmacias por nombre sin obtener el GPS maestro",
+          "status": "passed",
+          "duration_ms": 29.712666000000127
+        },
+        {
+          "title": "campo y supervisor no administran catálogos; admin sí",
+          "status": "passed",
+          "duration_ms": 14.47895799999992
+        },
+        {
+          "title": "sin GPS, confirmación o producto/actividad, el backend rechaza sin guardar",
+          "status": "passed",
+          "duration_ms": 24.702375000000075
+        },
+        {
+          "title": "guarda una visita real con dos sabores, varias actividades y observación",
+          "status": "passed",
+          "duration_ms": 36.11079199999995
+        },
+        {
+          "title": "repetir el mismo envío es idempotente y otra visita del día no mueve el maestro",
+          "status": "passed",
+          "duration_ms": 23.280207999999902
+        },
+        {
+          "title": "las farmacias cercanas se crean independientes y la ficha sin GPS conserva su vacío",
+          "status": "passed",
+          "duration_ms": 32.72695899999985
+        },
+        {
+          "title": "productos no revisados no se sobrescriben y Otro no entra en catálogo",
+          "status": "passed",
+          "duration_ms": 31.836917000000085
+        },
+        {
+          "title": "RLS impide visitas y revisiones ajenas, edición maestra y lectura de auditoría privada",
+          "status": "passed",
+          "duration_ms": 33.4068749999999
+        },
+        {
+          "title": "supervisor y admin tienen lectura nacional comercial sin asignaciones territoriales",
+          "status": "passed",
+          "duration_ms": 225.94904099999985
+        },
+        {
+          "title": "sube y confirma un archivo en Storage real, manteniendo el bucket privado",
+          "status": "passed",
+          "duration_ms": 65.87912499999993
+        },
+        {
+          "title": "foto ajena y endpoint público no entregan el archivo privado",
+          "status": "passed",
+          "duration_ms": 46.51224999999977
+        },
+        {
+          "title": "Storage rechaza formatos no aprobados y objetos sin reserva propia",
+          "status": "passed",
+          "duration_ms": 10.905291000000034
+        },
+        {
+          "title": "URL firmada deja de autorizar al vencer su plazo",
+          "status": "passed",
+          "duration_ms": 2215.1553750000003
+        },
+        {
+          "title": "una respuesta perdida después del acuse conserva la idempotencia al reenviar visita y foto",
+          "status": "passed",
+          "duration_ms": 294.0683340000005
+        },
+        {
+          "title": "revocación de acceso bloquea el JWT existente en PostgREST y Storage",
+          "status": "passed",
+          "duration_ms": 2156.4255000000003
+        }
+      ]
+    },
+    "browser": {
+      "startTime": "2026-11-09T02:00:41.721Z",
+      "duration": 6143.549999999999,
+      "expected": 3,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "cases": [
+        {
+          "title": "registro completo online con GPS emulado, foto privada e historial propio",
+          "passed": true,
+          "duration_ms": 2372
+        },
+        {
+          "title": "sin conexión conserva Blob y UUID tras recargar; reconexión sincroniza automáticamente una sola vez",
+          "passed": true,
+          "duration_ms": 1293
+        },
+        {
+          "title": "cambio de cuenta en el mismo dispositivo no muestra ni envía pendientes ajenos; campo no abre mapa",
+          "passed": true,
+          "duration_ms": 1564
+        }
+      ]
+    }
+  },
+  "limitations": {
+    "physical_gps": "pending",
+    "physical_camera": "pending",
+    "browser_gps": "emulated",
+    "image": "synthetic PNG",
+    "physical_mobile_offline": "pending",
+    "backup_restore_drill": "pending"
+  },
+  "entities": {
+    "api": {
+      "run_id": "3c9426464603",
+      "executed_at": "2026-11-09T02:02:11.169Z",
+      "ids": {
+        "first_visit": "ac3cb605-0971-49c6-9027-4f7e8d2e822b",
+        "repeat_visit": "fbe166ea-6737-43ab-9170-1db1869562c6",
+        "photo_id": "807beedc-cfa4-46a1-a6f3-65f07c4f8ee2",
+        "photo_path": "d49e8b85-54bb-448a-b5e6-bd4db327b6d0/bfed47e4-b18f-4426-ad6d-704a24fb00d7/807beedc-cfa4-46a1-a6f3-65f07c4f8ee2.png",
+        "photo_visit": "bfed47e4-b18f-4426-ad6d-704a24fb00d7",
+        "ambiguous_retry_visit": "4d2c5a08-8a51-4f8c-9f75-7835ad842cc8"
+      },
+      "physical_gps_camera": false
+    },
+    "browser": {
+      "run_id": "3c9426464603",
+      "ids": {
+        "online_visit": "fea1b660-0487-4908-9e89-924f7e6aabee",
+        "online_pharmacy": "ffae071a-f996-4cdb-b2e4-eac56651b72f",
+        "later_visit": "81b2f3e1-8791-4ba4-ac66-fd5193143d6d",
+        "offline_visit": "4ab91d62-1298-428e-91d9-d6d1ef1b9dfc",
+        "identity_pending_visit": "a75a40e4-b3ff-4c80-be31-11d07c4b3ca5"
+      },
+      "physical_gps": false,
+      "physical_camera": false,
+      "browser_geolocation_emulated": true,
+      "at": "2026-11-09T02:00:47.778Z"
+    }
+  },
+  "files": [
+    {
+      "path": "evidencias/field-map-denied.png",
+      "sha256": "1919194e1c177b756b5a3dadbf9fea901fa52aeaf10a804f12f680a4f1eac46d"
+    },
+    {
+      "path": "evidencias/identity-restored.png",
+      "sha256": "bffe6e8ecbbb8a07abbad245b51e3a1c3df29f6523fbc1a893fb2d85f1b99ec6"
+    },
+    {
+      "path": "evidencias/offline-after-reload.png",
+      "sha256": "3f66ed210b0a03945bcd07db6b6c3ec5764803af4747008fd501d0e66b4feb27"
+    },
+    {
+      "path": "evidencias/offline-pending.png",
+      "sha256": "a1b030ac9cb7d937130c6e17ced44e92e0b259fe4f34ee23692021edf382bba5"
+    },
+    {
+      "path": "evidencias/offline-recovered.png",
+      "sha256": "d17959e54afb2ab86b2add72cb91d53381e41a4ec66f0cca9b85b35573ed2366"
+    },
+    {
+      "path": "evidencias/online-before-save.png",
+      "sha256": "6ba079c6ecd7fcda7533963ba12f6a90797a197f64cff3320d71eb6439963218"
+    },
+    {
+      "path": "evidencias/online-gps.png",
+      "sha256": "07852f042ddb7c864d5efd9247bba864ec5402ad1df05cda7b92295998c3fd73"
+    },
+    {
+      "path": "evidencias/online-history-private-photo.png",
+      "sha256": "e4ac9a7a8debc7e846996077bc6fe373dcf45749c561a27f8834b288814648ca"
+    },
+    {
+      "path": "logs/api-tests.txt",
+      "sha256": "3a743bf72f4fcaae1e3c23b94d77c1b95f4cb4d50195a761bf06d163cedf4824"
+    },
+    {
+      "path": "logs/browser-tests.txt",
+      "sha256": "0e659b58946116a3716562251566414c490bb037131a6a59e109a2838af80fb8"
+    },
+    {
+      "path": "logs/unit-tests.txt",
+      "sha256": "fbb1c5fcbbe521d7e914cb89607a77247c23ecd6a6a41819fc4bd058a7254c56"
+    },
+    {
+      "path": "logs/lint.txt",
+      "sha256": "f685393aeb4377a7d15d782a7c20712714d8b572facfe4c7e0415bb88b457cd3"
+    },
+    {
+      "path": "logs/build-main.txt",
+      "sha256": "a8ad982a4d40721c15f76f196b30335df1cd0a181bcfa524a1feed93d7726ffb"
+    },
+    {
+      "path": "logs/build-auth.txt",
+      "sha256": "f5bc4ed3cc799c42ddf0cd0d37ebfba01c01f1b30c46dce4d338ce4e65ef0278"
+    },
+    {
+      "path": "logs/build-preview.txt",
+      "sha256": "f10216bf786a242a5fa2019efcefcd81efba720d560bb522cc7a2ae3e4860d71"
+    },
+    {
+      "path": "logs/build-lab.txt",
+      "sha256": "c10faf7efd72e4689c73e4dbfe2da4e50a4da6dc9d7be8f24c39645eacd2d280"
+    }
+  ]
+}

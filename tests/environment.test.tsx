@@ -6,6 +6,12 @@ import {AuthScreen} from '../src/features/auth/AuthScreen'
 const origin='https://mapeo-trial.example.invalid',trial={kind:'mobile-trial',origin,browserOrigin:origin} as const
 
 describe('Entornos explícitos y mismo origen de ensayo',()=>{
+ it('laboratorio comercial usa otro origen y rechaza los ensayos existentes o remotos',()=>{
+  const value='http://127.0.0.1:5211',environment=buildEnvironment('commercial-lab',value,value)
+  expect(authTarget(value,environment)).toBe(value)
+  for(const target of ['http://127.0.0.1:54321','http://127.0.0.1:5203','http://localhost:5211','https://example.invalid'])expect(()=>authTarget(target,environment)).toThrow()
+  expect(()=>authTarget(value,buildEnvironment('commercial-lab',value,'http://127.0.0.1:5186'))).toThrow()
+ })
  it('conserva exclusivamente el loopback de desarrollo',()=>{expect(authTarget('http://127.0.0.1:54321')).toBe('http://127.0.0.1:54321');for(const url of [origin,'http://localhost:54321','http://127.0.0.1:54322'])expect(()=>authTarget(url)).toThrow()})
  it('admite sólo el HTTPS compilado y origen real coincidente',()=>expect(authTarget(origin,trial)).toBe(origin))
  it.each([origin+'/auth/v1',origin+'?url=http://evil.invalid',origin+'#fragment','https://a:b@mapeo-trial.example.invalid','http://mapeo-trial.example.invalid','https://evil.invalid'])('rechaza destino %s',url=>expect(()=>authTarget(url,trial)).toThrow())

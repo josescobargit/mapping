@@ -1,0 +1,10 @@
+
+Running 3 tests using 1 worker
+
+(node:13819) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tools/commercial-lab/browser.test.ts:46:1 › registro completo online con GPS emulado, foto privada e historial propio (2.4s)
+  ✓  2 tools/commercial-lab/browser.test.ts:112:1 › sin conexión conserva Blob y UUID tras recargar; reconexión sincroniza automáticamente una sola vez (1.3s)
+  ✓  3 tools/commercial-lab/browser.test.ts:145:1 › cambio de cuenta en el mismo dispositivo no muestra ni envía pendientes ajenos; campo no abre mapa (1.6s)
+
+  3 passed (6.1s)

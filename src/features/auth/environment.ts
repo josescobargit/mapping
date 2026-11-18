@@ -1,9 +1,11 @@
-export type AuthEnvironment = { kind:'local' } | { kind:'functional-trial'; origin:string; browserOrigin:string } | { kind:'operational'; origin:string; browserOrigin:string } | { kind:'mobile-trial'; origin:string; browserOrigin:string }
+export type AuthEnvironment = { kind:'local' } | { kind:'commercial-lab'; origin:string; browserOrigin:string } | { kind:'functional-trial'; origin:string; browserOrigin:string } | { kind:'operational'; origin:string; browserOrigin:string } | { kind:'mobile-trial'; origin:string; browserOrigin:string }
 export function authTarget(url:string,environment:AuthEnvironment={kind:'local'}):string {
   const parsed=new URL(url)
   if(parsed.pathname!=='/'||parsed.search||parsed.hash||parsed.username||parsed.password)throw Error('Origen de API inválido.')
   if(environment.kind==='local') {
     if(parsed.origin!=='http://127.0.0.1:54321')throw Error('Se requiere Supabase local en 127.0.0.1:54321.')
+  } else if(environment.kind==='commercial-lab') {
+    if(environment.origin!=='http://127.0.0.1:5211'||parsed.origin!==environment.origin||environment.browserOrigin!==environment.origin)throw Error('Laboratorio comercial requiere su origen loopback independiente exacto.')
   } else if(environment.kind==='functional-trial') {
     if(environment.origin!=='http://127.0.0.1:5203'||parsed.origin!==environment.origin||environment.browserOrigin!==environment.origin)throw Error('Ensayo funcional requiere su origen loopback exacto y API del mismo origen.')
   } else if(environment.kind==='mobile-trial'||environment.kind==='operational') {
@@ -15,6 +17,7 @@ export function authTarget(url:string,environment:AuthEnvironment={kind:'local'}
 export function buildEnvironment(kind:string,origin:string,browserOrigin:string):AuthEnvironment {
   if(kind==='operational')return {kind:'operational',origin,browserOrigin}
   if(kind==='supabase')return {kind:'local'}
+  if(kind==='commercial-lab')return {kind:'commercial-lab',origin,browserOrigin}
   if(kind==='functional-trial')return {kind:'functional-trial',origin,browserOrigin}
   if(kind==='mobile-trial')return {kind:'mobile-trial',origin,browserOrigin}
   throw Error('Modo autenticado no permitido.')

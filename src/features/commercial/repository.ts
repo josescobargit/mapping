@@ -56,8 +56,20 @@ export function createCommercialRepository(client: SupabaseClient): CommercialRe
       for (const photo of photos) {
         // Revalidate before each network write; a different logged-in user must never send this data.
         await identity(owner)
+        const status = await client.from('commercial_photos').select('state').eq('id', photo.id).eq('visit_id', receipt).single()
+        fail(status.error)
+        if (status.data?.state === 'ready') continue
+        if (status.data?.state !== 'pending') throw Error('La reserva de la fotografía no está confirmada. Conservamos el pendiente.')
         const result = await client.storage.from('mapeo-commercial').upload(path(owner, receipt, photo), photo.blob, { upsert: false, contentType: photo.mime, cacheControl: '0' })
-        if (result.error && !['409', 'Duplicate'].includes(String(result.error.statusCode ?? (result.error as {code?:string}).code))) throw Error('Visita recibida; falta enviar una fotografía privada. Reintenta la sincronización.')
+        if (result.error) {
+          // The upload may already exist after a lost response or a concurrent tab.
+          // Only the backend's metadata/ownership verification can acknowledge it.
+          try { await rpc('commercial_finish_photo', { photo_id: photo.id }); continue }
+          catch (error) {
+            if (error instanceof CommercialError && error.code === 'access') throw error
+            throw Error('Visita recibida; falta enviar una fotografía privada. Reintenta la sincronización.')
+          }
+        }
         await rpc('commercial_finish_photo', { photo_id: photo.id })
       }
       await identity(owner)

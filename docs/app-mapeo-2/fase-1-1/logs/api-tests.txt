@@ -1,0 +1,28 @@
+
+ RUN  v4.1.11 /Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-fase-1
+
+ ✓ tools/commercial-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > migración deja permisos efectivos y restaura el límite del rol técnico sin privilegios de superusuario 1262ms
+ ✓ tools/commercial-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > Auth emite sesiones reales y PostgREST reconoce los cuatro perfiles ficticios 156ms
+ ✓ tools/commercial-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > anónimo y JWT manipulado no reciben acceso comercial 6ms
+ ✓ tools/commercial-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > campo busca todas las farmacias por nombre sin obtener el GPS maestro 30ms
+ ✓ tools/commercial-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > campo y supervisor no administran catálogos; admin sí 14ms
+ ✓ tools/commercial-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > sin GPS, confirmación o producto/actividad, el backend rechaza sin guardar 25ms
+ ✓ tools/commercial-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > guarda una visita real con dos sabores, varias actividades y observación 36ms
+ ✓ tools/commercial-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > repetir el mismo envío es idempotente y otra visita del día no mueve el maestro 23ms
+ ✓ tools/commercial-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > las farmacias cercanas se crean independientes y la ficha sin GPS conserva su vacío 33ms
+ ✓ tools/commercial-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > productos no revisados no se sobrescriben y Otro no entra en catálogo 32ms
+ ✓ tools/commercial-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > RLS impide visitas y revisiones ajenas, edición maestra y lectura de auditoría privada 33ms
+ ✓ tools/commercial-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > supervisor y admin tienen lectura nacional comercial sin asignaciones territoriales 226ms
+ ✓ tools/commercial-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > sube y confirma un archivo en Storage real, manteniendo el bucket privado 66ms
+ ✓ tools/commercial-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > foto ajena y endpoint público no entregan el archivo privado 47ms
+ ✓ tools/commercial-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > Storage rechaza formatos no aprobados y objetos sin reserva propia 11ms
+ ✓ tools/commercial-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > URL firmada deja de autorizar al vencer su plazo 2215ms
+ ✓ tools/commercial-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > una respuesta perdida después del acuse conserva la idempotencia al reenviar visita y foto 294ms
+ ✓ tools/commercial-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > revocación de acceso bloquea el JWT existente en PostgREST y Storage 2156ms
+
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  21:02:04
+   Duration  7.11s (transform 38ms, setup 0ms, import 76ms, tests 6.93s, environment 0ms)
+
+JSON report written to /Users/joseescobar/Documents/NEXXT/.local/l11-20261108/api-vitest.json

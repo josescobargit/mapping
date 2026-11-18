@@ -65,3 +65,4 @@ dist-operation/
 # Capturas de revisión local; el informe conserva sus rutas.
 .impeccable/review/
 dist-commercial-preview/
+dist-commercial-lab/

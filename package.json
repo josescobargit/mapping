@@ -4,6 +4,15 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "lab:build": "tsc -b && node tools/commercial-lab/build.mjs",
+    "lab:serve": "node tools/commercial-lab/serve.mjs",
+    "lab:fixtures": "node tools/commercial-lab/fixtures.mjs",
+    "lab:test:api": "vitest run --config tools/commercial-lab/vitest.config.ts",
+    "lab:test:browser": "playwright test --config tools/commercial-lab/playwright.config.ts",
+    "lab:status": "python3 tools/commercial-lab/control.py status",
+    "lab:stop": "python3 tools/commercial-lab/control.py stop",
+    "lab:backup": "python3 tools/commercial-lab/control.py backup",
+    "lab:code": "node tools/commercial-lab/access-code.mjs",
     "dev": "vite --host 127.0.0.1",
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 127.0.0.1",
@@ -28,6 +37,7 @@
   "devDependencies": {
     "@electric-sql/pglite": "^0.5.15",
     "@eslint/js": "^9.39.0",
+    "@playwright/test": "^1.65.0",
     "@testing-library/react": "^16.3.3",
     "@types/leaflet": "1.9.21",
     "@types/node": "^24.0.0",
