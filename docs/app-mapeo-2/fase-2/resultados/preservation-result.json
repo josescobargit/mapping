@@ -1,0 +1,61 @@
+{
+  "original_files_verified": 1177,
+  "original_branch_head_unchanged": true,
+  "main_clean": true,
+  "rc2_clean": true,
+  "original_commercial_tables": {
+    "private.commercial_audit": {
+      "rows": 110,
+      "sha256": "32cd9a0b54e0511b86bf6227ef8e8edaa4903b0c9fc5c76dc8d025211720d531"
+    },
+    "private.commercial_lab_identity": {
+      "rows": 1,
+      "sha256": "3d50c5e0f7ab117e9195cddae67abd3d8b0c24b7fb607fb32890194bef081099"
+    },
+    "public.commercial_chains": {
+      "rows": 1,
+      "sha256": "f4fe09c299d187e87568af6becd084c18c749d851592a2e5a9ead1223bc6fb2c"
+    },
+    "public.commercial_observation_categories": {
+      "rows": 1,
+      "sha256": "5d27a8c794cf7fb4de929ddfe29360c6a28119ac95b850f5ae820488f584be6d"
+    },
+    "public.commercial_pharmacies": {
+      "rows": 12,
+      "sha256": "8dac87a35dd8400d78acca314db0dac31df86b7e97697269844781ad408f201c"
+    },
+    "public.commercial_visits": {
+      "rows": 37,
+      "sha256": "ae018c5a7de0ca58e97cb735f93aeb2932efb625c66d6ffcd547e09bb0685a28"
+    },
+    "private.commercial_receipts": {
+      "rows": 37,
+      "sha256": "8acbf0df88531ebe88395d9ca4c4f642739cfebaa2aaac8f41fdaa8230267940"
+    },
+    "public.commercial_activities": {
+      "rows": 2,
+      "sha256": "ba4d949d1f4750600c2e928f54e80c1b9379b22894e349438706a442c7e74573"
+    },
+    "public.commercial_photos": {
+      "rows": 14,
+      "sha256": "bc1769f5c9c58556c045a571bbb95c57ee890f70337833d1480cf565b2f9aefb"
+    },
+    "public.commercial_products": {
+      "rows": 2,
+      "sha256": "36994f7bc8a3a19ddaab939e4eb1f39f7c2bef1b9a8f5f790611ca54e23d1de9"
+    },
+    "public.commercial_reviews": {
+      "rows": 27,
+      "sha256": "46eee8b533a77cf1810a09e682f81686b32640e25f79bff8283824cf3f531607"
+    },
+    "public.commercial_visit_activities": {
+      "rows": 24,
+      "sha256": "9d8880cbc3f793fd39d88c2e522eb79d47150cac1e2f00528519d30d4fdf2d26"
+    }
+  },
+  "original_storage_file_count": 14,
+  "original_storage_content_unchanged": true,
+  "original_checks_are_read_only": true,
+  "separate_engines": true,
+  "disjoint_test_accounts": true
+}

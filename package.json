@@ -26,7 +26,16 @@
     "dev:auth": "vite --mode supabase --host 127.0.0.1 --port 5174 --strictPort",
     "build:auth": "tsc -b && vite build --mode supabase",
     "dev:commercial-preview": "vite --mode commercial-preview --host 127.0.0.1 --port 5186 --strictPort",
-    "build:commercial-preview": "tsc -b && vite build --mode commercial-preview --outDir dist-commercial-preview"
+    "build:commercial-preview": "tsc -b && vite build --mode commercial-preview --outDir dist-commercial-preview",
+    "office-lab:build": "tsc -b && node tools/commercial-office-lab/build.mjs",
+    "office-lab:serve": "node tools/commercial-office-lab/serve.mjs",
+    "office-lab:status": "python3 tools/commercial-office-lab/control.py status",
+    "office-lab:stop": "python3 tools/commercial-office-lab/control.py stop",
+    "office-lab:backup": "python3 tools/commercial-office-lab/control.py backup",
+    "office-lab:code": "node tools/commercial-office-lab/access-code.mjs",
+    "office-lab:test:api": "vitest run --config tools/commercial-office-lab/vitest.config.ts",
+    "office-lab:test:browser": "playwright test --config tools/commercial-office-lab/playwright.config.ts",
+    "office-lab:preservation": "python3 tools/commercial-office-lab/preservation.py"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.118.0",

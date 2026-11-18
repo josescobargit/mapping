@@ -1,0 +1,9 @@
+TASTESKILL · LINT   10 file(s)
+
+WARN
+  [shadow] Shadow. Elements at rest carry none; only real overlays (menu, dialog, sticky bar) may.  (2×)
+      src/features/commercial-office/office.css:42  box-shadow:
+      src/features/commercial-office/office.css:77  box-shadow:
+
+RESULT: 0 FAIL, 2 WARN
+Interface fragments marked data-ui keep their own borders and shadows. Any other line that must keep a flagged pattern for a real reason can carry the comment taste-skill-ignore.

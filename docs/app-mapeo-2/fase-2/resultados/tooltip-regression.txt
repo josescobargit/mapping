@@ -1,0 +1,12 @@
+
+> app-mapeo@0.1.0 office-lab:test:browser
+> playwright test --config tools/commercial-office-lab/playwright.config.ts --grep administrador:
+
+
+Running 1 test using 1 worker
+
+(node:3748) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tools/commercial-office-lab/browser.test.ts:46:1 › administrador: mapa nacional, agrupaciones, Galápagos y listado paginado sin duplicar farmacias (4.8s)
+
+  1 passed (5.8s)

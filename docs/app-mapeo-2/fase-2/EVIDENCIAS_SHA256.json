@@ -1,0 +1,190 @@
+{
+  "ACEPTACION.md": {
+    "bytes": 15997,
+    "sha256": "f2abd88fc73da65c8bbbaa7899534989a02edadc6ece632ae027fbc1ff18ea00"
+  },
+  "FINISH_REVIEW.md": {
+    "bytes": 7979,
+    "sha256": "eea8673c68327aaba22e58c2bef750c82ffb4bf2b646965972ba7fad1c1a5a43"
+  },
+  "FINISH_VERDICT.md": {
+    "bytes": 2710,
+    "sha256": "d8b2aca2f80107da76cfd770671333c66c1f03ce3d93425f0199d76c7a5c09c8"
+  },
+  "VERIFICACION.json": {
+    "bytes": 2108,
+    "sha256": "384a3707690de2f1593fc8ec3ec61df875bf028edc8a313f7b2f52b95c5c6d22"
+  },
+  "evidencias/office-desktop-dashboard.png": {
+    "bytes": 131886,
+    "sha256": "c676d7c4a0e7b58febaa1ac2516a706229571b70c825eca23e26a1a704aff266"
+  },
+  "evidencias/office-desktop-map.png": {
+    "bytes": 160667,
+    "sha256": "d2fff1f46742518fc89bc79d4e4e02ef3f652ff2d6e02351fcc0d81e47fdb82c"
+  },
+  "evidencias/office-empty-filters.png": {
+    "bytes": 135042,
+    "sha256": "a87f7485414ef572a2863c56dc1961ac3d9f54190d643f2ccf64497188a9d3bd"
+  },
+  "evidencias/office-field-denied.png": {
+    "bytes": 56084,
+    "sha256": "a9f6e36da10dfde35a76f569a5cd6efa28191dd5571a32fd300e58caca66615d"
+  },
+  "evidencias/office-filtered-state.png": {
+    "bytes": 133012,
+    "sha256": "dce95e0a25c0c1749fc3cf8f5baf5446cf7fdc5a150803867d6802e7f4267342"
+  },
+  "evidencias/office-galapagos-detail.png": {
+    "bytes": 139398,
+    "sha256": "e577feb5b2621fe61e7e71c2ee5051f043065d5d322e9c2f3dafb0f8cb2d2c26"
+  },
+  "evidencias/office-live-563-map.jpg": {
+    "bytes": 41666,
+    "sha256": "4094ea2fd7d832e373aa7d0d5c20a87054180aae93e807052a3441231073db6e"
+  },
+  "evidencias/office-live-563-top.jpg": {
+    "bytes": 37790,
+    "sha256": "fd6d0f9426bcc0ac3878db26cf1e98eadfa203f347aea82c20d16c6b8f2963c2"
+  },
+  "evidencias/office-mobile-detail.png": {
+    "bytes": 285878,
+    "sha256": "b2b828739bbc59dc709574c2c02fed3377b4017afabd660e46850a64cc8619f4"
+  },
+  "evidencias/office-mobile-filters.png": {
+    "bytes": 111227,
+    "sha256": "515901267f9a40bedbb70036ade8554fd47bff1ff61ed4fe6166acae1ac9e4a2"
+  },
+  "evidencias/office-mobile-map.png": {
+    "bytes": 77878,
+    "sha256": "82b40de10bd0f2c36cce6b0304b0e11af5c36f2b22435a5fcda79358a8dea4cf"
+  },
+  "evidencias/office-mobile-tooltip.png": {
+    "bytes": 57335,
+    "sha256": "74da1b1a6c6fe4f9f0b3950203ac2703fb670fb9f05077f6a9b4a4bbd23a2723"
+  },
+  "evidencias/office-private-photo-desktop.png": {
+    "bytes": 137721,
+    "sha256": "4eaee7746c3fb1859b42c537e4aaf329e28c89599be4427cbed03a06c34699fe"
+  },
+  "evidencias/office-query-error.png": {
+    "bytes": 164544,
+    "sha256": "151f670364a17b5175b33e1efb4de70f9dddf58196903a027d2854369e721844"
+  },
+  "evidencias/office-width-320-map.png": {
+    "bytes": 78375,
+    "sha256": "28cd589145a6a8d1fd2f0f24d17ce4c82cd996e5e15f5e461fb1675897efccd5"
+  },
+  "evidencias/office-width-768-map.png": {
+    "bytes": 142276,
+    "sha256": "9a258b310ce7cbab0c4b731e35bad8735094c1be23edd908c65df556fa1a4679"
+  },
+  "evidencias/offline-after-reload.png": {
+    "bytes": 85356,
+    "sha256": "ecb2238a5993162b18510014d53fa4d489c38f237a3fa01183bc5a7096ace961"
+  },
+  "evidencias/offline-pending.png": {
+    "bytes": 76251,
+    "sha256": "5b4c4e4993754172d91c8315ad44593bdc85f989407e5df210a6648a538c40ed"
+  },
+  "evidencias/online-history-private-photo.png": {
+    "bytes": 307639,
+    "sha256": "1fb15f4379dcd667cc01c070eb42770fefea07a6f68c3a984c35e4e03cf5ca7a"
+  },
+  "resultados/api-tests.txt": {
+    "bytes": 6981,
+    "sha256": "6a7d83b661c05968b03633ec47f479f91d88ca830a50d29fac3cc5c95602db8c"
+  },
+  "resultados/backup-result.json": {
+    "bytes": 485,
+    "sha256": "f0624f05489a78cc04954f7166d3ec2718042ab1e7155ada8334008800024b6f"
+  },
+  "resultados/browser-tests.txt": {
+    "bytes": 1815,
+    "sha256": "4b745ad09cf53d778894b6bc6d8dfea6c2c59f17aef5b797c9b4f3eda5a1bb90"
+  },
+  "resultados/build-auth.txt": {
+    "bytes": 1743,
+    "sha256": "95e71b20f03f975a5f18236871c2f99629fc979167175cba4de45494040d3090"
+  },
+  "resultados/build-commercial-preview.txt": {
+    "bytes": 760,
+    "sha256": "e8cd1666071bbf9ed7bc2eee034ae7df3f1104341587b19f60cc2c63ad049716"
+  },
+  "resultados/build-lab.txt": {
+    "bytes": 1950,
+    "sha256": "cd1ac8ff044be548a842134d78da81f0f02a06c8b6cf52d1a7f73283b2a999e7"
+  },
+  "resultados/build-main.txt": {
+    "bytes": 458,
+    "sha256": "566b3edc8cd0f2c1b5a77b201c779413c9a3a52dde199e3b8bd5895fc97a9616"
+  },
+  "resultados/build-operational.txt": {
+    "bytes": 1726,
+    "sha256": "d3240ce2082fb53301892e1240422fc13a9ad260c748e8cdee02e0b4f03835fe"
+  },
+  "resultados/impeccable-detect.json": {
+    "bytes": 3,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "resultados/lint.txt": {
+    "bytes": 36,
+    "sha256": "858a998fb5272459edbba003dc224a70d0180e3fb62c9b0bd3fe6cea3779e50b"
+  },
+  "resultados/live-osm-evidence.json": {
+    "bytes": 952,
+    "sha256": "dab5188c1806dffe77ec688a6c1c30e8f72db662e7b07f4bde69c9586cac3372"
+  },
+  "resultados/office-api-evidence.json": {
+    "bytes": 10716,
+    "sha256": "372faf3c6d06cdfe5b8dc7b7e3c64588cbbc76465031d658a1b0850136ebd50a"
+  },
+  "resultados/performance-before-result.json": {
+    "bytes": 976,
+    "sha256": "fd756b3e6ca13b19945b9a5b51aea4cf2ecf1816d42dff7a8de4ce7e63aca2fd"
+  },
+  "resultados/performance-result.json": {
+    "bytes": 1177,
+    "sha256": "e206fca8860f3cc501876a8e6e6377c68d55804cb685a6ec1464e05eb27ced79"
+  },
+  "resultados/performance.txt": {
+    "bytes": 905,
+    "sha256": "3efe52a9b11c7bdd23f6cbfe94c7622591dad5c43b7c8b6592080b5f3a679868"
+  },
+  "resultados/preservation-result.json": {
+    "bytes": 2094,
+    "sha256": "92904f97a980dc18e07fa76aba4878ffc35e44fdf50823c99afa3bd06ceac3b4"
+  },
+  "resultados/preservation.txt": {
+    "bytes": 163,
+    "sha256": "f5fed43a1d0962d22f6ddac459213f01ff23c36860b0eca7711455052e37fa1d"
+  },
+  "resultados/recovery-services.txt": {
+    "bytes": 1,
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  "resultados/recovery-start.txt": {
+    "bytes": 5668,
+    "sha256": "cf3740b8fd300cf37c06276970c433ba7e6b6797f3dbf6c69b03443e7a8ac333"
+  },
+  "resultados/taste-direction.json": {
+    "bytes": 9299,
+    "sha256": "366ab1126acbacac8698b0d1da356f44b25495de4aefff65b6bd3171b9277a6d"
+  },
+  "resultados/taste-inspect.txt": {
+    "bytes": 1860,
+    "sha256": "3691bce1ee7de64022bf8840f2187e2257b2a264330e16514a694cb4f64bbfce"
+  },
+  "resultados/taste-lint.txt": {
+    "bytes": 475,
+    "sha256": "cde6f0b764184c1ec9d9a482bbbe141182db9fd9883aa7c5bbfcc1ddeacaa192"
+  },
+  "resultados/tooltip-regression.txt": {
+    "bytes": 522,
+    "sha256": "a4958b7b683b7a5986eeefa1076ceb22559e3df486292f5bb28abe88cfb59ebe"
+  },
+  "resultados/unit-tests.txt": {
+    "bytes": 304,
+    "sha256": "ee18ea7a7dda4669791d369dd453ffe62d77ffd20065f5e8cdb118c36b2cb2f0"
+  }
+}

@@ -1,0 +1,20 @@
+
+> app-mapeo@0.1.0 office-lab:test:browser
+> playwright test --config tools/commercial-office-lab/playwright.config.ts
+
+
+Running 9 tests using 1 worker
+
+(node:3428) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tools/commercial-office-lab/browser.test.ts:46:1 › administrador: mapa nacional, agrupaciones, Galápagos y listado paginado sin duplicar farmacias (5.1s)
+  ✓  2 tools/commercial-office-lab/browser.test.ts:87:1 › filtros combinados conservan estado previo; detalle muestra sabores, 27 visitas y foto privada real (3.5s)
+  ✓  3 tools/commercial-office-lab/browser.test.ts:119:1 › dashboard: conteos reales, provincia/impulsador interactivos y resultado vacío explícito (2.5s)
+  ✓  4 tools/commercial-office-lab/browser.test.ts:142:1 › roles: campo no monta mapa ni consulta oficina; supervisor accede sin asignaciones territoriales (1.5s)
+  ✓  5 tools/commercial-office-lab/browser.test.ts:160:1 › fallo de red muestra recuperación y respuesta antigua no reemplaza los filtros nuevos (2.8s)
+  ✓  6 tools/commercial-office-lab/browser.test.ts:184:1 › responsive: mapa, filtros y detalle conservan información a 320, 390 y 768 px (5.7s)
+  ✓  7 tools/commercial-office-lab/capture.browser.test.ts:46:1 › registro completo online con GPS emulado, foto privada e historial propio (2.1s)
+  ✓  8 tools/commercial-office-lab/capture.browser.test.ts:112:1 › sin conexión conserva Blob y UUID tras recargar; reconexión sincroniza automáticamente una sola vez (1.3s)
+  ✓  9 tools/commercial-office-lab/capture.browser.test.ts:145:1 › cambio de cuenta en el mismo dispositivo no muestra ni envía pendientes ajenos; campo no abre mapa (1.5s)
+
+  9 passed (26.8s)

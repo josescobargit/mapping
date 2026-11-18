@@ -1,0 +1,15 @@
+{
+  "run_id": "c1d6e10958fe",
+  "created_at": 1794269035.685482,
+  "private": true,
+  "files": [
+    {
+      "path": "/Users/joseescobar/Documents/NEXXT/.local/l2-20261108/accepted-lab-backup.sql",
+      "sha256": "1a65949a00d50516c743539cb8f94596cb66629d2fde081d5b4d92370a6f0aa1"
+    },
+    {
+      "path": "/Users/joseescobar/Documents/NEXXT/.local/l2-20261108/accepted-lab-objects.tar",
+      "sha256": "8904612a77fbe1005587bad792fc1af3c42d7d9134dfab9220563ffaae9ec9c5"
+    }
+  ]
+}

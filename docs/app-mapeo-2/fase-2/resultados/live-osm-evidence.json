@@ -1,0 +1,42 @@
+{
+  "attribution": "© OpenStreetMap contributors, Natural Earth · referencia",
+  "bodyWidth": 563,
+  "height": 800,
+  "scaleShadow": "none",
+  "scrollY": 365.5555725097656,
+  "tiles": [
+    {
+      "loaded": true,
+      "referrerPolicy": "strict-origin-when-cross-origin"
+    },
+    {
+      "loaded": true,
+      "referrerPolicy": "strict-origin-when-cross-origin"
+    },
+    {
+      "loaded": true,
+      "referrerPolicy": "strict-origin-when-cross-origin"
+    },
+    {
+      "loaded": true,
+      "referrerPolicy": "strict-origin-when-cross-origin"
+    },
+    {
+      "loaded": true,
+      "referrerPolicy": "strict-origin-when-cross-origin"
+    },
+    {
+      "loaded": true,
+      "referrerPolicy": "strict-origin-when-cross-origin"
+    },
+    {
+      "loaded": true,
+      "referrerPolicy": "strict-origin-when-cross-origin"
+    },
+    {
+      "loaded": true,
+      "referrerPolicy": "strict-origin-when-cross-origin"
+    }
+  ],
+  "width": 563
+}

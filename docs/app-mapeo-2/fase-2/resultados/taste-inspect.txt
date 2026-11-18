@@ -1,0 +1,32 @@
+TASTESKILL · INSPECT   http://127.0.0.1:5221
+
+MEASURED (first viewport listed)
+  hero headline   "Cobertura comercial"  2 words · 1 line(s) · 24px (1.7vw) · -apple-system 650 · tracking -0.02em · leading 1.3
+  @768px          1 line(s) · 24px
+  @390px          1 line(s) · 22px
+  typefaces       -apple-system 100%
+  sizes in use    11 / 12 / 13 / 14 / 15 / 16 / 21 / 22 / 24 / 26 / 34 px   body 12px / 1.6
+  colour          page #f1f5f7 · sections #f1f5f7 #ffffff #e7eff2 · button #ffffff
+  page            1.2 screens · 460 words · 15 images · hero media 40% canvas
+  headings        1 · longest 1 line(s) · median - words
+
+FAIL — fix every one of these
+  [text-shadow] @1440px (+768, 390)  1 text-shadow(s).
+      → Remove; fix legibility with a scrim or a different crop.
+  [broken-image] @1440px (+768, 390)  Broken image(s): https://tile.openstreetmap.org/6/17/32.png, https://tile.openstreetmap.org/6/17/31.png, https://tile.openstreetmap.org/6/16/32.png, https://tile.openstreetmap.org/6/18/32.png
+      → Fix the URL or replace the asset.
+
+WARN — fix, or be able to defend
+  [tiny-text] @1440px (+768)  62% of the text is under 13px.
+      → Data and labels read at 13–14px; keep 11–12px for sublines and axis ticks.
+
+LOOK AT THE RENDER — open these with your image viewer / Read tool before saying anything about quality:
+  desktop 1440px  ../../l2-20261108/taste-inspect/desktop-fold.jpg
+                  ../../l2-20261108/taste-inspect/desktop-page-01.jpg
+  tablet 768px    ../../l2-20261108/taste-inspect/tablet-fold.jpg
+                  ../../l2-20261108/taste-inspect/tablet-page-01.jpg
+  mobile 390px    ../../l2-20261108/taste-inspect/mobile-fold.jpg
+                  ../../l2-20261108/taste-inspect/mobile-page-01.jpg
+
+report: ../../l2-20261108/taste-inspect/report.json
+RESULT: 2 FAIL, 1 WARN — not done.

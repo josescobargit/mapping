@@ -1,0 +1,82 @@
+{
+  "recorded_at": "2026-11-10T00:03:54.722869+00:00",
+  "purpose": "APP_MAPEO_PHASE_2_DISPOSABLE",
+  "run_id": "c1d6e10958fe",
+  "origin": "http://127.0.0.1:5221",
+  "engine_id": "cdf4a356-8f29-49b8-b489-14ef1dc8b6ba",
+  "project": "mapeo2-c1d6e10958fe",
+  "branch": "codex/app-mapeo-2-fase-2",
+  "head": "c7787e0ec415e6d357f1d3a8d4936f53378b618e",
+  "counts": {
+    "pharmacies": 44,
+    "located": 38,
+    "visits": 102,
+    "reviews": 55,
+    "photos": 23,
+    "auth_users": 4,
+    "core_migrations": 44,
+    "storage_migrations": 3
+  },
+  "services": [
+    {
+      "Service": "auth",
+      "State": "running",
+      "Health": "healthy",
+      "Ports": "127.0.0.1:55441->9999/tcp"
+    },
+    {
+      "Service": "db",
+      "State": "running",
+      "Health": "healthy",
+      "Ports": "127.0.0.1:55444->5432/tcp"
+    },
+    {
+      "Service": "mail",
+      "State": "running",
+      "Health": "healthy",
+      "Ports": "1025/tcp, 1110/tcp, 127.0.0.1:55445->8025/tcp"
+    },
+    {
+      "Service": "rest",
+      "State": "running",
+      "Health": "healthy",
+      "Ports": "127.0.0.1:55442->3000/tcp"
+    },
+    {
+      "Service": "storage",
+      "State": "running",
+      "Health": "healthy",
+      "Ports": "127.0.0.1:55443->5000/tcp"
+    }
+  ],
+  "gateway_http": 200,
+  "original_files_unchanged": 1177,
+  "main_head": "44ea862cdca5f5dd78646b9a62933f55fd75c4ef",
+  "main_clean": true,
+  "rc2_head": "1e208e7e4fb5e273274bb129d126c92a5a95ce55",
+  "rc2_clean": true,
+  "phase1_1_head_unchanged": true,
+  "no_commit_push_deployment": true,
+  "private_backup_available": true,
+  "production_ready": false,
+  "field_ready": false,
+  "automated_evidence": {
+    "unit_tests": {
+      "passed": 273,
+      "files": 17,
+      "log": "resultados/unit-tests.txt"
+    },
+    "real_http_tests": {
+      "passed": 35,
+      "files": 2,
+      "log": "resultados/api-tests.txt"
+    },
+    "browser_tests": {
+      "passed": 9,
+      "log": "resultados/browser-tests.txt"
+    },
+    "osm_automated_tiles_blocked": true,
+    "real_osm_verified_in_native_browser": true,
+    "physical_gps_camera_accepted": false
+  }
+}

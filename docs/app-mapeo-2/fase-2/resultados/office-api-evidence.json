@@ -1,0 +1,408 @@
+{
+  "run_id": "c1d6e10958fe",
+  "at": "2026-11-09T03:48:47.402Z",
+  "overview": {
+    "as_of": null,
+    "bounds": {
+      "east": -77.718,
+      "west": -90.313,
+      "north": 0.96,
+      "south": -3.994
+    },
+    "cities": 17,
+    "visits": 78,
+    "located": 29,
+    "workers": 2,
+    "activity": [
+      {
+        "id": "33eb4e8a-0c39-4155-acf4-d36ca3bc92e4",
+        "name": "ENSAYO · Ana Ríos",
+        "visits": 44,
+        "last_at": "2026-11-09T03:41:34.907+00:00",
+        "pharmacies": 16
+      },
+      {
+        "id": "36852b0a-bcf3-4fcd-a997-8311b6c1a069",
+        "name": "ENSAYO · Luis Mora",
+        "visits": 34,
+        "last_at": "2026-11-09T03:41:35.159+00:00",
+        "pharmacies": 19
+      }
+    ],
+    "geography": [
+      {
+        "located": 9,
+        "province": "Pichincha",
+        "pharmacies": 12
+      },
+      {
+        "located": 4,
+        "province": "Guayas",
+        "pharmacies": 4
+      },
+      {
+        "located": 2,
+        "province": "Azuay",
+        "pharmacies": 3
+      },
+      {
+        "located": 2,
+        "province": "Galápagos",
+        "pharmacies": 2
+      },
+      {
+        "located": 2,
+        "province": "Tungurahua",
+        "pharmacies": 2
+      },
+      {
+        "located": 1,
+        "province": "Carchi",
+        "pharmacies": 1
+      },
+      {
+        "located": 1,
+        "province": "Chimborazo",
+        "pharmacies": 1
+      },
+      {
+        "located": 1,
+        "province": "El Oro",
+        "pharmacies": 1
+      },
+      {
+        "located": 1,
+        "province": "Esmeraldas",
+        "pharmacies": 1
+      },
+      {
+        "located": 1,
+        "province": "Imbabura",
+        "pharmacies": 1
+      },
+      {
+        "located": 1,
+        "province": "Loja",
+        "pharmacies": 1
+      },
+      {
+        "located": 1,
+        "province": "Manabí",
+        "pharmacies": 1
+      }
+    ],
+    "provinces": 16,
+    "pharmacies": 34,
+    "generated_at": "2026-11-09T03:48:44.189752+00:00",
+    "product_states": {
+      "agotado": 9,
+      "disponible": 7,
+      "no_comercializa": 7,
+      "sin_informacion": 45
+    },
+    "without_location": 5,
+    "activity_has_more": false,
+    "geography_has_more": true
+  },
+  "map": {
+    "total": 29,
+    "features": [
+      {
+        "id": "d56e6087-4a75-49be-b9b8-721ac0678eb3",
+        "key": "71:127",
+        "name": "ENSAYO · Farmacia Río Verde",
+        "count": 1,
+        "bounds": {
+          "east": -79.65,
+          "west": -79.65,
+          "north": 0.96,
+          "south": 0.96
+        },
+        "states": {
+          "agotado": 0,
+          "disponible": 0,
+          "no_comercializa": 0,
+          "sin_informacion": 0
+        },
+        "status": "general",
+        "latitude": 0.96,
+        "longitude": -79.65,
+        "verified_at": null,
+        "verified_product": null
+      },
+      {
+        "id": null,
+        "key": "72:127",
+        "name": null,
+        "count": 2,
+        "bounds": {
+          "east": -77.718,
+          "west": -78.12,
+          "north": 0.812,
+          "south": 0.35
+        },
+        "states": {
+          "agotado": 0,
+          "disponible": 0,
+          "no_comercializa": 0,
+          "sin_informacion": 0
+        },
+        "status": "cluster",
+        "latitude": 0.581,
+        "longitude": -77.919,
+        "verified_at": null,
+        "verified_product": null
+      },
+      {
+        "id": "dfad5a05-3ae6-49fd-ad40-b064ef768a51",
+        "key": "63:128",
+        "name": "ENSAYO · Farmacia Puerto Ayora",
+        "count": 1,
+        "bounds": {
+          "east": -90.313,
+          "west": -90.313,
+          "north": -0.743,
+          "south": -0.743
+        },
+        "states": {
+          "agotado": 0,
+          "disponible": 0,
+          "no_comercializa": 0,
+          "sin_informacion": 0
+        },
+        "status": "general",
+        "latitude": -0.743,
+        "longitude": -90.313,
+        "verified_at": null,
+        "verified_product": null
+      },
+      {
+        "id": "6f608c54-646e-4f1c-80ba-23cf9c9974e8",
+        "key": "64:128",
+        "name": "ENSAYO · Farmacia Puerto Baquerizo",
+        "count": 1,
+        "bounds": {
+          "east": -89.61,
+          "west": -89.61,
+          "north": -0.9,
+          "south": -0.9
+        },
+        "states": {
+          "agotado": 0,
+          "disponible": 0,
+          "no_comercializa": 0,
+          "sin_informacion": 0
+        },
+        "status": "general",
+        "latitude": -0.9,
+        "longitude": -89.61,
+        "verified_at": null,
+        "verified_product": null
+      },
+      {
+        "id": "66260c8a-1f53-4591-8fad-3be02dfc2b9c",
+        "key": "70:128",
+        "name": "ENSAYO · Farmacia Nueva Esperanza",
+        "count": 1,
+        "bounds": {
+          "east": -80.454,
+          "west": -80.454,
+          "north": -1.054,
+          "south": -1.054
+        },
+        "states": {
+          "agotado": 0,
+          "disponible": 0,
+          "no_comercializa": 0,
+          "sin_informacion": 0
+        },
+        "status": "general",
+        "latitude": -1.054,
+        "longitude": -80.454,
+        "verified_at": null,
+        "verified_product": null
+      },
+      {
+        "id": "f2e99df4-473e-49fc-86a2-85badb265701",
+        "key": "71:128",
+        "name": "ENSAYO · Farmacia La Aurora",
+        "count": 1,
+        "bounds": {
+          "east": -79.17,
+          "west": -79.17,
+          "north": -0.25,
+          "south": -0.25
+        },
+        "states": {
+          "agotado": 0,
+          "disponible": 0,
+          "no_comercializa": 0,
+          "sin_informacion": 0
+        },
+        "status": "general",
+        "latitude": -0.25,
+        "longitude": -79.17,
+        "verified_at": null,
+        "verified_product": null
+      },
+      {
+        "id": null,
+        "key": "72:128",
+        "name": null,
+        "count": 13,
+        "bounds": {
+          "east": -77.813,
+          "west": -78.62,
+          "north": -0.175,
+          "south": -1.25
+        },
+        "states": {
+          "agotado": 0,
+          "disponible": 0,
+          "no_comercializa": 0,
+          "sin_informacion": 0
+        },
+        "status": "cluster",
+        "latitude": -0.419154153846154,
+        "longitude": -78.4604616153846,
+        "verified_at": null,
+        "verified_product": null
+      },
+      {
+        "id": null,
+        "key": "71:129",
+        "name": null,
+        "count": 3,
+        "bounds": {
+          "east": -79.885,
+          "west": -79.913,
+          "north": -2.08,
+          "south": -2.196
+        },
+        "states": {
+          "agotado": 0,
+          "disponible": 0,
+          "no_comercializa": 0,
+          "sin_informacion": 0
+        },
+        "status": "cluster",
+        "latitude": -2.14666666666667,
+        "longitude": -79.902,
+        "verified_at": null,
+        "verified_product": null
+      },
+      {
+        "id": null,
+        "key": "72:129",
+        "name": null,
+        "count": 2,
+        "bounds": {
+          "east": -78.004,
+          "west": -78.654,
+          "north": -1.492,
+          "south": -1.66
+        },
+        "states": {
+          "agotado": 0,
+          "disponible": 0,
+          "no_comercializa": 0,
+          "sin_informacion": 0
+        },
+        "status": "cluster",
+        "latitude": -1.576,
+        "longitude": -78.329,
+        "verified_at": null,
+        "verified_product": null
+      },
+      {
+        "id": null,
+        "key": "71:130",
+        "name": null,
+        "count": 4,
+        "bounds": {
+          "east": -79.008,
+          "west": -79.959,
+          "north": -2.9,
+          "south": -3.994
+        },
+        "states": {
+          "agotado": 0,
+          "disponible": 0,
+          "no_comercializa": 0,
+          "sin_informacion": 0
+        },
+        "status": "cluster",
+        "latitude": -3.2665,
+        "longitude": -79.29625,
+        "verified_at": null,
+        "verified_product": null
+      }
+    ],
+    "effective_zoom": 6
+  },
+  "paged_pharmacy_ids": [
+    "042daa94-e0f0-4390-afd9-da170553c89e",
+    "299563bc-884f-42a9-8efa-639fb2e71460",
+    "4526d5ce-3d14-4add-907d-8ac52bef878e",
+    "5f56ebce-5b00-4277-813e-e10b26a541da",
+    "a238f911-9a2f-41c3-9801-846c4394ec3d",
+    "c4b97eb7-c36b-496d-9ed7-2e7bbe632141",
+    "59a1bb2e-18f7-49f7-b73a-6f8a1d0a2ee3",
+    "3638db75-3237-45b6-a7a6-ddf58b97d960",
+    "c124a148-52c8-4d02-bfce-691ff74c951d",
+    "f56d2772-9002-47c6-ba39-5e982cd93b98",
+    "5e4c13b1-64f4-4f7d-853a-00856616d714",
+    "53a6f5c1-aca0-452f-8b7a-7eb68ef25027",
+    "f2e99df4-473e-49fc-86a2-85badb265701",
+    "3238d9cf-a051-47a5-8c16-20b19534b1c3",
+    "7d7e79ba-b023-4d1b-b062-9d0f38e4e00c",
+    "67312126-3995-4923-83c5-02f239be4f86",
+    "0509aaa5-ed6e-4579-b9ac-462ddedbf379",
+    "4ada401b-b5cd-480d-bbb1-23ff0b88003f",
+    "674693e4-c599-40fc-8828-87ff7eae8b77",
+    "ce3dd508-01c8-4c38-a55b-cef6a0572c94",
+    "66260c8a-1f53-4591-8fad-3be02dfc2b9c",
+    "5b0a658e-d08a-4c27-9f30-e40da01c61b2",
+    "dfad5a05-3ae6-49fd-ad40-b064ef768a51",
+    "6f608c54-646e-4f1c-80ba-23cf9c9974e8",
+    "d56e6087-4a75-49be-b9b8-721ac0678eb3",
+    "1d6303e5-ae3f-4dca-8be8-aa8afd0f2af8",
+    "9acaca7a-360e-4ceb-8f5e-a08a2e318996",
+    "3e4470ce-44e2-48b0-8972-4251e0897f01",
+    "e2a326e9-548e-4142-b861-1e93caea8c97",
+    "055a4a85-d6f8-48ed-9fbf-1e8acaf27901",
+    "e3790a33-59ff-4bf1-a463-fea072af34ec",
+    "67a618f4-abb3-4f08-9271-d397496ea189",
+    "abc5ae41-46f3-440e-8c59-55a08a65f068",
+    "4a0fd341-651a-4b06-8f1d-66e8ca988176"
+  ],
+  "complete_history": [
+    "9b3fe9a4-addd-4621-a2cb-84194a3ee409",
+    "4d0c383f-bfb1-4d5f-9031-727dcbcc0b11",
+    "d4adf1cb-682f-4a4a-9cff-0482503c1098",
+    "538ccb2a-1fdb-4c84-a097-2ae8a4228da4",
+    "f1fe7972-4419-4616-8dca-3fb08dc245b8",
+    "a46ae2cb-dcbb-4c61-9445-d645d6416263",
+    "65284984-39ac-4f9f-921d-b7d932a992f9",
+    "f716a5d8-87bf-41cf-a1d0-ccfe4e5745b0",
+    "67b0b3d3-bc56-402e-b86f-ce5a0b75c01d",
+    "41b3105a-624b-4593-9415-02767aaa5af5",
+    "fef273ea-2933-48f0-a26d-27ac39b8332b",
+    "a072403f-0b0d-4a27-8f3c-82766e0d6fbf",
+    "eeb8fd90-760e-485c-b113-9418af69058d",
+    "efdab4db-0bf1-40de-93ae-6b1c8f0ae200",
+    "7317e277-fbc3-42ef-8ba7-af04793b7a0d",
+    "af2b5439-561b-482b-a35d-6bc62beddd5c",
+    "2e1d5a77-5597-4287-be17-f6ac5119ea6e",
+    "2fb70c53-e522-4831-b3a2-92d706792a91",
+    "de2ba8df-73c9-4f2d-a307-b1a8c95e6b9d",
+    "8153ca65-4061-4b2d-bdd8-e232ab6a62f9",
+    "13a51a4e-6668-4f21-ac4c-a4f3c1d99181",
+    "037dd0bc-429c-415d-89a0-e3c0413bd17b",
+    "bce80d21-e44e-4552-9498-5fb26fbc6c41",
+    "1acc0f5c-c0ba-4aa0-b575-bfed7e7a4846",
+    "d8d481d9-b761-488d-89c5-cecfde8d4246",
+    "042e33a4-f4c3-4caa-88bf-87a1774593f4",
+    "0b555584-7caa-4111-9482-0a6205ee552e"
+  ]
+}

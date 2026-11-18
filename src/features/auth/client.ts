@@ -1,5 +1,6 @@
 import { createPersonnelRepository } from '../personnel/repository'
 import { createCommercialRepository } from '../commercial/repository'
+import { createOfficeRepository } from '../commercial-office/repository'
 import { createOfflineRepository } from '../offline/repository'
 import { createDashboardRepository } from '../dashboard/repository'
 import { createReviewRepository } from '../reviews/repository'
@@ -24,6 +25,7 @@ export function browserAuthPort(url: string, publicKey: string, storage: Storage
   async function rpc(name: string) { const {data,error}=await client.rpc(name); if(error)throw Object.assign(Error('No se pudo verificar la operación de sesión'),{accessDenied:error.code==='42501'}); return data }
   return {
     commercial:createCommercialRepository(client),
+    commercialOffice:createOfficeRepository(client),
     personnel:createPersonnelRepository(client,origin,publicKey),
     offline:createOfflineRepository(client),
     dashboard:createDashboardRepository(client),

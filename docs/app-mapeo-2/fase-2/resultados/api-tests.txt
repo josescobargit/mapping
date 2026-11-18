@@ -1,0 +1,45 @@
+
+ RUN  v4.1.11 /Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-fase-2
+
+ ✓ tools/commercial-office-lab/office.api.test.ts > Fase 2 · consultas nacionales reales > anónimo y ambos impulsadores no ejecutan ninguna RPC nacional aunque conozcan IDs 213ms
+ ✓ tools/commercial-office-lab/office.api.test.ts > Fase 2 · consultas nacionales reales > supervisor sin zonas y administrador leen el mismo alcance nacional y Galápagos 41ms
+ ✓ tools/commercial-office-lab/office.api.test.ts > Fase 2 · consultas nacionales reales > indicadores coinciden con tablas autorizadas: farmacias únicas, visitas, provincias y ciudades declaradas 122ms
+ ✓ tools/commercial-office-lab/office.api.test.ts > Fase 2 · consultas nacionales reales > una revisión más antigua recibida tarde y una visita sin revisión no reemplazan el estado más nuevo 36ms
+ ✓ tools/commercial-office-lab/office.api.test.ts > Fase 2 · consultas nacionales reales > inicio de período no borra revisión previa; fin inclusivo UTC-5 permite reconstruir el estado conocido 29ms
+ ✓ tools/commercial-office-lab/office.api.test.ts > Fase 2 · consultas nacionales reales > producto nunca revisado es Sin información y no Agotado; cada sabor conserva su verificación 19ms
+ ✓ tools/commercial-office-lab/office.api.test.ts > Fase 2 · consultas nacionales reales > sin producto/sabor el marcador es neutral; filtrado lleva la última variante verificada identificada 13ms
+ ✓ tools/commercial-office-lab/office.api.test.ts > Fase 2 · consultas nacionales reales > agrupaciones cuentan una farmacia por ID y conservan establecimientos cercanos independientes 28ms
+ ✓ tools/commercial-office-lab/office.api.test.ts > Fase 2 · consultas nacionales reales > fichas sin coordenadas figuran en estadísticas/listado pero no obtienen puntos de sus visitas posteriores 21ms
+ ✓ tools/commercial-office-lab/office.api.test.ts > Fase 2 · consultas nacionales reales > filtros combinados de provincia/ciudad/farmacia/cadena/impulsador/producto/sabor/estado/fechas se aplican en servidor 16ms
+ ✓ tools/commercial-office-lab/office.api.test.ts > Fase 2 · consultas nacionales reales > listado usa cursor determinista sin saltos ni duplicados y admite páginas pequeñas 57ms
+ ✓ tools/commercial-office-lab/office.api.test.ts > Fase 2 · consultas nacionales reales > historial completo pagina 27 visitas aunque el panel filtre un día; incluye actividades, observaciones y fotos sin URLs públicas 38ms
+ ✓ tools/commercial-office-lab/office.api.test.ts > Fase 2 · consultas nacionales reales > opciones de filtros son privadas, paginadas y dependientes de provincia/producto sin exponer emails 34ms
+ ✓ tools/commercial-office-lab/office.api.test.ts > Fase 2 · consultas nacionales reales > grafías en mayúscula/minúscula no duplican cobertura ni opciones; las fichas conservan su identidad 19ms
+ ✓ tools/commercial-office-lab/office.api.test.ts > Fase 2 · consultas nacionales reales > supervisor/admin autorizan foto privada real y campo ajeno no obtiene ruta ni firma ni endpoint público 67ms
+ ✓ tools/commercial-office-lab/office.api.test.ts > Fase 2 · consultas nacionales reales > entradas inválidas se rechazan: área, zoom, página y disponibilidad sin producto/sabor 17ms
+ ✓ tools/commercial-office-lab/office.api.test.ts > Fase 2 · consultas nacionales reales > revocar supervisor bloquea su JWT existente en todas las RPC nacionales y Storage autenticado 2820ms
+ ✓ tools/commercial-office-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > migración deja permisos efectivos y restaura el límite del rol técnico sin privilegios de superusuario 513ms
+ ✓ tools/commercial-office-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > Auth emite sesiones reales y PostgREST reconoce los cuatro perfiles ficticios 205ms
+ ✓ tools/commercial-office-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > anónimo y JWT manipulado no reciben acceso comercial 5ms
+ ✓ tools/commercial-office-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > campo busca todas las farmacias por nombre sin obtener el GPS maestro 67ms
+ ✓ tools/commercial-office-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > campo y supervisor no administran catálogos; admin sí 15ms
+ ✓ tools/commercial-office-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > sin GPS, confirmación o producto/actividad, el backend rechaza sin guardar 27ms
+ ✓ tools/commercial-office-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > guarda una visita real con dos sabores, varias actividades y observación 36ms
+ ✓ tools/commercial-office-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > repetir el mismo envío es idempotente y otra visita del día no mueve el maestro 33ms
+ ✓ tools/commercial-office-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > las farmacias cercanas se crean independientes y la ficha sin GPS conserva su vacío 32ms
+ ✓ tools/commercial-office-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > productos no revisados no se sobrescriben y Otro no entra en catálogo 27ms
+ ✓ tools/commercial-office-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > RLS impide visitas y revisiones ajenas, edición maestra y lectura de auditoría privada 50ms
+ ✓ tools/commercial-office-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > supervisor y admin tienen lectura nacional comercial sin asignaciones territoriales 552ms
+ ✓ tools/commercial-office-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > sube y confirma un archivo en Storage real, manteniendo el bucket privado 58ms
+ ✓ tools/commercial-office-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > foto ajena y endpoint público no entregan el archivo privado 55ms
+ ✓ tools/commercial-office-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > Storage rechaza formatos no aprobados y objetos sin reserva propia 16ms
+ ✓ tools/commercial-office-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > URL firmada deja de autorizar al vencer su plazo 2214ms
+ ✓ tools/commercial-office-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > una respuesta perdida después del acuse conserva la idempotencia al reenviar visita y foto 270ms
+ ✓ tools/commercial-office-lab/api.test.ts > Supabase real aislado · Auth, PostgREST y Storage > revocación de acceso bloquea el JWT existente en PostgREST y Storage 2154ms
+
+ Test Files  2 passed (2)
+      Tests  35 passed (35)
+   Start at  22:48:43
+   Duration  10.81s (transform 49ms, setup 0ms, import 117ms, tests 10.49s, environment 0ms)
+
+JSON report written to /Users/joseescobar/Documents/NEXXT/.local/l2-20261108/api-vitest.json

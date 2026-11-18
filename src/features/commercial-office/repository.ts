@@ -1,0 +1,35 @@
+import type { SupabaseClient } from '@supabase/supabase-js'
+import { CommercialError, createCommercialRepository } from '../commercial/repository'
+import { cleanFilters, filterProblem } from './domain'
+import type { OfficeRepository, Filters, Page, MapResult, Overview, PharmacyDetail, Options } from './types'
+export class OfficeError extends Error {
+  constructor(message: string, readonly denied = false) { super(message) }
+}
+export function createOfficeRepository(client: SupabaseClient): OfficeRepository {
+  async function rpc<T>(name: string, input: Record<string, unknown>, signal?: AbortSignal): Promise<T> {
+    const request = client.rpc(name, input)
+    const { data, error } = await (signal ? request.abortSignal(signal) : request)
+    if (signal?.aborted) throw new DOMException('Consulta cancelada', 'AbortError')
+    if (error) {
+      if (['42501', 'PGRST301', 'PGRST302'].includes(error.code)) throw new OfficeError('Tu sesión no autoriza esta consulta. Vuelve a verificar el acceso.', true)
+      if (error.code === 'P0002') throw new OfficeError('La farmacia no está disponible. Actualiza el listado.')
+      throw new OfficeError('No se pudo consultar el servidor. Conservamos los filtros; vuelve a intentar.')
+    }
+    if (!data || typeof data !== 'object') throw new OfficeError('El servidor devolvió una respuesta incompleta. Vuelve a intentar.')
+    return data as T
+  }
+  function filters(value: Filters) { const problem = filterProblem(value); if (problem) throw new OfficeError(problem); return cleanFilters(value) }
+  function page<T>(value: Page<T>): Page<T> { if (!Array.isArray(value.items) || typeof value.has_more !== 'boolean') throw new OfficeError('Página incompleta. Vuelve a intentar.'); return value }
+  return {
+    async overview(f, signal) { const value = await rpc<Overview>('commercial_office_overview', { filters: filters(f) }, signal); if (!Number.isFinite(value.pharmacies) || !Array.isArray(value.activity) || !value.product_states) throw new OfficeError('Indicadores incompletos. Vuelve a intentar.'); return value },
+    async pharmacies(f, cursor = null, bounds = null, signal) { return page(await rpc('commercial_office_pharmacies', { filters: filters(f), cursor, bounds, page_size: 20 }, signal)) },
+    async map(f, bounds, zoom, signal) { const value = await rpc<MapResult>('commercial_office_map', { filters: filters(f), bounds, zoom }, signal); if (!Array.isArray(value.features) || !Number.isFinite(value.total)) throw new OfficeError('Puntos incompletos. Vuelve a intentar.'); return value },
+    detail(id, asOf, offset = 0, signal) { return rpc<PharmacyDetail>('commercial_office_detail', { pharmacy_id: id, as_of: asOf || null, product_offset: offset }, signal) },
+    async history(id, cursor = null, signal) { return page(await rpc('commercial_office_history', { pharmacy_id: id, cursor, page_size: 20 }, signal)) },
+    async options(kind, search = '', scope = '', after = '', signal) { const value = await rpc<Options>('commercial_office_options', { kind, search, scope, after, page_size: 40 }, signal); if (!Array.isArray(value.items)) throw new OfficeError('Opciones incompletas. Vuelve a intentar.'); return value },
+    async photoUrl(id) {
+      try { return await createCommercialRepository(client).photoUrl(id) }
+      catch (error) { if (error instanceof CommercialError && error.code === 'access') throw new OfficeError('La sesión no autoriza esta fotografía.', true); throw error }
+    },
+  }
+}

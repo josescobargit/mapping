@@ -1,5 +1,6 @@
 import type { PersonnelRepository } from '../personnel/types'
 import type { CommercialRepository } from '../commercial/types'
+import type { OfficeRepository } from '../commercial-office/types'
 import type { OfflineRepository } from '../offline/types'
 import type { DashboardRepository } from '../dashboard/types'
 import type { ReviewRepository } from '../reviews/types'
@@ -19,6 +20,7 @@ export function commercialFieldSessionAllowed(state: AuthState, disconnected: bo
 }
 export interface AuthPort {
   commercial?: CommercialRepository
+  commercialOffice?: OfficeRepository
   personnel?: PersonnelRepository
   offline?: OfflineRepository
   dashboard?: DashboardRepository
@@ -49,7 +51,7 @@ export function authRoute(hash:string,access:Access):string|null {
  const prefix=`#/${access.role}/`
  if(!hash.startsWith(prefix))return null
  const path=hash.slice(prefix.length)
- if(path==='comercial'&&access.role==='field')return path
+ if(path==='comercial')return path
  if(path==='usuarios'&&access.role==='admin'&&access.scope_mode==='global')return path
  if(path==='mapa'&&access.role!=='field')return path
  if(['locales','solicitudes','agenda','rutas','ejecucion','reportes','incidencias','acciones'].includes(path))return path

@@ -1,0 +1,39 @@
+{
+  "run_id": "c1d6e10958fe",
+  "at": "2026-11-09T03:26:42.160Z",
+  "synthetic_additional_pharmacies": 10000,
+  "synthetic_additional_visits": 30000,
+  "synthetic_additional_reviews": 30000,
+  "target": "PostgreSQL real, consultas públicas bajo rol authenticated con sesión administrativa ficticia",
+  "results": [
+    {
+      "name": "overview",
+      "execution_ms": 5512.754,
+      "planning_ms": 0.003
+    },
+    {
+      "name": "page",
+      "execution_ms": 5478.586,
+      "planning_ms": 0.005
+    },
+    {
+      "name": "map",
+      "execution_ms": 5204.459,
+      "planning_ms": 0.004
+    }
+  ],
+  "persistent_data_before": {
+    "pharmacies": 29,
+    "visits": 61,
+    "reviews": 29,
+    "audit": 137
+  },
+  "persistent_data_after": {
+    "pharmacies": 29,
+    "visits": 61,
+    "reviews": 29,
+    "audit": 137
+  },
+  "rolled_back": true,
+  "limitations": "Medición local de una ejecución, sin concurrencia, sin SLA ni equivalencia a capacidad de producción."
+}
