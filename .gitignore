@@ -1,4 +1,5 @@
-node_modules/
+# Sin barra final: también ignora node_modules cuando es un symlink.
+node_modules
 dist/
 coverage/
 .env
