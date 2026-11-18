@@ -34,9 +34,10 @@ export type Submission = {
   photos: PhotoManifest[]
 }
 export type LocalPhoto = PhotoManifest & { blob: Blob }
-export type QueueState = 'pending' | 'syncing' | 'synced' | 'error'
+export type QueueState = 'pending' | 'syncing' | 'synced' | 'error' | 'review'
 export const queueLabels: Record<QueueState, string> = {
   pending: 'Pendiente de enviar', syncing: 'Sincronizando', synced: 'Sincronizado', error: 'Error de sincronización',
+  review: 'Requiere revisión',
 }
 export type PendingVisit = {
   id: string; kind: 'visit' | 'pharmacy'; owner: string; pharmacy_name: string; created_at: string; state: QueueState

@@ -41,7 +41,7 @@ export function createCommercialRepository(client: SupabaseClient): CommercialRe
     async history(offset = 0) { return rows<VisitHistory>(await rpc('commercial_own_history', { page_offset: offset })) },
     async createPharmacy(owner, pharmacy) {
       const problem = validatePharmacy(pharmacy)
-      if (problem) throw Error(problem)
+      if (problem) throw new CommercialError(problem, 'validation')
       await identity(owner)
       const id = await rpc<string>('commercial_create_pharmacy', { pharmacy })
       if (id !== pharmacy.id) throw Error('El servidor no confirmó la farmacia. Conservamos el pendiente.')
@@ -49,7 +49,7 @@ export function createCommercialRepository(client: SupabaseClient): CommercialRe
     },
     async submit(owner: string, submission: Submission, photos: LocalPhoto[]) {
       const problem = validateSubmission(submission)
-      if (problem) throw Error(problem)
+      if (problem) throw new CommercialError(problem, 'validation')
       await identity(owner)
       const receipt = await rpc<string>('commercial_submit_visit', { submission })
       if (receipt !== submission.visit_id) throw Error('Respuesta de guardado inválida; la visita sigue pendiente.')

@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { IDBFactory } from 'fake-indexeddb'
 import { CommercialIndexedStore } from '../../src/features/commercial/storage'
 import { CommercialSynchronizer, enqueuePharmacy, enqueueVisit } from '../../src/features/commercial/sync'
+import { CommercialError } from '../../src/features/commercial/repository'
 import { emptyCatalogue } from '../../src/features/commercial/types'
 import type { CommercialRepository } from '../../src/features/commercial/types'
 import { ids, pharmacy, submission } from './fixtures'
@@ -85,6 +86,61 @@ describe('Contingencia · IndexedDB real de prueba', () => {
     const sync = new CommercialSynchronizer(store, { submit: async () => ids.pharmacy } as unknown as CommercialRepository, () => true)
     await sync.send(ids.owner)
     expect((await store.list(ids.owner))[0]).toMatchObject({ state: 'error', submission: { visit_id: ids.visit } })
+  })
+  describe('SYNC-01 · un rechazo permanente no bloquea la cola', () => {
+    const second = '70000000-0000-4000-8000-000000000002'
+    async function enqueueTwo() {
+      await enqueueVisit(store, ids.owner, submission({ recorded_at: '2026-11-05T18:01:00Z' }), [], 'Primera')
+      await enqueueVisit(store, ids.owner, submission({ visit_id: second, recorded_at: '2026-11-05T18:05:00Z' }), [], 'Segunda')
+    }
+    const byId = async () => Object.fromEntries((await store.list(ids.owner)).map(entry => [entry.id, entry]))
+
+    it('primera entrada inválida y segunda válida: la segunda se sincroniza y la primera queda para revisión', async () => {
+      await enqueueTwo()
+      const submit = vi.fn(async (_owner: string, value: { visit_id: string }) => {
+        if (value.visit_id === ids.visit) throw new CommercialError('El servidor rechazó los datos. Conservamos la visita para revisión.', 'validation')
+        return value.visit_id
+      })
+      const sync = new CommercialSynchronizer(store, { submit } as unknown as CommercialRepository, () => true)
+      await sync.send(ids.owner)
+      expect(submit.mock.calls.map(call => call[1].visit_id)).toEqual([ids.visit, second])
+      const entries = await byId()
+      expect(entries[ids.visit]).toMatchObject({ state: 'review', error: 'El servidor rechazó los datos. Conservamos la visita para revisión.', submission: { visit_id: ids.visit } })
+      expect(entries[second]).toMatchObject({ state: 'synced', receipt: second, submission: null })
+    })
+
+    it('error de red: se detiene y conserva todas las entradas', async () => {
+      await enqueueTwo()
+      const submit = vi.fn().mockRejectedValue(new CommercialError('No se pudo confirmar el envío. Revisa la conexión y reintenta; el pendiente se conserva.', 'network'))
+      const sync = new CommercialSynchronizer(store, { submit } as unknown as CommercialRepository, () => true)
+      await sync.send(ids.owner)
+      expect(submit).toHaveBeenCalledTimes(1)
+      const entries = await byId()
+      expect(entries[ids.visit]).toMatchObject({ state: 'error', submission: { visit_id: ids.visit } })
+      expect(entries[second]).toMatchObject({ state: 'pending', submission: { visit_id: second } })
+    })
+
+    it('error de sesión también detiene la cola sin marcar revisión', async () => {
+      await enqueueTwo()
+      const submit = vi.fn().mockRejectedValue(new CommercialError('La sesión no permite esta operación.', 'access'))
+      const sync = new CommercialSynchronizer(store, { submit } as unknown as CommercialRepository, () => true)
+      await sync.send(ids.owner)
+      expect(submit).toHaveBeenCalledTimes(1)
+      expect((await byId())[second]).toMatchObject({ state: 'pending' })
+    })
+
+    it('la entrada en revisión no se reenvía sola; el reintento manual sí la incluye', async () => {
+      await enqueueVisit(store, ids.owner, submission(), [], 'Prueba')
+      const submit = vi.fn().mockRejectedValueOnce(new CommercialError('Rechazada', 'conflict')).mockResolvedValue(ids.visit)
+      const sync = new CommercialSynchronizer(store, { submit } as unknown as CommercialRepository, () => true)
+      await sync.send(ids.owner)
+      await sync.send(ids.owner)
+      expect(submit).toHaveBeenCalledTimes(1)
+      expect((await store.list(ids.owner))[0]).toMatchObject({ state: 'review' })
+      await sync.send(ids.owner, { retryReview: true })
+      expect(submit).toHaveBeenCalledTimes(2)
+      expect((await store.list(ids.owner))[0]).toMatchObject({ state: 'synced', receipt: ids.visit })
+    })
   })
   it('respuesta tardía de otra pestaña no resucita un envío ya confirmado', async () => {
     const entry = await enqueueVisit(store, ids.owner, submission(), [], 'Prueba')

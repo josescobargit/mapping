@@ -55,7 +55,7 @@
 .commercial-queue-row p { grid-column: 1 / -1; font-size: 13px; }
 .commercial-queue-state { font-size: 13px; text-align: right; }
 .commercial-state-synced { color: var(--positive); }
-.commercial-state-pending, .commercial-state-error { color: var(--warning); }
+.commercial-state-pending, .commercial-state-error, .commercial-state-review { color: var(--warning); }
 .commercial-history-row { border-bottom: 1px solid var(--border); padding: 16px 0; }
 .commercial-history-row summary { cursor: pointer; min-height: 44px; }
 .commercial-history-row summary span { display: block; margin: 6px 0 0 16px; font-size: 13px; color: var(--muted); }

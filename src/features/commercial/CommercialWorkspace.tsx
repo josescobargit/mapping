@@ -41,9 +41,9 @@ export function CommercialWorkspace({ owner, expiresAt, repo, logout, accountLin
     synchronizer.current = current
     return () => { synchronizer.current = null }
   }, [repo, store, readQueue])
-  const sync = useCallback(async () => {
+  const sync = useCallback(async (retryReview = false) => {
     if (preview) return
-    try { await synchronizer.current?.send(owner); await readQueue() }
+    try { await synchronizer.current?.send(owner, { retryReview }); await readQueue() }
     catch (e) { if (mounted.current) setError(errorText(e)) }
   }, [owner, readQueue, preview])
   const prepare = useCallback(async () => {
@@ -124,7 +124,7 @@ export function CommercialWorkspace({ owner, expiresAt, repo, logout, accountLin
         if (authorization.current.online) void sync()
       }} />}</div>
       {tab === 'history' && <div className="commercial-history">
-        <section className="commercial-section"><div className="commercial-section-heading"><h2>En este dispositivo</h2><button onClick={() => void sync()} disabled={!online || preview || queue.every(q => q.state === 'synced')}>Reintentar envío</button></div>
+        <section className="commercial-section"><div className="commercial-section-heading"><h2>En este dispositivo</h2><button onClick={() => void sync(true)} disabled={!online || preview || queue.every(q => q.state === 'synced')}>Reintentar envío</button></div>
           <p className="commercial-help">Los pendientes se envían automáticamente al recuperar conexión con la aplicación abierta. No cierres sesión ni borres los datos del navegador mientras haya trabajo pendiente. Si cierras esta pestaña, vuelve a ingresar con conexión para recuperar los pendientes de esta cuenta.</p>
           {!queue.length && <p>{preview ? 'La evaluación visual no carga registros del dispositivo.' : 'No hay registros guardados en este dispositivo para esta cuenta.'}</p>}
           {queue.map(row => <article key={row.id} className="commercial-queue-row"><div><h3>{row.pharmacy_name}</h3><time>{date(row.created_at)}</time><small>{row.kind === 'pharmacy' ? 'Farmacia' : 'Visita'} {row.id}</small></div>
