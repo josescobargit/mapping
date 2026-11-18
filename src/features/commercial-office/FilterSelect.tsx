@@ -1,8 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import type { Choice, OfficeRepository, OptionKind, Options } from './types'
 
-type Props = { label: string; value: string; display?: string; kind: OptionKind; scope?: string; repo: OfficeRepository; change: (choice: Choice) => void; denied: (error: unknown) => void }
-export function FilterSelect({ label, value, display, kind, scope = '', repo, change, denied }: Props) {
+type Props = { label: string; value: string; display?: string; disabled?:boolean; kind: OptionKind; scope?: string; repo: OfficeRepository; change: (choice: Choice) => void; denied: (error: unknown) => void }
+export function FilterSelect({ label, value, display, disabled=false, kind, scope = '', repo, change, denied }: Props) {
   const [open, setOpen] = useState(false), [search, setSearch] = useState(''), [data, setData] = useState<Options | null>(null)
   const [busy, setBusy] = useState(false), [error, setError] = useState('')
   const trigger = useRef<HTMLButtonElement>(null), input = useRef<HTMLInputElement>(null), popup = useRef<HTMLDivElement>(null)
@@ -41,7 +41,7 @@ export function FilterSelect({ label, value, display, kind, scope = '', repo, ch
     }
   }}>
     <span id={id + '-label'} className="office-field-label">{label}</span>
-    <button type="button" ref={trigger} aria-labelledby={id + '-label ' + id + '-value'} aria-haspopup="listbox" aria-expanded={open} aria-controls={id} onClick={() => { setSearch(''); setData(null); setOpen(!open) }}>
+    <button type="button" disabled={disabled} ref={trigger} aria-labelledby={id + '-label ' + id + '-value'} aria-haspopup="listbox" aria-expanded={open} aria-controls={id} onClick={() => { setSearch(''); setData(null); setOpen(!open) }}>
       <span id={id + '-value'}>{value ? display || value : 'Todos'}</span><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
     </button>
     {open && <div className="office-select-popup" ref={popup} onMouseDown={event=>{if((event.target as HTMLElement).closest('button'))event.preventDefault()}}>

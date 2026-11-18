@@ -1,0 +1,41 @@
+{
+  "legacyCallsUnchanged": true,
+  "roles": [
+    {
+      "role": "admin",
+      "exactIdAllowed": true,
+      "count": 76
+    },
+    {
+      "role": "supervisor",
+      "exactIdAllowed": true,
+      "count": 76
+    },
+    {
+      "role": "fieldA",
+      "officeDenied": true
+    },
+    {
+      "role": "anonymous",
+      "officeDenied": true
+    }
+  ],
+  "invalidInputs": [
+    {
+      "rejected": true,
+      "code": "22023"
+    },
+    {
+      "rejected": true,
+      "code": "22023"
+    },
+    {
+      "rejected": true,
+      "code": "22023"
+    },
+    {
+      "rejected": true,
+      "code": "22023"
+    }
+  ]
+}

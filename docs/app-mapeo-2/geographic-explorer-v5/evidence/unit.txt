@@ -1,0 +1,13 @@
+
+> app-mapeo@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.11 /Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-geographic-explorer-v5
+
+
+ Test Files  23 passed (23)
+      Tests  302 passed (302)
+   Start at  20:57:46
+   Duration  3.77s (transform 2.59s, setup 0ms, import 4.67s, tests 5.19s, environment 2.18s)
+

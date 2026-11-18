@@ -1,0 +1,20 @@
+{
+  "at": "2026-11-17T02:22:34.634385+00:00",
+  "unit_tests": 302,
+  "browser": {
+    "startTime": "2026-11-17T02:16:05.302Z",
+    "duration": 184284.693,
+    "expected": 55,
+    "skipped": 1,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "scroll_emulated_combinations": 32,
+  "native_combinations": 24,
+  "native_wheel_keyboard_checks": 48,
+  "exact_presentation_cases": 12,
+  "security_complete": true,
+  "no_cloud": true,
+  "no_commit_push_deploy": true,
+  "user_visual_approval": false
+}

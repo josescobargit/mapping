@@ -1,5 +1,9 @@
 import type { ReactNode } from 'react'
 const paths:Record<string,ReactNode>={
+ locate:<><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></>,
+ collapse:<><path d="M3 8h5V3M21 8h-5V3M16 21v-5h5M8 21v-5H3"/></>,
+ expand:<><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"/></>,
+ panel:<><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M14 4v16M6 9h5M6 13h5"/></>,
  map:<><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2Z"/><path d="M9 3v16M15 5v16"/></>,
  visits:<><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h3"/></>,
  pharmacy:<><path d="M3 10h18M5 10v11h14V10M3 10l2-7h14l2 7M10 21v-6h4v6"/><path d="M9 6h6"/></>,

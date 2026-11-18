@@ -3,8 +3,8 @@ import { dateTime, labels, number } from './domain'
 import { OfficeSkeleton } from './OfficeSkeleton'
 import type { OfficeRepository, OfficeVisit, Page, PharmacyDetail as Detail } from './types'
 
-type Props = { backLabel?: string; selectedVisitId?: string; revision?: number; onLocated?: (latitude:number|null,longitude:number|null)=>void; id: string; asOf?: string; repo: OfficeRepository; back: () => void; denied: (error: unknown) => void }
-export function PharmacyDetail({ backLabel='Volver a farmacias', id, asOf, repo, back, denied, selectedVisitId, revision = 0, onLocated }: Props) {
+type Props = { selectedProductId?:string;selectedProductLabel?:string;backLabel?: string; selectedVisitId?: string; revision?: number; onLocated?: (latitude:number|null,longitude:number|null)=>void; id: string; asOf?: string; repo: OfficeRepository; back: () => void; denied: (error: unknown) => void }
+export function PharmacyDetail({ selectedProductId,selectedProductLabel,backLabel='Volver a farmacias', id, asOf, repo, back, denied, selectedVisitId, revision = 0, onLocated }: Props) {
   const [detail, setDetail] = useState<Detail | null>(null), [history, setHistory] = useState<Page<OfficeVisit> | null>(null)
   const [loading, setLoading] = useState(true), [moreBusy, setMoreBusy] = useState(false), [error, setError] = useState(''), [retry, setRetry] = useState(0)
   const [selectedVisit,setSelectedVisit]=useState<OfficeVisit|null>(null)
@@ -36,23 +36,7 @@ export function PharmacyDetail({ backLabel='Volver a farmacias', id, asOf, repo,
     catch (e) { if (!abort?.signal.aborted) { denied(e); setError('No se pudieron cargar más productos. Reintenta.') } }
     finally { if (!abort?.signal.aborted) setMoreBusy(false) }
   }
-  const pharmacy = detail?.pharmacy
-  useEffect(()=>{if(pharmacy)onLocated?.(pharmacy.latitude,pharmacy.longitude)},[pharmacy,onLocated])
-  return <section className="office-detail" aria-label="Detalle de farmacia" aria-busy={loading}>
-    <div className="office-side-heading"><button onClick={back}>{backLabel}</button></div>
-    {loading && <OfficeSkeleton kind="detail" label={selectedVisitId?"Consultando establecimiento, visita seleccionada e historial…":"Consultando establecimiento e historial…"} rows={3}/>}
-    {error && <div className="office-error" role="alert"><p>{error}</p><button onClick={() => setRetry(value => value + 1)}>Reintentar detalle</button></div>}
-    {detail && pharmacy && <>
-      <div className="office-detail-heading"><h2 ref={heading} tabIndex={-1}>{pharmacy.name}</h2><p>{pharmacy.city}, {pharmacy.province}</p><p>{pharmacy.chain_label}</p></div>
-      {selectedVisit&&<section className="operations-selected-visit" aria-label="Visita seleccionada"><h3>Visita seleccionada</h3><Visit visit={selectedVisit} repo={repo} denied={denied} highlighted/></section>}
-      {pharmacy.latitude===null&&<p className="office-help">Esta farmacia aún no tiene coordenadas maestras ni marcador. El GPS de sus visitas se conserva por separado y no cambia su ubicación principal.</p>}
-      <dl className="office-facts"><div><dt>Dirección o referencia</dt><dd>{pharmacy.address || 'Sin referencia registrada'}</dd></div>
-        <div><dt>Ubicación principal</dt><dd>{pharmacy.latitude === null ? 'Sin coordenadas. Incluida en listados y estadísticas.' : `${pharmacy.latitude.toFixed(6)}, ${pharmacy.longitude!.toFixed(6)}`}</dd></div>
-        {pharmacy.latitude !== null && <div><dt>Captura inicial</dt><dd>{pharmacy.initial_captured_at ? dateTime(pharmacy.initial_captured_at) : 'Sin fecha de captura'} · {pharmacy.initial_accuracy === null ? 'Precisión no registrada' : `${number(Math.round(pharmacy.initial_accuracy))} m de precisión`}</dd></div>}
-        <div><dt>Registrada por</dt><dd>{pharmacy.created_by_name} · {dateTime(pharmacy.created_at)}</dd></div>
-        <div><dt>Última visita</dt><dd>{detail.last_visit_at ? dateTime(detail.last_visit_at) : 'Sin visitas registradas'}</dd></div>
-      </dl>
-      <section className="office-detail-section"><h3>Disponibilidad por producto y sabor</h3><p className="office-help">Última revisión conocida{asOf ? ` hasta ${asOf}` : ''}. Una visita sin revisión conserva el estado anterior.</p>
+  const productsContent=detail&&(<section className="office-detail-section"><h3>Disponibilidad por producto y sabor</h3><p className="office-help">Última revisión conocida{asOf ? ` hasta ${asOf}` : ''}. Una visita sin revisión conserva el estado anterior.</p>
         {detail.products.length === 0 && <p>No hay productos en el catálogo.</p>}
         <div className="office-current-products">{detail.products.map(product => <article key={product.id}>
           <h4>{product.label}{!product.active && <small> · Catálogo inactivo</small>}</h4>
@@ -61,7 +45,25 @@ export function PharmacyDetail({ backLabel='Volver a farmacias', id, asOf, repo,
           {product.client_clock_suspect && <p className="office-clock-note">Hora del dispositivo por revisar.</p>}
         </article>)}</div>
         {detail.products_has_more && <button disabled={moreBusy} onClick={() => void moreProducts()}>Cargar más productos</button>}
-      </section>
+      </section>)
+  const pharmacy = detail?.pharmacy
+  useEffect(()=>{if(pharmacy)onLocated?.(pharmacy.latitude,pharmacy.longitude)},[pharmacy,onLocated])
+  return <section className="office-detail" aria-label="Detalle de farmacia" aria-busy={loading}>
+    <div className="office-side-heading"><button onClick={back}>{backLabel}</button></div>
+    {loading && <OfficeSkeleton kind="detail" label={selectedVisitId?"Consultando establecimiento, visita seleccionada e historial…":"Consultando establecimiento e historial…"} rows={3}/>}
+    {error && <div className="office-error" role="alert"><p>{error}</p><button onClick={() => setRetry(value => value + 1)}>Reintentar detalle</button></div>}
+    {detail && pharmacy && <>
+      <div className="office-detail-heading"><h2 ref={heading} tabIndex={-1}>{pharmacy.name}</h2><p>{pharmacy.city}, {pharmacy.province}</p><p>{pharmacy.chain_label}</p></div>
+      {selectedProductId&&<SelectedProduct initial={detail} productId={selectedProductId} label={selectedProductLabel} asOf={asOf} repo={repo} denied={denied}/>}
+      {selectedVisit&&<section className="operations-selected-visit" aria-label="Visita seleccionada"><h3>Visita seleccionada</h3><Visit visit={selectedVisit} repo={repo} denied={denied} highlighted/></section>}
+      {pharmacy.latitude===null&&<p className="office-help">Esta farmacia aún no tiene coordenadas maestras ni marcador. El GPS de sus visitas se conserva por separado y no cambia su ubicación principal.</p>}
+      <dl className="office-facts"><div><dt>Dirección o referencia</dt><dd>{pharmacy.address || 'Sin referencia registrada'}</dd></div>
+        <div><dt>Ubicación principal</dt><dd>{pharmacy.latitude === null ? 'Sin coordenadas. Incluida en listados y estadísticas.' : `${pharmacy.latitude.toFixed(6)}, ${pharmacy.longitude!.toFixed(6)}`}</dd></div>
+        {pharmacy.latitude !== null && <div><dt>Captura inicial</dt><dd>{pharmacy.initial_captured_at ? dateTime(pharmacy.initial_captured_at) : 'Sin fecha de captura'} · {pharmacy.initial_accuracy === null ? 'Precisión no registrada' : `${number(Math.round(pharmacy.initial_accuracy))} m de precisión`}</dd></div>}
+        <div><dt>Registrada por</dt><dd>{pharmacy.created_by_name} · {dateTime(pharmacy.created_at)}</dd></div>
+        <div><dt>Última visita</dt><dd>{detail.last_visit_at ? dateTime(detail.last_visit_at) : 'Sin visitas registradas'}</dd></div>
+      </dl>
+      {selectedProductId?<details className="office-current-catalogue"><summary>Otros productos y sabores</summary>{productsContent}</details>:productsContent}
       <section className="office-detail-section"><h3>Historial completo <span>({number(detail.visit_count)} visitas)</span></h3><p className="office-help">Incluye todas las visitas, independientemente de los filtros del panel. Horarios UTC−5.</p>
         {history?.items.length === 0 && <p>Aún no hay visitas registradas para esta farmacia.</p>}
         {history?.items.filter(v=>v.id!==selectedVisit?.id).map(visit => <Visit key={visit.id} visit={visit} repo={repo} denied={denied} />)}
@@ -98,4 +100,21 @@ function PrivatePhoto({ id, ready, index, repo, denied }: { id: string; ready: b
   }}>{busy ? 'Autorizando…' : `Ver fotografía privada ${index}`}</button>}{error && <p role="alert">{error}</p>}
     {url && <img src={url} alt={`Fotografía privada ${index} de esta visita`} onError={() => { setUrl(''); setError('El enlace venció o no se pudo cargar. Vuelve a abrir la fotografía.') }} />}
   </div>
+}
+
+function SelectedProduct({initial,productId,label,asOf,repo,denied}:{initial:Detail;productId:string;label?:string;asOf?:string;repo:OfficeRepository;denied:(error:unknown)=>void}){
+ const first=initial.products.find(p=>p.id===productId)
+ const [found,setFound]=useState<{source:Detail;id:string;value:Detail['products'][number]|null;error:string}|null>(null),[retry,setRetry]=useState(0)
+ useEffect(()=>{
+  if(first||!initial.products_has_more)return
+  const abort=new AbortController()
+  async function find(){
+   let page=initial
+   try{while(page.products_has_more&&!abort.signal.aborted){page=await repo.detail(initial.pharmacy.id,asOf,page.product_offset+page.products.length,abort.signal);const product=page.products.find(p=>p.id===productId);if(product){if(!abort.signal.aborted)setFound({source:initial,id:productId,value:product,error:''});return}if(!page.products.length)break}if(!abort.signal.aborted)setFound({source:initial,id:productId,value:null,error:'La variante no aparece en el catálogo consultado. Actualiza los datos.'})}catch(e){if(!abort.signal.aborted){denied(e);setFound({source:initial,id:productId,value:null,error:'No se pudo consultar esta variante. Reintenta.'})}}
+  }
+  void find();return()=>abort.abort()
+ },[initial,first,productId,asOf,repo,denied,retry])
+ const current=found?.id===productId&&found.source===initial?found:null
+ const product=first??current?.value,error=current?.error||(!first&&!initial.products_has_more?'La variante no está disponible en el catálogo consultado. Actualiza los datos.':'')
+ return <section className="office-selected-product" aria-label="Variante seleccionada"><h3>{label??'Variante seleccionada'}</h3>{product?<><span className={`office-status office-status-${product.availability}`}><i className={`office-point office-point-${product.availability}`} aria-hidden="true"/>{labels[product.availability]}</span><p>{product.verified_at?dateTime(product.verified_at):'Sin revisión registrada'}{product.worker_name?' · '+product.worker_name:''}</p><p>Estado actual conocido{asOf?' hasta '+asOf:''}. El historial conserva lo observado en cada visita.</p></>:error?<p role="alert">{error}<button onClick={()=>{setFound(null);setRetry(v=>v+1)}}>Reintentar variante</button></p>:<p role="status">Consultando la variante seleccionada…</p>}</section>
 }

@@ -1,0 +1,35 @@
+{
+  "distinct_engines": true,
+  "clone_tables_initially_verified": 100,
+  "v4_business_tables_rows_and_hashes_unchanged": 11,
+  "v4_original_functions_unchanged": true,
+  "rls_policies_identical": 203,
+  "v5_migration": {
+    "applied_in_v5_only": true,
+    "target_engine": "c3eedec3-ad26-4f04-8198-d2cfaba2680b",
+    "database": "mapeo_explorer_v5_ready",
+    "migration": "20261112010000_explorer_exact_presentation.sql",
+    "sha256": "60588184ec2ee93de606344fb8499463ab815207118523531a1eacbd223990bf",
+    "functions": [
+      [
+        "private",
+        "c21_gate",
+        "mapeo_commercial"
+      ],
+      [
+        "private",
+        "c21_products",
+        "mapeo_commercial"
+      ],
+      [
+        "public",
+        "commercial_office_recent",
+        "mapeo_commercial"
+      ]
+    ],
+    "owners_preserved": true,
+    "tables_rls_grants_auth_unchanged": true,
+    "source_backend_writes": false
+  },
+  "source_backend_mutations": false
+}

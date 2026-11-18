@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type * as Leaflet from 'leaflet'
 import type { GeoJsonObject } from 'geojson'
 import 'leaflet/dist/leaflet.css'
@@ -13,7 +13,7 @@ import {contextMessage} from './product-context'
 import type {ProductContext} from './product-context'
 
 export type MapViewport={latitude:number;longitude:number;zoom:number}
-type Props = { productContext?:ProductContext; modernMarkers?:boolean; restoreViewport?:MapViewport|null; rememberViewport?:(viewport:MapViewport)=>void; selectedId?: string; focusZoom?: number; repo: OfficeRepository; filters: Filters; revision: number; focusBounds: Bounds | null; select: (id: string) => void; area: (bounds: Bounds) => void; denied: (error: unknown) => void }
+type Props = { restoreClusterFocus?:DisplayFeature|null; exploreCluster?:(feature:DisplayFeature)=>void; productContext?:ProductContext; modernMarkers?:boolean; restoreViewport?:MapViewport|null; rememberViewport?:(viewport:MapViewport)=>void; selectedId?: string; focusZoom?: number; repo: OfficeRepository; filters: Filters; revision: number; focusBounds: Bounds | null; select: (id: string) => void; area: (bounds: Bounds) => void; denied: (error: unknown) => void }
 type MapSelection={id:string|undefined;bounds:Bounds|null}
 function selectedFeature(feature:DisplayFeature,selection:MapSelection){
  if(!selection.id)return false
@@ -23,11 +23,12 @@ function selectedFeature(feature:DisplayFeature,selection:MapSelection){
  return insideFeature(latitude,longitude,feature)
 }
 type Runtime = { L: typeof Leaflet; map: Leaflet.Map; markers: Leaflet.LayerGroup }
-export function NationalMap({ productContext, modernMarkers=false, restoreViewport, rememberViewport, selectedId, focusZoom = 13, repo, filters, revision, focusBounds, select, area, denied }: Props) {
-  const element = useRef<HTMLDivElement>(null), actions = useRef({ select, area, rememberViewport })
+export function NationalMap({ restoreClusterFocus, exploreCluster, productContext, modernMarkers=false, restoreViewport, rememberViewport, selectedId, focusZoom = 13, repo, filters, revision, focusBounds, select, area, denied }: Props) {
+  const element = useRef<HTMLDivElement>(null), actions = useRef({ select, area, rememberViewport, exploreCluster })
   const chosenFrame = useRef<Bounds | null>(null)
   const selected = useRef<MapSelection>({id:selectedId,bounds:focusBounds})
   const markerFeatures=useRef(new Map<Leaflet.Marker,DisplayFeature>())
+  const keyboardOrigin=useRef<{feature:DisplayFeature;force:boolean}|null>(null)
   const referenceLayer=useRef<Leaflet.GeoJSON|null>(null), pulseUntil=useRef(0), lastSelected=useRef<string|undefined>(undefined)
   const clusterOrigin=useRef<HTMLElement|null>(null),layerControl=useRef<HTMLDetailsElement>(null)
   const clusterContext=useRef<{id:string;signature:string}|null>(null),clusterPanel=useRef<HTMLDivElement>(null)
@@ -36,6 +37,25 @@ export function NationalMap({ productContext, modernMarkers=false, restoreViewpo
   const [runtime, setRuntime] = useState<Runtime | null>(null), [view, setView] = useState<{ bounds: Bounds; zoom: number } | null>(null)
   const [result, setResult] = useState<MapResult | null>(null), [busy, setBusy] = useState(true), [error, setError] = useState(''), [retry, setRetry] = useState(0)
   const resultFilters=useRef('')
+  const captureMarkerFocus=useCallback(()=>{
+    if(keyboardOrigin.current?.force)return
+    const panel=document.getElementById('explorer-panel')
+    if(selected.current.id&&panel&&!panel.hidden)return
+    for(const [marker,feature] of markerFeatures.current)if(marker.getElement()===document.activeElement){keyboardOrigin.current={feature,force:false};break}
+  },[])
+  const restoreKeyboardFocus=useCallback(()=>{
+    if(!runtime||!keyboardOrigin.current||!markerFeatures.current.size)return
+    const pending=keyboardOrigin.current,source=pending.feature,entries=[...markerFeatures.current]
+    const match=entries.find(([,f])=>f.key===source.key||!!source.id&&f.id===source.id)??entries.find(([,f])=>f.count>1&&f.members.some(b=>source.members.some(a=>a.west<=b.east&&a.east>=b.west&&a.south<=b.north&&a.north>=b.south)))
+    const target=match?.[0].getElement()??element.current
+    requestAnimationFrame(()=>{
+      if(!target?.isConnected)return
+      const active=document.activeElement
+      if(active===document.body||active===element.current||active?.matches('.office-map-marker,.office-map-cluster')||pending.force&&active?.hasAttribute('data-explorer-panel-trigger'))target.focus({preventScroll:true})
+      if(keyboardOrigin.current===pending)keyboardOrigin.current=null
+    })
+  },[runtime])
+  useEffect(()=>{if(restoreClusterFocus){keyboardOrigin.current={feature:restoreClusterFocus,force:true};restoreKeyboardFocus()}},[restoreClusterFocus,restoreKeyboardFocus])
   const colorReady=modernMarkers?productContext?.mode==='ready':!!(filters.product||filters.variant)
   const [tilesFailed, setTilesFailed] = useState(false), [referenceLoaded, setReferenceLoaded] = useState(false)
   useEffect(() => {
@@ -46,7 +66,7 @@ export function NationalMap({ productContext, modernMarkers=false, restoreViewpo
     return()=>clearTimeout(timer)
   }, [selectedId,focusBounds])
   useEffect(()=>{if(!runtime||!referenceLayer.current)return;const pane=runtime.map.getPane('office-reference');if(pane)pane.hidden=!showReference;if(showReference)referenceLayer.current.addTo(runtime.map);else referenceLayer.current.remove()},[runtime,showReference,referenceLoaded])
-  useEffect(() => { actions.current = { select, area, rememberViewport } }, [select, area, rememberViewport])
+  useEffect(() => { actions.current = { select, area, rememberViewport, exploreCluster } }, [select, area, rememberViewport, exploreCluster])
   useEffect(() => {
     let live = true, map: Leaflet.Map | undefined, observer: ResizeObserver | undefined, timer: ReturnType<typeof setTimeout> | undefined
     const abort = new AbortController()
@@ -66,6 +86,7 @@ export function NationalMap({ productContext, modernMarkers=false, restoreViewpo
       L.tileLayer(tileUrl, { maxZoom: 19, minZoom: 2, noWrap: true, keepBuffer: 1, updateWhenIdle: true, updateWhenZooming: false,
         referrerPolicy: 'strict-origin-when-cross-origin' }).on('tileerror', () => { if (live) setTilesFailed(true) }).addTo(current)
       const markers = L.layerGroup().addTo(current)
+      if(modernMarkers)current.on('resize zoomstart',()=>{captureMarkerFocus();markers.clearLayers();markerFeatures.current.clear()})
       const emit = () => {
         clearTimeout(timer)
         timer = setTimeout(() => {
@@ -81,13 +102,13 @@ export function NationalMap({ productContext, modernMarkers=false, restoreViewpo
       let lastWidth = 0, reframing = false
       observer = new ResizeObserver(() => {
         reframing = true
-        current.invalidateSize()
-        const width = current.getSize().x
-        if (width <= 0 || width === lastWidth) { reframing = false; return }
-        lastWidth = width
-        const b = chosenFrame.current ?? (width < 600 ? mainland : ecuador)
-        current.fitBounds([[b.south, b.west], [b.north, b.east]], { padding: [24, 24], maxZoom: 13, animate: false })
-        reframing = false
+        const center=current.getCenter(),zoom=current.getZoom(),first=lastWidth===0
+        current.invalidateSize({pan:false})
+        const width=current.getSize().x
+        if(width<=0){reframing=false;return}
+        if(first){const b=chosenFrame.current??(width<600?mainland:ecuador);current.fitBounds([[b.south,b.west],[b.north,b.east]],{padding:[24,24],maxZoom:13,animate:false})}
+        else current.setView(center,zoom,{animate:false})
+        lastWidth=width;reframing=false
       }); observer.observe(element.current)
       current.on('dragend', () => { const b = current.getBounds(); chosenFrame.current = { west: b.getWest(), east: b.getEast(), south: b.getSouth(), north: b.getNorth() } })
       current.on('zoomend', () => { if (!reframing) { const b = current.getBounds(); chosenFrame.current = { west: b.getWest(), east: b.getEast(), south: b.getSouth(), north: b.getNorth() } } })
@@ -102,7 +123,7 @@ export function NationalMap({ productContext, modernMarkers=false, restoreViewpo
       }).catch(() => { /* OSM remains the primary basemap. No invented geometry. */ })
     }).catch(() => { if (live) { setError('No se pudo iniciar el mapa. Recarga la página o consulta el listado.'); setBusy(false) } })
     return () => { live = false; abort.abort(); clearTimeout(timer); observer?.disconnect(); map?.remove() }
-  }, [])
+  }, [modernMarkers,captureMarkerFocus])
   useEffect(()=>{if(runtime&&restoreViewport){runtime.map.setView([restoreViewport.latitude,restoreViewport.longitude],restoreViewport.zoom,{animate:false});const b=runtime.map.getBounds();chosenFrame.current={west:b.getWest(),east:b.getEast(),south:b.getSouth(),north:b.getNorth()}}},[runtime,restoreViewport])
   useEffect(() => {
     if (!runtime || !focusBounds) return
@@ -113,11 +134,11 @@ export function NationalMap({ productContext, modernMarkers=false, restoreViewpo
   useEffect(() => {
     if (!runtime || !view) return
     const abort = new AbortController()
-    runtime.markers.clearLayers();markerFeatures.current.clear()
+    captureMarkerFocus();runtime.markers.clearLayers();markerFeatures.current.clear()
     queueMicrotask(() => { if (!abort.signal.aborted) { setBusy(true); setResult(null); setError('');if(!clusterContext.current)setCluster(null);else if(!selected.current.id&&clusterContext.current.signature!==JSON.stringify(filters)){clusterContext.current=null;setCluster(null)} } })
     repo.map(filters, view.bounds, view.zoom, abort.signal).then(data => {if(!abort.signal.aborted){resultFilters.current=JSON.stringify(filters);setResult(data)}}).catch(e => { if (!abort.signal.aborted) { denied(e); setError('No se pudieron consultar los puntos. Reintenta o consulta las farmacias del listado.') } }).finally(() => { if (!abort.signal.aborted) setBusy(false) })
     return () => abort.abort()
-  }, [runtime, view, repo, filters, revision, retry, denied])
+  }, [runtime, view, repo, filters, revision, retry, denied,captureMarkerFocus])
   useEffect(()=>{
       if(!runtime||!result||resultFilters.current!==JSON.stringify(filters))return
       const data=result
@@ -149,14 +170,16 @@ export function NationalMap({ productContext, modernMarkers=false, restoreViewpo
         marker.getElement()?.setAttribute('aria-pressed',String(selectedFeature(feature,selected.current)))
         marker.getElement()?.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();marker.fire('click')}})
         if(feature.id)marker.getElement()?.setAttribute('data-pharmacy-id',feature.id)
+        if(cluster)marker.getElement()?.setAttribute('data-cluster-key',feature.key)
         marker.on('click', () => {
           if (!cluster && feature.id) {const center=runtime.map.getCenter();actions.current.rememberViewport?.({latitude:center.lat,longitude:center.lng,zoom:runtime.map.getZoom()});actions.current.select(feature.id); return }
           clusterOrigin.current=marker.getElement()??null;clusterContext.current=null;setClusterFilters(filters)
-          marker.closeTooltip();setCluster(feature)
+          marker.closeTooltip();if(actions.current.exploreCluster){setCluster(null);actions.current.exploreCluster(feature)}else setCluster(feature)
         })
       }
+      restoreKeyboardFocus()
       if(clusterContext.current&&!selected.current.id)requestAnimationFrame(()=>{const button=clusterPanel.current?.querySelector<HTMLElement>(`[data-cluster-pharmacy-id="${clusterContext.current?.id}"]`);button?.scrollIntoView({block:'nearest',behavior:'instant'});button?.focus({preventScroll:true})})
-  },[runtime,result,filters,modernMarkers,colorReady])
+  },[runtime,result,filters,modernMarkers,colorReady,restoreKeyboardFocus])
   function closeCluster(){clusterContext.current=null;setCluster(null);const target=clusterOrigin.current?.isConnected?clusterOrigin.current:element.current;requestAnimationFrame(()=>{target?.scrollIntoView({block:'nearest',behavior:'instant'});target?.focus({preventScroll:true})})}
   function zoomCluster(){if(!runtime||!cluster)return;const b=expandedBounds(cluster.bounds);chosenFrame.current=b;runtime.map.fitBounds([[b.south,b.west],[b.north,b.east]],{padding:[45,45],maxZoom:Math.min(19,runtime.map.getZoom()+3),animate:!window.matchMedia('(prefers-reduced-motion: reduce)').matches,duration:.3});closeCluster()}
   function frame(b: Bounds) { chosenFrame.current = b; runtime?.map.fitBounds([[b.south, b.west], [b.north, b.east]], { padding: [24, 24], maxZoom: 12, animate: false }) }

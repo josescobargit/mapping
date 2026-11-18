@@ -1,6 +1,6 @@
 ---
 name: "APP MAPEO 2.0"
-description: "Oficina verde Operate; sistema heredado conservado y delimitado."
+description: "Oficina verde Operate; explorador V5 en revisión y sistemas fuera de alcance conservados."
 colors:
   accent: "#105c46"
   accent-soft: "#e8f3ee"
@@ -16,6 +16,7 @@ colors:
   positive-soft: "#e8f3ee"
   office-missing: "#66716c"
   office-out: "#b42332"
+  explorer-out: "#bd4638"
   office-not-sold: "#475569"
   search-hover: "#0b4937"
   out-soft: "#fff0f1"
@@ -152,6 +153,51 @@ typography:
     fontSize: "34px"
     fontWeight: 500
     lineHeight: 1
+  explorer-headline:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    fontSize: "21px"
+    fontWeight: 650
+    lineHeight: 1.2
+    letterSpacing: "-.025em"
+  explorer-mobile-headline:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    fontSize: "19px"
+    fontWeight: 650
+    lineHeight: 1.2
+    letterSpacing: "-.025em"
+  explorer-detail-title:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    fontSize: "18px"
+    fontWeight: 600
+    lineHeight: 1.35
+    letterSpacing: "-.02em"
+  explorer-control:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    fontSize: "13px"
+    fontWeight: 400
+    lineHeight: 1.5
+  explorer-meta:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    fontSize: "12px"
+    fontWeight: 400
+    lineHeight: 1.5
+  explorer-caption:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    fontSize: "11px"
+    fontWeight: 400
+    lineHeight: 1.4
+  explorer-cluster-count:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    fontSize: "15px"
+    fontWeight: 650
+    lineHeight: 1
+    letterSpacing: "-.03em"
+  explorer-cluster-count-long:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    fontSize: "12px"
+    fontWeight: 650
+    lineHeight: 1
+    letterSpacing: "-.04em"
 rounded:
   control: "8px"
   panel: "12px"
@@ -202,10 +248,31 @@ components:
     rounded: "{rounded.control}"
     padding: "10px 12px"
   filter-chip:
-    backgroundColor: "{colors.raised}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.accent-soft}"
+    textColor: "{colors.accent}"
+    typography: "{typography.explorer-meta}"
     rounded: "{rounded.control}"
-    padding: "4px 8px"
+    padding: "6px 10px"
+    height: "44px"
+  explorer-nav-active:
+    backgroundColor: "{colors.active}"
+    textColor: "{colors.accent}"
+    typography: "{typography.body}"
+    rounded: "{rounded.control}"
+    padding: "12px"
+    height: "48px"
+  explorer-map-action:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.explorer-control}"
+    rounded: "{rounded.control}"
+    padding: "7px 10px"
+    height: "44px"
+  explorer-panel-heading:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.explorer-control}"
+    padding: "8px 12px"
   panel:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
@@ -222,9 +289,9 @@ components:
   cluster:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-    width: "36px"
-    height: "34px"
-    typography: "{typography.map-count}"
+    width: "44px"
+    height: "44px"
+    typography: "{typography.explorer-cluster-count}"
   legacy-button-primary:
     backgroundColor: "{colors.legacy-ink}"
     textColor: "{colors.legacy-surface}"
@@ -276,166 +343,139 @@ components:
     typography: "{typography.legacy-data}"
 ---
 # Design System: APP MAPEO 2.0
+
 ## Overview
 
 **Creative North Star: "Centro de inteligencia comercial geográfica"**
 
-La oficina es un plano de trabajo verde grisáceo: mapa real dominante, superficies blancas, tinta oscura y selección verde contenida. La jerarquía permite consultar durante sesiones largas y enlazar una recepción con su farmacia, visita y evidencia exactas. La identidad conserva APP MAPEO 2.0 y utiliza geometría SVG propia para marca e iconos.
+La oficina es un plano de trabajo verde grisáceo: cartografía real, superficies blancas, tinta oscura y selección verde contenida. La jerarquía permite consultar durante sesiones largas y enlazar una farmacia con su visita y evidencia exactas. La identidad conserva APP MAPEO 2.0 y su geometría SVG propia para marca e iconos.
 
-Este mundo corresponde a la base de diseño en revisión, code-led y modo Operate; la V2 no cuenta con aprobación visual del usuario: la familia sans del sistema es una decisión explícita, sin fuente remota ni display independiente. Su ámbito es `.visual-office` para administrador/supervisor; campo, acceso, cuentas y administración de catálogos mantienen el sistema anterior. Los tokens `legacy-*` conservan sus valores previos y describen ese ámbito, no variantes verdes intercambiables.
+La identidad verde pertenece a la oficina comercial (`.visual-office`). La composición del Explorador V5 se limita a la vista Mapa (`.explorer-office`): rail discreto, mapa amplio y panel opcional. Es una implementación code-led en modo Operate con dirección fijada por el usuario; V4 no fue aprobada visualmente y V5 sigue pendiente de revisión del usuario. Análisis, administración y campo no reciben el rediseño V5. Acceso, campo, cuentas y catálogos conservan los valores `legacy-*`; no son variantes verdes intercambiables.
 
 **Key Characteristics:**
-- Verde profundo para acción y selección; mapa general neutral sin variante.
-- Navegación lateral en escritorio y tres destinos inferiores en móvil.
-- Densidad compacta, cifras tabulares y filas con dos tiempos distinguibles.
+- Verde profundo para acción y selección; mapa inicial neutral sin variante.
+- Cartografía protagonista y panel que aparece por una consulta deliberada.
+- Sans de sistema, controles compactos y cifras tabulares.
 - Bordes suaves y profundidad reservada a marcadores y superposiciones.
 
-Extracción final del código y de once capturas locales abiertas en esta pasada; no es una propuesta pendiente. La autorización del rediseño permite reconciliar el DESIGN azul anterior conservando las decisiones heredadas bajo prefijo explícito. Referencia de alcance: `.impeccable/surfaces/src-features-commercial-office.md`. La relación de evidencia y sus límites está en `docs/app-mapeo-2/visual-refresh/SISTEMA_VISUAL.md`.
+Este registro se extrajo del código construido; documentar no equivale a aprobar el diseño. El contrato de superficie vigente está en `.impeccable/surfaces/src-features-commercial-office.md` y `docs/app-mapeo-2/geographic-explorer-v5/DIRECCION.md`. El documento anterior completo permanece en `docs/app-mapeo-2/geographic-explorer-v5/DESIGN_ANTERIOR.md` como historia, sin autoridad sobre V5.
 
 ## Colors
 
-Verde corporativo profundo sobre blancos ligeramente verdosos, con tinta de alto contraste y estados comerciales separados.
+Verde corporativo profundo sobre blancos ligeramente verdosos, con tinta oscura y estados comerciales separados. Los valores exactos normativos están en el frontmatter.
 
 ### Primary
-- **Verde de acción** (`accent`): Buscar, selección de navegación, foco y elementos activos.
-- **Verde de selección** (`accent-soft`, `active`): fondos suaves de navegación, selección y hover contextual.
-- **Verde de acción presionada por puntero** (`search-hover`): hover exclusivo del botón Buscar.
+- **Verde de acción** (`accent`): Buscar, selección de navegación, foco y acciones activas.
+- **Verde de selección** (`accent-soft`, `active`): fondos de selección y chips aplicados.
+- **Verde de búsqueda en hover** (`search-hover`): estado de puntero del botón Buscar.
 
 ### Secondary
-- **Verde de disponibilidad** (`positive`, `positive-soft`): estado Disponible; se acompaña de texto y círculo.
-- **Coral de agotado** (`office-out`, `out-soft`): Agotado con rombo y etiqueta; el ámbar queda reservado para advertencias reales.
-- **Gris frío de no comercializa** (`office-not-sold`, `not-sold-soft`): No comercializa con cuadrado y etiqueta; no implica alerta.
+- **Verde de disponibilidad** (`positive`, `positive-soft`): Disponible, texto y símbolo.
+- **Coral cálido del explorador** (`explorer-out`): Agotado exclusivamente en la vista Mapa V5; sobrescribe `--office-out` dentro de `.explorer-office`.
+- **Rojo de agotado de oficina** (`office-out`, `out-soft`): semántica previa fuera del explorador; su fondo suave también acompaña la etiqueta de Agotado del explorador.
+- **Gris azulado de no comercializa** (`office-not-sold`, `not-sold-soft`): estado comercial sin significado de alerta.
 
 ### Neutral
-- **Plano de trabajo** (`ground`): fondo continuo del área y rail.
-- **Superficie** (`surface`): mapa, filtros, filas, paneles y campos.
-- **Superficie secundaria** (`raised`): selección de visita, altas y hover general.
-- **Tinta** (`ink`): texto principal, marcadores generales y clusters.
-- **Contexto** (`muted`): etiquetas y texto secundario.
-- **División** (`border`): uniones, filas y bordes de panel.
+- **Plano de trabajo** (`ground`): fondo y navegación.
+- **Superficie** (`surface`): mapa, paneles y campos.
+- **Superficie secundaria** (`raised`): hover y agrupación de información.
+- **Tinta** (`ink`): texto, marcadores generales y conteos.
+- **Contexto** (`muted`): texto auxiliar y etiquetas.
+- **División** (`border`): paneles, uniones y filas.
 - **Contorno** (`control`): campos y botones secundarios.
-- **Información ausente** (`office-missing`): círculo hueco Sin información.
+- **Información ausente** (`office-missing`): marcador y anillo Sin información.
 
-**The Scoped World Rule.** Aplicar el mundo verde dentro de la oficina; conservar el sistema heredado en acceso, campo, cuentas y catálogos.
+**The Scoped World Rule.** Aplicar coral cálido solo en el explorador; conservar el verde de oficina y el sistema heredado en sus ámbitos existentes.
 
-Los aliases `active`, `positive-soft` y `accent-soft` coinciden por implementación; no implican una nueva rampa. `--accent-secondary` está declarado pero sin consumo en los componentes inspeccionados: no se convierte en token normativo de uso. Los colores `legacy-*` conservan el azul, pizarra y estados previos de `src/styles.css` y de la base heredada; no deben teñir el mapa verde ni usarse como sustituciones automáticas. Los rótulos de atribución y escala de Leaflet conservan algunos literales de tinta heredada; son integración cartográfica, no otro acento de marca.
+Los aliases `active`, `positive-soft` y `accent-soft` coinciden por implementación. Las declaraciones antiguas de estados al principio de la hoja son sobrescritas por su refinamiento posterior: no constituyen opciones de paleta. `--accent-secondary` no tiene consumo en los componentes inspeccionados y no se promueve a token de uso. Los valores `legacy-*` conservan el azul y pizarra anteriores de `src/styles.css` y `office.css`; la atribución y escala de Leaflet pueden mantener literales propios de la integración cartográfica.
 
 ## Typography
 
-**Body Font:** sans de sistema de la plataforma, compartida con títulos y controles. La pila exacta está en el frontmatter y corresponde a `--office-font`. No hay fuentes remotas, familia display independiente ni nueva dependencia. El identificador técnico de visita puede conservar `code` sin convertir monospace en una familia de marca.
+**Body Font:** sans de sistema, compartida con títulos, controles y cifras; pila exacta en el frontmatter. No hay fuente remota ni familia display independiente. Los identificadores técnicos pueden conservar `code` sin convertir monospace en voz de marca.
 
-**Character:** compacta, operativa y legible; jerarquía por tamaño, peso y separación. Datos comparables y cantidades usan cifras tabulares.
+**Character:** operativa, compacta y jerárquica por tamaño, peso y espacio. Cantidades y tiempos comparables usan cifras tabulares.
 
 ### Hierarchy
-- **Headline / Mobile headline / Compact headline:** título de pantalla y ajustes en los tramos móvil y estrecho.
-- **Detail title:** nombre de farmacia y título del diálogo.
-- **Section title / Feed title:** indicadores y cabeceras de consulta; el feed aumenta en móvil.
-- **Body:** texto general, controles y nombre de la farmacia recibida.
-- **Data / Field label:** hechos, tiempos, búsqueda, período, filas y etiquetas principales.
-- **Metric:** indicadores compactos; en móvil adoptan el tamaño de `compact-headline` y en el tramo más estrecho el de `detail-title`, conservando su peso propio.
+- **Explorer headline / Explorer mobile headline:** título de la vista Mapa; el segundo se activa hasta el breakpoint móvil.
+- **Explorer detail title:** nombre de farmacia dentro del panel V5.
+- **Body / Explorer control:** lectura principal y nombres de farmacias frente a acciones, selectores y contexto de consulta.
+- **Explorer meta:** etiquetas de filtros, leyenda, estados y datos auxiliares de ficha. El código también usa esta escala en hechos compactos de la ficha; no es licencia para reducir toda la lectura principal.
+- **Explorer caption:** pie de mapa y entorno. En móvil existen literales de (10 px) solo en atribución/pie; no se promueven como tamaño de lectura ni control.
+- **Explorer cluster count / Explorer cluster count long:** cantidad tabular central; la segunda conserva legibilidad cuando supera cuatro caracteres.
+- **Headline, mobile-headline, compact-headline, detail-title, section-title, metric y map-count:** roles de la oficina previa fuera del explorador; no reemplazan la escala V5.
+- **Legacy roles:** acceso, campo, cuentas y catálogos anteriores.
 
-**The Evidence Is Readable Rule.** Los hechos operativos usan la escala de datos o superior; el texto auxiliar pequeño existente no define una escala para nuevos hechos.
+**The Reading Hierarchy Rule.** Mantener lectura y controles principales en body o explorer-control; reservar metadatos y captions para su contexto acotado.
 
-No canonizado como nueva escala: existen rótulos de (11–12 px), incluidos descriptor de marca, navegación auxiliar, pie cartográfico y algunos estados/etiquetas de detalle. Las variables `--office-type-caption` y `--office-type-meta` registran esa implementación, pero no autorizan nuevos hechos operativos pequeños. La decisión sans operativa fue pedida; no se presenta una tipografía de sistema como voz display expresiva. Las jerarquías `legacy-*` describen exclusivamente la interfaz previa.
+Los selectores rápidos y la búsqueda móvil usan (16 px) para evitar zoom al recibir foco. No hay un ratio tipográfico inventado: la escala observada responde a roles. El uso solicitado de sans de sistema es una decisión operativa, no una voz display expresiva.
 
 ## Layout
 
-Escritorio: rail adhesivo de (224 px), área flexible y gutters de (24 px). A (1440 px), los (1216 px) de trabajo dejan (1168 px) útiles: mapa de (812 px), separación de (20 px) y consulta de (336 px). La cabecera, búsqueda y período preceden a una sola franja de cuatro métricas. Visitas y Farmacias ocultan esa franja para dar lugar a registros; Indicadores conserva los valores y distribuye sus paneles en dos columnas.
+La composición V5 pertenece solo a la vista Mapa. Escritorio: rail de (80 px), contenido flexible y padding de (16 px 20 px 10 px). La cabecera precede búsqueda, filtros inmediatos y contexto de resultados. La cartografía ocupa todo el ancho disponible cuando el panel está cerrado; no hay franja KPI en Mapa. El panel se inicia cerrado y se abre por Resultados, búsqueda, Actividad, agrupación o farmacia. Abierto, la retícula añade (350 px) y separación de (12 px); hasta (1100 px), el panel lateral mide (310 px) y el rail pasa a cabecera de (56 px).
 
-A (1100 px) o menos, el rail se sustituye por cabecera y menú de cuenta; el lateral pasa a (310 px). A (900 px) se apilan mapa y consulta y se elimina el scroll interior del feed. A (600 px) aparece la barra inferior fija Mapa/Visitas/Farmacias, con inset seguro y padding de contenido que reserva su altura. Se usan gutters de (16 px), reducidos a (12 px) hasta (360 px); búsqueda ocupa la fila y período comparte la siguiente con filtros y limpiar. Los indicadores forman dos columnas. Los detalles regresan a la vista/panel de origen y recuperan el foco.
+La barra rápida tiene cuatro columnas sin presentación y seis cuando aparece la presentación; hasta (1100 px) se organiza en cuatro o tres, respectivamente. Hasta (600 px) usa dos columnas con Producto y Estado primero, Sabor y Presentación dependientes después. Ciudad y Cadena siguen en filtros avanzados al ocultarse sus accesos rápidos. El período vive en el disclosure de filtros en Mapa, conservando sus reglas temporales.
 
-El mapa usa `clamp(390px,56dvh,660px)` en escritorio, (380 px) en el tramo apilado y (310 px) en móvil. La escala de espacios se extrae de `--office-space-1` a `--office-space-6`; sobreviven ajustes locales de geometría, no un segundo sistema de separación. Los aliases `--office-radius`, `--office-control-radius` y `--office-space` conservan los mismos valores consolidados.
+Hasta (700 px), el panel es inferior fijo con laterales de (12 px), altura máxima inicial de (43dvh) y ampliación explícita a (78dvh); en mapa ampliado usa (65dvh). Su base reserva (76 px) más el inset seguro para navegación. Al abrirlo se recogen búsqueda, filtros rápidos y chips; el panel tiene scroll interior y propagación al terminar. El encabezado del panel permanece sticky. Hasta (600 px), el documento reserva (72 px) más inset seguro para la barra inferior; el contenido puede crecer y su final debe alcanzarse.
 
-Legado: acceso/campo/cuenta/catálogos conservan el marco y controles anteriores. La base compartida mantiene rail de (216 px), cabecera de (64 px), hoja con margen de (8 px), columna de registro de (760 px) y formulario de acceso de (420 px), según su superficie. No aplicarles los quiebres o el rail de oficina por inferencia.
+La hoja desktop mide (100dvh), mínimo (640 px); hasta (1100 px) descuenta la cabecera y conserva mínimo (600 px). En móvil su altura es automática. La zona mapa tiene mínimo de (350 px), (400 px) en móvil; el marco cartográfico mínimo es (260 px), (300 px) en móvil. Ampliar mapa fija la hoja al viewport, oculta navegación y deja scroll vertical; Restaurar y Escape recuperan tamaño y foco. No confundir alturas mínimas con un tamaño fijo del mapa.
+
+Fuera de Mapa permanece la composición anterior: rail de (224 px), gutters de (24 px), dashboard con métricas y paneles comparativos, listados propios y reglas de scroll existentes. La escala compartida de espacio va de `1` a `6`. Los breakpoints y medidas de V5 no se aplican por inferencia a otros módulos. Los componentes legacy mantienen rail de (216 px), cabecera de (64 px), columna de registro de (760 px) y acceso de (420 px), según su superficie.
 
 ## Elevation & Depth
 
-La profundidad combina tono y borde suave. Paneles, métricas y filas permanecen planos; clusters, tooltip y diálogo se elevan sobre cartografía o contenido. Los valores exactos están en `extensions.shadows` del sidecar, extraídos de variables reales; el selector avanzado conserva su sombra heredada. No existe prohibición de sombra global.
+Paneles y filas descansan sobre borde y tono. Clusters, tooltip, selector y panel inferior flotan sobre otro plano; sus sombras exactas están en `extensions.shadows` del sidecar. El panel desktop no tiene sombra propia. El mapa ampliado y panel inferior usan capas funcionales, sin crear tarjetas decorativas elevadas.
 
 ### Shadow Vocabulary
-- **Marker:** sombra corta para cluster cartográfico.
-- **Tooltip:** sombra compacta para etiqueta temporal.
-- **Dialog:** sombra amplia bajo el menú modal, con backdrop oscuro translúcido.
-- **Select popup:** sombra heredada del selector buscable; no redefine el panel principal.
+- **Marker:** cluster sobre cartografía.
+- **Tooltip:** etiqueta temporal y hover del cluster.
+- **Dialog:** cuenta modal y panel inferior V5.
+- **Select popup:** selector buscable heredado todavía utilizado.
 
 **The Working Plane Rule.** Separar superficies de trabajo con borde y tono; reservar la sombra para un elemento elevado sobre otro plano.
 
 ## Shapes
 
-Esquinas moderadas: controles `control`, paneles `panel` y diálogo `dialog`. Las pestañas y filas comparables conservan borde recto; los chips de estado tienen un ajuste local de (5 px), las regiones del mapa de (6 px) y las marcas semánticas mantienen sus propias geometrías. No convertir esos ajustes en una escala de contenedores nueva. Bordes de (1 px) y líneas internas organizan sin cajas decorativas anidadas.
+Controles con radio `control`, paneles con `panel`, diálogo con `dialog`. El mapa mantiene esquina superior e inferior suaves alrededor del marco recto; filas comparables y pestañas conservan bordes rectos. Etiquetas de estado usan (5 px), regiones (6 px) y círculos cartográficos su propia geometría; no son otra escala de contenedores. Bordes de (1 px) organizan las superficies.
 
-Disponible usa círculo, Agotado rombo, No comercializa cuadrado y Sin información círculo hueco. El cluster es circular y muestra cantidad; la selección añade anillo verde y no cambia coordenadas. Los iconos son SVG de trazo redondeado consistente; la marca es geometría de mapa propia, no copia del referente.
+Marcador circular SVG de (32 × 32 px), objetivo de (44 × 44 px), anclaje Leaflet (22,22): la coordenada coincide con el centro sin alterar GPS. Los símbolos interiores distinguen círculo/check Disponible, rombo/guion Agotado, cuadrado/barra No comercializa y círculo/interrogación Sin información. La selección añade contorno verde. Cluster V5 de (44 × 44 px) dentro de objetivo Leaflet de (52 × 52 px), anclaje (26,26); el SVG conserva viewBox (48 × 48), radio (20) y trazo (6). Su contorno y hover no cambian el estado comercial.
 
 ## Components
 
 ### Buttons
-Buscar usa verde y texto blanco, con hover más oscuro; Actualizar, Limpiar y acciones de fila usan superficie clara y contorno. La base de oficina conserva padding (8 px 12 px), mínimo general de (44 px), radio `control` y foco verde de (3 px) con separación de (3 px). Algunas acciones compactas desktop declaran (40 px); en móvil llegan a (44 px). Los chips de filtro heredan también el mínimo general de oficina. El botón de aplicar filtros heredado conserva tinta; no todo botón es verde.
+Buscar conserva acción verde y texto blanco, con hover más oscuro. Acciones del mapa usan superficie blanca, borde suave, texto de (13 px) y padding (7 px 10 px); cabecera y limpiar son transparentes. El mínimo de acciones, selectores y chips del explorador es (44 px) en escritorio, tablet y móvil. Los iconos sin texto visible conservan nombre accesible. Foco: contorno verde de (3 px), separación de (3 px). El botón del rail mide al menos (48 px).
 
-Las transiciones se limitan a color de fondo, borde y texto: duración y curva exactas en `extensions.motion`. `prefers-reduced-motion` elimina transición, animación y desplazamiento suave dentro de oficina. No se añade movimiento continuo al mapa.
+Transiciones de fondo, borde y texto usan `office-fast` y `office-ease` en el sidecar. El mapa permite centrado de hasta (300 ms), dos pulsos de localización de (850 ms) y skeletons de dos ciclos de (900 ms); reducción de movimiento elimina estas respuestas. No se incorpora movimiento continuo nuevo.
 
 ### Chips
-Filtros aplicados sobre `raised`, borde suave y SVG de quitar, con reflujo de etiquetas. La etiqueta de disponibilidad combina fondo de estado, texto y geometría. Su texto pequeño existente no se promueve a escala principal de datos.
+Filtro aplicado sobre selección verde suave, texto verde y SVG para quitar; padding (6 px 10 px), texto de (12 px) y mínimo (44 px). En V5 la fila hace scroll horizontal propio, con etiquetas truncadas a un ancho máximo de (280 px), (220 px) en móvil; no produce overflow del documento. Quitar restaura foco en el siguiente chip o en Filtros. Las etiquetas de estado combinan texto, símbolo y fondo suave y no son acciones.
 
 ### Cards / Containers
-Paneles blancos con borde `border` y radio `panel`. El padding depende del contenido: consulta, filtros e indicadores comparten el ritmo, pero no un único interior universal. Métricas forman una franja subdividida; los paneles del dashboard reúnen grupos comparables. No convertir cada número o fila en tarjeta elevada.
+Mapa y panel blancos con borde y radio `panel`. Encabezado de panel con padding (8 px 12 px); feed y ficha de (14 px). Las filas de farmacia usan (12 px 14 px), nombre principal y dirección compacta; la segunda línea de contexto está oculta en el listado inicial. La ficha completa recupera ciudad, dirección y cadena. Fuera del explorador, los paneles de análisis conservan sus reglas previas y no se convierten en parte del mapa.
 
 ### Inputs / Fields
-Fondo blanco, texto de tinta y contorno de control. Búsqueda incorpora icono propio y espacio lateral; selectores conservan etiqueta visible y caret de acento. En móvil búsqueda/período usan (16 px) para evitar zoom de foco. El selector avanzado mantiene popup, búsqueda, selección y Escape; deshabilitado usa tono secundario. Carga, error y ausencia se mantienen distinguibles en texto.
+Campos blancos, tinta oscura, borde de control y radio `control`. Búsqueda con icono y espacio lateral, etiqueta accesible aunque esté visualmente oculta en V5. Los filtros rápidos muestran etiqueta visible y selección truncable; el selector conserva búsqueda, listbox, flechas y Escape. Estado se habilita al resolver una variante inequívoca. Producto y Sabor invalidan dependencias; Presentación guarda UUID exacto. Carga, error, vacío y cero real siguen siendo distintos.
 
 ### Navigation
-Rail con icono/texto, selección suave y verde, cuatro destinos reales y gestión separada. En móvil, Mapa/Visitas/Farmacias abajo; Indicadores y cuenta en menú. Solo admin ve Equipo y catálogos, que abre administración existente. No hay funciones nuevas implícitas. Las pestañas locales usan subrayado verde, con foco visible. El diálogo nativo conserva cierre y navegación por teclado.
+Rail V5 de iconos con nombres accesibles y selección verde suave; cabecera y cuenta a partir del colapso del rail. Móvil conserva Mapa/Visitas/Farmacias abajo; análisis y cuenta siguen en destinos reales. Equipo y catálogos solo aparece para admin y abre la administración existente. La composición V5 no añade destinos ni cambia permisos.
 
-### Reception, map and evidence
-La fila de recepción distingue Visita y Recibida y ofrece Ver en mapa y Ver detalles. En escritorio compara columnas; en móvil se apila. La selección enlaza UUID de farmacia/visita con el punto maestro y la evidencia privada exacta; regreso describe el destino y restaura contexto/foco, con fallback lógico. El mapa general permanece neutral sin variante; los clusters agrupan establecimientos, sin fusionar sus identidades. Fotos conservan proporción, radio de control y contorno interior tenue, dentro de su visita autorizada.
+### Geographic inspection and evidence
+El contador expresa farmacias únicas. Sin variante inequívoca, marcadores y agrupaciones son neutrales. Al seleccionar UUID exacto, el anillo representa composición completa del servidor: solo se dibuja si sus estados son enteros no negativos y suman el total. Los segmentos usan inicio, proporción y orden reales; una página parcial nunca define el anillo. Coordenadas compartidas conservan UUID independientes y se exploran desde una agrupación.
+
+Panel: Resultados, Actividad, grupo o farmacia, con cierre y ampliación explícitos. Variante actual y última revisión se distinguen del catálogo e historial; la visita exacta y sus fotos privadas pertenecen a su UUID. Regreso recupera filtros, viewport, scroll y foco. Escape cierra primero popup o panel cuando corresponde; el mapa ampliado recupera su disparador al restaurar. Las fotos conservan proporción, radio de control y contorno interior tenue.
 
 ## Do's and Don'ts
 
 ### Do:
-- Do mantener el verde de acción y selección dentro del ámbito de oficina.
-- Do acompañar disponibilidad con texto y geometría, conservando el estado general neutral.
-- Do usar cifras tabulares y separar fecha de visita de recepción.
-- Do conservar foco visible, regreso al contexto y navegación móvil Mapa/Visitas/Farmacias.
-- Do permitir que nombres largos y filas móviles crezcan sin desplazamiento horizontal.
+- Do mantener el verde de oficina y el coral del explorador dentro de sus ámbitos respectivos.
+- Do conservar mapa inicial neutral, estado con texto/símbolo y cifras tabulares.
+- Do mantener acciones y chips del explorador con objetivo mínimo de 44 px.
+- Do separar variante actual, fecha de visita, recepción e historial con sus UUID.
+- Do conservar cierre, foco, regreso al contexto y acceso al final del contenido.
+- Do consultar el contrato de superficie vigente antes de cambiar la composición V5.
 
 ### Don't:
-- Don't atribuir el mundo verde a campo, acceso, cuentas o catálogos.
-- Don't convertir disponibilidad en inventario, ventas o porcentajes sin denominador.
-- Don't promover rótulos auxiliares pequeños a la escala de hechos principales.
-- Don't reproducir una marca ajena ni convertir la fotografía de ensayo en asset del producto.
-
-
-## Refinamiento visual v2
-
-Conserva el mundo Operate verde y sus rutas. Los cuatro estados comerciales conservan significado y cálculo: círculo verde Disponible, rombo coral Agotado, cuadrado gris frío No comercializa y círculo hueco Sin información. El ámbar solo se utiliza en advertencias heredadas con condición real.
-
-Los grupos usan una marca redondeada de 30 px (ancho adaptable a cifras largas) dentro de objetivo de 48 px; los puntos tienen objetivo de 44 px. La coalescencia de símbolos cercanos conserva las sumas de grupos disjuntos devueltos por servidor. Su centroide ponderado pertenece solo al símbolo agregado, nunca a un maestro. El explorador mantiene cada UUID, los límites originales, la paginación y el contexto al regresar de la ficha. No hay dispersión de coordenadas.
-
-La selección conserva contorno verde y aria-pressed; solo su localización puede emitir dos pulsos de 850 ms. Centrado máximo 300 ms y ausencia de movimiento con prefers-reduced-motion. Los skeletons estructurales tienen dos ciclos de 900 ms, cesan después y distinguen carga de error, ausencia y cero real. Su CSS se limita a office-shell para conservar la variante anterior de oficina.
-
-Capas es un disclosure con Mapa claro OSM y un checkbox funcional para los contornos locales existentes. Oscuro y densidad se identifican como evaluación pendiente, sin controles falsamente habilitados. Los gráficos siguen siendo barras comparativas con cifras accesibles y acciones de filtro explícitas; no se agrega una serie temporal sin contrato.
-
-Evidencia, revisión independiente, métricas, comparación y reversión: docs/app-mapeo-2/visual-refinement-v2/INFORME.md.
-
-
-## V3 — pulido funcional y cartográfico, pendiente de revisión del usuario
-
-La página es propietaria del scroll de actividad, altas, listados y ficha: no max-height ni overflow auto/contain en esos paneles. La sidebar, las opciones de listbox y el diálogo conservan únicamente su desplazamiento necesario. El mapa mantiene interacción propia y el documento conserva acceso al último dato y acción.
-
-Pin individual: SVG geométrico propio de 32×38 px, con punta geográfica y objetivo 44×48 px; anclaje Leaflet [22,42] coincidente con la punta. Silueta neutra para mapa general. Círculo/check Disponible, rombo/guion Agotado, cuadrado/barra No comercializa y círculo hueco/interrogación Sin información al filtrar producto/sabor. Contorno de selección persistente sin cambiar el color comercial. Clusters: contador tabular de 16 px sobre superficie clara con contorno y dos planos, objetivo48 px, cara mínima36×34 px ampliable según cifras. La colisión utiliza el centro visual del pin; no cambia GPS ni conteos.
-
-Filtros rápidos: Ciudad, Cadena, Producto y Disponibilidad en escritorio; Ciudad y Producto en móvil. Período sigue separado. Provincia, impulsador, sabor, fechas y modalidad de actividad permanecen en el panel avanzado. Chips incluyen búsqueda y visibilidad de actividad; se eliminan individualmente con sus dependencias explícitas. El resultado proviene de overview, incluidos establecimientos sin coordenadas. No se ofrecen sectores sin contrato.
-
-Móvil: cabecera de una línea y botón de actualizar con nombre accesible, sin repetir los KPI delante del mapa; los cuatro valores siguen en Indicadores. Acceso Indicadores junto al conteo y salto regional compacto. El detalle conserva filtros, búsqueda, centro/zoom de mapa, posición de documento y foco. Una ubicación seleccionada ausente de los puntos filtrados se marca solo como referencia neutral, sin sumarla ni cambiar filtros.
-
-Dashboard: barras comparativas, paneles que ajustan al contenido y padding proporcionado. No series temporales, inventario ni métricas nuevas. El último dato queda por encima de la navegación móvil con espacio seguro. La corrección no modifica autenticación, GPS, RLS, sincronización o fotografías privadas. Evidencia textual y pruebas: docs/app-mapeo-2/map-ux-polish-v3/INFORME.md.
-
-
-## V4 — mapa inteligente, pendiente de revisión del usuario
-
-La nueva dirección aprobada pide marcadores circulares. La variante moderna usa SVG de 32×32 con objetivo44×44 y anclaje[22,22]; la coordenada coincide con su centro. Los símbolos interiores y los colores existentes conservan Disponible, Agotado, No comercializa y Sin información. La oficina anterior no activa esta variante.
-
-Las agrupaciones muestran centro numérico tabular y un círculo de48px en objetivo52×52. Con variante inequívoca, el anillo SVG de radio20 y trazo6 representa proporciones exactas de farmacias por estado; sin contexto es neutral. Se comprueba suma de estados=count y valores enteros no negativos: datos incompletos no dibujan un anillo. La coalescencia moderna usa intersección de objetivos cuadrados de52px para impedir solapamientos diagonales. El centro ponderado pertenece al grupo; GPS y UUID maestros no cambian.
-
-Producto y Sabor quedan visibles en filtros rápidos; Disponibilidad aparece en móvil al elegirlos. Una consulta SELECT ya autorizada por RLS obtiene el conteo exacto del catálogo, incluidos históricos inactivos para oficina, con una fila como descriptor. Solo count=1 permite colorear y filtrar estado. Si coinciden varios sabores se requiere precisar uno; si aún coinciden presentaciones, se mantiene neutral y se explica el límite. El contrato actual no permite separar esas presentaciones: no se adivina ni se cambian APIs/DB. Chips, búsqueda, período general y regreso se preservan. Se hereda la corrección de scroll y viewport:null de la ventana de revisión.
-
-Evidencia textual: docs/app-mapeo-2/map-intelligence-v4/INFORME.md. Ninguna captura comparativa es entregable principal. No cambia el mundo visual de dashboard, campo o administración; no hay nuevas librerías ni animaciones continuas.
+- Don't aplicar el rail, panel o coral V5 a análisis, administración, campo, acceso o cuentas.
+- Don't convertir disponibilidad en inventario, ventas o proporciones de páginas parciales.
+- Don't adivinar una presentación ni dispersar coordenadas para resolver coincidencias.
+- Don't promover captions pequeños a escala de lectura principal ni tratar los literales cartográficos de 10 px como norma.
+- Don't interpretar esta documentación o la autorización del laboratorio como aprobación visual de V4 o V5.

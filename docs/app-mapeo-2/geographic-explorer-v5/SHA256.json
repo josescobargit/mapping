@@ -1,0 +1,410 @@
+{
+  ".impeccable/design.json": {
+    "bytes": 33788,
+    "sha256": "af2ca24d0195287308c586f5d327970e6492934d50f5631280e83ac51bca4253"
+  },
+  ".impeccable/review/desktop-colored.png": {
+    "bytes": 103382,
+    "sha256": "f05f1c7bb5d0c9610ea3664d731942c680ce3d2e067bf7b550265293e1d2fd47"
+  },
+  ".impeccable/review/desktop-results.png": {
+    "bytes": 121716,
+    "sha256": "c94e67f2c8c09c3510533311aeb694b474a4aecd499ce06869743fdc6c9d1eb2"
+  },
+  ".impeccable/review/desktop.png": {
+    "bytes": 90563,
+    "sha256": "d0c20702683cfc31a45f7a049cc162195c8fcbe08ab850b409b9369d18a30431"
+  },
+  ".impeccable/review/geometry.json": {
+    "bytes": 740,
+    "sha256": "4aef584ec25ec2f10b3eca4ee7611d75ee50a57524209793d197405df90b77ee"
+  },
+  ".impeccable/review/mobile-colored.png": {
+    "bytes": 57408,
+    "sha256": "701711398cc57d309f5084cf2b4d087ef1e42728d93f2aff1c97fef669d90421"
+  },
+  ".impeccable/review/mobile-results.png": {
+    "bytes": 52507,
+    "sha256": "d70d0c7b583534486a25ad3f995a82dffd950f7529090a9081a65c78a95d1ee8"
+  },
+  ".impeccable/review/mobile.png": {
+    "bytes": 56013,
+    "sha256": "486698741fdface04c4253aac7f8eb0bc6f2a93147be900ef425333f888c7fb8"
+  },
+  ".impeccable/review/user-320-colored.png": {
+    "bytes": 52320,
+    "sha256": "20c015384af6516556511e1290d7af89ed18fb7af1e48ef5fede43c06e7c4286"
+  },
+  ".impeccable/review/user-320-results.png": {
+    "bytes": 51437,
+    "sha256": "59535018c716b28bd05b35e917f9a7deb56989b5dd762aa3357e779616712be5"
+  },
+  ".impeccable/review/user-320.png": {
+    "bytes": 53962,
+    "sha256": "9c815ebbcdf1e238e0d61a755e8b724a5f59ebd45e5bcdc31912afaa14fa9130"
+  },
+  ".impeccable/review/user-768-colored.png": {
+    "bytes": 89075,
+    "sha256": "eb597b8a7f1288aafcf8bf1d520c5280d1a8a855bf2863bcc0e5cf63aa3d066c"
+  },
+  ".impeccable/review/user-768-results.png": {
+    "bytes": 107052,
+    "sha256": "74498ba8481fb3c20a4634fb7956cdacdd682e817ea781bba8de8c97ee81ad9a"
+  },
+  ".impeccable/review/user-768.png": {
+    "bytes": 75299,
+    "sha256": "9cf0911d3c9eb232fa041588a7959b24cd70e50d78b8ba98b2a230fcb7b9cc3a"
+  },
+  ".impeccable/surfaces/src-features-commercial-office.md": {
+    "bytes": 5359,
+    "sha256": "54a086b2da6831647763d7c40d28e15c099ec8590d72ca56fb6fa4ea80cd50b4"
+  },
+  "DESIGN.md": {
+    "bytes": 24901,
+    "sha256": "9c24be9803a25da98aa6e204d9cbbde05e8fb31abdfa58934613751915105c1f"
+  },
+  "docs/app-mapeo-2/geographic-explorer-v5/CONTRATO_PRESENTACION.md": {
+    "bytes": 4109,
+    "sha256": "43daa958679a0b068426d851af4229523d9a6086a9384f5bb2c87021590a653a"
+  },
+  "docs/app-mapeo-2/geographic-explorer-v5/DESIGN_ANTERIOR.md": {
+    "bytes": 26779,
+    "sha256": "a39cbe5eb01fa9d909b4beeff3295ce3fcdc531761f72974e956194a3f6bc57b"
+  },
+  "docs/app-mapeo-2/geographic-explorer-v5/DIRECCION.md": {
+    "bytes": 2734,
+    "sha256": "a7346eb1287eb351568f70330bd1ce58cc2334a95ec164f5aeb5b8eee4a8b224"
+  },
+  "docs/app-mapeo-2/geographic-explorer-v5/INFORME.md": {
+    "bytes": 9423,
+    "sha256": "9dd7723b55ac7b7f65058b5adeddfa51c290f73328dd0fc38532d40a847fd186"
+  },
+  "docs/app-mapeo-2/geographic-explorer-v5/VALIDACION.md": {
+    "bytes": 4630,
+    "sha256": "54c32820e6d2937e21d54997e3a756d6527ca278663b01e7a54fdbdc79c6d98a"
+  },
+  "docs/app-mapeo-2/geographic-explorer-v5/evidence/backend-preservation.json": {
+    "bytes": 954,
+    "sha256": "b2e50c166cb26f3b490cdae76a982a7685eddd8d3d2eb09e220f9069d98038fb"
+  },
+  "docs/app-mapeo-2/geographic-explorer-v5/evidence/browser-results.json": {
+    "bytes": 61247,
+    "sha256": "8e5785e6816bd24f4b8ad6182b339798054c200baed81f8fff6ee08f8fa32be7"
+  },
+  "docs/app-mapeo-2/geographic-explorer-v5/evidence/browser.txt": {
+    "bytes": 10511,
+    "sha256": "20031a36b71f55f1512f2bd4391e955ec8a89b52ad4f46a7016371b57292be23"
+  },
+  "docs/app-mapeo-2/geographic-explorer-v5/evidence/build-default.txt": {
+    "bytes": 458,
+    "sha256": "6ca2ef1bbc2f1dd495956054dbae527f1e0073ce97e461c60229fe44277a68c2"
+  },
+  "docs/app-mapeo-2/geographic-explorer-v5/evidence/build-preview.txt": {
+    "bytes": 1746,
+    "sha256": "cd237ccad0720843a5ec6f28d54087943625f8f0f08d715652defb4b0ced25e8"
+  },
+  "docs/app-mapeo-2/geographic-explorer-v5/evidence/contract.json": {
+    "bytes": 3883,
+    "sha256": "b2a457ba1eb211dc153b4e8311df996366548648c4435dcbc5be580b9e0f76e8"
+  },
+  "docs/app-mapeo-2/geographic-explorer-v5/evidence/design-detector.json": {
+    "bytes": 9431,
+    "sha256": "7c91e0c5b451a6ebdc5cfd5a80ce30029a1c9152d11e2e52c763c2db5aa6f77b"
+  },
+  "docs/app-mapeo-2/geographic-explorer-v5/evidence/design-documentation.md": {
+    "bytes": 3930,
+    "sha256": "c87db0e0f95fcb6bd02a7af479e6b9dd2bb953ba662b855264059542c410703c"
+  },
+  "docs/app-mapeo-2/geographic-explorer-v5/evidence/finish-review.md": {
+    "bytes": 5818,
+    "sha256": "d6acb297e2aa2a5c4faa1a2eaac24db79a5b6e7c4b7a00577300a93ea75ead31"
+  },
+  "docs/app-mapeo-2/geographic-explorer-v5/evidence/finish-verdict.md": {
+    "bytes": 1794,
+    "sha256": "a1ed6b4c9933df7a1a1aa6ccc11c285a50baf15dfc0ba777c3eeddbcafcf5443"
+  },
+  "docs/app-mapeo-2/geographic-explorer-v5/evidence/legacy-before.json": {
+    "bytes": 6108,
+    "sha256": "5040a6670fd44c97ae0e106ddea7eece9dd5e3f6b69e9cdaffa6e64f5c37dd29"
+  },
+  "docs/app-mapeo-2/geographic-explorer-v5/evidence/lint.txt": {
+    "bytes": 36,
+    "sha256": "858a998fb5272459edbba003dc224a70d0180e3fb62c9b0bd3fe6cea3779e50b"
+  },
+  "docs/app-mapeo-2/geographic-explorer-v5/evidence/native-scroll.json": {
+    "bytes": 17148,
+    "sha256": "aa92bf1ae323639363dcdf5895b3e7d825839d8683e8c951e1f78dd9ccf89ad5"
+  },
+  "docs/app-mapeo-2/geographic-explorer-v5/evidence/performance.json": {
+    "bytes": 5042,
+    "sha256": "c7a8478010ef5e8ca9fe667855f24eb88e7c0b4c204fab8677082c565a35cfd8"
+  },
+  "docs/app-mapeo-2/geographic-explorer-v5/evidence/presentation-contract.json": {
+    "bytes": 617,
+    "sha256": "8b6140f3b2e1a713ef86f7785e1d2b704123794fc57c418b0965089d93fe37f7"
+  },
+  "docs/app-mapeo-2/geographic-explorer-v5/evidence/presentation-fixture-contract.json": {
+    "bytes": 3221,
+    "sha256": "180b6c7e9c1df8b6dffcaef2153e2d057ee3bcb6b612fb032eb84451ac82cf1e"
+  },
+  "docs/app-mapeo-2/geographic-explorer-v5/evidence/preservation.json": {
+    "bytes": 3312,
+    "sha256": "644fa09960b9181e0a916fdf1daa58aeee28f120e8cc49d40ce25633f483a279"
+  },
+  "docs/app-mapeo-2/geographic-explorer-v5/evidence/scroll-final.json": {
+    "bytes": 17811,
+    "sha256": "7abff38a467bd52fc04d78bac23343c93696382749f2934e3cc808e09172aaa3"
+  },
+  "docs/app-mapeo-2/geographic-explorer-v5/evidence/scroll-regression-desktop-chrome.json": {
+    "bytes": 220,
+    "sha256": "05ad751bed0dd0e364ebe43ccb914d372d02631f2047ece1844d27e457614499"
+  },
+  "docs/app-mapeo-2/geographic-explorer-v5/evidence/scroll-regression-iphone-webkit-emulated.json": {
+    "bytes": 220,
+    "sha256": "05ad751bed0dd0e364ebe43ccb914d372d02631f2047ece1844d27e457614499"
+  },
+  "docs/app-mapeo-2/geographic-explorer-v5/evidence/security.json": {
+    "bytes": 1963,
+    "sha256": "81079bfadc79c1e160be9d29cdae7c2fedbbd0bcedddabf090a91c60ccf39a1c"
+  },
+  "docs/app-mapeo-2/geographic-explorer-v5/evidence/unit.txt": {
+    "bytes": 320,
+    "sha256": "13cf751be571e8876bafec9be96e558c70c78d809a0eabd357654fb4bca1e35d"
+  },
+  "docs/app-mapeo-2/geographic-explorer-v5/evidence/validation-summary.json": {
+    "bytes": 489,
+    "sha256": "cb2eb17bce17a26a2ce5ae85d361d05d145ce7710cedfbdb496cfeae87170fa8"
+  },
+  "src/features/commercial-office/ClusterExplorer.tsx": {
+    "bytes": 3823,
+    "sha256": "1eae274f30ae48bff282f56bf88aaa7c4da01daf8852716120e64574ae8323b2"
+  },
+  "src/features/commercial-office/CommercialOfficeWorkspace.tsx": {
+    "bytes": 11587,
+    "sha256": "2b60447866521d389e28a39a1bf1fbc8fc9c6222fc0b6e552cfe097697478811"
+  },
+  "src/features/commercial-office/FilterSelect.tsx": {
+    "bytes": 4728,
+    "sha256": "68bec5433d1f915890e22fdb42662dd98b25196a7dd53fa90c52f69a04ee9363"
+  },
+  "src/features/commercial-office/NationalMap.tsx": {
+    "bytes": 22816,
+    "sha256": "a7155bb411182f4fe5a55af33548c3eb77c3be004b50f5a58ff41c5a9552292c"
+  },
+  "src/features/commercial-office/OfficeDashboard.tsx": {
+    "bytes": 4642,
+    "sha256": "dd774ad8a1bbd6261ecc8274d7d73d3decc96c2bb5dc638b067f02cd51c6b8cf"
+  },
+  "src/features/commercial-office/OfficeFilters.tsx": {
+    "bytes": 5156,
+    "sha256": "2f525d790f36011f018a047f8edfdecc3b41806ec96108a3575b005329b4881a"
+  },
+  "src/features/commercial-office/OfficeIcon.tsx": {
+    "bytes": 1748,
+    "sha256": "70627829cc215aafe99d6995ec5bfd12d998d1ad2c437606a3a643d57f88992e"
+  },
+  "src/features/commercial-office/OfficeNavigation.tsx": {
+    "bytes": 3705,
+    "sha256": "5ed7895c0a57b1a1bfd075da20675f3089855a89e28b5c14ce02bc942ddd72f1"
+  },
+  "src/features/commercial-office/OfficeSkeleton.tsx": {
+    "bytes": 807,
+    "sha256": "d39f11cbd92e42b93474cd98d2abaa0a3994f02ae9b358028ce75fe73f3f511d"
+  },
+  "src/features/commercial-office/OperationsWorkspace.tsx": {
+    "bytes": 27445,
+    "sha256": "bc646968aa1665c4044eb8e32b6a128f27465434cc05c00f97df0436a387c8ef"
+  },
+  "src/features/commercial-office/PharmacyDetail.tsx": {
+    "bytes": 13689,
+    "sha256": "e582f77f1fbe7c6b89d1eaace8f21308c81e40d52a901ee4ebaf77a9be35ca60"
+  },
+  "src/features/commercial-office/QuickFilters.tsx": {
+    "bytes": 3211,
+    "sha256": "6072bfc02a626baa831734e7f3cedfc8aea7a45d03c8f6d9ee251347289ae5a3"
+  },
+  "src/features/commercial-office/cluster-symbol.ts": {
+    "bytes": 2292,
+    "sha256": "244a6e4492bcff1323ee484b60ed254017f74cb4d6fdd6f63c8287e10f45e50e"
+  },
+  "src/features/commercial-office/domain.ts": {
+    "bytes": 2717,
+    "sha256": "b300e8e728aaeb4d13f7e47020e0be2231f34d19fc38aeda7f8d7c457e23930e"
+  },
+  "src/features/commercial-office/filter-presentation.ts": {
+    "bytes": 1235,
+    "sha256": "b7f474c1724b75084d26b54acfc1903caccb943e45767ec3c91f05ff101d4cda"
+  },
+  "src/features/commercial-office/geographic-explorer.css": {
+    "bytes": 15235,
+    "sha256": "9a36d58500b911ba20d96fc9ead043462b40116e73daaff14f309bd1bc53ff70"
+  },
+  "src/features/commercial-office/map-intelligence.css": {
+    "bytes": 2506,
+    "sha256": "088ca0d6bc3109aa0fdd66f6fa4af1d8010d76568d62d03d4a09ec32ee22f787"
+  },
+  "src/features/commercial-office/map-layout.ts": {
+    "bytes": 2628,
+    "sha256": "a5be4844e255d454bdb8441187c08cea8a654cfeeedbd7c81ce974e435d4ca1c"
+  },
+  "src/features/commercial-office/map-symbol.ts": {
+    "bytes": 1304,
+    "sha256": "09f920f7508ae4db33bb80803a035cfaf862c51acfbcd9e735f30c59cac36ddb"
+  },
+  "src/features/commercial-office/office.css": {
+    "bytes": 21863,
+    "sha256": "99ed5330ef70c3a87641357bbe87c71dcd30d25ecd64d0fb92031ddf275399f6"
+  },
+  "src/features/commercial-office/operations-domain.ts": {
+    "bytes": 753,
+    "sha256": "20d3a7e561d2980ab2237d0d1ff3b5d90ca77cbbaa6fc8188ac4f7aba04a54e3"
+  },
+  "src/features/commercial-office/operations.css": {
+    "bytes": 9085,
+    "sha256": "6aa2be78c778969062b7be662cbc1f14988f66ee0f657cc8430dd8abd4c71f20"
+  },
+  "src/features/commercial-office/product-context.ts": {
+    "bytes": 2498,
+    "sha256": "1c09335a82dcc12638f3a2781e382466c38f22f1b9e30bee95752a09faddb4a8"
+  },
+  "src/features/commercial-office/repository.ts": {
+    "bytes": 6131,
+    "sha256": "f6269f4ac0ae386c11f2fc3f05416e236631d3f7bec795a63041521ef0e2d408"
+  },
+  "src/features/commercial-office/skeleton.css": {
+    "bytes": 1247,
+    "sha256": "7725ef6626169302cd4d39679e8056ae953b6305f2c6e58b2003edb8cf68b0c0"
+  },
+  "src/features/commercial-office/types.ts": {
+    "bytes": 4911,
+    "sha256": "3a39067af5f618c166c247eadfc293b279ba6433a59af2024bab2728901bbdf1"
+  },
+  "src/features/commercial-office/visual-refresh.css": {
+    "bytes": 41125,
+    "sha256": "6b2e3f571f5f15238950f050dcb1c4a22db0c57eab36029e80cfb59914de4556"
+  },
+  "supabase/migrations/20261112010000_explorer_exact_presentation.sql": {
+    "bytes": 5727,
+    "sha256": "60588184ec2ee93de606344fb8499463ab815207118523531a1eacbd223990bf"
+  },
+  "tests/commercial-office/filter-presentation.test.ts": {
+    "bytes": 1993,
+    "sha256": "70ca79ac06a941a21d9b7a08b15170fdf68c9d01d470e1906f286b9a2c46d2b5"
+  },
+  "tools/explorer-lab/README.md": {
+    "bytes": 3975,
+    "sha256": "2a85173c8e8167d21d4e7bf9910af20b2f573e2eed6a8525fc79df8c667936f7"
+  },
+  "tools/explorer-lab/apply-approved.py": {
+    "bytes": 2340,
+    "sha256": "553cdf73d6a7d26e7a26cc51a3cdb792693820e2f95f30674618d70c0336798f"
+  },
+  "tools/explorer-lab/audit-backend.py": {
+    "bytes": 3108,
+    "sha256": "de11bbc3bed05d6d6b39d3287debd89e5dd6ec1bbd78a39d9be2b155fa35b6c2"
+  },
+  "tools/explorer-lab/backend-gateway.mjs": {
+    "bytes": 7005,
+    "sha256": "1c51fb5c743a845859c7b7817c221a0d17e922858307ed5958d98fbc05449398"
+  },
+  "tools/explorer-lab/backend.py": {
+    "bytes": 15570,
+    "sha256": "cfd308c022cb2ab9384a1409c9774ca25fd42af41c4c71ff5b56bdd46089eeb7"
+  },
+  "tools/explorer-lab/build.mjs": {
+    "bytes": 648,
+    "sha256": "b08e3adeb6b40b0cf5ba059476c8a2c4883ede3ef2ec7ebef21844128b25b11a"
+  },
+  "tools/explorer-lab/clone-backend.py": {
+    "bytes": 6914,
+    "sha256": "4bdc20c0b47566f6ba51d2ece9bd8f74c23e27d01f7b222a1c4058868ecc01ce"
+  },
+  "tools/explorer-lab/common.mjs": {
+    "bytes": 2263,
+    "sha256": "8570b64279a4b7af31162b8643d0c7a93b4725f7707bf45ad15f1057269b1ce6"
+  },
+  "tools/explorer-lab/contract.mjs": {
+    "bytes": 3202,
+    "sha256": "fa1e14c300989d45046743218fa4c7e0c6483409b10519965b09537ae70fb9cc"
+  },
+  "tools/explorer-lab/explorer.browser.test.ts": {
+    "bytes": 7616,
+    "sha256": "06781ec3406730c1997b7d57f52b80f33b5b46de58910595ea5e9e1df4cc3396"
+  },
+  "tools/explorer-lab/fixtures-v5.mjs": {
+    "bytes": 2544,
+    "sha256": "3b39a35f6d47ffda3b4b6dc67c0353f84ec2590fb31b84db872654e9bb55754c"
+  },
+  "tools/explorer-lab/inspect.mjs": {
+    "bytes": 3072,
+    "sha256": "8d00ba796b70b2044f9331cd99c8bf6b0d9358ad7a5900b9fb40dcd01ecbc309"
+  },
+  "tools/explorer-lab/intelligence.browser.test.ts": {
+    "bytes": 6495,
+    "sha256": "ffae9c448ef6752bef42a7bf83c92e50dca8b6f7f7f3af41a456d77ac5bf17bd"
+  },
+  "tools/explorer-lab/native-scroll.mjs": {
+    "bytes": 7949,
+    "sha256": "1bb34c9f6a2c7674b1d34e2b2e886db6f713a3836aebfe5b1ba3d72c6332c11e"
+  },
+  "tools/explorer-lab/operations.browser.test.ts": {
+    "bytes": 19721,
+    "sha256": "e1f3c342cbdb92487c1c7ef28a75c9fa83d4b67351e5329ac07c769c6b5e6a66"
+  },
+  "tools/explorer-lab/performance-baseline-build.mjs": {
+    "bytes": 871,
+    "sha256": "3847d33d2e1ce0d8a3bc397cbe5a99f14a4dae35a3eab4fecdf546cf9f78c000"
+  },
+  "tools/explorer-lab/performance.mjs": {
+    "bytes": 6315,
+    "sha256": "bd00871289012757bba5f9ca6b5ef0c3b88ee03cc1097c7675d21d53fd77da32"
+  },
+  "tools/explorer-lab/playwright.config.ts": {
+    "bytes": 1100,
+    "sha256": "ddec3daa0392a9625f5f88909eac755399ad5d152a867d85aae2e85e2df05de4"
+  },
+  "tools/explorer-lab/polish.browser.test.ts": {
+    "bytes": 14681,
+    "sha256": "f01223d083aabfa443a62af9ecbab65d7fcbaf652940215481bc6ad7d2963f68"
+  },
+  "tools/explorer-lab/presentation-contract.mjs": {
+    "bytes": 2041,
+    "sha256": "7d045cb29f0a259f48cc51e47f082e3e34ac0f786239f495ffb87b91724d5424"
+  },
+  "tools/explorer-lab/presentation-fixture-contract.mjs": {
+    "bytes": 2962,
+    "sha256": "90d5d6e657dd50cd52beea4fc137a0723c54395ff559d3ad00fb3747ff0aaa27"
+  },
+  "tools/explorer-lab/preservation.py": {
+    "bytes": 2676,
+    "sha256": "05bd9d2e016b092a1aa1bf25ccddef81c908c58dc328b3b4d65d3ea9e57bf081"
+  },
+  "tools/explorer-lab/preview-window.mjs": {
+    "bytes": 574,
+    "sha256": "f0db556be96058490d87f37ac7091e8fb604d03563e42da5367e04c8725e69c5"
+  },
+  "tools/explorer-lab/preview.mjs": {
+    "bytes": 819,
+    "sha256": "19c5017411cfcc9ff65a50b40732930c34ccc791ae487e18b192a012fe667eb7"
+  },
+  "tools/explorer-lab/refinement.browser.test.ts": {
+    "bytes": 8994,
+    "sha256": "d65987bc0c8518542c47bbe70bc0300af21931831195b4a9cb926b28a2923413"
+  },
+  "tools/explorer-lab/scroll-audit.mjs": {
+    "bytes": 5774,
+    "sha256": "39fa8b26434bdd610602e1b35b0069ee0f9f2758406c7838768dd0f47b26398a"
+  },
+  "tools/explorer-lab/security.mjs": {
+    "bytes": 3640,
+    "sha256": "c56bc961a520a49fb19e081ca646497568720bf6065840a9439756920cf5bf68"
+  },
+  "tools/explorer-lab/serve.mjs": {
+    "bytes": 3212,
+    "sha256": "590a484ee2d9172b8c834591dbba4dd3112b53032f7e11fba1fe6b88bfd54416"
+  },
+  "tools/explorer-lab/vault.mjs": {
+    "bytes": 1238,
+    "sha256": "8e6c4265a3602153efa682cfb57471b1b3bd6cb28ae75d55e87599f0f52450ca"
+  }
+}

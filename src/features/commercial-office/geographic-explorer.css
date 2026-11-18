@@ -1,0 +1,168 @@
+/* V5 composition: a geographic workspace with an optional inspection panel. */
+.explorer-office {--explorer-out:#bd4638;--office-out:var(--explorer-out);grid-template-columns:80px minmax(0,1fr);align-items:start}
+.explorer-office .office-navigation {padding:20px 10px;align-items:center}
+.explorer-office .office-wordmark>div,.explorer-office .office-nav-scope,.explorer-office .office-nav-caption,.explorer-office .office-navigation-foot>span,.explorer-office .office-navigation-foot>p {display:none}
+.explorer-office .office-work-nav {width:100%;margin-top:32px;gap:10px}
+.explorer-office .office-work-nav button {justify-content:center;min-height:48px;padding:12px}
+.explorer-office .office-work-nav button span,.explorer-office .office-nav-management a span {display:none}
+.explorer-office .office-nav-management {width:100%;margin-top:28px}
+.explorer-office .office-nav-management a {justify-content:center;padding:12px}
+.explorer-office .office-navigation-foot {width:100%}
+.explorer-office .office-navigation-foot button {font-size:0;width:100%;justify-content:center}
+.explorer-office .operations-sheet {height:100dvh;min-height:640px;display:flex;flex-direction:column;padding:16px 20px 10px;gap:0}
+.explorer-office .operations-heading {margin:0 0 12px;align-items:center;min-height:44px}
+.explorer-office .operations-heading h1 {font-size:21px;letter-spacing:-.025em;line-height:1.2}
+.explorer-office .operations-heading>div>p {display:none}
+.explorer-header-actions {display:flex;align-items:center;gap:8px}
+.explorer-office .explorer-header-actions button {min-height:44px;background:transparent;border-color:var(--border);padding:8px 12px;font-size:13px}
+.explorer-office .explorer-controls {flex:none;min-width:0}
+.explorer-office .operations-tools {margin:0 0 10px;gap:8px;display:flex;align-items:end;flex-wrap:nowrap}
+.explorer-office .operations-search {flex:1;max-width:none;min-width:0;margin:0}
+.explorer-office .operations-search>label {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.explorer-office .operations-search input {min-height:44px}
+.explorer-office .operations-search>div {display:flex}
+.explorer-office .operations-search .office-search-submit {min-height:44px;flex:none}
+.explorer-office .operations-advanced {flex:none}
+.explorer-office .operations-reset {font-size:13px;min-height:44px;background:transparent;padding:8px 12px}
+.explorer-office .operations-reset .office-icon {display:none}
+.explorer-office .operations-reset:disabled {opacity:.5}
+.explorer-office .operations-quick {display:grid;grid-template-columns:minmax(130px,1fr) minmax(130px,1fr) minmax(200px,1.5fr) minmax(160px,1fr);gap:10px;margin:0 0 8px}
+.explorer-office .operations-quick:where(:has(.quick-presentation)) {grid-template-columns:minmax(110px,.8fr) minmax(110px,.8fr) minmax(150px,1.4fr) minmax(130px,1fr) minmax(140px,1fr) minmax(140px,1fr)}
+.explorer-office .operations-quick>div {min-width:0}
+.explorer-office .office-select>button {max-width:100%}
+.explorer-office .office-select>button>span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.explorer-office .operations-quick label,.explorer-office .office-field-label {font-size:12px}
+.explorer-office .operations-quick select,.explorer-office .operations-quick .office-select>button {min-height:44px;font-size:13px}
+.explorer-office .quick-availability {grid-column:auto}
+.explorer-office .quick-product-context {grid-column:1/-1;font-size:13px;max-width:75ch;margin:0;color:var(--muted)}
+.explorer-office .quick-context-quiet {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.explorer-office .operations-filter-context {display:flex;flex-wrap:wrap;align-items:center;margin:0 0 8px;gap:8px;min-height:44px;font-size:13px}
+.explorer-office .operations-filter-context>p {margin:0}
+.explorer-map-actions {display:flex;align-items:center;gap:6px}
+.explorer-office .explorer-map-actions button {min-height:44px;padding:7px 10px;gap:7px;font-size:13px;background:var(--surface);border-color:var(--border)}
+.explorer-office .explorer-map-actions button[aria-expanded=true] {background:var(--accent-soft);border-color:var(--control);color:var(--accent)}
+.explorer-office .operations-active-filters {flex-wrap:nowrap;overflow-x:auto;max-width:100%;gap:6px;margin:0 0 8px;padding:2px 0 5px;scrollbar-color:var(--control) var(--ground)}
+.explorer-office .operations-active-filters button {flex:none;max-width:280px;min-height:36px;white-space:nowrap}
+.explorer-office .operations-active-filters button>span {overflow:hidden;text-overflow:ellipsis}
+.explorer-office .operations-layout {flex:1;min-height:350px;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:12px}
+.explorer-office .operations-layout.explorer-panel-open {grid-template-columns:minmax(0,1fr) 350px}
+.explorer-office .operations-map {min-height:0;min-width:0;position:relative;top:auto;display:flex;flex-direction:column}
+.explorer-office .office-map-section {height:100%;display:flex;flex-direction:column;min-height:0;border-radius:12px;overflow:visible}
+.explorer-office .office-map-toolbar {flex:none;min-height:48px;padding:6px 12px;background:var(--surface);border-radius:12px 12px 0 0}
+.explorer-office .office-map-frame {flex:1;min-height:260px;display:flex}
+.explorer-office .operations-map .office-national-map {height:100%;min-height:260px;flex:1;border-radius:0}
+.explorer-office .office-map-foot {flex:none;padding-block:4px;font-size:11px;min-height:23px}
+.explorer-office .office-map-legend {flex:none;gap:10px;padding:8px 12px;font-size:12px;border-radius:0 0 12px 12px}
+.explorer-office .office-map-legend>p {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.explorer-office .office-map-neutral {flex:none;margin:0;padding:8px 12px;font-size:12px;border-radius:0 0 12px 12px}
+.explorer-office .operations-map-hint {display:none}
+.explorer-office .operations-footer {flex:none;margin-top:7px;font-size:11px;padding:0;line-height:1.4}
+.explorer-office #explorer-panel[hidden] {display:none!important}
+.explorer-office #explorer-panel {max-height:100%;min-height:0;overflow-y:auto;overscroll-behavior:auto;scroll-padding-block:70px 20px;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.explorer-panel-heading {display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;padding:8px 12px;border-bottom:1px solid var(--border);background:var(--surface);gap:8px;font-size:13px;font-weight:600}
+.explorer-panel-size {display:none}
+.explorer-panel-heading button {min-height:44px;padding:6px 8px;font-size:12px;background:transparent;border:0;gap:6px}
+.explorer-office .operations-feed {padding:14px}
+.explorer-office .operations-new {display:none}
+.explorer-office .operations-pharmacy-row {padding:12px 14px;gap:4px;border-bottom:1px solid var(--border);border-radius:0}
+.explorer-office .operations-pharmacy-row>span:nth-of-type(2) {display:none}
+.explorer-office .operations-pharmacy-row strong {font-size:14px}
+.explorer-office .operations-pharmacy-row>span {font-size:12px}
+.explorer-office .office-detail {padding:14px}
+.explorer-office .office-detail-heading h2 {font-size:18px;line-height:1.35}
+.explorer-office .office-facts {font-size:12px;gap:10px}
+.explorer-office .office-facts dt {font-size:12px}
+.explorer-office .office-detail-section {margin-top:20px}
+.explorer-office .office-detail-section>h3 {font-size:15px}
+.explorer-office .office-selected-product {padding:14px 0;border-block:1px solid var(--border);margin:14px 0}
+.explorer-office .office-selected-product h3 {font-size:14px;line-height:1.5;margin-bottom:8px}
+.explorer-office .office-selected-product p {font-size:12px;color:var(--muted);margin-top:8px}
+.explorer-office .office-current-catalogue>summary {min-height:44px;cursor:pointer;font-size:14px;font-weight:600;display:flex;align-items:center}
+.explorer-office .office-cluster-explorer {position:static;max-width:none;width:auto;max-height:none;overflow:visible;padding:14px;border-radius:0;box-shadow:none}
+.explorer-office .office-pin-general .office-pin-body {fill:var(--surface);stroke:var(--ink);stroke-width:1.4}
+.explorer-office .office-pin-general .office-pin-glyph {stroke:var(--ink)}
+.explorer-office .office-map-cluster {display:grid;place-items:center}
+.explorer-office .office-state-cluster {width:44px;min-width:44px;height:44px}
+.explorer-office .office-state-cluster svg {width:44px;height:44px}
+.explorer-office .office-cluster-count {font-size:15px}
+.explorer-office .office-cluster-count-long {font-size:12px}
+.explorer-office.explorer-expanded>.office-navigation,.explorer-office.explorer-expanded>.office-mobile-header,.explorer-office.explorer-expanded>.office-mobile-bottom {display:none}
+.explorer-office.explorer-expanded .operations-sheet {position:fixed;inset:0;z-index:1500;width:100%;height:100dvh;overflow-y:auto;background:var(--ground);padding:16px 20px;min-height:0}
+@media(max-width:1100px){
+ .explorer-office {display:block}
+ .explorer-office .office-mobile-header {min-height:56px;padding:8px 16px}
+ .explorer-office .office-mobile-header .office-wordmark>div {display:block}
+ .explorer-office .office-mobile-header .office-wordmark small {display:none}
+ .explorer-office .operations-sheet {height:calc(100dvh - 56px);padding:12px 16px 8px;min-height:600px}
+ .explorer-office .operations-quick {grid-template-columns:repeat(4,minmax(0,1fr))}
+ .explorer-office .operations-quick:where(:has(.quick-presentation)) {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .explorer-office .operations-layout.explorer-panel-open {grid-template-columns:minmax(0,1fr) 310px}
+ .explorer-office .office-map-regions button {min-height:44px}
+}
+@media(max-width:700px){
+ .explorer-office .operations-layout.explorer-panel-open {grid-template-columns:minmax(0,1fr)}
+ .explorer-office #explorer-panel {position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:1200;max-height:43dvh;width:auto;box-shadow:var(--office-shadow-dialog)}
+ .explorer-office .explorer-panel-heading button {min-height:44px;min-width:44px}
+ .explorer-office .explorer-panel-size {display:inline-flex;margin-left:auto;min-width:44px}
+ .explorer-office #explorer-panel.explorer-panel-tall {max-height:78dvh}
+ .explorer-office:has(.explorer-panel-open) .operations-tools,.explorer-office:has(.explorer-panel-open) .operations-quick,.explorer-office:has(.explorer-panel-open) .operations-active-filters {display:none}
+ .explorer-office.explorer-expanded #explorer-panel {bottom:12px;z-index:1600;max-height:65dvh}
+ .explorer-office .office-map-region-select {display:block}
+ .explorer-office .office-map-regions {display:none}
+}
+@media(max-width:600px){
+ .explorer-office {padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ .explorer-office.explorer-expanded {padding-bottom:0}
+ .explorer-office .operations-sheet {height:auto;min-height:calc(100dvh - 128px - env(safe-area-inset-bottom));padding:8px 12px 6px}
+ .explorer-office .operations-heading {margin-bottom:8px;min-height:36px}
+ .explorer-office .operations-heading h1 {font-size:19px;letter-spacing:-.025em}
+ .explorer-office .explorer-header-actions {gap:4px}
+ .explorer-office .explorer-header-actions button {min-width:44px;min-height:44px;padding:8px}
+ .explorer-office .explorer-header-actions button span {display:none}
+ .explorer-office .operations-tools {gap:6px;margin-bottom:8px}
+ .explorer-office .operations-advanced .office-filters>summary {font-size:0;min-width:44px;min-height:44px;padding:8px;display:grid;place-items:center}
+ .explorer-office .operations-advanced .office-filters>summary::before {content:'';display:block;width:18px;height:14px;border-block:1.5px solid currentColor;background:linear-gradient(currentColor,currentColor) center/12px 1.5px no-repeat}
+ .explorer-office .operations-advanced .office-filters>summary>span {display:none}
+ .explorer-office .operations-reset {position:static;width:44px;min-width:44px;height:44px;min-height:44px;padding:10px;border:1px solid var(--border)}
+ .explorer-office .operations-reset>span {display:none}
+ .explorer-office .operations-reset .office-icon {display:block}
+ .explorer-office .operations-reset:disabled {display:none}
+ .explorer-office .operations-quick,.explorer-office .operations-quick:where(:has(.quick-presentation)) {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;margin-bottom:4px}
+ .explorer-office .quick-territory {display:none}
+ .explorer-office .operations-quick .quick-product {order:0}
+ .explorer-office .operations-quick .quick-availability {order:1}
+ .explorer-office .quick-flavor {order:2}
+ .explorer-office .quick-presentation {order:3}
+ .explorer-office .quick-product-context {order:4}
+ .explorer-office .operations-quick .office-select>button,.explorer-office .operations-quick select {min-height:44px;font-size:16px}
+ .explorer-office .operations-filter-context {font-size:12px;flex-wrap:nowrap;gap:4px;margin-bottom:4px;min-height:44px}
+ .explorer-office .operations-filter-context>p {min-width:0}
+ .explorer-office .operations-filter-context>p>span {display:none}
+ .explorer-office .explorer-map-actions {gap:4px;flex:none}
+ .explorer-office .explorer-map-actions:has([aria-label="Enfocar resultados"]) button[aria-label="Ver actividad reciente"] {display:none}
+ .explorer-office .explorer-map-actions button {min-width:44px;min-height:44px;padding:10px}
+ .explorer-office .explorer-map-actions button span {display:none}
+ .explorer-office .explorer-map-actions button:first-child span {display:inline;font-size:12px}
+ .explorer-office .operations-active-filters {margin-bottom:4px;padding-bottom:3px}
+ .explorer-office .operations-active-filters button {min-height:44px;font-size:12px;max-width:220px}
+ .explorer-office .operations-layout {min-height:400px}
+ .explorer-office .office-map-frame,.explorer-office .operations-map .office-national-map {min-height:300px}
+ .explorer-office .office-map-toolbar {padding:4px 8px;min-height:48px}
+ .explorer-office .office-map-region-select {min-height:44px;font-size:13px;max-width:145px}
+ .explorer-office .office-map-count-short {font-size:12px}
+ .explorer-office .office-map-legend {font-size:12px;gap:6px 10px;padding:6px 10px}
+ .explorer-office .office-map-neutral {font-size:12px;padding:6px 10px}
+ .explorer-office .office-map-foot {font-size:10px}
+ .explorer-office .office-map-foot>a {display:none}
+ .explorer-office .operations-footer {font-size:10px;margin-top:5px}
+ .explorer-office.explorer-expanded .operations-sheet {padding:10px 12px;min-height:0}
+ .explorer-office.explorer-expanded .operations-layout {min-height:300px}
+}
+
+/* Pointer targets retain a 44 px floor in the compact geographic workspace. */
+.explorer-office .operations-active-filters button {min-height:44px}
+.explorer-office .operations-heading button,.explorer-office .office-map-region-select {min-height:44px}
+
+.explorer-office.visual-office button,.explorer-office.visual-office summary,.explorer-office.visual-office select {min-height:44px}
+.explorer-office .office-map-regions button,.explorer-office .operations-row-actions button {min-height:44px}
+.explorer-office .leaflet-control-zoom a {width:44px;height:44px;line-height:44px}

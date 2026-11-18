@@ -13,9 +13,10 @@ export function filterProblem(value: Filters): string | null {
   const f = cleanFilters(value)
   if (f.visibility && !['all', 'activity'].includes(f.visibility)) return 'Selecciona una visibilidad válida.'
   if (Object.values(f).some(v => v!.length > 200)) return 'Acorta los filtros a 200 caracteres.'
+  if(f.product_id&&!/^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i.test(f.product_id))return 'Selecciona una presentación válida.'
   for (const key of ['from', 'to'] as const) if (f[key] && (!/^\d{4}-\d{2}-\d{2}$/.test(f[key]!) || Number.isNaN(Date.parse(f[key]! + 'T12:00:00Z')) || new Date(f[key]! + 'T12:00:00Z').toISOString().slice(0, 10) !== f[key])) return 'Revisa las fechas del período.'
   if (f.from && f.to && f.from > f.to) return 'La fecha inicial debe ser anterior o igual a la final.'
-  if (f.availability && !f.product && !f.variant) return 'Selecciona un producto o sabor para filtrar su disponibilidad.'
+  if (f.availability && !f.product && !f.variant && !f.product_id) return 'Selecciona un producto o sabor para filtrar su disponibilidad.'
   if (f.availability && !stateOrder.includes(f.availability as typeof stateOrder[number])) return 'Selecciona una disponibilidad válida.'
   return null
 }

@@ -1,6 +1,6 @@
 import type { Availability } from '../commercial/types'
 export type OfficeStatus = Availability | 'sin_informacion' | 'general'
-export type Filters = Partial<Record<'province' | 'city' | 'pharmacy' | 'chain' | 'actor' | 'product' | 'variant' | 'availability' | 'from' | 'to' | 'search' | 'visibility', string>>
+export type Filters = Partial<Record<'province' | 'city' | 'pharmacy' | 'chain' | 'actor' | 'product' | 'variant' | 'product_id' | 'availability' | 'from' | 'to' | 'search' | 'visibility', string>>
 export type Bounds = { west: number; east: number; south: number; north: number }
 export type Cursor = Record<string, string>
 export type Page<T> = { items: T[]; has_more: boolean; cursor: Cursor | null }
@@ -37,10 +37,10 @@ export type OfficeVisit = {
   reviews: { product_id: string | null; proposal: unknown; availability: Availability; product_label: string }[]
   activities: { id: string; label: string }[]; photos: { id: string; state: 'pending' | 'ready' }[]
 }
-export type OptionKind = 'province' | 'city' | 'chain' | 'actor' | 'product' | 'variant'
-export type Choice = { value: string; label: string }
+export type OptionKind = 'province' | 'city' | 'chain' | 'actor' | 'product' | 'variant' | 'presentation'
+export type Choice = { value: string; label: string; variant?:string; presentation?:string }
 export type Options = { items: Choice[]; has_more: boolean; cursor: string | null }
-export type ProductMatch = { count: number; label: string | null }
+export type ProductMatch = { count: number; label: string | null; id?:string; presentation?:string }
 export interface OfficeRepository {
   productMatch?(filters: Filters, signal?: AbortSignal): Promise<ProductMatch>
   overview(filters: Filters, signal?: AbortSignal): Promise<Overview>

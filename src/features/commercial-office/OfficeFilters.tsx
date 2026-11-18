@@ -12,14 +12,16 @@ export function OfficeFilters({ children, exactVariant=false, compactCount=false
   const context=useProductContext(repo,draft,exactVariant,0,denied)
   function choose(kind: OptionKind, value: Choice) {
     setDraft(current => {
-      const next = { ...current, [kind]: value.value }
+      const next = { ...current, ...(kind==='presentation'?{}:{[kind]:value.value}) }
       if (kind === 'province') next.city = ''
       if (kind === 'product') next.variant = ''
-      if (exactVariant&&(kind==='product'||kind==='variant'))next.availability=''
+      if(kind==='product'||kind==='variant')next.product_id=''
+      if(kind==='presentation'){next.product_id=value.value;if(value.variant!==undefined)next.variant=value.variant}
+      if (exactVariant&&(kind==='product'||kind==='variant'||kind==='presentation'))next.availability=''
       if (!next.product && !next.variant) next.availability = ''
       return next
     })
-    setDisplay(current => ({ ...current, [kind]: value.label }))
+    setDisplay(current => ({ ...current, [kind==='presentation'?'product_id':kind]: value.label }))
   }
   function submit(value: Filters) {
     if(exactVariant&&value.availability&&context.mode!=='ready'){setError('Elige producto y sabor que identifiquen una sola presentación antes de filtrar disponibilidad.');return}
@@ -34,6 +36,7 @@ export function OfficeFilters({ children, exactVariant=false, compactCount=false
       <div className="office-filter-grid">
         {([['province', 'Provincia'], ['city', 'Ciudad'], ['chain', 'Cadena'], ['actor', 'Impulsador'], ['product', 'Producto'], ['variant', 'Sabor']] as const).map(([kind, label]) =>
           <FilterSelect key={kind} kind={kind} label={label} value={draft[kind] ?? ''} display={display[kind]} repo={repo} scope={kind === 'city' ? draft.province : kind === 'variant' ? draft.product : ''} change={choice => choose(kind, choice)} denied={denied} />)}
+        {exactVariant&&<FilterSelect label="Presentación" kind="presentation" disabled={!draft.product} value={draft.product_id??context.id??''} display={display.product_id??(context.presentation||'Sin presentación declarada')} scope={JSON.stringify({product:draft.product,variant:draft.variant})} repo={repo} change={choice=>choose('presentation',choice)} denied={denied}/>}
         <label>Farmacia<input value={draft.pharmacy ?? ''} maxLength={160} autoComplete="off" onChange={event => setDraft({ ...draft, pharmacy: event.target.value })} placeholder="Nombre o parte del nombre" /></label>
         <label>Disponibilidad<select value={draft.availability ?? ''} disabled={exactVariant?context.mode!=='ready':!draft.product && !draft.variant} onChange={event => setDraft({ ...draft, availability: event.target.value })}>
           <option value="">Todas</option>{stateOrder.map(state => <option key={state} value={state}>{labels[state]}</option>)}</select></label>

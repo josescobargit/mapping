@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-10T21:52:06.306197+00:00",
+  "generatedAt": "2026-11-17T02:09:15.716698+00:00",
   "title": "Design System: APP MAPEO 2.0",
   "extensions": {
     "colorMeta": {
       "accent": {
         "role": "primary",
-        "displayName": "Accent",
+        "displayName": "Verde de acción",
         "tonalRamp": [
           "oklch(15% 0.0279 168.18)",
           "oklch(26% 0.0518 168.18)",
@@ -20,7 +20,7 @@
       },
       "accent-soft": {
         "role": "primary",
-        "displayName": "Accent soft",
+        "displayName": "Verde de selección",
         "tonalRamp": [
           "oklch(15% 0.0047 167.17)",
           "oklch(26% 0.0087 167.17)",
@@ -50,14 +50,14 @@
         "role": "neutral",
         "displayName": "Surface",
         "tonalRamp": [
-          "oklch(15% 0.0000 0.00)",
-          "oklch(26% 0.0000 0.00)",
-          "oklch(38% 0.0000 0.00)",
-          "oklch(49% 0.0000 0.00)",
-          "oklch(61% 0.0000 0.00)",
-          "oklch(72% 0.0000 0.00)",
-          "oklch(84% 0.0000 0.00)",
-          "oklch(95% 0.0000 0.00)"
+          "oklch(15% 0.0000 89.88)",
+          "oklch(26% 0.0000 89.88)",
+          "oklch(38% 0.0000 89.88)",
+          "oklch(49% 0.0000 89.88)",
+          "oklch(61% 0.0000 89.88)",
+          "oklch(72% 0.0000 89.88)",
+          "oklch(84% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
         ]
       },
       "raised": {
@@ -174,44 +174,44 @@
       },
       "office-missing": {
         "role": "neutral",
-        "displayName": "Office missing",
+        "displayName": "Neutro de información ausente",
         "tonalRamp": [
-          "oklch(15% 0.0067 162.27)",
-          "oklch(26% 0.0124 162.27)",
-          "oklch(38% 0.0162 162.27)",
-          "oklch(49% 0.0190 162.27)",
-          "oklch(61% 0.0190 162.27)",
-          "oklch(72% 0.0162 162.27)",
-          "oklch(84% 0.0114 162.27)",
-          "oklch(95% 0.0038 162.27)"
+          "oklch(15% 0.0054 166.76)",
+          "oklch(26% 0.0100 166.76)",
+          "oklch(38% 0.0131 166.76)",
+          "oklch(49% 0.0154 166.76)",
+          "oklch(61% 0.0154 166.76)",
+          "oklch(72% 0.0131 166.76)",
+          "oklch(84% 0.0092 166.76)",
+          "oklch(95% 0.0031 166.76)"
         ]
       },
       "office-out": {
         "role": "secondary",
-        "displayName": "Office out",
+        "displayName": "Rojo de agotado de oficina",
         "tonalRamp": [
-          "oklch(15% 0.0377 71.77)",
-          "oklch(26% 0.0700 71.77)",
-          "oklch(38% 0.0915 71.77)",
-          "oklch(49% 0.1076 71.77)",
-          "oklch(61% 0.1076 71.77)",
-          "oklch(72% 0.0915 71.77)",
-          "oklch(84% 0.0646 71.77)",
-          "oklch(95% 0.0215 71.77)"
+          "oklch(15% 0.0628 21.80)",
+          "oklch(26% 0.1166 21.80)",
+          "oklch(38% 0.1524 21.80)",
+          "oklch(49% 0.1793 21.80)",
+          "oklch(61% 0.1793 21.80)",
+          "oklch(72% 0.1524 21.80)",
+          "oklch(84% 0.1076 21.80)",
+          "oklch(95% 0.0359 21.80)"
         ]
       },
       "office-not-sold": {
         "role": "secondary",
-        "displayName": "Office not sold",
+        "displayName": "Gris azulado de no comercializa",
         "tonalRamp": [
-          "oklch(15% 0.0443 22.59)",
-          "oklch(26% 0.0822 22.59)",
-          "oklch(38% 0.1075 22.59)",
-          "oklch(49% 0.1265 22.59)",
-          "oklch(61% 0.1265 22.59)",
-          "oklch(72% 0.1075 22.59)",
-          "oklch(84% 0.0759 22.59)",
-          "oklch(95% 0.0253 22.59)"
+          "oklch(15% 0.0131 257.28)",
+          "oklch(26% 0.0243 257.28)",
+          "oklch(38% 0.0318 257.28)",
+          "oklch(49% 0.0374 257.28)",
+          "oklch(61% 0.0374 257.28)",
+          "oklch(72% 0.0318 257.28)",
+          "oklch(84% 0.0225 257.28)",
+          "oklch(95% 0.0075 257.28)"
         ]
       },
       "search-hover": {
@@ -230,30 +230,30 @@
       },
       "out-soft": {
         "role": "secondary",
-        "displayName": "Out soft",
+        "displayName": "Fondo suave de agotado",
         "tonalRamp": [
-          "oklch(15% 0.0081 82.12)",
-          "oklch(26% 0.0151 82.12)",
-          "oklch(38% 0.0198 82.12)",
-          "oklch(49% 0.0232 82.12)",
-          "oklch(61% 0.0232 82.12)",
-          "oklch(72% 0.0198 82.12)",
-          "oklch(84% 0.0139 82.12)",
-          "oklch(95% 0.0046 82.12)"
+          "oklch(15% 0.0057 12.78)",
+          "oklch(26% 0.0106 12.78)",
+          "oklch(38% 0.0138 12.78)",
+          "oklch(49% 0.0163 12.78)",
+          "oklch(61% 0.0163 12.78)",
+          "oklch(72% 0.0138 12.78)",
+          "oklch(84% 0.0098 12.78)",
+          "oklch(95% 0.0033 12.78)"
         ]
       },
       "not-sold-soft": {
         "role": "secondary",
-        "displayName": "Not sold soft",
+        "displayName": "Fondo suave de no comercializa",
         "tonalRamp": [
-          "oklch(15% 0.0054 27.28)",
-          "oklch(26% 0.0100 27.28)",
-          "oklch(38% 0.0131 27.28)",
-          "oklch(49% 0.0155 27.28)",
-          "oklch(61% 0.0155 27.28)",
-          "oklch(72% 0.0131 27.28)",
-          "oklch(84% 0.0093 27.28)",
-          "oklch(95% 0.0031 27.28)"
+          "oklch(15% 0.0024 247.90)",
+          "oklch(26% 0.0045 247.90)",
+          "oklch(38% 0.0058 247.90)",
+          "oklch(49% 0.0069 247.90)",
+          "oklch(61% 0.0069 247.90)",
+          "oklch(72% 0.0058 247.90)",
+          "oklch(84% 0.0041 247.90)",
+          "oklch(95% 0.0014 247.90)"
         ]
       },
       "legacy-accent": {
@@ -493,6 +493,20 @@
           "oklch(84% 0.0638 22.32)",
           "oklch(95% 0.0213 22.32)"
         ]
+      },
+      "explorer-out": {
+        "role": "secondary",
+        "displayName": "Coral cálido del explorador",
+        "tonalRamp": [
+          "oklch(15% 0.0546 29.59)",
+          "oklch(26% 0.1015 29.59)",
+          "oklch(38% 0.1327 29.59)",
+          "oklch(49% 0.1561 29.59)",
+          "oklch(61% 0.1561 29.59)",
+          "oklch(72% 0.1327 29.59)",
+          "oklch(84% 0.0937 29.59)",
+          "oklch(95% 0.0312 29.59)"
+        ]
       }
     },
     "typographyMeta": {
@@ -535,6 +549,38 @@
       "metric": {
         "displayName": "Metric",
         "purpose": "Jerarquía operativa de oficina; ver Typography en DESIGN.md."
+      },
+      "explorer-headline": {
+        "displayName": "Explorer headline",
+        "purpose": "Rol extraído de la vista Mapa V5; valores y ámbito en DESIGN.md."
+      },
+      "explorer-mobile-headline": {
+        "displayName": "Explorer mobile headline",
+        "purpose": "Rol extraído de la vista Mapa V5; valores y ámbito en DESIGN.md."
+      },
+      "explorer-detail-title": {
+        "displayName": "Explorer detail title",
+        "purpose": "Rol extraído de la vista Mapa V5; valores y ámbito en DESIGN.md."
+      },
+      "explorer-control": {
+        "displayName": "Explorer control",
+        "purpose": "Rol extraído de la vista Mapa V5; valores y ámbito en DESIGN.md."
+      },
+      "explorer-meta": {
+        "displayName": "Explorer meta",
+        "purpose": "Rol extraído de la vista Mapa V5; valores y ámbito en DESIGN.md."
+      },
+      "explorer-caption": {
+        "displayName": "Explorer caption",
+        "purpose": "Rol extraído de la vista Mapa V5; valores y ámbito en DESIGN.md."
+      },
+      "explorer-cluster-count": {
+        "displayName": "Explorer cluster count",
+        "purpose": "Rol extraído de la vista Mapa V5; valores y ámbito en DESIGN.md."
+      },
+      "explorer-cluster-count-long": {
+        "displayName": "Explorer cluster count long",
+        "purpose": "Rol extraído de la vista Mapa V5; valores y ámbito en DESIGN.md."
       }
     },
     "shadows": [
@@ -569,23 +615,42 @@
         "name": "office-ease",
         "value": "cubic-bezier(.2,0,0,1)",
         "purpose": "Curva de transición breve; desactivada con reducción de movimiento."
+      },
+      {
+        "name": "map-fit",
+        "value": "300ms",
+        "purpose": "Centrado cartográfico; sin animación con reducción de movimiento."
+      },
+      {
+        "name": "map-locate",
+        "value": "850ms ease-out 2",
+        "purpose": "Dos pulsos al localizar, nunca movimiento continuo."
+      },
+      {
+        "name": "office-loading",
+        "value": "900ms ease-in-out 2",
+        "purpose": "Carga estructural limitada a dos ciclos."
       }
     ],
     "breakpoints": [
       {
-        "name": "rail-collapse",
+        "name": "office-rail-and-explorer-header",
         "value": "1100px"
       },
       {
-        "name": "work-stack",
+        "name": "office-work-stack-outside-explorer",
         "value": "900px"
+      },
+      {
+        "name": "explorer-bottom-panel",
+        "value": "700px"
       },
       {
         "name": "mobile",
         "value": "600px"
       },
       {
-        "name": "narrow",
+        "name": "office-narrow-outside-explorer",
         "value": "360px"
       }
     ]
@@ -616,12 +681,12 @@
       "css": ".ds-field{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;font-size:14px;line-height:1.5;display:grid;gap:6px;color:#596760;font-size:13px;font-weight:500}.ds-field-wrap{position:relative;display:block}.ds-field-wrap svg{position:absolute;left:12px;top:13px}.ds-field input{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;font-size:14px;line-height:1.5;width:100%;min-height:44px;padding:8px 10px 8px 38px;background:#fff;color:#1c2924;border:1px solid #a4b3aa;border-radius:8px;caret-color:#105c46}.ds-field input:focus-visible{outline:3px solid #105c46;outline-offset:3px;}@media(prefers-reduced-motion:reduce){[class^=\"ds-\"]{transition:none!important;animation:none!important;scroll-behavior:auto!important}}"
     },
     {
-      "name": "Destino seleccionado",
+      "name": "Destino seleccionado del explorador",
       "kind": "nav",
-      "refersTo": "nav-active",
-      "description": "Botón del rail con selección real y geometría SVG propia.",
-      "html": "<nav aria-label=\"Operaciones\"><button class=\"ds-nav\" aria-current=\"page\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2Z\"/><path d=\"M9 3v16M15 5v16\"/></svg>Mapa nacional</button></nav>",
-      "css": ".ds-nav{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;font-size:14px;line-height:1.5;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid #a4b3aa;border-radius:8px;cursor:pointer;transition:background-color 120ms cubic-bezier(.2,0,0,1),border-color 120ms cubic-bezier(.2,0,0,1),color 120ms cubic-bezier(.2,0,0,1);justify-content:flex-start;background:#e8f3ee;border:0;color:#105c46;font-weight:600;gap:12px;padding:10px 12px}.ds-nav:hover{background:#e8f3ee;color:#1c2924}.ds-nav:focus-visible{outline:3px solid #105c46;outline-offset:3px;}@media(prefers-reduced-motion:reduce){[class^=\"ds-\"]{transition:none!important;animation:none!important;scroll-behavior:auto!important}}"
+      "refersTo": "explorer-nav-active",
+      "description": "Icono del rail V5 con nombre accesible; la etiqueta visible se recupera en otros destinos.",
+      "html": "<nav aria-label=\"Operaciones\"><button class=\"ds-nav\" aria-current=\"page\" aria-label=\"Mapa nacional\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2Z\"/><path d=\"M9 3v16M15 5v16\"/></svg></button></nav>",
+      "css": ".ds-nav{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;font-size:14px;line-height:1.5;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid #a4b3aa;border-radius:8px;cursor:pointer;transition:background-color 120ms cubic-bezier(.2,0,0,1),border-color 120ms cubic-bezier(.2,0,0,1),color 120ms cubic-bezier(.2,0,0,1);justify-content:flex-start;background:#e8f3ee;border:0;color:#105c46;font-weight:600;gap:12px;padding:10px 12px}.ds-nav:hover{background:#e8f3ee;color:#1c2924}.ds-nav:focus-visible{outline:3px solid #105c46;outline-offset:3px;}@media(prefers-reduced-motion:reduce){[class^=\"ds-\"]{transition:none!important;animation:none!important;scroll-behavior:auto!important}} .ds-nav{min-height:48px;padding:12px;justify-content:center}"
     },
     {
       "name": "Filtro aplicado",
@@ -629,23 +694,23 @@
       "refersTo": "filter-chip",
       "description": "Chip de filtro con acción de quitar por SVG.",
       "html": "<button class=\"ds-chip\">Provincia seleccionada<svg viewBox=\"0 0 16 16\" width=\"12\" height=\"12\" stroke=\"currentColor\" fill=\"none\" aria-hidden=\"true\"><path d=\"m4 4 8 8M4 12l8-8\"/></svg></button>",
-      "css": ".ds-chip{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;font-size:14px;line-height:1.5;display:inline-flex;align-items:center;gap:8px;font-size:14px;min-height:44px;background:#f8faf9;color:#1c2924;border:1px solid #e4eae6;border-radius:8px;padding:4px 8px;cursor:pointer;transition:background-color 120ms cubic-bezier(.2,0,0,1),border-color 120ms cubic-bezier(.2,0,0,1),color 120ms cubic-bezier(.2,0,0,1);}.ds-chip:hover{background:#f8faf9;border-color:#a4b3aa}.ds-chip:focus-visible{outline:3px solid #105c46;outline-offset:3px;}@media(max-width:600px){.ds-chip{min-height:44px}}@media(prefers-reduced-motion:reduce){[class^=\"ds-\"]{transition:none!important;animation:none!important;scroll-behavior:auto!important}}"
+      "css": ".ds-chip{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;font-size:14px;line-height:1.5;display:inline-flex;align-items:center;gap:10px;font-size:12px;min-height:44px;background:#e8f3ee;color:#105c46;border:1px solid transparent;border-radius:8px;padding:6px 10px;cursor:pointer;transition:background-color 120ms cubic-bezier(.2,0,0,1),border-color 120ms cubic-bezier(.2,0,0,1),color 120ms cubic-bezier(.2,0,0,1);}.ds-chip:hover{background:#f8faf9;border-color:#a4b3aa}.ds-chip:focus-visible{outline:3px solid #105c46;outline-offset:3px;}@media(max-width:600px){.ds-chip{min-height:44px}}@media(prefers-reduced-motion:reduce){[class^=\"ds-\"]{transition:none!important;animation:none!important;scroll-behavior:auto!important}}"
     },
     {
-      "name": "Panel de indicadores",
+      "name": "Panel de inspección",
       "kind": "card",
       "refersTo": "panel",
-      "description": "Superficie del dashboard con separación por borde.",
-      "html": "<section class=\"ds-panel\"><h2>Disponibilidad declarada</h2><p>Estados por farmacia y variante.</p></section>",
-      "css": ".ds-panel{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;font-size:14px;line-height:1.5;padding:22px;background:#fff;border:1px solid #e4eae6;border-radius:12px;color:#1c2924}.ds-panel h2{font-size:17px;font-weight:600;letter-spacing:-.02em;margin:0 0 8px}.ds-panel p{font-size:12px;color:#596760;line-height:1.6;margin:0}@media(prefers-reduced-motion:reduce){[class^=\"ds-\"]{transition:none!important;animation:none!important;scroll-behavior:auto!important}}"
+      "description": "Superficie V5 abierta por consulta; ejemplo de encabezado y contenido compacto.",
+      "html": "<section class=\"ds-inspect\"><header>Resultados<button aria-label=\"Cerrar panel\">Cerrar</button></header><div><strong>Farmacias registradas</strong><p>Variante actual e historial por separado.</p></div></section>",
+      "css": ".ds-inspect{font:14px/1.5 -apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;background:#fff;color:#1c2924;border:1px solid #e4eae6;border-radius:12px}.ds-inspect header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:1px solid #e4eae6;font-size:13px;font-weight:600}.ds-inspect button{min-height:44px;padding:6px 8px;background:transparent;border:0;border-radius:8px;color:#1c2924;font:12px/1.5 -apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;cursor:pointer}.ds-inspect button:hover{background:#f8faf9}.ds-inspect button:focus-visible{outline:3px solid #105c46;outline-offset:3px}.ds-inspect>div{padding:14px}.ds-inspect p{font-size:12px;color:#596760}"
     },
     {
-      "name": "Grupo cartográfico seleccionado",
+      "name": "Agrupación con composición",
       "kind": "custom",
       "refersTo": "cluster",
-      "description": "Cantidad de farmacias agrupadas; geometría y selección sin mapa simulado.",
-      "html": "<button class=\"ds-cluster\" aria-label=\"Grupo de farmacias seleccionado\">3</button>",
-      "css": ".ds-cluster{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;font-size:14px;line-height:1.5;display:grid;place-items:center;width:36px;height:36px;padding:0;background:#1c2924;color:#fff;border:2px solid white;border-radius:50%;outline:3px solid #105c46;outline-offset:4px;box-shadow:0 2px 5px rgb(0 0 0 / .16);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer}.ds-cluster:hover{outline-width:2px}.ds-cluster:focus-visible{outline:3px solid #105c46;outline-offset:3px;}@media(prefers-reduced-motion:reduce){[class^=\"ds-\"]{transition:none!important;animation:none!important;scroll-behavior:auto!important}}"
+      "description": "Ejemplo estático de 4 farmacias: 2 Disponible, 1 Agotado, 1 Sin información. En producto los conteos son del servidor.",
+      "html": "<button class=\"ds-cluster-hit\" aria-label=\"Grupo de 4 farmacias únicas. Disponible: 2; Agotado: 1; Sin información: 1.\"><span class=\"ds-cluster\"><svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><circle class=\"ds-ring-green\" cx=\"24\" cy=\"24\" r=\"20\" pathLength=\"100\" stroke-dasharray=\"50 50\"/><circle class=\"ds-ring-coral\" cx=\"24\" cy=\"24\" r=\"20\" pathLength=\"100\" stroke-dasharray=\"25 75\" stroke-dashoffset=\"-50\"/><circle class=\"ds-ring-neutral\" cx=\"24\" cy=\"24\" r=\"20\" pathLength=\"100\" stroke-dasharray=\"25 75\" stroke-dashoffset=\"-75\"/></svg><span>4</span></span></button>",
+      "css": ".ds-cluster-hit{display:grid;place-items:center;width:52px;height:52px;padding:0;background:transparent;border:0;border-radius:50%;cursor:pointer}.ds-cluster{position:relative;display:grid;place-items:center;width:44px;height:44px;background:#fff;color:#1c2924;border-radius:50%;outline:2px solid #fff;box-shadow:0 2px 5px rgb(0 0 0 / .16)}.ds-cluster svg{position:absolute;inset:0;width:44px;height:44px;overflow:visible}.ds-cluster circle{fill:none;stroke-width:6;stroke-linecap:butt;transform:rotate(-90deg);transform-origin:24px 24px}.ds-ring-green{stroke:#17684c}.ds-ring-coral{stroke:#bd4638}.ds-ring-neutral{stroke:#66716c}.ds-cluster>span{position:relative;font:650 15px/1 -apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.ds-cluster-hit:hover .ds-cluster{box-shadow:0 3px 12px rgb(0 0 0 / .12)}.ds-cluster-hit:focus-visible{outline:3px solid #105c46;outline-offset:3px}"
     },
     {
       "name": "Disponibilidad",
@@ -658,22 +723,22 @@
   ],
   "narrative": {
     "northStar": "Centro de inteligencia comercial geográfica",
-    "overview": "La oficina es un plano de trabajo verde grisáceo: mapa real dominante, superficies blancas, tinta oscura y selección verde contenida. La jerarquía permite consultar durante sesiones largas y enlazar una recepción con su farmacia, visita y evidencia exactas. La identidad conserva APP MAPEO 2.0 y utiliza geometría SVG propia para marca e iconos.\n\nEste mundo corresponde al rediseño aprobado, code-led y modo Operate: la familia sans del sistema es una decisión explícita, sin fuente remota ni display independiente. Su ámbito es `.visual-office` para administrador/supervisor; campo, acceso, cuentas y administración de catálogos mantienen el sistema anterior. Los tokens `legacy-*` conservan sus valores previos y describen ese ámbito, no variantes verdes intercambiables.",
+    "overview": "La oficina es un plano de trabajo verde grisáceo: cartografía real, superficies blancas, tinta oscura y selección verde contenida. La jerarquía permite consultar durante sesiones largas y enlazar una farmacia con su visita y evidencia exactas. La identidad conserva APP MAPEO 2.0 y su geometría SVG propia para marca e iconos.\n\nLa identidad verde pertenece a la oficina comercial (`.visual-office`). La composición del Explorador V5 se limita a la vista Mapa (`.explorer-office`): rail discreto, mapa amplio y panel opcional. Es una implementación code-led en modo Operate con dirección fijada por el usuario; V4 no fue aprobada visualmente y V5 sigue pendiente de revisión del usuario. Análisis, administración y campo no reciben el rediseño V5. Acceso, campo, cuentas y catálogos conservan los valores `legacy-*`; no son variantes verdes intercambiables.",
     "keyCharacteristics": [
-      "Verde profundo para acción y selección; mapa general neutral sin variante.",
-      "Navegación lateral en escritorio y tres destinos inferiores en móvil.",
-      "Densidad compacta, cifras tabulares y filas con dos tiempos distinguibles.",
+      "Verde profundo para acción y selección; mapa inicial neutral sin variante.",
+      "Cartografía protagonista y panel que aparece por una consulta deliberada.",
+      "Sans de sistema, controles compactos y cifras tabulares.",
       "Bordes suaves y profundidad reservada a marcadores y superposiciones."
     ],
     "rules": [
       {
         "name": "The Scoped World Rule",
-        "body": "Aplicar el mundo verde dentro de la oficina; conservar el sistema heredado en acceso, campo, cuentas y catálogos.",
+        "body": "Aplicar coral cálido solo en el explorador; conservar el verde de oficina y el sistema heredado en sus ámbitos existentes.",
         "section": "colors"
       },
       {
-        "name": "The Evidence Is Readable Rule",
-        "body": "Los hechos operativos usan la escala de datos o superior; el texto auxiliar pequeño existente no define una escala para nuevos hechos.",
+        "name": "The Reading Hierarchy Rule",
+        "body": "Mantener lectura y controles principales en body o explorer-control; reservar metadatos y captions para su contexto acotado.",
         "section": "typography"
       },
       {
@@ -683,17 +748,19 @@
       }
     ],
     "dos": [
-      "Do mantener el verde de acción y selección dentro del ámbito de oficina.",
-      "Do acompañar disponibilidad con texto y geometría, conservando el estado general neutral.",
-      "Do usar cifras tabulares y separar fecha de visita de recepción.",
-      "Do conservar foco visible, regreso al contexto y navegación móvil Mapa/Visitas/Farmacias.",
-      "Do permitir que nombres largos y filas móviles crezcan sin desplazamiento horizontal."
+      "Do mantener el verde de oficina y el coral del explorador dentro de sus ámbitos respectivos.",
+      "Do conservar mapa inicial neutral, estado con texto/símbolo y cifras tabulares.",
+      "Do mantener acciones y chips del explorador con objetivo mínimo de 44 px.",
+      "Do separar variante actual, fecha de visita, recepción e historial con sus UUID.",
+      "Do conservar cierre, foco, regreso al contexto y acceso al final del contenido.",
+      "Do consultar el contrato de superficie vigente antes de cambiar la composición V5."
     ],
     "donts": [
-      "Don't atribuir el mundo verde a campo, acceso, cuentas o catálogos.",
-      "Don't convertir disponibilidad en inventario, ventas o porcentajes sin denominador.",
-      "Don't promover rótulos auxiliares pequeños a la escala de hechos principales.",
-      "Don't reproducir una marca ajena ni convertir la fotografía de ensayo en asset del producto."
+      "Don't aplicar el rail, panel o coral V5 a análisis, administración, campo, acceso o cuentas.",
+      "Don't convertir disponibilidad en inventario, ventas o proporciones de páginas parciales.",
+      "Don't adivinar una presentación ni dispersar coordenadas para resolver coincidencias.",
+      "Don't promover captions pequeños a escala de lectura principal ni tratar los literales cartográficos de 10 px como norma.",
+      "Don't interpretar esta documentación o la autorización del laboratorio como aprobación visual de V4 o V5."
     ]
   }
 }

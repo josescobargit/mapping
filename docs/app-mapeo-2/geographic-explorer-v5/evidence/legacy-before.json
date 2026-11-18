@@ -1,0 +1,271 @@
+{
+  "overview": {
+    "as_of": null,
+    "bounds": {
+      "east": -77.718,
+      "west": -90.313,
+      "north": 0.96,
+      "south": -3.994
+    },
+    "cities": 17,
+    "visits": 102,
+    "located": 76,
+    "workers": 2,
+    "activity": [
+      {
+        "id": "ab81ca89-84e8-466c-a292-9537ce920df6",
+        "name": "ENSAYO · Ana Ríos",
+        "visits": 77,
+        "last_at": "2026-11-12T16:47:55.534+00:00",
+        "pharmacies": 65
+      },
+      {
+        "id": "e270fdc5-09fc-4cb2-a09f-d718d25b1ed6",
+        "name": "ENSAYO · Luis Mora",
+        "visits": 25,
+        "last_at": "2026-11-08T14:00:00+00:00",
+        "pharmacies": 12
+      }
+    ],
+    "geography": [
+      {
+        "located": 57,
+        "province": "Pichincha",
+        "pharmacies": 57
+      },
+      {
+        "located": 2,
+        "province": "Azuay",
+        "pharmacies": 3
+      },
+      {
+        "located": 3,
+        "province": "Guayas",
+        "pharmacies": 3
+      },
+      {
+        "located": 2,
+        "province": "Galápagos",
+        "pharmacies": 2
+      },
+      {
+        "located": 2,
+        "province": "Tungurahua",
+        "pharmacies": 2
+      },
+      {
+        "located": 1,
+        "province": "Carchi",
+        "pharmacies": 1
+      },
+      {
+        "located": 1,
+        "province": "Chimborazo",
+        "pharmacies": 1
+      },
+      {
+        "located": 1,
+        "province": "El Oro",
+        "pharmacies": 1
+      },
+      {
+        "located": 1,
+        "province": "Esmeraldas",
+        "pharmacies": 1
+      },
+      {
+        "located": 1,
+        "province": "Imbabura",
+        "pharmacies": 1
+      },
+      {
+        "located": 1,
+        "province": "Loja",
+        "pharmacies": 1
+      },
+      {
+        "located": 1,
+        "province": "Manabí",
+        "pharmacies": 1
+      }
+    ],
+    "provinces": 16,
+    "pharmacies": 78,
+    "product_states": {
+      "agotado": 7,
+      "disponible": 58,
+      "no_comercializa": 7,
+      "sin_informacion": 84
+    },
+    "without_location": 2,
+    "activity_has_more": false,
+    "geography_has_more": true
+  },
+  "map": {
+    "total": 76,
+    "features": [
+      {
+        "id": "754eea97-b1f6-4250-8bfc-b0031e2439ef",
+        "key": "35:63",
+        "name": "ENSAYO · Farmacia Río Verde",
+        "count": 1,
+        "bounds": {
+          "east": -79.65,
+          "west": -79.65,
+          "north": 0.96,
+          "south": 0.96
+        },
+        "states": {
+          "agotado": 0,
+          "disponible": 0,
+          "no_comercializa": 0,
+          "sin_informacion": 0
+        },
+        "status": "general",
+        "latitude": 0.96,
+        "longitude": -79.65,
+        "verified_at": null,
+        "verified_product": null
+      },
+      {
+        "id": null,
+        "key": "36:63",
+        "name": null,
+        "count": 2,
+        "bounds": {
+          "east": -77.718,
+          "west": -78.12,
+          "north": 0.812,
+          "south": 0.35
+        },
+        "states": {
+          "agotado": 0,
+          "disponible": 0,
+          "no_comercializa": 0,
+          "sin_informacion": 0
+        },
+        "status": "cluster",
+        "latitude": 0.581,
+        "longitude": -77.919,
+        "verified_at": null,
+        "verified_product": null
+      },
+      {
+        "id": "2759cdf4-ffb2-4581-8b3f-e779014cdbeb",
+        "key": "31:64",
+        "name": "ENSAYO · Farmacia Puerto Ayora",
+        "count": 1,
+        "bounds": {
+          "east": -90.313,
+          "west": -90.313,
+          "north": -0.743,
+          "south": -0.743
+        },
+        "states": {
+          "agotado": 0,
+          "disponible": 0,
+          "no_comercializa": 0,
+          "sin_informacion": 0
+        },
+        "status": "general",
+        "latitude": -0.743,
+        "longitude": -90.313,
+        "verified_at": null,
+        "verified_product": null
+      },
+      {
+        "id": "88751a5f-cc75-4ac8-9302-d90b39ec88ad",
+        "key": "32:64",
+        "name": "ENSAYO · Farmacia Puerto Baquerizo",
+        "count": 1,
+        "bounds": {
+          "east": -89.61,
+          "west": -89.61,
+          "north": -0.9,
+          "south": -0.9
+        },
+        "states": {
+          "agotado": 0,
+          "disponible": 0,
+          "no_comercializa": 0,
+          "sin_informacion": 0
+        },
+        "status": "general",
+        "latitude": -0.9,
+        "longitude": -89.61,
+        "verified_at": null,
+        "verified_product": null
+      },
+      {
+        "id": null,
+        "key": "35:64",
+        "name": null,
+        "count": 5,
+        "bounds": {
+          "east": -79.17,
+          "west": -80.454,
+          "north": -0.25,
+          "south": -2.196
+        },
+        "states": {
+          "agotado": 0,
+          "disponible": 0,
+          "no_comercializa": 0,
+          "sin_informacion": 0
+        },
+        "status": "cluster",
+        "latitude": -1.5488,
+        "longitude": -79.866,
+        "verified_at": null,
+        "verified_product": null
+      },
+      {
+        "id": null,
+        "key": "36:64",
+        "name": null,
+        "count": 62,
+        "bounds": {
+          "east": -77.813,
+          "west": -78.654,
+          "north": -0.175,
+          "south": -1.66
+        },
+        "states": {
+          "agotado": 0,
+          "disponible": 0,
+          "no_comercializa": 0,
+          "sin_informacion": 0
+        },
+        "status": "cluster",
+        "latitude": -0.274887112903225,
+        "longitude": -78.460000016129,
+        "verified_at": null,
+        "verified_product": null
+      },
+      {
+        "id": null,
+        "key": "35:65",
+        "name": null,
+        "count": 4,
+        "bounds": {
+          "east": -79.008,
+          "west": -79.959,
+          "north": -2.9,
+          "south": -3.994
+        },
+        "states": {
+          "agotado": 0,
+          "disponible": 0,
+          "no_comercializa": 0,
+          "sin_informacion": 0
+        },
+        "status": "cluster",
+        "latitude": -3.2665,
+        "longitude": -79.29625,
+        "verified_at": null,
+        "verified_product": null
+      }
+    ],
+    "effective_zoom": 5
+  }
+}
