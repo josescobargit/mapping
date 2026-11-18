@@ -1,0 +1,1810 @@
+{
+ "url": "http://127.0.0.1:5241/#/admin/comercial",
+ "at": "2026-11-10T16:44:19.390Z",
+ "allow": [
+  "broken-image"
+ ],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 2,
+   "filled": [
+    0.95,
+    0.99
+   ],
+   "motion": {
+    "elements": 30,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 30,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 1135,
+     "screens": 1.3,
+     "words": 585,
+     "img": 15,
+     "video": 0,
+     "canvas": 1,
+     "svg": 6,
+     "sections": 3,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [
+      "https://tile.openstreetmap.org/6/17/32.png",
+      "https://tile.openstreetmap.org/6/17/31.png",
+      "https://tile.openstreetmap.org/6/16/32.png",
+      "https://tile.openstreetmap.org/6/18/32.png",
+      "https://tile.openstreetmap.org/6/17/33.png",
+      "https://tile.openstreetmap.org/6/16/31.png",
+      "https://tile.openstreetmap.org/6/18/31.png",
+      "https://tile.openstreetmap.org/6/16/33.png"
+     ],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Centro de operaciones",
+     "words": 3,
+     "chars": 21,
+     "lines": 1,
+     "size": 24,
+     "vw": 1.7,
+     "font": "-apple-system",
+     "weight": 650,
+     "tracking": -0.02,
+     "leading": 1.3,
+     "top": 81,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "h1": {
+     "text": "Centro de operaciones",
+     "words": 3,
+     "lines": 1,
+     "size": 24,
+     "font": "-apple-system"
+    },
+    "headings": [],
+    "headingSummary": {
+     "count": 0,
+     "maxLines": 0,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": null,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "-apple-system",
+       "share": 1,
+       "mono": false
+      },
+      {
+       "family": "Helvetica Neue",
+       "share": 0,
+       "mono": false
+      },
+      {
+       "family": "Lucida Console",
+       "share": 0,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      16,
+      21,
+      22,
+      24
+     ],
+     "sizeCount": 8,
+     "notLoaded": [],
+     "body": {
+      "font": "-apple-system",
+      "size": 13,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 6.1
+     },
+     "measureChars": 51,
+     "max": {
+      "size": 24,
+      "vw": 1.7,
+      "font": "-apple-system",
+      "text": "Centro de"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [
+      "Lucida Console"
+     ],
+     "monoSamples": [
+      "+",
+      "−"
+     ],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0.13,
+     "smallText": 7
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#f1f5f7",
+     "bodyBgHsl": {
+      "h": 200,
+      "s": 0.27,
+      "l": 0.96
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f1f5f7",
+       "top": 0,
+       "hsl": {
+        "h": 200,
+        "s": 0.27,
+        "l": 0.96
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 64,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#e7eff2",
+       "top": 386,
+       "hsl": {
+        "h": 196,
+        "s": 0.3,
+        "l": 0.93
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#526473",
+       "share": 0.52
+      },
+      {
+       "color": "#20303e",
+       "share": 0.46
+      },
+      {
+       "color": "#245f88",
+       "share": 0.02
+      },
+      {
+       "color": "#ffffff",
+       "share": 0
+      }
+     ],
+     "button": {
+      "bg": "#ffffff",
+      "hsl": {
+       "h": 0,
+       "s": 0,
+       "l": 1
+      },
+      "fg": "#20303e"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 39,
+     "inHero": 18,
+     "radius": 4,
+     "height": 39,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Saltar al contenido",
+      "Cerrar sesión",
+      "Actualizar datos",
+      "Buscar",
+      "Limpiar"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 19,
+     "hairlineSamples": [
+      "dl.operations-metrics 1390px",
+      "p.office-map-neutral 1004px",
+      "nav.operations-panel-tabs 366px",
+      "article.operations-recent-row 334px",
+      "article.operations-recent-row 334px"
+     ],
+     "outlinedBoxes": 3,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 3,
+     "boxRadius": 8,
+     "squareMedia": 1,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "canvas",
+      "ratio": 0.5
+     }
+    ],
+    "nav": {
+     "links": 3,
+     "fixed": false,
+     "height": 64,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": []
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 1135,
+    "margins": {
+     "left": 25,
+     "right": 38
+    },
+    "sections": [],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Centro de operaciones",
+      "size": 24,
+      "top": 81,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 1064,
+      "n": 12
+     },
+     {
+      "x": 25,
+      "n": 1
+     },
+     {
+      "x": 134,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 14,
+    "bodySize": 13,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0.01,
+    "voidBox": {
+     "x": 840,
+     "y": 240,
+     "w": 240,
+     "h": 60
+    }
+   },
+   "app": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "dark": false,
+    "ground": "#f1f5f7",
+    "sidebar": null,
+    "topbar": {
+     "h": 64
+    },
+    "canvas": {
+     "left": 25,
+     "right": 38
+    },
+    "hero": {
+     "text": "Centro de operaciones",
+     "words": 3,
+     "chars": 21,
+     "lines": 1,
+     "size": 24,
+     "vw": 1.7,
+     "font": "-apple-system",
+     "weight": 650,
+     "tracking": -0.02,
+     "leading": 1.3,
+     "top": 81,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "charts": 0,
+    "layout": {
+     "panels": 2,
+     "firstScreen": 2,
+     "ragged": [
+      {
+       "diff": 111,
+       "top": 337
+      }
+     ],
+     "voids": []
+    },
+    "tiles": 0,
+    "panels": {
+     "count": 4,
+     "radii": [
+      [
+       8,
+       2
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "heavyBorders": 0,
+     "borderSamples": [],
+     "heavyShadows": 0,
+     "softShadows": 0,
+     "shadowSamples": [],
+     "glass": 0
+    },
+    "chips": {
+     "count": 0,
+     "hues": 0,
+     "samples": []
+    },
+    "numbers": {
+     "cells": 0,
+     "leftAligned": 0,
+     "figures": 4,
+     "tabularShare": 1,
+     "kpiMax": 24
+    },
+    "rows": null,
+    "chartHues": 0,
+    "placeholders": [],
+    "type": {
+     "under13": 0.14,
+     "tiny": 0,
+     "tinySamples": [],
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      16,
+      21,
+      24
+     ]
+    },
+    "title": {
+     "text": "Centro de operaciones",
+     "size": 24,
+     "top": 81
+    },
+    "colourShare": 0
+   },
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 4,
+   "filled": [
+    0.98,
+    0.83,
+    0.92,
+    0.96
+   ],
+   "motion": {
+    "elements": 18,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 18,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 3902,
+     "screens": 3.8,
+     "words": 586,
+     "img": 6,
+     "video": 0,
+     "canvas": 1,
+     "svg": 6,
+     "sections": 3,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [
+      "https://tile.openstreetmap.org/5/8/15.png",
+      "https://tile.openstreetmap.org/5/8/16.png",
+      "https://tile.openstreetmap.org/5/7/15.png",
+      "https://tile.openstreetmap.org/5/9/15.png",
+      "https://tile.openstreetmap.org/5/7/16.png",
+      "https://tile.openstreetmap.org/5/9/16.png"
+     ],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Centro de operaciones",
+     "words": 3,
+     "chars": 21,
+     "lines": 1,
+     "size": 24,
+     "vw": 3.1,
+     "font": "-apple-system",
+     "weight": 650,
+     "tracking": -0.02,
+     "leading": 1.3,
+     "top": 81,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "h1": {
+     "text": "Centro de operaciones",
+     "words": 3,
+     "lines": 1,
+     "size": 24,
+     "font": "-apple-system"
+    },
+    "headings": [],
+    "headingSummary": {
+     "count": 0,
+     "maxLines": 0,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": null,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "-apple-system",
+       "share": 1,
+       "mono": false
+      },
+      {
+       "family": "Helvetica Neue",
+       "share": 0,
+       "mono": false
+      },
+      {
+       "family": "Lucida Console",
+       "share": 0,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      16,
+      21,
+      22,
+      24
+     ],
+     "sizeCount": 8,
+     "notLoaded": [],
+     "body": {
+      "font": "-apple-system",
+      "size": 13,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 6.1
+     },
+     "measureChars": 105,
+     "max": {
+      "size": 24,
+      "vw": 3.1,
+      "font": "-apple-system",
+      "text": "Centro de"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [
+      "Lucida Console"
+     ],
+     "monoSamples": [
+      "+",
+      "−"
+     ],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0.13,
+     "smallText": 7
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#f1f5f7",
+     "bodyBgHsl": {
+      "h": 200,
+      "s": 0.27,
+      "l": 0.96
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f1f5f7",
+       "top": 0,
+       "hsl": {
+        "h": 200,
+        "s": 0.27,
+        "l": 0.96
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 64,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#e7eff2",
+       "top": 453,
+       "hsl": {
+        "h": 196,
+        "s": 0.3,
+        "l": 0.93
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#526473",
+       "share": 0.51
+      },
+      {
+       "color": "#20303e",
+       "share": 0.46
+      },
+      {
+       "color": "#245f88",
+       "share": 0.02
+      },
+      {
+       "color": "#ffffff",
+       "share": 0
+      }
+     ],
+     "button": {
+      "bg": "#ffffff",
+      "hsl": {
+       "h": 0,
+       "s": 0,
+       "l": 1
+      },
+      "fg": "#20303e"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 40,
+     "inHero": 13,
+     "radius": 4,
+     "height": 39,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Saltar al contenido",
+      "Cerrar sesión",
+      "Actualizar datos",
+      "Buscar",
+      "Limpiar"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 19,
+     "hairlineSamples": [
+      "dl.operations-metrics 718px",
+      "p.office-map-neutral 716px",
+      "nav.operations-panel-tabs 716px",
+      "article.operations-recent-row 684px",
+      "article.operations-recent-row 684px"
+     ],
+     "outlinedBoxes": 3,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 3,
+     "boxRadius": 8,
+     "squareMedia": 1,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "canvas",
+      "ratio": 0.4
+     }
+    ],
+    "nav": {
+     "links": 3,
+     "fixed": false,
+     "height": 64,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": []
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 3902,
+    "margins": {
+     "left": 25,
+     "right": 37
+    },
+    "sections": [
+     {
+      "sel": "div.operations-map",
+      "tag": "div",
+      "top": 404,
+      "height": 501,
+      "words": 54,
+      "media": 1,
+      "middle": 0,
+      "heading": null,
+      "left": 25,
+      "right": 32,
+      "textLeft": 25,
+      "textRight": 32,
+      "fullBleed": true,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "article.operations-recent-row",
+      "tag": "article",
+      "top": 1030,
+      "height": 227,
+      "words": 35,
+      "media": 0,
+      "middle": 8,
+      "heading": {
+       "text": "ENSAYO UX · Farmacia 9d3f6a6d",
+       "size": 14,
+       "tag": "h3"
+      },
+      "left": 42,
+      "right": 42,
+      "textLeft": 42,
+      "textRight": 173,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "article.operations-recent-row",
+      "tag": "article",
+      "top": 1256,
+      "height": 227,
+      "words": 35,
+      "media": 0,
+      "middle": 8,
+      "heading": {
+       "text": "ENSAYO UX · Farmacia 47cf0e07",
+       "size": 14,
+       "tag": "h3"
+      },
+      "left": 42,
+      "right": 42,
+      "textLeft": 42,
+      "textRight": 173,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "article.operations-recent-row",
+      "tag": "article",
+      "top": 1483,
+      "height": 227,
+      "words": 35,
+      "media": 0,
+      "middle": 8,
+      "heading": {
+       "text": "ENSAYO UX · Farmacia fae13e58",
+       "size": 14,
+       "tag": "h3"
+      },
+      "left": 42,
+      "right": 42,
+      "textLeft": 42,
+      "textRight": 173,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "article.operations-recent-row",
+      "tag": "article",
+      "top": 1709,
+      "height": 227,
+      "words": 35,
+      "media": 0,
+      "middle": 8,
+      "heading": {
+       "text": "ENSAYO UX · Farmacia 4310e955",
+       "size": 14,
+       "tag": "h3"
+      },
+      "left": 42,
+      "right": 42,
+      "textLeft": 42,
+      "textRight": 173,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "article.operations-recent-row",
+      "tag": "article",
+      "top": 1936,
+      "height": 227,
+      "words": 35,
+      "media": 0,
+      "middle": 8,
+      "heading": {
+       "text": "ENSAYO UX · Farmacia f56423e1",
+       "size": 14,
+       "tag": "h3"
+      },
+      "left": 42,
+      "right": 42,
+      "textLeft": 42,
+      "textRight": 173,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "article.operations-recent-row",
+      "tag": "article",
+      "top": 2162,
+      "height": 227,
+      "words": 35,
+      "media": 0,
+      "middle": 8,
+      "heading": {
+       "text": "ENSAYO UX · Farmacia de1a8f4a",
+       "size": 14,
+       "tag": "h3"
+      },
+      "left": 42,
+      "right": 42,
+      "textLeft": 42,
+      "textRight": 173,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "article.operations-recent-row",
+      "tag": "article",
+      "top": 2389,
+      "height": 227,
+      "words": 35,
+      "media": 0,
+      "middle": 8,
+      "heading": {
+       "text": "ENSAYO UX · Farmacia d76f0f31",
+       "size": 14,
+       "tag": "h3"
+      },
+      "left": 42,
+      "right": 42,
+      "textLeft": 42,
+      "textRight": 173,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "article.operations-recent-row",
+      "tag": "article",
+      "top": 2615,
+      "height": 227,
+      "words": 35,
+      "media": 0,
+      "middle": 8,
+      "heading": {
+       "text": "ENSAYO UX · Farmacia 8d0911aa",
+       "size": 14,
+       "tag": "h3"
+      },
+      "left": 42,
+      "right": 42,
+      "textLeft": 42,
+      "textRight": 173,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "article.operations-recent-row",
+      "tag": "article",
+      "top": 2842,
+      "height": 227,
+      "words": 35,
+      "media": 0,
+      "middle": 8,
+      "heading": {
+       "text": "ENSAYO · Farmacia La Alameda",
+       "size": 14,
+       "tag": "h3"
+      },
+      "left": 42,
+      "right": 42,
+      "textLeft": 42,
+      "textRight": 173,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "article.operations-recent-row",
+      "tag": "article",
+      "top": 3068,
+      "height": 227,
+      "words": 35,
+      "media": 0,
+      "middle": 8,
+      "heading": {
+       "text": "ENSAYO · Farmacia La Alameda",
+       "size": 14,
+       "tag": "h3"
+      },
+      "left": 42,
+      "right": 42,
+      "textLeft": 42,
+      "textRight": 173,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.operations-new",
+      "tag": "section",
+      "top": 3350,
+      "height": 491,
+      "words": 73,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Farmacias recién creadas",
+       "size": 16,
+       "tag": "h2"
+      },
+      "left": 42,
+      "right": 42,
+      "textLeft": 42,
+      "textRight": 495,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Centro de operaciones",
+      "size": 24,
+      "top": 81,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 42,
+      "n": 12
+     },
+     {
+      "x": 25,
+      "n": 1
+     },
+     {
+      "x": 134,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 14,
+    "bodySize": 13,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "dark": false,
+    "ground": "#f1f5f7",
+    "sidebar": null,
+    "topbar": {
+     "h": 64
+    },
+    "canvas": {
+     "left": 25,
+     "right": 38
+    },
+    "hero": {
+     "text": "Centro de operaciones",
+     "words": 3,
+     "chars": 21,
+     "lines": 1,
+     "size": 24,
+     "vw": 3.1,
+     "font": "-apple-system",
+     "weight": 650,
+     "tracking": -0.02,
+     "leading": 1.3,
+     "top": 81,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "charts": 0,
+    "layout": {
+     "panels": 0,
+     "firstScreen": 0,
+     "ragged": [],
+     "voids": []
+    },
+    "tiles": 0,
+    "panels": {
+     "count": 5,
+     "radii": [
+      [
+       8,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       16,
+       1
+      ]
+     ],
+     "heavyBorders": 0,
+     "borderSamples": [],
+     "heavyShadows": 0,
+     "softShadows": 0,
+     "shadowSamples": [],
+     "glass": 0
+    },
+    "chips": {
+     "count": 0,
+     "hues": 0,
+     "samples": []
+    },
+    "numbers": {
+     "cells": 0,
+     "leftAligned": 0,
+     "figures": 4,
+     "tabularShare": 1,
+     "kpiMax": 24
+    },
+    "rows": null,
+    "chartHues": 0,
+    "placeholders": [],
+    "type": {
+     "under13": 0.14,
+     "tiny": 0,
+     "tinySamples": [],
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      16,
+      21,
+      24
+     ]
+    },
+    "title": {
+     "text": "Centro de operaciones",
+     "size": 24,
+     "top": 81
+    },
+    "colourShare": 0
+   },
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 5,
+   "filled": [
+    0.91,
+    0.96,
+    0.97,
+    0.94,
+    0.98
+   ],
+   "motion": {
+    "elements": 15,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 15,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 4169,
+     "screens": 4.9,
+     "words": 576,
+     "img": 4,
+     "video": 0,
+     "canvas": 1,
+     "svg": 6,
+     "sections": 3,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [
+      "https://tile.openstreetmap.org/5/8/15.png",
+      "https://tile.openstreetmap.org/5/9/15.png",
+      "https://tile.openstreetmap.org/5/8/16.png",
+      "https://tile.openstreetmap.org/5/9/16.png"
+     ],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Centro de operaciones",
+     "words": 3,
+     "chars": 21,
+     "lines": 2,
+     "size": 22,
+     "vw": 5.6,
+     "font": "-apple-system",
+     "weight": 650,
+     "tracking": -0.02,
+     "leading": 1.3,
+     "top": 113,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "h1": {
+     "text": "Centro de operaciones",
+     "words": 3,
+     "lines": 2,
+     "size": 22,
+     "font": "-apple-system"
+    },
+    "headings": [
+     {
+      "text": "Centro de operaciones",
+      "words": 3,
+      "chars": 21,
+      "lines": 2,
+      "size": 22,
+      "vw": 5.6,
+      "font": "-apple-system",
+      "weight": 650,
+      "tracking": -0.023,
+      "leading": 1.3,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.55,
+      "top": 113,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "34",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "-apple-system",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.07,
+      "top": 342,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "58",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "-apple-system",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.07,
+      "top": 342,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "2",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "-apple-system",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.03,
+      "top": 383,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "14",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "-apple-system",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.07,
+      "top": 383,
+      "tag": "dd",
+      "kind": "statement"
+     },
+     {
+      "text": "+",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Lucida Console",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.73,
+      "upper": false,
+      "italic": false,
+      "mono": true,
+      "align": "center",
+      "position": "right",
+      "widthRatio": 0.1,
+      "top": 599,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "−",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Lucida Console",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.73,
+      "upper": false,
+      "italic": false,
+      "mono": true,
+      "align": "center",
+      "position": "right",
+      "widthRatio": 0.1,
+      "top": 639,
+      "tag": "a",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 7,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 4,
+     "centered": 2,
+     "medianWords": 1,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "-apple-system",
+       "share": 1,
+       "mono": false
+      },
+      {
+       "family": "Helvetica Neue",
+       "share": 0,
+       "mono": false
+      },
+      {
+       "family": "Lucida Console",
+       "share": 0,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      16,
+      19,
+      22
+     ],
+     "sizeCount": 7,
+     "notLoaded": [],
+     "body": {
+      "font": "-apple-system",
+      "size": 13,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 6.1
+     },
+     "measureChars": 50,
+     "max": {
+      "size": 22,
+      "vw": 5.6,
+      "font": "-apple-system",
+      "text": "Centro de"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [
+      "Lucida Console"
+     ],
+     "monoSamples": [
+      "+",
+      "−"
+     ],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0.14,
+     "smallText": 7
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#f1f5f7",
+     "bodyBgHsl": {
+      "h": 200,
+      "s": 0.27,
+      "l": 0.96
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f1f5f7",
+       "top": 0,
+       "hsl": {
+        "h": 200,
+        "s": 0.27,
+        "l": 0.96
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 100,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#e7eff2",
+       "top": 588,
+       "hsl": {
+        "h": 196,
+        "s": 0.3,
+        "l": 0.93
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#526473",
+       "share": 0.5
+      },
+      {
+       "color": "#20303e",
+       "share": 0.47
+      },
+      {
+       "color": "#245f88",
+       "share": 0.02
+      },
+      {
+       "color": "#ffffff",
+       "share": 0
+      }
+     ],
+     "button": {
+      "bg": "#ffffff",
+      "hsl": {
+       "h": 0,
+       "s": 0,
+       "l": 1
+      },
+      "fg": "#20303e"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 40,
+     "inHero": 11,
+     "radius": 4,
+     "height": 44,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Saltar al contenido",
+      "Cerrar sesión",
+      "Actualizar datos",
+      "Buscar",
+      "Limpiar"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 20,
+     "hairlineSamples": [
+      "main#operations-main.office-sheet.operations-sheet 390px",
+      "dl.operations-metrics 358px",
+      "p.office-map-neutral 356px",
+      "nav.operations-panel-tabs 356px",
+      "article.operations-recent-row 324px"
+     ],
+     "outlinedBoxes": 2,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 2,
+     "boxRadius": 8,
+     "squareMedia": 1,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "canvas",
+      "ratio": 0.34
+     }
+    ],
+    "nav": {
+     "links": 3,
+     "fixed": false,
+     "height": 100,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": []
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 4169,
+    "margins": {
+     "left": 16,
+     "right": 16
+    },
+    "sections": [
+     {
+      "sel": "div.operations-tools",
+      "tag": "div",
+      "top": 182,
+      "height": 143,
+      "words": 6,
+      "media": 0,
+      "middle": 5,
+      "heading": null,
+      "left": 16,
+      "right": 16,
+      "textLeft": 16,
+      "textRight": 29,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.operations-map",
+      "tag": "div",
+      "top": 501,
+      "height": 599,
+      "words": 54,
+      "media": 1,
+      "middle": 0,
+      "heading": null,
+      "left": 16,
+      "right": 23,
+      "textLeft": 16,
+      "textRight": 23,
+      "fullBleed": true,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.operations-feed",
+      "tag": "section",
+      "top": 1163,
+      "height": 2462,
+      "words": 371,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Últimas visitas recibidas",
+       "size": 16,
+       "tag": "h2"
+      },
+      "left": 33,
+      "right": 33,
+      "textLeft": 33,
+      "textRight": 49,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.operations-new",
+      "tag": "section",
+      "top": 3625,
+      "height": 496,
+      "words": 73,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Farmacias recién creadas",
+       "size": 16,
+       "tag": "h2"
+      },
+      "left": 33,
+      "right": 33,
+      "textLeft": 33,
+      "textRight": 126,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Centro de operaciones",
+      "size": 22,
+      "top": 113,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 33,
+      "n": 12
+     },
+     {
+      "x": 16,
+      "n": 2
+     }
+    ],
+    "leftBlocks": 14,
+    "bodySize": 13,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "dark": false,
+    "ground": "#f1f5f7",
+    "sidebar": null,
+    "topbar": null,
+    "canvas": {
+     "left": 16,
+     "right": 16
+    },
+    "hero": {
+     "text": "Centro de operaciones",
+     "words": 3,
+     "chars": 21,
+     "lines": 2,
+     "size": 22,
+     "vw": 5.6,
+     "font": "-apple-system",
+     "weight": 650,
+     "tracking": -0.02,
+     "leading": 1.3,
+     "top": 113,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "charts": 0,
+    "layout": {
+     "panels": 3,
+     "firstScreen": 2,
+     "ragged": [],
+     "voids": []
+    },
+    "tiles": 0,
+    "panels": {
+     "count": 5,
+     "radii": [
+      [
+       0,
+       3
+      ],
+      [
+       8,
+       2
+      ]
+     ],
+     "heavyBorders": 0,
+     "borderSamples": [],
+     "heavyShadows": 0,
+     "softShadows": 0,
+     "shadowSamples": [],
+     "glass": 0
+    },
+    "chips": {
+     "count": 0,
+     "hues": 0,
+     "samples": []
+    },
+    "numbers": {
+     "cells": 0,
+     "leftAligned": 0,
+     "figures": 4,
+     "tabularShare": 1,
+     "kpiMax": 22
+    },
+    "rows": null,
+    "chartHues": 0,
+    "placeholders": [],
+    "type": {
+     "under13": 0.14,
+     "tiny": 0,
+     "tinySamples": [],
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      16,
+      19,
+      22
+     ]
+    },
+    "title": {
+     "text": "Centro de operaciones",
+     "size": 22,
+     "top": 113
+    },
+    "colourShare": 0
+   },
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "WARN",
+   "id": "ragged-row",
+   "width": 1440,
+   "message": "1 pair(s) of cards in one row end at different heights (by 111px).",
+   "fix": "Cards that share a row share a bottom edge: balance them by their content (the same number of rows, a block of similar height beside it), or stack them. In testing, ragged rows were marked down every time."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "/Users/joseescobar/Documents/NEXXT/.local/m4-20261110/source/taste-inspect/desktop-fold.jpg",
+   "pages": [
+    "/Users/joseescobar/Documents/NEXXT/.local/m4-20261110/source/taste-inspect/desktop-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "/Users/joseescobar/Documents/NEXXT/.local/m4-20261110/source/taste-inspect/tablet-fold.jpg",
+   "pages": [
+    "/Users/joseescobar/Documents/NEXXT/.local/m4-20261110/source/taste-inspect/tablet-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "/Users/joseescobar/Documents/NEXXT/.local/m4-20261110/source/taste-inspect/mobile-fold.jpg",
+   "pages": [
+    "/Users/joseescobar/Documents/NEXXT/.local/m4-20261110/source/taste-inspect/mobile-page-01.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

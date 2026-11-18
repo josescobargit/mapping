@@ -5,9 +5,9 @@ import 'leaflet/dist/leaflet.css'
 import { ecuador, expandedBounds, galapagos, labels, mainland, markerDescription, number, stateOrder } from './domain'
 import type { Bounds, Filters, MapResult, OfficeRepository } from './types'
 
-type Props = { repo: OfficeRepository; filters: Filters; revision: number; focusBounds: Bounds | null; select: (id: string) => void; area: (bounds: Bounds) => void; denied: (error: unknown) => void }
+type Props = { focusZoom?: number; repo: OfficeRepository; filters: Filters; revision: number; focusBounds: Bounds | null; select: (id: string) => void; area: (bounds: Bounds) => void; denied: (error: unknown) => void }
 type Runtime = { L: typeof Leaflet; map: Leaflet.Map; markers: Leaflet.LayerGroup }
-export function NationalMap({ repo, filters, revision, focusBounds, select, area, denied }: Props) {
+export function NationalMap({ focusZoom = 13, repo, filters, revision, focusBounds, select, area, denied }: Props) {
   const element = useRef<HTMLDivElement>(null), actions = useRef({ select, area })
   const chosenFrame = useRef<Bounds | null>(null)
   const [runtime, setRuntime] = useState<Runtime | null>(null), [view, setView] = useState<{ bounds: Bounds; zoom: number } | null>(null)
@@ -73,8 +73,8 @@ export function NationalMap({ repo, filters, revision, focusBounds, select, area
     if (!runtime || !focusBounds) return
     const b = expandedBounds(focusBounds)
     chosenFrame.current = b
-    runtime.map.fitBounds([[b.south, b.west], [b.north, b.east]], { padding: [32, 32], maxZoom: 13, animate: false })
-  }, [runtime, focusBounds, revision])
+    runtime.map.fitBounds([[b.south, b.west], [b.north, b.east]], { padding: [32, 32], maxZoom: focusZoom, animate: false })
+  }, [runtime, focusBounds, revision, focusZoom])
   useEffect(() => {
     if (!runtime || !view) return
     const abort = new AbortController()

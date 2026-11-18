@@ -1,3 +1,4 @@
+if(new URL(import.meta.url).pathname.includes('/app-mapeo-2-admin-map-ux/'))throw Error('Herramientas cloud bloqueadas en esta rama de vista previa; se requiere revisión y autorización de publicación por separado.');
 import {readFileSync,writeFileSync,chmodSync,existsSync} from 'node:fs'
 import {createDecipheriv,createCipheriv,randomBytes} from 'node:crypto'
 export const runtime='/Users/joseescobar/Documents/NEXXT/.local/online-pilot-20261110'

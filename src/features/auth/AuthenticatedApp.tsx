@@ -25,7 +25,7 @@ const pilotEnabled=['pilot-lab','pilot-cloud'].includes(import.meta.env.MODE)
 // Phase 1 is opt-in and restricted to isolated local/trial builds.
 const commercialEnabled=import.meta.env.VITE_MAPEO_COMMERCIAL_PHASE1==='true'&&import.meta.env.MODE!=='operational'
 const officeEnabled=import.meta.env.VITE_MAPEO_COMMERCIAL_PHASE2==='true'&&import.meta.env.MODE!=='operational'
-const CommercialOfficeWorkspace=lazy(()=>import('../commercial-office/CommercialOfficeWorkspace').then(module=>({default:module.CommercialOfficeWorkspace})))
+const CommercialOfficeWorkspace=import.meta.env.VITE_MAPEO_OPERATIONS_CENTER==='true'?lazy(()=>import('../commercial-office/OperationsWorkspace').then(module=>({default:module.OperationsWorkspace}))):lazy(()=>import('../commercial-office/CommercialOfficeWorkspace').then(module=>({default:module.CommercialOfficeWorkspace})))
 const isCommercial=()=>commercialEnabled&&window.location.hash==='#/field/comercial'
 const localStore=new IndexedStore()
 async function clearSnapshot(owner:string){window.sessionStorage.removeItem('mapeo.offline.prepared:'+owner);await localStore.clear(owner,false)}

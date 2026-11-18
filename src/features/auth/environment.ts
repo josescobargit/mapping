@@ -3,7 +3,7 @@ export function authTarget(url:string,environment:AuthEnvironment={kind:'local'}
   const parsed=new URL(url)
   if(parsed.pathname!=='/'||parsed.search||parsed.hash||parsed.username||parsed.password)throw Error('Origen de API inválido.')
   if(environment.kind==='pilot-cloud'){const trusted=new URL(environment.origin);if(trusted.protocol!=='https:'||trusted.port||trusted.hostname==='localhost'||/^\d|:/.test(trusted.hostname)||parsed.origin!==trusted.origin||environment.browserOrigin!==trusted.origin)throw Error('El piloto online requiere su origen HTTPS compilado.')} else if(environment.kind==='pilot-lab') {
-    if(!environment.allowedOrigins.includes(parsed.origin)||environment.browserOrigin!==parsed.origin||!(parsed.protocol==='https:'||parsed.origin==='http://127.0.0.1:5231'||parsed.origin==='http://127.0.0.1:5232'))throw Error('El piloto requiere un origen aislado HTTPS permitido y API del mismo origen.')
+    if(!environment.allowedOrigins.includes(parsed.origin)||environment.browserOrigin!==parsed.origin||!(parsed.protocol==='https:'||parsed.origin==='http://127.0.0.1:5231'||parsed.origin==='http://127.0.0.1:5232'||parsed.origin==='http://127.0.0.1:5241'))throw Error('El piloto requiere un origen aislado HTTPS permitido y API del mismo origen.')
   } else if(environment.kind==='local') {
     if(parsed.origin!=='http://127.0.0.1:54321')throw Error('Se requiere Supabase local en 127.0.0.1:54321.')
   } else if(environment.kind==='commercial-office-lab') {

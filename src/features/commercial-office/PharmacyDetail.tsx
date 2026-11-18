@@ -2,19 +2,20 @@ import { useEffect, useRef, useState } from 'react'
 import { dateTime, labels, number } from './domain'
 import type { OfficeRepository, OfficeVisit, Page, PharmacyDetail as Detail } from './types'
 
-type Props = { id: string; asOf?: string; repo: OfficeRepository; back: () => void; denied: (error: unknown) => void }
-export function PharmacyDetail({ id, asOf, repo, back, denied }: Props) {
+type Props = { selectedVisitId?: string; revision?: number; onLocated?: (latitude:number|null,longitude:number|null)=>void; id: string; asOf?: string; repo: OfficeRepository; back: () => void; denied: (error: unknown) => void }
+export function PharmacyDetail({ id, asOf, repo, back, denied, selectedVisitId, revision = 0, onLocated }: Props) {
   const [detail, setDetail] = useState<Detail | null>(null), [history, setHistory] = useState<Page<OfficeVisit> | null>(null)
   const [loading, setLoading] = useState(true), [moreBusy, setMoreBusy] = useState(false), [error, setError] = useState(''), [retry, setRetry] = useState(0)
+  const [selectedVisit,setSelectedVisit]=useState<OfficeVisit|null>(null)
   const heading = useRef<HTMLHeadingElement>(null), loadController = useRef<AbortController | null>(null)
   useEffect(() => {
     const abort = new AbortController(); loadController.current = abort
-    queueMicrotask(() => { if (!abort.signal.aborted) { setLoading(true); setError(''); setDetail(null); setHistory(null) } })
-    Promise.all([repo.detail(id, asOf, 0, abort.signal), repo.history(id, null, abort.signal)]).then(([data, visits]) => {
-      if (!abort.signal.aborted) { setDetail(data); setHistory(visits) }
+    queueMicrotask(() => { if (!abort.signal.aborted) { setLoading(true); setError(''); setDetail(null); setHistory(null); setSelectedVisit(null) } })
+    Promise.all([repo.detail(id, asOf, 0, abort.signal), repo.history(id, null, abort.signal),selectedVisitId?repo.visit(selectedVisitId,abort.signal):Promise.resolve(null)]).then(([data, visits, exact]) => {
+      if (!abort.signal.aborted) { if(exact&&exact.pharmacy_id!==id)throw Error('Visita de otra farmacia');setDetail(data);setHistory(visits);setSelectedVisit(exact) }
     }).catch(e => { if (!abort.signal.aborted) { denied(e); setError('No se pudo consultar esta farmacia. Vuelve a intentar.') } }).finally(() => { if (!abort.signal.aborted) setLoading(false) })
     return () => abort.abort()
-  }, [id, asOf, repo, denied, retry])
+  }, [id, asOf, repo, denied, retry, selectedVisitId, revision])
   const focusedId = detail?.pharmacy.id
   useEffect(() => { if (focusedId) heading.current?.focus() }, [focusedId])
   async function moreHistory() {
@@ -34,12 +35,15 @@ export function PharmacyDetail({ id, asOf, repo, back, denied }: Props) {
     finally { if (!abort?.signal.aborted) setMoreBusy(false) }
   }
   const pharmacy = detail?.pharmacy
+  useEffect(()=>{if(pharmacy)onLocated?.(pharmacy.latitude,pharmacy.longitude)},[pharmacy,onLocated])
   return <section className="office-detail" aria-label="Detalle de farmacia" aria-busy={loading}>
     <div className="office-side-heading"><button onClick={back}>Volver a farmacias</button></div>
     {loading && <div className="office-detail-loading" role="status">Consultando establecimiento e historial…</div>}
     {error && <div className="office-error" role="alert"><p>{error}</p><button onClick={() => setRetry(value => value + 1)}>Reintentar detalle</button></div>}
     {detail && pharmacy && <>
       <div className="office-detail-heading"><h2 ref={heading} tabIndex={-1}>{pharmacy.name}</h2><p>{pharmacy.city}, {pharmacy.province}</p><p>{pharmacy.chain_label}</p></div>
+      {selectedVisit&&<section className="operations-selected-visit" aria-label="Visita seleccionada"><h3>Visita seleccionada</h3><Visit visit={selectedVisit} repo={repo} denied={denied} highlighted/></section>}
+      {pharmacy.latitude===null&&<p className="office-help">Esta farmacia aún no tiene coordenadas maestras ni marcador. El GPS de sus visitas se conserva por separado y no cambia su ubicación principal.</p>}
       <dl className="office-facts"><div><dt>Dirección o referencia</dt><dd>{pharmacy.address || 'Sin referencia registrada'}</dd></div>
         <div><dt>Ubicación principal</dt><dd>{pharmacy.latitude === null ? 'Sin coordenadas. Incluida en listados y estadísticas.' : `${pharmacy.latitude.toFixed(6)}, ${pharmacy.longitude!.toFixed(6)}`}</dd></div>
         {pharmacy.latitude !== null && <div><dt>Captura inicial</dt><dd>{pharmacy.initial_captured_at ? dateTime(pharmacy.initial_captured_at) : 'Sin fecha de captura'} · {pharmacy.initial_accuracy === null ? 'Precisión no registrada' : `${number(Math.round(pharmacy.initial_accuracy))} m de precisión`}</dd></div>}
@@ -58,15 +62,15 @@ export function PharmacyDetail({ id, asOf, repo, back, denied }: Props) {
       </section>
       <section className="office-detail-section"><h3>Historial completo <span>({number(detail.visit_count)} visitas)</span></h3><p className="office-help">Incluye todas las visitas, independientemente de los filtros del panel. Horarios UTC−5.</p>
         {history?.items.length === 0 && <p>Aún no hay visitas registradas para esta farmacia.</p>}
-        {history?.items.map(visit => <Visit key={visit.id} visit={visit} repo={repo} denied={denied} />)}
+        {history?.items.filter(v=>v.id!==selectedVisit?.id).map(visit => <Visit key={visit.id} visit={visit} repo={repo} denied={denied} />)}
         {history?.has_more && <button disabled={moreBusy} onClick={() => void moreHistory()}>{moreBusy ? 'Consultando…' : 'Cargar más visitas'}</button>}
         {history && <p className="office-help">{number(history.items.length)} de {number(detail.visit_count)} visitas.</p>}
       </section>
     </>}
   </section>
 }
-function Visit({ visit, repo, denied }: { visit: OfficeVisit; repo: OfficeRepository; denied: (error: unknown) => void }) {
-  return <details className="office-visit"><summary><strong>{dateTime(visit.recorded_at)}</strong><span>{visit.worker_name}</span><span>{visit.reviews.length} revisiones · {visit.activities.length} actividades · {visit.photos.length} fotos</span></summary>
+function Visit({ visit, repo, denied, highlighted=false }: { highlighted?:boolean; visit: OfficeVisit; repo: OfficeRepository; denied: (error: unknown) => void }) {
+  return <details className="office-visit" data-visit-id={visit.id} open={highlighted||undefined}><summary><strong>{dateTime(visit.recorded_at)}</strong><span>{visit.worker_name}</span><span>{visit.reviews.length} revisiones · {visit.activities.length} actividades · {visit.photos.length} fotos</span></summary>
     <div className="office-visit-body"><dl className="office-facts">
       <div><dt>Visita</dt><dd><code title={visit.id}>{visit.id.slice(0, 8)}</code></dd></div>
       <div><dt>GPS de esta visita</dt><dd>{visit.latitude.toFixed(6)}, {visit.longitude.toFixed(6)} · {number(Math.round(visit.accuracy))} m</dd></div>

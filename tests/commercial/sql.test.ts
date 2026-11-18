@@ -194,3 +194,49 @@ describe('SQL real · Fase 1 comercial sobre RC2 (Auth/Storage con tablas de lab
     await expect(db.exec('SELECT public.commercial_catalogue()')).rejects.toMatchObject({ code: '42501' })
   })
 })
+
+describe('Centro de operaciones · SQL y permisos reales', () => {
+  let late = ''
+  it('separa visibilidad general de actividad; ocultar sin actividad requiere opción expresa', async () => {
+    await actor(ids.supervisor)
+    const all = (await db.query<{v:{pharmacies:number;visits:number}}> ('SELECT public.commercial_office_overview($1) v',[{visibility:'all',from:'2099-01-01',to:'2099-01-02'}])).rows[0]!.v
+    expect(all.pharmacies).toBeGreaterThan(0);expect(all.visits).toBe(0)
+    const only = (await db.query<{v:{pharmacies:number}}> ('SELECT public.commercial_office_overview($1) v',[{visibility:'activity',from:'2099-01-01',to:'2099-01-02'}])).rows[0]!.v
+    expect(only.pharmacies).toBe(0)
+  })
+  it('ordena recepción tardía primero y conserva GPS maestro; cursores no repiten registros', async () => {
+    await actor(ids.other);late=newId()
+    await rpc('commercial_submit_visit',submission({visit_id:late,new_pharmacy:null,reviews:[],activity_ids:[ids.activity],recorded_at:'2026-01-01T08:00:00Z'}))
+    await actor(ids.supervisor)
+    const outside=(await db.query<{v:{items:unknown[]}}> ('SELECT public.commercial_office_recent($1) v',[{from:'2099-01-01',to:'2099-01-02'}])).rows[0]!.v;expect(outside.items).toHaveLength(0)
+    const first=(await db.query<{v:{items:{id:string;recorded_at:string;activities:unknown[]}[];cursor:unknown;has_more:boolean}}>('SELECT public.commercial_office_recent($1,NULL,1) v',[{from:'2026-01-01',to:'2026-12-31',visibility:'activity'}])).rows[0]!.v
+    expect(first.items[0]!.id).toBe(late);expect(first.items[0]!.activities).toHaveLength(1);expect(first.has_more).toBe(true)
+    const next=(await db.query<{v:{items:{id:string}[]}}>('SELECT public.commercial_office_recent($1,$2,1) v',[{},first.cursor])).rows[0]!.v
+    expect(next.items[0]!.id).not.toBe(late)
+    expect((await db.query<{latitude:number}>('SELECT latitude FROM public.commercial_pharmacies WHERE id=$1',[ids.pharmacy])).rows[0]!.latitude).toBe(pharmacy().initial_location!.latitude)
+  })
+  it('búsqueda por ciudad y dirección y altas paginadas no dependen de visitas del período', async () => {
+    await actor(ids.supervisor)
+    const city=(await db.query<{v:{items:unknown[]}}>('SELECT public.commercial_office_pharmacies($1) v',[{search:pharmacy().city,visibility:'all'}])).rows[0]!.v
+    expect(city.items.length).toBeGreaterThan(0)
+    const address=(await db.query<{v:{items:unknown[]}}>('SELECT public.commercial_office_pharmacies($1) v',[{search:pharmacy().address,visibility:'all'}])).rows[0]!.v
+    expect(address.items.length).toBeGreaterThan(0)
+    const fresh=(await db.query<{v:{items:unknown[]}}> ('SELECT public.commercial_office_new_pharmacies($1,NULL,2) v',[{from:'2026-01-01',to:'2026-12-31',visibility:'activity'}])).rows[0]!.v
+    expect(fresh.items).toHaveLength(2)
+  })
+  it('obtiene por UUID una visita fuera de la primera página del historial', async () => {
+    await actor(ids.other)
+    for(let i=0;i<21;i++)await rpc('commercial_submit_visit',submission({visit_id:newId(),new_pharmacy:null,reviews:[],activity_ids:[ids.activity]}))
+    await actor(ids.supervisor)
+    const history=(await db.query<{v:{items:{id:string}[]}}> ('SELECT public.commercial_office_history($1,NULL,20) v',[ids.pharmacy])).rows[0]!.v
+    expect(history.items.some(v=>v.id===late)).toBe(false)
+    const detail=(await db.query<{v:{id:string;pharmacy_id:string}}> ('SELECT public.commercial_office_visit($1) v',[late])).rows[0]!.v
+    expect(detail.id).toBe(late);expect(detail.pharmacy_id).toBe(ids.pharmacy)
+    await expect(db.query('SELECT public.commercial_office_visit($1)',[newId()])).rejects.toMatchObject({code:'P0002'})
+  })
+  it('campo y anónimos no pueden consultar recepciones, altas ni visita exacta', async () => {
+    await actor(ids.other)
+    for(const q of ["SELECT public.commercial_office_recent('{}')","SELECT public.commercial_office_new_pharmacies('{}')",`SELECT public.commercial_office_visit('${late}')`])await expect(db.exec(q)).rejects.toMatchObject({code:'42501'})
+    await db.exec('RESET ROLE; SET ROLE anon');await expect(db.exec("SELECT public.commercial_office_recent('{}')")).rejects.toMatchObject({code:'42501'})
+  })
+})

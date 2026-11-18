@@ -24,3 +24,13 @@ FORM: Estructura mapa/lista confirmada por usuario, code-led, extensión del sis
 QUALITY BAR (operativo, no comp): mapa/lista primero; texto de datos al menos 13 px; identificador de farmacia legible en tooltip desktop/móvil; sin desbordamiento a 320/390/563/768/1440; cuatro estados con texto y forma; vacío/error recuperables; historia y fotos privadas accesibles por autorización real; sin indicadores comerciales inventados. No hay comp aprobada ni referencia visual de concurso: son verificaciones del contrato funcional confirmado.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+
+
+## Extensión Centro de operaciones — revisión del 10/11/2026
+THESIS: Una visita recién recibida se encuentra por recepción, aunque se haya realizado antes sin conexión; su UUID abre la evidencia exacta junto al punto maestro.
+OWN-WORLD: Se mantiene el plano claro pizarra/blanco, tipografía de sistema y framed-sheet; sin identidad nueva ni comp.
+STORY: Ingresar, ver recepción reciente, abrir en mapa o detalle y consultar foto autorizada. Búsqueda directa de establecimientos por nombre/ciudad/dirección/cadena; altas recientes; filtros avanzados secundarios.
+FIRST VIEWPORT: Mapa dominante junto a recepción y altas, métricas en una franja, buscador directo. En iPhone, mapa visible con controles compactos y acceso «Últimas visitas»; detalle en la misma página con retorno.
+FORM: Extensión funcional concreta y composición definida por el usuario, code-led, dentro de identidad existente. Se mantiene exención de semilla indicada arriba; Taste volvió a ofrecer framed-sheet y se eligió para conservar el mundo, no crear uno. Firma: recepción → UUID → maestro → visita exacta, sin inferir coordenadas ni fusionar establecimientos.
+QUALITY BAR: texto principal ≥13px, controles táctiles ≥44px; reconsulta al ingreso/foco/red/Actualizar; fechas de recepción diferenciadas de visita; selección fuera de primera página; mapa general no desaparece por fecha; vacío/error/recuperación y permisos reales. Previa aislada, nunca publicar sin nueva autorización.
+FINISH: revisión independiente y documentación de extensión; capturas válidas, sin secretos, motores y emulación identificados.

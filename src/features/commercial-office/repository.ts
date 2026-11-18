@@ -27,6 +27,9 @@ export function createOfficeRepository(client: SupabaseClient): OfficeRepository
     detail(id, asOf, offset = 0, signal) { return rpc<PharmacyDetail>('commercial_office_detail', { pharmacy_id: id, as_of: asOf || null, product_offset: offset }, signal) },
     async history(id, cursor = null, signal) { return page(await rpc('commercial_office_history', { pharmacy_id: id, cursor, page_size: 20 }, signal)) },
     async options(kind, search = '', scope = '', after = '', signal) { const value = await rpc<Options>('commercial_office_options', { kind, search, scope, after, page_size: 40 }, signal); if (!Array.isArray(value.items)) throw new OfficeError('Opciones incompletas. Vuelve a intentar.'); return value },
+    async recent(f, cursor = null, signal) { return page(await rpc('commercial_office_recent', { filters: filters(f), cursor, page_size: 10 }, signal)) },
+    async newPharmacies(f, cursor = null, signal) { return page(await rpc('commercial_office_new_pharmacies', { filters: filters(f), cursor, page_size: 5 }, signal)) },
+    visit(id, signal) { return rpc('commercial_office_visit', { visit_id: id }, signal) },
     async photoUrl(id) {
       try { return await createCommercialRepository(client).photoUrl(id) }
       catch (error) { if (error instanceof CommercialError && error.code === 'access') throw new OfficeError('La sesión no autoriza esta fotografía.', true); throw error }

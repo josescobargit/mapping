@@ -1,0 +1,11 @@
+{
+  "url": "http://127.0.0.1:5241",
+  "pharmacy_id": "90471e37-acb9-480e-ac36-d29576a4c500",
+  "visit_id": "8e401769-d957-4b71-835c-8fea27de0e0b",
+  "via_ui": true,
+  "cloud_writes": false,
+  "physical_device": false,
+  "geolocation_emulated": true,
+  "private_photo_loaded": true,
+  "master_preserved": true
+}

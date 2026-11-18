@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react'
+import type { ReactNode } from 'react'
 import { FilterSelect } from './FilterSelect'
 import { cleanFilters, filterProblem, labels, stateOrder } from './domain'
 import type { Choice, Filters, OfficeRepository, OptionKind } from './types'
-type Props = { filters: Filters; displayLabels?: Record<string, string>; repo: OfficeRepository; apply: (filters: Filters, display: Record<string, string>) => void; denied: (error: unknown) => void }
-export function OfficeFilters({ filters, displayLabels = {}, repo, apply, denied }: Props) {
+type Props = { children?:ReactNode; compactCount?:boolean; summaryLabel?: string; filters: Filters; displayLabels?: Record<string, string>; repo: OfficeRepository; apply: (filters: Filters, display: Record<string, string>) => void; denied: (error: unknown) => void }
+export function OfficeFilters({ children, compactCount=false, summaryLabel='Filtrar farmacias', filters, displayLabels = {}, repo, apply, denied }: Props) {
   const [draft, setDraft] = useState(filters), [display, setDisplay] = useState<Record<string, string>>(displayLabels), [error, setError] = useState('')
   const details = useRef<HTMLDetailsElement>(null)
   function choose(kind: OptionKind, value: Choice) {
@@ -21,8 +22,9 @@ export function OfficeFilters({ filters, displayLabels = {}, repo, apply, denied
     if (problem) { setError(problem); return }
     setError(''); apply(cleanFilters(value), display); if (details.current) details.current.open = false
   }
+  const filterCount=Object.keys(filters).filter(k=>!['search','visibility'].includes(k)).length
   return <details className="office-filters" ref={details}>
-    <summary>Filtrar farmacias{Object.keys(filters).length > 0 && <span>{Object.keys(filters).length} filtros activos</span>}</summary>
+    <summary>{summaryLabel}{filterCount > 0 && <span>{compactCount?`(${filterCount})`:`${filterCount} filtros activos`}</span>}</summary>
     <form onSubmit={event => { event.preventDefault(); submit(draft) }}>
       <div className="office-filter-grid">
         {([['province', 'Provincia'], ['city', 'Ciudad'], ['chain', 'Cadena'], ['actor', 'Impulsador'], ['product', 'Producto'], ['variant', 'Sabor']] as const).map(([kind, label]) =>
@@ -33,6 +35,7 @@ export function OfficeFilters({ filters, displayLabels = {}, repo, apply, denied
         <label>Desde<input type="date" value={draft.from ?? ''} max={draft.to || undefined} onChange={event => setDraft({ ...draft, from: event.target.value })} /></label>
         <label>Hasta<input type="date" value={draft.to ?? ''} min={draft.from || undefined} onChange={event => setDraft({ ...draft, to: event.target.value })} /></label>
       </div>
+      {children}
       <p className="office-help">Fechas de actividad: Ecuador continental (UTC−5). La disponibilidad conserva la última revisión conocida hasta el fin, incluso si ocurrió antes del inicio. Para filtrar disponibilidad, elige producto o sabor.</p>
       {error && <p role="alert">{error}</p>}
       <div className="office-filter-actions"><button className="office-primary" type="submit">Aplicar filtros</button><button type="button" onClick={() => { setDraft({}); setDisplay({}); setError(''); apply({}, {}); if (details.current) details.current.open = false }}>Limpiar filtros</button></div>

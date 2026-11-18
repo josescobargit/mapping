@@ -1,6 +1,6 @@
 import type { Availability } from '../commercial/types'
 export type OfficeStatus = Availability | 'sin_informacion' | 'general'
-export type Filters = Partial<Record<'province' | 'city' | 'pharmacy' | 'chain' | 'actor' | 'product' | 'variant' | 'availability' | 'from' | 'to', string>>
+export type Filters = Partial<Record<'province' | 'city' | 'pharmacy' | 'chain' | 'actor' | 'product' | 'variant' | 'availability' | 'from' | 'to' | 'search' | 'visibility', string>>
 export type Bounds = { west: number; east: number; south: number; north: number }
 export type Cursor = Record<string, string>
 export type Page<T> = { items: T[]; has_more: boolean; cursor: Cursor | null }
@@ -47,5 +47,11 @@ export interface OfficeRepository {
   detail(id: string, asOf?: string, offset?: number, signal?: AbortSignal): Promise<PharmacyDetail>
   history(id: string, cursor?: Cursor | null, signal?: AbortSignal): Promise<Page<OfficeVisit>>
   options(kind: OptionKind, search?: string, scope?: string, after?: string, signal?: AbortSignal): Promise<Options>
+  recent(filters: Filters, cursor?: Cursor | null, signal?: AbortSignal): Promise<Page<RecentVisit>>
+  newPharmacies(filters: Filters, cursor?: Cursor | null, signal?: AbortSignal): Promise<Page<NewPharmacyRow>>
+  visit(id: string, signal?: AbortSignal): Promise<OfficeVisit>
   photoUrl(id: string): Promise<string>
 }
+
+export type RecentVisit = OfficeVisit & { pharmacy_name: string; city: string; province: string; master_latitude: number | null; master_longitude: number | null }
+export type NewPharmacyRow = { id: string; name: string; city: string; province: string; created_at: string; latitude: number | null; longitude: number | null }

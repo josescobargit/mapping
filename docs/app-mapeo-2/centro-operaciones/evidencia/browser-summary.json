@@ -1,0 +1,104 @@
+{
+  "origin": "http://127.0.0.1:5241",
+  "stats": {
+    "startTime": "2026-11-10T19:57:32.621Z",
+    "duration": 27667.768,
+    "expected": 8,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "title": "impulsador registra; administrador encuentra recepción, centra maestro, abre visita y foto sin filtros",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 5358
+        }
+      ]
+    },
+    {
+      "title": "impulsador registra; administrador encuentra recepción, centra maestro, abre visita y foto sin filtros",
+      "project": "iphone-webkit-emulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 4553
+        }
+      ]
+    },
+    {
+      "title": "búsqueda directa, fechas sin ocultar mapa, navegación e indicadores responsive",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 5718
+        }
+      ]
+    },
+    {
+      "title": "búsqueda directa, fechas sin ocultar mapa, navegación e indicadores responsive",
+      "project": "iphone-webkit-emulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1913
+        }
+      ]
+    },
+    {
+      "title": "actualización por foco consulta de nuevo actividad y no permite oficina al impulsador",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2332
+        }
+      ]
+    },
+    {
+      "title": "actualización por foco consulta de nuevo actividad y no permite oficina al impulsador",
+      "project": "iphone-webkit-emulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2650
+        }
+      ]
+    },
+    {
+      "title": "ficha sin coordenadas abre detalle explicativo sin inventar marcador",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1187
+        }
+      ]
+    },
+    {
+      "title": "ficha sin coordenadas abre detalle explicativo sin inventar marcador",
+      "project": "iphone-webkit-emulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1410
+        }
+      ]
+    }
+  ],
+  "physical_device": false,
+  "synthetic_gps_and_photos": true,
+  "cloud_writes": false
+}

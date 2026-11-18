@@ -1,0 +1,22 @@
+{
+  "at": "2026-11-10T19:58:21.397911+00:00",
+  "online_source_files_unchanged": 1457,
+  "field_offline_files_unchanged": 19,
+  "prior_checkouts": [
+    {
+      "worktree": "NEXXT",
+      "head": "44ea862cdca5f5dd78646b9a62933f55fd75c4ef",
+      "clean": true
+    },
+    {
+      "worktree": "app-mapeo-functional-rc2",
+      "head": "1e208e7e4fb5e273274bb129d126c92a5a95ce55",
+      "clean": true
+    }
+  ],
+  "archive_sha256": "592b1ac6ea814ec23d3160a7847474c55d1ee9b0ea5a1a460987e32c913a66e3",
+  "cloud_writes": false,
+  "cloud_deployments": false,
+  "commits_created": false,
+  "push_performed": false
+}

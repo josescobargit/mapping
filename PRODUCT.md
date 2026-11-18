@@ -40,3 +40,8 @@ Entrega online y límites actuales: docs/app-mapeo-2/online/ACEPTACION.md, MOVIL
 - Identidad maestra, observaciones y última disponibilidad conocida son hechos distintos.
 - Proteger historia, identidad y fotografías mediante autorización real.
 - Mostrar incertidumbre y fallos de consulta sin inventar ceros, ventas o estados.
+
+
+## Centro de operaciones — mejora en revisión
+
+El usuario informa una prueba física de GPS y cámara correcta en iPhone; es evidencia aportada por él, sin modelo/versiones ni aceptación completa de toda la matriz móvil. La mejora administrativa actual se prepara en una rama separada con Supabase nuevo desechable local, sin despliegue ni cambios en Cloud. Conserva el formulario y la sincronización del impulsador. El administrador busca por nombre, ciudad, dirección o cadena; recepción reciente abre por UUID la farmacia y la visita exacta, con fotos privadas. El mapa general conserva establecimientos fuera del período salvo modalidad expresa de actividad. El usuario eligió aplicar también el período a Actividad reciente: se filtra por fecha de recepción, para incluir visitas offline que llegaron en ese intervalo; indicadores de visitas usan fecha de visita y altas recientes usan fecha de creación. La disponibilidad conserva última verificación hasta el fin. Las validaciones físicas adicionales y la autorización de publicación permanecen separadas de esta revisión.
