@@ -2,6 +2,7 @@
 const RPCS=new Set(['start_session','my_access','touch_session','end_session',
  'commercial_catalogue','commercial_search_pharmacies','commercial_own_history','commercial_create_pharmacy','commercial_submit_visit','commercial_finish_photo','commercial_visit_acknowledged','commercial_photo_path',
  'commercial_office_overview','commercial_office_pharmacies','commercial_office_map','commercial_office_detail','commercial_office_history','commercial_office_options',
+ 'commercial_office_recent','commercial_office_visit','commercial_office_new_pharmacies',
  'pilot_accounts_page','pilot_set_account_active','pilot_catalogue_page','pilot_catalogue_save','pilot_catalogue_check','pilot_catalogue_import'])
 const IDENTITY=new Set(['/pilot/auth/login','/pilot/admin/accounts','/pilot/admin/reset','/pilot/account/password'])
 const CSP="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://tile.openstreetmap.org; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests"

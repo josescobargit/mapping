@@ -20,7 +20,7 @@ const productLabel = (p: { name: string; variant: string; presentation: string }
 
 export function VisitForm({ catalogue, search, online, save, savePharmacy, preview = false }: Props) {
   const [step, setStep] = useState(1)
-  const [selected, setSelected] = useState<Pharmacy | null>(null), [creating, setCreating] = useState(false)
+  const [selected, setSelected] = useState<Pharmacy | null>(null), [creating, setCreating] = useState(true)
   const [form, setForm] = useState<NewForm>(emptyPharmacy)
   const [pharmacyId, setPharmacyId] = useState(() => crypto.randomUUID()), [visitId, setVisitId] = useState(() => crypto.randomUUID())
   const [gps, setGps] = useState<GpsReading | null>(null)
@@ -55,6 +55,7 @@ export function VisitForm({ catalogue, search, online, save, savePharmacy, previ
     if (step === 1) {
       if (!creating && !selected) { setError('Identifica la farmacia o registra un establecimiento nuevo.'); return }
       if (creating) {
+        if (!form.chain) { setError('Elige la cadena de la farmacia o marca Independiente.'); return }
         const problem = validatePharmacy({ ...newPharmacy(), initial_location: null })
         if (problem) { setError(problem); return }
       }
@@ -97,7 +98,7 @@ export function VisitForm({ catalogue, search, online, save, savePharmacy, previ
     if (validation) { setError(validation); submitting.current = false; setBusy(false); return }
     try {
       await save(submission, photos, creating ? form.name.trim() : selected!.name)
-      setSelected(null); setCreating(false); setForm(emptyPharmacy()); setGps(null)
+      setSelected(null); setCreating(true); setForm(emptyPharmacy()); setGps(null)
       setReviews({}); setOther(false); setProposal({ name: '', variant: '', presentation: '' }); setOtherAvailability('')
       setActivityIds([]); setCategoryId(''); setComment(''); setPhotos([]); setPharmacyId(crypto.randomUUID()); setVisitId(crypto.randomUUID()); setStep(1)
     } catch (e) { setError(commercialErrorMessage(e, 'No se pudo guardar. Conservamos los campos; reintenta.')) }
@@ -105,6 +106,7 @@ export function VisitForm({ catalogue, search, online, save, savePharmacy, previ
   }
   async function saveOnlyPharmacy() {
     if (submitting.current || preview) return
+    if (!form.chain) { setError('Elige la cadena de la farmacia o marca Independiente.'); return }
     const value = { ...newPharmacy(), initial_location: gps?.confirmed_at ? gps : null }
     const problem = validatePharmacy(value)
     if (problem) { setError(problem); return }
@@ -130,20 +132,24 @@ export function VisitForm({ catalogue, search, online, save, savePharmacy, previ
         {busy && <p role="status" className="commercial-progress">{busyLabel}</p>}
         {error && <p role="alert" className="commercial-alert" tabIndex={-1} ref={errorRef}>{error}</p>}
         {step === 1 && <>
-          {!creating ? <PharmacyIdentifier pharmacy={selected} initialName={form.name} online={online} search={search}
-            select={pharmacy => { setSelected(pharmacy); setGps(null); setError('') }}
-            clear={() => { setSelected(null); setGps(null); setError('') }}
-            create={name => { setCreating(true); setSelected(null); setGps(null); setForm(current => ({ ...current, name: name || current.name })); setError('') }} /> : <>
-            <button className="field-tertiary" type="button" onClick={() => { setCreating(false); setGps(null); setError('') }}><FieldIcon kind="back" />Usar un establecimiento existente</button>
-            <p className="commercial-help">Este establecimiento se dará de alta junto con la visita. La cercanía con otra farmacia no las convierte en la misma sucursal.</p>
-            <label>Nombre<input required minLength={2} maxLength={160} value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} /></label>
+          <PharmacyIdentifier pharmacy={selected} name={form.name} chain={form.chain} online={online} search={search} chains={catalogue.chains}
+            onName={name => setForm(current => ({ ...current, name }))}
+            onChain={(chain, chainName) => setForm(current => {
+              // Choosing a chain starts the name with it ("Cruz Azul …"); leaving a chain removes an untouched prefix.
+              const untouched = !current.name.trim() || catalogue.chains.some(c => c.name === current.name.trim())
+              const isCatalogue = Boolean(chainName) && chain !== 'independent' && chain !== 'other'
+              return { ...current, chain, name: untouched ? (isCatalogue ? chainName + ' ' : '') : current.name }
+            })}
+            select={pharmacy => { setSelected(pharmacy); setCreating(false); setGps(null); setError('') }}
+            clear={() => { setSelected(null); setCreating(true); setGps(null); setError('') }} />
+          {creating && <section className="field-new-pharmacy-data" aria-label="Datos del establecimiento nuevo">
+            <h3>Es un establecimiento nuevo</h3>
+            {form.chain === 'other' && <label>Nombre de la cadena<input required minLength={2} maxLength={160} value={form.chain_proposal} onChange={e => setForm({ ...form, chain_proposal: e.target.value })} /><small className="commercial-help">Queda para revisión; no cambia el catálogo.</small></label>}
             <div className="commercial-two"><label>Provincia<input required minLength={2} maxLength={120} value={form.province} onChange={e => setForm({ ...form, province: e.target.value })} /></label>
               <label>Ciudad<input required minLength={2} maxLength={120} value={form.city} onChange={e => setForm({ ...form, city: e.target.value })} /></label></div>
             <label>Dirección o referencia <span className="commercial-optional">(opcional)</span><input maxLength={500} value={form.address} onChange={e => setForm({ ...form, address: e.target.value })} /></label>
-            <label>Cadena<select value={form.chain} onChange={e => setForm({ ...form, chain: e.target.value })}><option value="independent">Independiente</option>{catalogue.chains.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}<option value="other">Otra: proponer nombre</option></select></label>
-            {form.chain === 'other' && <label>Nombre de cadena propuesta<input required minLength={2} maxLength={160} value={form.chain_proposal} onChange={e => setForm({ ...form, chain_proposal: e.target.value })} /><small>Queda en esta ficha para revisión; no cambia el catálogo.</small></label>}
-            <details className="field-extra-options"><summary>Opciones del establecimiento</summary><button className="field-tertiary" type="button" disabled={preview} onClick={() => void saveOnlyPharmacy()}>Guardar solo farmacia</button><p className="commercial-help">Esta opción guarda únicamente la ficha. La visita siempre necesita un GPS confirmado.</p></details>
-          </>}
+            <details className="field-extra-options"><summary>Guardar solo la farmacia, sin visita</summary><button className="field-tertiary" type="button" disabled={preview} onClick={() => void saveOnlyPharmacy()}>Guardar solo farmacia</button><p className="commercial-help">Guarda únicamente la ficha. La visita siempre necesita un GPS confirmado.</p></details>
+          </section>}
           {(creating || selected) && <section className="commercial-gps" aria-label="Ubicación de esta visita"><h3>Ubicación de esta visita</h3>
             <p>{preview ? 'Lectura ficticia para revisar la pantalla; no utiliza la ubicación del dispositivo.' : 'Captura el GPS desde la farmacia y confirma la lectura.'}</p><button type="button" onClick={() => void locate()}>{busy && busyLabel === 'Obteniendo ubicación…' ? busyLabel : preview ? 'Usar GPS ficticio' : gps ? 'Obtener otra lectura' : 'Obtener ubicación'}</button>
             {gps && <><p role="status">{gps.confirmed_at ? 'Ubicación confirmada. ' : 'Ubicación capturada; falta confirmar. '}Precisión reportada: <strong>{Math.round(gps.accuracy)} m</strong> · Captura {new Date(gps.captured_at).toLocaleTimeString('es-EC', { timeZone: 'America/Guayaquil' })}</p>
