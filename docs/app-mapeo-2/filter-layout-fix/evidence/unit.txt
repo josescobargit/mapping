@@ -1,0 +1,13 @@
+
+> app-mapeo@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.11 /Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-filter-layout-fix
+
+
+ Test Files  25 passed (25)
+      Tests  317 passed (317)
+   Start at  10:01:10
+   Duration  3.73s (transform 2.29s, setup 0ms, import 4.38s, tests 4.94s, environment 2.25s)
+

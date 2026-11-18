@@ -1,24 +1,25 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import type { Choice, OfficeRepository, OptionKind, Options } from './types'
 
-type Props = { label: string; value: string; display?: string; disabled?:boolean; kind: OptionKind; scope?: string; repo: OfficeRepository; change: (choice: Choice) => void; denied: (error: unknown) => void }
-export function FilterSelect({ label, value, display, disabled=false, kind, scope = '', repo, change, denied }: Props) {
-  const [open, setOpen] = useState(false), [search, setSearch] = useState(''), [data, setData] = useState<Options | null>(null)
+type Props = { label: string; value: string; display?: string; disabled?:boolean; disabledReason?:string; inline?:boolean; kind: OptionKind; scope?: string; repo: OfficeRepository; change: (choice: Choice) => void; denied: (error: unknown) => void }
+export function FilterSelect({ label, value, display, disabled=false, disabledReason, inline=false, kind, scope = '', repo, change, denied }: Props) {
+  const [open, setOpen] = useState(false), [search, setSearch] = useState(''), [result, setResult] = useState<{key:string;data:Options}|null>(null)
   const [busy, setBusy] = useState(false), [error, setError] = useState('')
   const trigger = useRef<HTMLButtonElement>(null), input = useRef<HTMLInputElement>(null), popup = useRef<HTMLDivElement>(null)
+  const key=JSON.stringify([kind,scope,search]),data=result?.key===key?result.data:null
   const id = useId(), controller = useRef<AbortController | null>(null)
   useEffect(() => {
-    if (!open) { controller.current?.abort(); return }
+    if (!open||disabled) { controller.current?.abort(); return }
     const abort = new AbortController(); controller.current = abort
     const timer = setTimeout(() => {
       setBusy(true); setError('')
-      repo.options(kind, search, scope, '', abort.signal).then(result => { if (!abort.signal.aborted) setData(result) }).catch(e => {
+      repo.options(kind, search, scope, '', abort.signal).then(result => { if (!abort.signal.aborted) setResult({key,data:result}) }).catch(e => {
         if (abort.signal.aborted) return
         denied(e); setError('No se pudieron cargar las opciones. Reintenta la búsqueda.')
       }).finally(() => { if (!abort.signal.aborted) setBusy(false) })
     }, 180)
-    return () => { clearTimeout(timer); abort.abort() }
-  }, [open, search, scope, kind, repo, denied])
+    return () => { clearTimeout(timer); abort.abort();controller.current?.abort() }
+  }, [open, disabled, search, scope, kind, repo, denied,key])
   useEffect(() => { if (open) input.current?.focus() }, [open])
   useEffect(() => () => controller.current?.abort(), [])
   function close() { setOpen(false); trigger.current?.focus() }
@@ -26,7 +27,7 @@ export function FilterSelect({ label, value, display, disabled=false, kind, scop
     if (!data?.has_more || busy) return
     setBusy(true); setError('')
     const abort = new AbortController(); controller.current?.abort(); controller.current = abort
-    try { const result = await repo.options(kind, search, scope, data.cursor ?? '', abort.signal); if (!abort.signal.aborted) setData({ ...result, items: [...data.items, ...result.items] }) }
+    try { const result = await repo.options(kind, search, scope, data.cursor ?? '', abort.signal); if (!abort.signal.aborted) setResult({key,data:{...result,items:[...data.items,...result.items]}}) }
     catch (e) { if (!abort.signal.aborted) { denied(e); setError('No se pudieron cargar más opciones. Reintenta.') } }
     finally { if (!abort.signal.aborted) setBusy(false) }
   }
@@ -41,17 +42,18 @@ export function FilterSelect({ label, value, display, disabled=false, kind, scop
     }
   }}>
     <span id={id + '-label'} className="office-field-label">{label}</span>
-    <button type="button" disabled={disabled} ref={trigger} aria-labelledby={id + '-label ' + id + '-value'} aria-haspopup="listbox" aria-expanded={open} aria-controls={id} onClick={() => { setSearch(''); setData(null); setOpen(!open) }}>
+    <button type="button" disabled={disabled} ref={trigger} title={disabled&&disabledReason?disabledReason:value?`${label}: ${display||value}`:label} aria-labelledby={id + '-label ' + id + '-value'} aria-haspopup="listbox" aria-expanded={open} aria-controls={id} onClick={() => { setSearch(''); setResult(null); setOpen(!open) }}>
       <span id={id + '-value'}>{value ? display || value : 'Todos'}</span><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
     </button>
-    {open && <div className="office-select-popup" ref={popup} onMouseDown={event=>{if((event.target as HTMLElement).closest('button'))event.preventDefault()}}>
+    {disabled&&disabledReason&&<p className="office-help">{disabledReason}</p>}
+    {open&&!disabled && <div className={"office-select-popup"+(inline?" office-select-inline":"")} ref={popup} onMouseDown={event=>{if((event.target as HTMLElement).closest('button'))event.preventDefault()}}>
       <label className="visually-hidden" htmlFor={id + '-search'}>Buscar {label.toLowerCase()}</label>
       <input id={id + '-search'} ref={input} value={search} onChange={e => setSearch(e.target.value)} autoComplete="off" placeholder="Buscar opciones" />
-      <div id={id} role="listbox" aria-labelledby={id + '-label'} aria-busy={busy}>
+      <div id={id} role="listbox" aria-labelledby={id + '-label'} aria-busy={busy||!data&&!error}>
         <button type="button" role="option" aria-selected={!value} onClick={() => { change({ value: '', label: 'Todos' }); close() }}>Todos</button>
         {data?.items.map(choice => <button type="button" role="option" aria-selected={value === choice.value} key={choice.value} onClick={() => { change(choice); close() }}>{choice.label}</button>)}
       </div>
-      {busy && <p role="status">Consultando…</p>}{error && <p role="alert">{error}</p>}
+      {(busy||!data&&!error) && <p role="status">Consultando…</p>}{error && <p role="alert">{error}</p>}
       {!busy && data?.items.length === 0 && <p>No hay coincidencias.</p>}
       {data?.has_more && <button type="button" disabled={busy} onClick={() => void more()}>Cargar más opciones</button>}
     </div>}

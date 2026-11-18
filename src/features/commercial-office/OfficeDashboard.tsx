@@ -1,3 +1,4 @@
+import {actorFilterAvailable} from './filter-capabilities'
 import { labels, number, stateOrder } from './domain'
 import type { Filters, Overview } from './types'
 export function OfficeDashboard({ data, filters, choose }: { data: Overview; filters: Filters; choose: (next: Filters) => void }) {
@@ -15,7 +16,7 @@ export function OfficeDashboard({ data, filters, choose }: { data: Overview; fil
       {data.provinces > 6 && <p className="office-help">Se muestran las 6 provincias con más registros de {number(data.provinces)}. Todas siguen disponibles en los filtros.</p>}
     </section>
     <div className="office-dashboard-column"><section><header><h2>Actividad de impulsadores</h2><p>Visitas del período en las farmacias filtradas. {number(data.workers)} impulsadores con actividad. Selecciona uno para consultar sus registros.</p></header>
-      {data.activity.length ? <div className="office-ranking office-worker-ranking">{data.activity.map(worker => <button key={worker.id} aria-pressed={filters.actor===worker.id} title={`${worker.name}: ${number(worker.visits)} visitas en ${number(worker.pharmacies)} farmacias. Filtrar impulsador.`} onClick={() => choose({ ...filters, actor: worker.id })}><span>{worker.name}<small>{number(worker.pharmacies)} farmacias visitadas</small></span><strong>{number(worker.visits)} <small>visitas</small></strong><i style={{ width: `${worker.visits / visitsMax * 100}%` }} aria-hidden="true" /></button>)}</div> : <p>No hay visitas en este período.</p>}
+      {data.activity.length ? <div className="office-ranking office-worker-ranking">{data.activity.map(worker => <button disabled={!actorFilterAvailable} key={worker.id} aria-pressed={filters.actor===worker.id} title={`${worker.name}: ${number(worker.visits)} visitas en ${number(worker.pharmacies)} farmacias. Filtrar impulsador.`} onClick={() => choose({ ...filters, actor: worker.id })}><span>{worker.name}<small>{number(worker.pharmacies)} farmacias visitadas</small></span><strong>{number(worker.visits)} <small>visitas</small></strong><i style={{ width: `${worker.visits / visitsMax * 100}%` }} aria-hidden="true" /></button>)}</div> : <p>No hay visitas en este período.</p>}
       {data.activity_has_more && <p className="office-help">Se muestran los 12 impulsadores con más visitas. Usa el filtro para consultar cualquiera.</p>}
     </section>
     <section><header><h2>Ubicación de los registros</h2><p>{number(data.located)} farmacias con coordenadas y {number(data.without_location)} sin coordenadas.</p></header>

@@ -1,0 +1,138 @@
+{
+  "method": "Chrome native page zoom via Settings > Appearance in a disposable persistent profile; viewport:null, fixed1280x760 native window. DPR measured at each100/125/150/200 percent. No CSS zoom, pinch or device emulation.",
+  "before": {
+    "width": 1280,
+    "height": 617,
+    "dpr": 2,
+    "visualWidth": 1280,
+    "visualHeight": 617,
+    "outerWidth": 1280,
+    "outerHeight": 760
+  },
+  "results": [
+    {
+      "zoom": 1,
+      "metrics": {
+        "width": 1280,
+        "height": 617,
+        "dpr": 2,
+        "visualWidth": 1280,
+        "visualHeight": 617,
+        "outerWidth": 1280,
+        "outerHeight": 760
+      },
+      "dialog": {
+        "x": 760,
+        "y": 0,
+        "width": 520,
+        "height": 617
+      },
+      "apply": {
+        "x": 781,
+        "y": 557,
+        "width": 111.4296875,
+        "height": 44
+      },
+      "clear": {
+        "x": 904.4296875,
+        "y": 557,
+        "width": 114.2109375,
+        "height": 44
+      },
+      "actionsReachable": true
+    },
+    {
+      "zoom": 1.25,
+      "metrics": {
+        "width": 1024,
+        "height": 493,
+        "dpr": 2.5,
+        "visualWidth": 1024,
+        "visualHeight": 493.6000061035156,
+        "outerWidth": 1280,
+        "outerHeight": 760
+      },
+      "dialog": {
+        "x": 504,
+        "y": 0,
+        "width": 520,
+        "height": 493.6000061035156
+      },
+      "apply": {
+        "x": 524.7999877929688,
+        "y": 433.6000061035156,
+        "width": 111.03125,
+        "height": 44
+      },
+      "clear": {
+        "x": 647.8312377929688,
+        "y": 433.6000061035156,
+        "width": 113.8125,
+        "height": 44
+      },
+      "actionsReachable": true
+    },
+    {
+      "zoom": 1.5,
+      "metrics": {
+        "width": 853,
+        "height": 411,
+        "dpr": 3,
+        "visualWidth": 853.3333129882812,
+        "visualHeight": 411.3333435058594,
+        "outerWidth": 1280,
+        "outerHeight": 760
+      },
+      "dialog": {
+        "x": 333.3333435058594,
+        "y": 0,
+        "width": 520.0000305175781,
+        "height": 411.3333435058594
+      },
+      "apply": {
+        "x": 354.3333435058594,
+        "y": 351.3333435058594,
+        "width": 111.43228149414062,
+        "height": 44
+      },
+      "clear": {
+        "x": 477.765625,
+        "y": 351.3333435058594,
+        "width": 114.21356201171875,
+        "height": 44
+      },
+      "actionsReachable": true
+    },
+    {
+      "zoom": 2,
+      "metrics": {
+        "width": 640,
+        "height": 308,
+        "dpr": 4,
+        "visualWidth": 640,
+        "visualHeight": 308.5,
+        "outerWidth": 1280,
+        "outerHeight": 760
+      },
+      "dialog": {
+        "x": 120,
+        "y": 0,
+        "width": 520,
+        "height": 308.5
+      },
+      "apply": {
+        "x": 141,
+        "y": 248.5,
+        "width": 111.4296875,
+        "height": 44
+      },
+      "clear": {
+        "x": 264.4296875,
+        "y": 248.5,
+        "width": 114.2109375,
+        "height": 44
+      },
+      "actionsReachable": true
+    }
+  ]
+}

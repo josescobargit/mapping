@@ -1,0 +1,91 @@
+{
+  "source": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-map-markers-v5-1",
+  "files": 1899,
+  "previous_worktrees": 13,
+  "archive_sha256": "3bd14d3aad07a77e9dd02cbd9cc8759a1d14b381541b0fe2e7d750484ffe4c6b",
+  "physically_restored_and_verified": true,
+  "branch": "codex/app-mapeo-2-filter-layout-fix",
+  "preserved": [
+    {
+      "path": "/Users/joseescobar/Documents/NEXXT",
+      "head_status_hashes_unchanged": true,
+      "files": 232
+    },
+    {
+      "path": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-admin-map-ux",
+      "head_status_hashes_unchanged": true,
+      "files": 1516
+    },
+    {
+      "path": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-fase-1",
+      "head_status_hashes_unchanged": true,
+      "files": 1177
+    },
+    {
+      "path": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-fase-2",
+      "head_status_hashes_unchanged": true,
+      "files": 1264
+    },
+    {
+      "path": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-fase-3",
+      "head_status_hashes_unchanged": true,
+      "files": 1384
+    },
+    {
+      "path": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-geographic-explorer-v5",
+      "head_status_hashes_unchanged": true,
+      "files": 1843
+    },
+    {
+      "path": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-map-intelligence-v4",
+      "head_status_hashes_unchanged": true,
+      "files": 1783
+    },
+    {
+      "path": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-map-markers-v5-1",
+      "head_status_hashes_unchanged": true,
+      "files": 1899
+    },
+    {
+      "path": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-map-ux-polish-v3",
+      "head_status_hashes_unchanged": true,
+      "files": 1733
+    },
+    {
+      "path": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-online-pilot",
+      "head_status_hashes_unchanged": true,
+      "files": 1457
+    },
+    {
+      "path": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-visual-refinement-v2",
+      "head_status_hashes_unchanged": true,
+      "files": 1690
+    },
+    {
+      "path": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-visual-refresh",
+      "head_status_hashes_unchanged": true,
+      "files": 1583
+    },
+    {
+      "path": "/Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-functional-rc2",
+      "head_status_hashes_unchanged": true,
+      "files": 1112
+    }
+  ],
+  "changed_existing_files": [
+    "eslint.config.js",
+    "src/features/commercial-office/FilterSelect.tsx",
+    "src/features/commercial-office/NationalMap.tsx",
+    "src/features/commercial-office/OfficeDashboard.tsx",
+    "src/features/commercial-office/OfficeFilters.tsx",
+    "src/features/commercial-office/OperationsWorkspace.tsx",
+    "src/features/commercial-office/QuickFilters.tsx",
+    "src/features/commercial-office/geographic-explorer.css",
+    "src/features/commercial-office/repository.ts"
+  ],
+  "auth_rls_gps_field_offline_photos_unchanged": true,
+  "dependencies_and_all_sql_migrations_unchanged": true,
+  "single_v5_function_change_explicitly_authorized": true,
+  "sql_evidence": "actor-sql.json",
+  "cloud_commit_push_deploy": false
+}

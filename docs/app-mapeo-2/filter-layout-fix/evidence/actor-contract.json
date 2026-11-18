@@ -1,0 +1,118 @@
+{
+  "method": "Independent complete SQL read in the verified disposable V5, compared against fully paginated admin RPC results; no edits.3-row paging; all-time membership, future general, strict future activity and city/chain/SKU/status AND.",
+  "checks": [
+    {
+      "actor": "ENSAYO · Ana Ríos",
+      "filters": {
+        "visibility": "all",
+        "actor": "ab81ca89-84e8-466c-a292-9537ce920df6"
+      },
+      "allowedMembership": 122,
+      "total": 121,
+      "pages": 41,
+      "allIdsBelongToActor": true,
+      "clusterSumMatches": true
+    },
+    {
+      "actor": "ENSAYO · Ana Ríos",
+      "filters": {
+        "visibility": "all",
+        "actor": "ab81ca89-84e8-466c-a292-9537ce920df6",
+        "from": "2099-01-01",
+        "to": "2099-01-02"
+      },
+      "allowedMembership": 122,
+      "total": 121,
+      "pages": 41,
+      "allIdsBelongToActor": true,
+      "clusterSumMatches": true
+    },
+    {
+      "actor": "ENSAYO · Ana Ríos",
+      "filters": {
+        "visibility": "all",
+        "actor": "ab81ca89-84e8-466c-a292-9537ce920df6",
+        "city": "Quito",
+        "chain": "independent",
+        "product_id": "c21e8cc8-b3e1-4077-a1be-04bdbe419428",
+        "availability": "agotado"
+      },
+      "allowedMembership": 122,
+      "total": 1,
+      "pages": 1,
+      "allIdsBelongToActor": true,
+      "clusterSumMatches": true
+    },
+    {
+      "actor": "ENSAYO · Ana Ríos",
+      "filters": {
+        "visibility": "activity",
+        "actor": "ab81ca89-84e8-466c-a292-9537ce920df6",
+        "from": "2099-01-01",
+        "to": "2099-01-02"
+      },
+      "allowedMembership": 122,
+      "total": 0,
+      "pages": 1,
+      "allIdsBelongToActor": true,
+      "clusterSumMatches": true
+    },
+    {
+      "actor": "ENSAYO · Luis Mora",
+      "filters": {
+        "visibility": "all",
+        "actor": "e270fdc5-09fc-4cb2-a09f-d718d25b1ed6"
+      },
+      "allowedMembership": 13,
+      "total": 12,
+      "pages": 4,
+      "allIdsBelongToActor": true,
+      "clusterSumMatches": true
+    },
+    {
+      "actor": "ENSAYO · Luis Mora",
+      "filters": {
+        "visibility": "all",
+        "actor": "e270fdc5-09fc-4cb2-a09f-d718d25b1ed6",
+        "from": "2099-01-01",
+        "to": "2099-01-02"
+      },
+      "allowedMembership": 13,
+      "total": 12,
+      "pages": 4,
+      "allIdsBelongToActor": true,
+      "clusterSumMatches": true
+    },
+    {
+      "actor": "ENSAYO · Luis Mora",
+      "filters": {
+        "visibility": "all",
+        "actor": "e270fdc5-09fc-4cb2-a09f-d718d25b1ed6",
+        "city": "Quito",
+        "chain": "independent",
+        "product_id": "c21e8cc8-b3e1-4077-a1be-04bdbe419428",
+        "availability": "agotado"
+      },
+      "allowedMembership": 13,
+      "total": 0,
+      "pages": 1,
+      "allIdsBelongToActor": true,
+      "clusterSumMatches": true
+    },
+    {
+      "actor": "ENSAYO · Luis Mora",
+      "filters": {
+        "visibility": "activity",
+        "actor": "e270fdc5-09fc-4cb2-a09f-d718d25b1ed6",
+        "from": "2099-01-01",
+        "to": "2099-01-02"
+      },
+      "allowedMembership": 13,
+      "total": 0,
+      "pages": 1,
+      "allIdsBelongToActor": true,
+      "clusterSumMatches": true
+    }
+  ],
+  "complete": true
+}

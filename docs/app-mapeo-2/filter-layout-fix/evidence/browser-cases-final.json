@@ -1,0 +1,524 @@
+{
+  "method": "Complete86-case run followed by rerun of all8 intelligence cases after correcting test debounce waiting. Only test synchronization changed; source build unchanged. Original run and followup logs retained; no failing case omitted.",
+  "passed": 85,
+  "failed": 0,
+  "skipped": 1,
+  "cases": [
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/explorer.browser.test.ts:9:1 \u203a el mapa inicia amplio sin indicadores ni panel; resultados plegables y ampliaci\u00f3n real con Escape (1.5s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/explorer.browser.test.ts:15:1 \u203a presentaci\u00f3n UUID distingue 370 y 750, recolorea y filtra farmacias opuestas sin perder b\u00fasqueda (4.2s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/explorer.browser.test.ts:22:1 \u203a GPS compartido conserva dos UUID y anillo completo; grupo grande se explora en el panel con paginaci\u00f3n (3.4s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/explorer.browser.test.ts:27:1 \u203a m\u00f3vil conserva cartograf\u00eda visible con panel, permite ampliarlo y cierra sin bloquear scroll (1.3s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/filter-correction.browser.test.ts:9:1 \u203a P0 \u2014 borrador conserva ciudad/cadena/presentaci\u00f3n al cambiar per\u00edodo y modalidad; aplica AND una sola vez (4.2s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/filter-correction.browser.test.ts:12:1 \u203a P0 \u2014 error de metadatos conserva Agotado y UUID sin ampliar el conjunto (3.3s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/filter-correction.browser.test.ts:15:1 \u203a P0/P1 \u2014 drawer protege el fondo, fecha final accesible y botones con contraste en hover (4.7s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/filter-scope.browser.test.ts:8:1 \u203a P0 \u2014 ciudad sola y cadena sola: todas las p\u00e1ginas, clusters y contador representan el mismo conjunto (9.0s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/filter-scope.browser.test.ts:11:1 \u203a P0 \u2014 cambio r\u00e1pido de ciudad impide que una respuesta anterior reemplace mapa/lista/contador; vac\u00edo y limpiar (5.9s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/filter-scope.browser.test.ts:14:1 \u203a P0 \u2014 farmacias sin GPS permanecen accesibles y separadas del conjunto dibujado (1.9s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/intelligence.browser.test.ts:7:1 \u203a producto amplio permanece neutral; variante exacta colorea autom\u00e1ticamente y solo agotados conserva la variante (3.0s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-intelligence-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/intelligence.browser.test.ts:15:1 \u203a composici\u00f3n 20/15/5/10 es un anillo proporcional con contador 50, accesible sin abrir fichas (3.0s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-intelligence-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/intelligence.browser.test.ts:22:1 \u203a una p\u00e1gina de cat\u00e1logo con dos coincidencias totales no se confunde con una variante \u00fanica; errores conservan neutralidad (9.5s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-intelligence-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/intelligence.browser.test.ts:29:1 \u203a colores y \u00e1reas t\u00e1ctiles se conservan en 320, 390, 768 y 1440 sin solapamiento de objetivos (4.6s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-intelligence-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/markers.browser.test.ts:11:1 \u203a A \u2014 Ecuador conserva agrupaciones completas y acercar al grupo revela individuos (2.3s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/markers.browser.test.ts:20:41 \u203a B \u2014 Quito muestra todos los UUID individuales al enfocar la ciudad (2.1s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/markers.browser.test.ts:20:41 \u203a C \u2014 Guayaquil muestra todos los UUID individuales al enfocar la ciudad (2.1s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/markers.browser.test.ts:21:1 \u203a D \u2014 GPS muy pr\u00f3ximos siguen separados y cada UUID abre su ficha por teclado (3.0s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/markers.browser.test.ts:22:1 \u203a E/F \u2014 GPS id\u00e9ntico mantiene dos c\u00edrculos y colores propios; listado contextual selecciona UUID exacto (3.9s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/markers.browser.test.ts:23:1 \u203a G \u2014 solo agotados conserva UUID de presentaci\u00f3n y excluye los otros estados en ciudad (3.4s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/markers.browser.test.ts:24:1 \u203a I \u2014 toque m\u00f3vil abre coincidencias, elige ficha y conserva scroll y filtro (2.4s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/markers.browser.test.ts:25:1 \u203a paginaci\u00f3n cercana fallida no publica centroides ni p\u00e1ginas parciales y permite reintentar (2.2s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/operations.browser.test.ts:15:1 \u203a impulsador registra; administrador encuentra recepci\u00f3n, centra maestro, abre visita y foto sin filtros (4.2s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/operations.browser.test.ts:22:1 \u203a b\u00fasqueda directa, fechas sin ocultar mapa, navegaci\u00f3n e indicadores responsive (7.7s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/operations.browser.test.ts:25:1 \u203a actualizaci\u00f3n por foco consulta de nuevo actividad y no permite oficina al impulsador (2.5s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/operations.browser.test.ts:29:1 \u203a ficha sin coordenadas abre detalle explicativo sin inventar marcador (1.5s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/operations.browser.test.ts:33:1 \u203a navegaci\u00f3n m\u00f3vil directa, men\u00fa con teclado y selecci\u00f3n persistente del maestro (1.9s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/operations.browser.test.ts:44:1 \u203a errores recuperables y supervisi\u00f3n sin administraci\u00f3n de cuentas (1.4s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/operations.browser.test.ts:52:1 \u203a regreso por teclado recupera vista, filtros y foco desde visita, farmacia y marcador (2.9s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/operations.browser.test.ts:64:1 \u203a guardado sin conexi\u00f3n y recuperaci\u00f3n conservan UUID y sincronizaci\u00f3n de campo (2.1s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/polish.browser.test.ts:17:1 \u203a scroll de documento alcanza \u00faltima fila, indicador y acci\u00f3n en 320/390/768/1440 (21.2s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/polish.browser.test.ts:26:1 \u203a filtros r\u00e1pidos, chips, limpieza, b\u00fasqueda y disponibilidad coherentes al abrir ficha (3.5s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/polish.browser.test.ts:33:1 \u203a al regresar se conserva el encuadre y el foco, tambi\u00e9n despu\u00e9s de abrir indicadores (2.5s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/polish.browser.test.ts:39:1 \u203a men\u00fa, filtros extensos y teclado no dejan bloqueo residual de p\u00e1gina (2.0s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/polish.browser.test.ts:43:1 \u203a gestos t\u00e1ctiles nativos recorren el an\u00e1lisis largo sin que la barra tape el final (12.0s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/polish.browser.test.ts:51:1 \u203a el filtro de impulsador desde an\u00e1lisis muestra su nombre y mantiene su contrato (1.3s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/polish.browser.test.ts:56:1 \u203a opciones del filtro se recorren con flechas y Escape devuelve el foco (1.5s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/refinement.browser.test.ts:9:1 \u203a agrupaci\u00f3n por toque o teclado, UUIDs independientes, enfoque y regreso (2.3s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/refinement.browser.test.ts:18:1 \u203a capas reales, foco con Escape y movimiento reducido (1.9s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/refinement.browser.test.ts:23:1 \u203a carga estructural, error sin ceros y reintento funcional (1.5s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/refinement.browser.test.ts:31:1 \u203a vac\u00edo por recepci\u00f3n conserva farmacias y sem\u00e1ntica de disponibilidad (1.9s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/refinement.browser.test.ts:38:1 \u203a el centro visible de cada agrupaci\u00f3n abre la cantidad correcta con toque o mouse (2.6s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "desktop-chrome",
+      "test": "tools/filter-fix-lab/selector-race.browser.test.ts:5:1 \u203a una p\u00e1gina de opciones fuera de orden no sobrescribe el contexto nuevo (790ms)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/explorer.browser.test.ts:9:1 \u203a el mapa inicia amplio sin indicadores ni panel; resultados plegables y ampliaci\u00f3n real con Escape (1.8s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/explorer.browser.test.ts:15:1 \u203a presentaci\u00f3n UUID distingue 370 y 750, recolorea y filtra farmacias opuestas sin perder b\u00fasqueda (4.3s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/explorer.browser.test.ts:22:1 \u203a GPS compartido conserva dos UUID y anillo completo; grupo grande se explora en el panel con paginaci\u00f3n (3.2s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/explorer.browser.test.ts:27:1 \u203a m\u00f3vil conserva cartograf\u00eda visible con panel, permite ampliarlo y cierra sin bloquear scroll (1.4s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/filter-correction.browser.test.ts:9:1 \u203a P0 \u2014 borrador conserva ciudad/cadena/presentaci\u00f3n al cambiar per\u00edodo y modalidad; aplica AND una sola vez (4.1s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/filter-correction.browser.test.ts:12:1 \u203a P0 \u2014 error de metadatos conserva Agotado y UUID sin ampliar el conjunto (3.1s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/filter-correction.browser.test.ts:15:1 \u203a P0/P1 \u2014 drawer protege el fondo, fecha final accesible y botones con contraste en hover (4.4s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/filter-scope.browser.test.ts:8:1 \u203a P0 \u2014 ciudad sola y cadena sola: todas las p\u00e1ginas, clusters y contador representan el mismo conjunto (9.3s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/filter-scope.browser.test.ts:11:1 \u203a P0 \u2014 cambio r\u00e1pido de ciudad impide que una respuesta anterior reemplace mapa/lista/contador; vac\u00edo y limpiar (6.3s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/filter-scope.browser.test.ts:14:1 \u203a P0 \u2014 farmacias sin GPS permanecen accesibles y separadas del conjunto dibujado (2.4s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/intelligence.browser.test.ts:7:1 \u203a producto amplio permanece neutral; variante exacta colorea autom\u00e1ticamente y solo agotados conserva la variante (2.9s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-intelligence-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/intelligence.browser.test.ts:15:1 \u203a composici\u00f3n 20/15/5/10 es un anillo proporcional con contador 50, accesible sin abrir fichas (2.8s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-intelligence-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/intelligence.browser.test.ts:22:1 \u203a una p\u00e1gina de cat\u00e1logo con dos coincidencias totales no se confunde con una variante \u00fanica; errores conservan neutralidad (9.9s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-intelligence-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/intelligence.browser.test.ts:29:1 \u203a colores y \u00e1reas t\u00e1ctiles se conservan en 320, 390, 768 y 1440 sin solapamiento de objetivos (4.3s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-intelligence-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/markers.browser.test.ts:11:1 \u203a A \u2014 Ecuador conserva agrupaciones completas y acercar al grupo revela individuos (3.1s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/markers.browser.test.ts:20:41 \u203a B \u2014 Quito muestra todos los UUID individuales al enfocar la ciudad (2.1s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/markers.browser.test.ts:20:41 \u203a C \u2014 Guayaquil muestra todos los UUID individuales al enfocar la ciudad (2.0s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/markers.browser.test.ts:21:1 \u203a D \u2014 GPS muy pr\u00f3ximos siguen separados y cada UUID abre su ficha por teclado (3.0s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/markers.browser.test.ts:22:1 \u203a E/F \u2014 GPS id\u00e9ntico mantiene dos c\u00edrculos y colores propios; listado contextual selecciona UUID exacto (3.4s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/markers.browser.test.ts:23:1 \u203a G \u2014 solo agotados conserva UUID de presentaci\u00f3n y excluye los otros estados en ciudad (3.3s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/markers.browser.test.ts:24:1 \u203a I \u2014 toque m\u00f3vil abre coincidencias, elige ficha y conserva scroll y filtro (2.4s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/markers.browser.test.ts:25:1 \u203a paginaci\u00f3n cercana fallida no publica centroides ni p\u00e1ginas parciales y permite reintentar (2.2s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/operations.browser.test.ts:15:1 \u203a impulsador registra; administrador encuentra recepci\u00f3n, centra maestro, abre visita y foto sin filtros (4.5s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/operations.browser.test.ts:22:1 \u203a b\u00fasqueda directa, fechas sin ocultar mapa, navegaci\u00f3n e indicadores responsive (2.8s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/operations.browser.test.ts:25:1 \u203a actualizaci\u00f3n por foco consulta de nuevo actividad y no permite oficina al impulsador (2.7s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/operations.browser.test.ts:29:1 \u203a ficha sin coordenadas abre detalle explicativo sin inventar marcador (1.7s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/operations.browser.test.ts:33:1 \u203a navegaci\u00f3n m\u00f3vil directa, men\u00fa con teclado y selecci\u00f3n persistente del maestro (2.0s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/operations.browser.test.ts:44:1 \u203a errores recuperables y supervisi\u00f3n sin administraci\u00f3n de cuentas (1.6s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/operations.browser.test.ts:52:1 \u203a regreso por teclado recupera vista, filtros y foco desde visita, farmacia y marcador (3.0s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/operations.browser.test.ts:64:1 \u203a guardado sin conexi\u00f3n y recuperaci\u00f3n conservan UUID y sincronizaci\u00f3n de campo (2.0s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/polish.browser.test.ts:17:1 \u203a scroll de documento alcanza \u00faltima fila, indicador y acci\u00f3n en 320/390/768/1440 (13.2s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/polish.browser.test.ts:26:1 \u203a filtros r\u00e1pidos, chips, limpieza, b\u00fasqueda y disponibilidad coherentes al abrir ficha (3.4s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/polish.browser.test.ts:33:1 \u203a al regresar se conserva el encuadre y el foco, tambi\u00e9n despu\u00e9s de abrir indicadores (2.7s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/polish.browser.test.ts:39:1 \u203a men\u00fa, filtros extensos y teclado no dejan bloqueo residual de p\u00e1gina (2.1s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/polish.browser.test.ts:43:1 \u203a gestos t\u00e1ctiles nativos recorren el an\u00e1lisis largo sin que la barra tape el final",
+      "status": "skipped",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/polish.browser.test.ts:51:1 \u203a el filtro de impulsador desde an\u00e1lisis muestra su nombre y mantiene su contrato (1.4s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/polish.browser.test.ts:56:1 \u203a opciones del filtro se recorren con flechas y Escape devuelve el foco (1.6s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/refinement.browser.test.ts:9:1 \u203a agrupaci\u00f3n por toque o teclado, UUIDs independientes, enfoque y regreso (2.0s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/refinement.browser.test.ts:18:1 \u203a capas reales, foco con Escape y movimiento reducido (2.1s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/refinement.browser.test.ts:23:1 \u203a carga estructural, error sin ceros y reintento funcional (1.6s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/refinement.browser.test.ts:31:1 \u203a vac\u00edo por recepci\u00f3n conserva farmacias y sem\u00e1ntica de disponibilidad (1.9s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/refinement.browser.test.ts:38:1 \u203a el centro visible de cada agrupaci\u00f3n abre la cantidad correcta con toque o mouse (1.5s)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    },
+    {
+      "project": "iphone-webkit-emulated",
+      "test": "tools/filter-fix-lab/selector-race.browser.test.ts:5:1 \u203a una p\u00e1gina de opciones fuera de orden no sobrescribe el contexto nuevo (839ms)",
+      "status": "passed",
+      "last_evidence": "mapeo-filter-browser-final.txt"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+
+Running 86 tests using 1 worker
+
+(node:10340) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chrome] › tools/filter-fix-lab/explorer.browser.test.ts:9:1 › el mapa inicia amplio sin indicadores ni panel; resultados plegables y ampliación real con Escape (1.5s)
+  ✓   2 [desktop-chrome] › tools/filter-fix-lab/explorer.browser.test.ts:15:1 › presentación UUID distingue 370 y 750, recolorea y filtra farmacias opuestas sin perder búsqueda (4.2s)
+  ✓   3 [desktop-chrome] › tools/filter-fix-lab/explorer.browser.test.ts:22:1 › GPS compartido conserva dos UUID y anillo completo; grupo grande se explora en el panel con paginación (3.4s)
+  ✓   4 [desktop-chrome] › tools/filter-fix-lab/explorer.browser.test.ts:27:1 › móvil conserva cartografía visible con panel, permite ampliarlo y cierra sin bloquear scroll (1.3s)
+  ✓   5 [desktop-chrome] › tools/filter-fix-lab/filter-correction.browser.test.ts:9:1 › P0 — borrador conserva ciudad/cadena/presentación al cambiar período y modalidad; aplica AND una sola vez (4.2s)
+  ✓   6 [desktop-chrome] › tools/filter-fix-lab/filter-correction.browser.test.ts:12:1 › P0 — error de metadatos conserva Agotado y UUID sin ampliar el conjunto (3.3s)
+  ✓   7 [desktop-chrome] › tools/filter-fix-lab/filter-correction.browser.test.ts:15:1 › P0/P1 — drawer protege el fondo, fecha final accesible y botones con contraste en hover (4.7s)
+  ✓   8 [desktop-chrome] › tools/filter-fix-lab/filter-scope.browser.test.ts:8:1 › P0 — ciudad sola y cadena sola: todas las páginas, clusters y contador representan el mismo conjunto (9.0s)
+  ✓   9 [desktop-chrome] › tools/filter-fix-lab/filter-scope.browser.test.ts:11:1 › P0 — cambio rápido de ciudad impide que una respuesta anterior reemplace mapa/lista/contador; vacío y limpiar (5.9s)
+  ✓  10 [desktop-chrome] › tools/filter-fix-lab/filter-scope.browser.test.ts:14:1 › P0 — farmacias sin GPS permanecen accesibles y separadas del conjunto dibujado (1.9s)
+  ✓  11 [desktop-chrome] › tools/filter-fix-lab/intelligence.browser.test.ts:7:1 › producto amplio permanece neutral; variante exacta colorea automáticamente y solo agotados conserva la variante (2.3s)
+  ✘  12 [desktop-chrome] › tools/filter-fix-lab/intelligence.browser.test.ts:15:1 › composición 20/15/5/10 es un anillo proporcional con contador 50, accesible sin abrir fichas (16.9s)
+(node:10489) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  13 [desktop-chrome] › tools/filter-fix-lab/intelligence.browser.test.ts:22:1 › una página de catálogo con dos coincidencias totales no se confunde con una variante única; errores conservan neutralidad (9.6s)
+  ✓  14 [desktop-chrome] › tools/filter-fix-lab/intelligence.browser.test.ts:29:1 › colores y áreas táctiles se conservan en 320, 390, 768 y 1440 sin solapamiento de objetivos (4.1s)
+  ✓  15 [desktop-chrome] › tools/filter-fix-lab/markers.browser.test.ts:11:1 › A — Ecuador conserva agrupaciones completas y acercar al grupo revela individuos (2.3s)
+  ✓  16 [desktop-chrome] › tools/filter-fix-lab/markers.browser.test.ts:20:41 › B — Quito muestra todos los UUID individuales al enfocar la ciudad (2.1s)
+  ✓  17 [desktop-chrome] › tools/filter-fix-lab/markers.browser.test.ts:20:41 › C — Guayaquil muestra todos los UUID individuales al enfocar la ciudad (2.1s)
+  ✓  18 [desktop-chrome] › tools/filter-fix-lab/markers.browser.test.ts:21:1 › D — GPS muy próximos siguen separados y cada UUID abre su ficha por teclado (3.0s)
+  ✓  19 [desktop-chrome] › tools/filter-fix-lab/markers.browser.test.ts:22:1 › E/F — GPS idéntico mantiene dos círculos y colores propios; listado contextual selecciona UUID exacto (3.9s)
+  ✓  20 [desktop-chrome] › tools/filter-fix-lab/markers.browser.test.ts:23:1 › G — solo agotados conserva UUID de presentación y excluye los otros estados en ciudad (3.4s)
+  ✓  21 [desktop-chrome] › tools/filter-fix-lab/markers.browser.test.ts:24:1 › I — toque móvil abre coincidencias, elige ficha y conserva scroll y filtro (2.4s)
+  ✓  22 [desktop-chrome] › tools/filter-fix-lab/markers.browser.test.ts:25:1 › paginación cercana fallida no publica centroides ni páginas parciales y permite reintentar (2.2s)
+  ✓  23 [desktop-chrome] › tools/filter-fix-lab/operations.browser.test.ts:15:1 › impulsador registra; administrador encuentra recepción, centra maestro, abre visita y foto sin filtros (4.2s)
+  ✓  24 [desktop-chrome] › tools/filter-fix-lab/operations.browser.test.ts:22:1 › búsqueda directa, fechas sin ocultar mapa, navegación e indicadores responsive (7.7s)
+  ✓  25 [desktop-chrome] › tools/filter-fix-lab/operations.browser.test.ts:25:1 › actualización por foco consulta de nuevo actividad y no permite oficina al impulsador (2.5s)
+  ✓  26 [desktop-chrome] › tools/filter-fix-lab/operations.browser.test.ts:29:1 › ficha sin coordenadas abre detalle explicativo sin inventar marcador (1.5s)
+  ✓  27 [desktop-chrome] › tools/filter-fix-lab/operations.browser.test.ts:33:1 › navegación móvil directa, menú con teclado y selección persistente del maestro (1.9s)
+  ✓  28 [desktop-chrome] › tools/filter-fix-lab/operations.browser.test.ts:44:1 › errores recuperables y supervisión sin administración de cuentas (1.4s)
+  ✓  29 [desktop-chrome] › tools/filter-fix-lab/operations.browser.test.ts:52:1 › regreso por teclado recupera vista, filtros y foco desde visita, farmacia y marcador (2.9s)
+  ✓  30 [desktop-chrome] › tools/filter-fix-lab/operations.browser.test.ts:64:1 › guardado sin conexión y recuperación conservan UUID y sincronización de campo (2.1s)
+  ✓  31 [desktop-chrome] › tools/filter-fix-lab/polish.browser.test.ts:17:1 › scroll de documento alcanza última fila, indicador y acción en 320/390/768/1440 (21.2s)
+  ✓  32 [desktop-chrome] › tools/filter-fix-lab/polish.browser.test.ts:26:1 › filtros rápidos, chips, limpieza, búsqueda y disponibilidad coherentes al abrir ficha (3.5s)
+  ✓  33 [desktop-chrome] › tools/filter-fix-lab/polish.browser.test.ts:33:1 › al regresar se conserva el encuadre y el foco, también después de abrir indicadores (2.5s)
+  ✓  34 [desktop-chrome] › tools/filter-fix-lab/polish.browser.test.ts:39:1 › menú, filtros extensos y teclado no dejan bloqueo residual de página (2.0s)
+  ✓  35 [desktop-chrome] › tools/filter-fix-lab/polish.browser.test.ts:43:1 › gestos táctiles nativos recorren el análisis largo sin que la barra tape el final (12.0s)
+  ✓  36 [desktop-chrome] › tools/filter-fix-lab/polish.browser.test.ts:51:1 › el filtro de impulsador desde análisis muestra su nombre y mantiene su contrato (1.3s)
+  ✓  37 [desktop-chrome] › tools/filter-fix-lab/polish.browser.test.ts:56:1 › opciones del filtro se recorren con flechas y Escape devuelve el foco (1.5s)
+  ✓  38 [desktop-chrome] › tools/filter-fix-lab/refinement.browser.test.ts:9:1 › agrupación por toque o teclado, UUIDs independientes, enfoque y regreso (2.3s)
+  ✓  39 [desktop-chrome] › tools/filter-fix-lab/refinement.browser.test.ts:18:1 › capas reales, foco con Escape y movimiento reducido (1.9s)
+  ✓  40 [desktop-chrome] › tools/filter-fix-lab/refinement.browser.test.ts:23:1 › carga estructural, error sin ceros y reintento funcional (1.5s)
+  ✓  41 [desktop-chrome] › tools/filter-fix-lab/refinement.browser.test.ts:31:1 › vacío por recepción conserva farmacias y semántica de disponibilidad (1.9s)
+  ✓  42 [desktop-chrome] › tools/filter-fix-lab/refinement.browser.test.ts:38:1 › el centro visible de cada agrupación abre la cantidad correcta con toque o mouse (2.6s)
+  ✓  43 [desktop-chrome] › tools/filter-fix-lab/selector-race.browser.test.ts:5:1 › una página de opciones fuera de orden no sobrescribe el contexto nuevo (790ms)
+(node:10647) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  44 [iphone-webkit-emulated] › tools/filter-fix-lab/explorer.browser.test.ts:9:1 › el mapa inicia amplio sin indicadores ni panel; resultados plegables y ampliación real con Escape (1.8s)
+  ✓  45 [iphone-webkit-emulated] › tools/filter-fix-lab/explorer.browser.test.ts:15:1 › presentación UUID distingue 370 y 750, recolorea y filtra farmacias opuestas sin perder búsqueda (4.3s)
+  ✓  46 [iphone-webkit-emulated] › tools/filter-fix-lab/explorer.browser.test.ts:22:1 › GPS compartido conserva dos UUID y anillo completo; grupo grande se explora en el panel con paginación (3.2s)
+  ✓  47 [iphone-webkit-emulated] › tools/filter-fix-lab/explorer.browser.test.ts:27:1 › móvil conserva cartografía visible con panel, permite ampliarlo y cierra sin bloquear scroll (1.4s)
+  ✓  48 [iphone-webkit-emulated] › tools/filter-fix-lab/filter-correction.browser.test.ts:9:1 › P0 — borrador conserva ciudad/cadena/presentación al cambiar período y modalidad; aplica AND una sola vez (4.1s)
+  ✓  49 [iphone-webkit-emulated] › tools/filter-fix-lab/filter-correction.browser.test.ts:12:1 › P0 — error de metadatos conserva Agotado y UUID sin ampliar el conjunto (3.1s)
+  ✓  50 [iphone-webkit-emulated] › tools/filter-fix-lab/filter-correction.browser.test.ts:15:1 › P0/P1 — drawer protege el fondo, fecha final accesible y botones con contraste en hover (4.4s)
+  ✓  51 [iphone-webkit-emulated] › tools/filter-fix-lab/filter-scope.browser.test.ts:8:1 › P0 — ciudad sola y cadena sola: todas las páginas, clusters y contador representan el mismo conjunto (9.3s)
+  ✓  52 [iphone-webkit-emulated] › tools/filter-fix-lab/filter-scope.browser.test.ts:11:1 › P0 — cambio rápido de ciudad impide que una respuesta anterior reemplace mapa/lista/contador; vacío y limpiar (6.3s)
+  ✓  53 [iphone-webkit-emulated] › tools/filter-fix-lab/filter-scope.browser.test.ts:14:1 › P0 — farmacias sin GPS permanecen accesibles y separadas del conjunto dibujado (2.4s)
+  ✓  54 [iphone-webkit-emulated] › tools/filter-fix-lab/intelligence.browser.test.ts:7:1 › producto amplio permanece neutral; variante exacta colorea automáticamente y solo agotados conserva la variante (2.6s)
+  ✓  55 [iphone-webkit-emulated] › tools/filter-fix-lab/intelligence.browser.test.ts:15:1 › composición 20/15/5/10 es un anillo proporcional con contador 50, accesible sin abrir fichas (2.5s)
+  ✓  56 [iphone-webkit-emulated] › tools/filter-fix-lab/intelligence.browser.test.ts:22:1 › una página de catálogo con dos coincidencias totales no se confunde con una variante única; errores conservan neutralidad (9.9s)
+  ✓  57 [iphone-webkit-emulated] › tools/filter-fix-lab/intelligence.browser.test.ts:29:1 › colores y áreas táctiles se conservan en 320, 390, 768 y 1440 sin solapamiento de objetivos (4.3s)
+  ✓  58 [iphone-webkit-emulated] › tools/filter-fix-lab/markers.browser.test.ts:11:1 › A — Ecuador conserva agrupaciones completas y acercar al grupo revela individuos (3.1s)
+  ✓  59 [iphone-webkit-emulated] › tools/filter-fix-lab/markers.browser.test.ts:20:41 › B — Quito muestra todos los UUID individuales al enfocar la ciudad (2.1s)
+  ✓  60 [iphone-webkit-emulated] › tools/filter-fix-lab/markers.browser.test.ts:20:41 › C — Guayaquil muestra todos los UUID individuales al enfocar la ciudad (2.0s)
+  ✓  61 [iphone-webkit-emulated] › tools/filter-fix-lab/markers.browser.test.ts:21:1 › D — GPS muy próximos siguen separados y cada UUID abre su ficha por teclado (3.0s)
+  ✓  62 [iphone-webkit-emulated] › tools/filter-fix-lab/markers.browser.test.ts:22:1 › E/F — GPS idéntico mantiene dos círculos y colores propios; listado contextual selecciona UUID exacto (3.4s)
+  ✓  63 [iphone-webkit-emulated] › tools/filter-fix-lab/markers.browser.test.ts:23:1 › G — solo agotados conserva UUID de presentación y excluye los otros estados en ciudad (3.3s)
+  ✓  64 [iphone-webkit-emulated] › tools/filter-fix-lab/markers.browser.test.ts:24:1 › I — toque móvil abre coincidencias, elige ficha y conserva scroll y filtro (2.4s)
+  ✓  65 [iphone-webkit-emulated] › tools/filter-fix-lab/markers.browser.test.ts:25:1 › paginación cercana fallida no publica centroides ni páginas parciales y permite reintentar (2.2s)
+  ✓  66 [iphone-webkit-emulated] › tools/filter-fix-lab/operations.browser.test.ts:15:1 › impulsador registra; administrador encuentra recepción, centra maestro, abre visita y foto sin filtros (4.5s)
+  ✓  67 [iphone-webkit-emulated] › tools/filter-fix-lab/operations.browser.test.ts:22:1 › búsqueda directa, fechas sin ocultar mapa, navegación e indicadores responsive (2.8s)
+  ✓  68 [iphone-webkit-emulated] › tools/filter-fix-lab/operations.browser.test.ts:25:1 › actualización por foco consulta de nuevo actividad y no permite oficina al impulsador (2.7s)
+  ✓  69 [iphone-webkit-emulated] › tools/filter-fix-lab/operations.browser.test.ts:29:1 › ficha sin coordenadas abre detalle explicativo sin inventar marcador (1.7s)
+  ✓  70 [iphone-webkit-emulated] › tools/filter-fix-lab/operations.browser.test.ts:33:1 › navegación móvil directa, menú con teclado y selección persistente del maestro (2.0s)
+  ✓  71 [iphone-webkit-emulated] › tools/filter-fix-lab/operations.browser.test.ts:44:1 › errores recuperables y supervisión sin administración de cuentas (1.6s)
+  ✓  72 [iphone-webkit-emulated] › tools/filter-fix-lab/operations.browser.test.ts:52:1 › regreso por teclado recupera vista, filtros y foco desde visita, farmacia y marcador (3.0s)
+  ✓  73 [iphone-webkit-emulated] › tools/filter-fix-lab/operations.browser.test.ts:64:1 › guardado sin conexión y recuperación conservan UUID y sincronización de campo (2.0s)
+  ✓  74 [iphone-webkit-emulated] › tools/filter-fix-lab/polish.browser.test.ts:17:1 › scroll de documento alcanza última fila, indicador y acción en 320/390/768/1440 (13.2s)
+  ✓  75 [iphone-webkit-emulated] › tools/filter-fix-lab/polish.browser.test.ts:26:1 › filtros rápidos, chips, limpieza, búsqueda y disponibilidad coherentes al abrir ficha (3.4s)
+  ✓  76 [iphone-webkit-emulated] › tools/filter-fix-lab/polish.browser.test.ts:33:1 › al regresar se conserva el encuadre y el foco, también después de abrir indicadores (2.7s)
+  ✓  77 [iphone-webkit-emulated] › tools/filter-fix-lab/polish.browser.test.ts:39:1 › menú, filtros extensos y teclado no dejan bloqueo residual de página (2.1s)
+  -  78 [iphone-webkit-emulated] › tools/filter-fix-lab/polish.browser.test.ts:43:1 › gestos táctiles nativos recorren el análisis largo sin que la barra tape el final
+  ✓  79 [iphone-webkit-emulated] › tools/filter-fix-lab/polish.browser.test.ts:51:1 › el filtro de impulsador desde análisis muestra su nombre y mantiene su contrato (1.4s)
+  ✓  80 [iphone-webkit-emulated] › tools/filter-fix-lab/polish.browser.test.ts:56:1 › opciones del filtro se recorren con flechas y Escape devuelve el foco (1.6s)
+  ✓  81 [iphone-webkit-emulated] › tools/filter-fix-lab/refinement.browser.test.ts:9:1 › agrupación por toque o teclado, UUIDs independientes, enfoque y regreso (2.0s)
+  ✓  82 [iphone-webkit-emulated] › tools/filter-fix-lab/refinement.browser.test.ts:18:1 › capas reales, foco con Escape y movimiento reducido (2.1s)
+  ✓  83 [iphone-webkit-emulated] › tools/filter-fix-lab/refinement.browser.test.ts:23:1 › carga estructural, error sin ceros y reintento funcional (1.6s)
+  ✓  84 [iphone-webkit-emulated] › tools/filter-fix-lab/refinement.browser.test.ts:31:1 › vacío por recepción conserva farmacias y semántica de disponibilidad (1.9s)
+  ✓  85 [iphone-webkit-emulated] › tools/filter-fix-lab/refinement.browser.test.ts:38:1 › el centro visible de cada agrupación abre la cantidad correcta con toque o mouse (1.5s)
+  ✓  86 [iphone-webkit-emulated] › tools/filter-fix-lab/selector-race.browser.test.ts:5:1 › una página de opciones fuera de orden no sobrescribe el contexto nuevo (839ms)
+
+
+  1) [desktop-chrome] › tools/filter-fix-lab/intelligence.browser.test.ts:15:1 › composición 20/15/5/10 es un anillo proporcional con contador 50, accesible sin abrir fichas 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: '50 farmacias únicas', exact: true })
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: '50 farmacias únicas', exact: true }) with timeout 15000ms
+      - waiting for getByRole('heading', { name: '50 farmacias únicas', exact: true })
+
+
+      18 |  const cluster=page.locator('.office-map-cluster');await expect(cluster).toHaveAttribute('aria-label',/Disponible: 20; Agotado: 15; No comercializa: 5; Sin información: 10/);await expect(cluster.locator('.office-cluster-count')).toHaveText('50')
+      19 |  for(const [state,length,start] of [['disponible',40,0],['agotado',30,40],['no_comercializa',10,70],['sin_informacion',20,80]] as const){await expect(cluster.locator('[data-state="'+state+'"]')).toHaveAttribute('stroke-dasharray',`${length} ${100-length}`);await expect(cluster.locator('[data-state="'+state+'"]')).toHaveAttribute('stroke-dashoffset',String(-start))}
+    > 20 |  await cluster.focus();await page.keyboard.press('Enter');await expect(page.getByRole('heading',{name:'50 farmacias únicas',exact:true})).toBeVisible()
+         |                                                                                                                                           ^
+      21 | })
+      22 | test('una página de catálogo con dos coincidencias totales no se confunde con una variante única; errores conservan neutralidad',async({page})=>{
+      23 |  let fail=false
+        at /Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-filter-layout-fix/tools/filter-fix-lab/intelligence.browser.test.ts:20:139
+
+    Error Context: ../../filter-layout-fix/browser-artifacts/intelligence.browser-compo-c0753--accesible-sin-abrir-fichas-desktop-chrome/error-context.md
+
+  1 failed
+    [desktop-chrome] › tools/filter-fix-lab/intelligence.browser.test.ts:15:1 › composición 20/15/5/10 es un anillo proporcional con contador 50, accesible sin abrir fichas 
+  1 skipped
+  84 passed (5.2m)

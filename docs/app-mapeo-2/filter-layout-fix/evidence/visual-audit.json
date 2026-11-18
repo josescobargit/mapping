@@ -1,0 +1,389 @@
+{
+  "method": "Both real engines, four sizes and short heights; actual OSM tiles requested. Local QA screenshots inspected separately, no user gallery.",
+  "results": [
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "height": 700,
+      "card": {
+        "x": 100,
+        "y": 304.5,
+        "width": 1320,
+        "height": 395,
+        "bottom": 699.5,
+        "right": 1420
+      },
+      "legend": {
+        "x": 101,
+        "y": 654,
+        "width": 1318,
+        "height": 44.5,
+        "bottom": 698.5,
+        "right": 1419
+      },
+      "attribution": {
+        "x": 1106.046875,
+        "y": 600.109375,
+        "width": 312.953125,
+        "height": 21.390625,
+        "bottom": 621.5,
+        "right": 1419
+      },
+      "layers": {
+        "x": 113,
+        "y": 373.5,
+        "width": 89.015625,
+        "height": 44,
+        "bottom": 417.5,
+        "right": 202.015625
+      },
+      "zoom": {
+        "x": 1363,
+        "y": 371.5,
+        "width": 46,
+        "height": 90,
+        "bottom": 461.5,
+        "right": 1409
+      },
+      "horizontalOverflow": false,
+      "loadedTiles": 14,
+      "drawerLastFieldAndActionsReachable": true
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "height": 600,
+      "card": {
+        "x": 16,
+        "y": 205,
+        "width": 736,
+        "height": 395,
+        "bottom": 600,
+        "right": 752
+      },
+      "legend": {
+        "x": 17,
+        "y": 554.5,
+        "width": 734,
+        "height": 44.5,
+        "bottom": 599,
+        "right": 751
+      },
+      "attribution": {
+        "x": 438.046875,
+        "y": 500.609375,
+        "width": 312.953125,
+        "height": 21.390625,
+        "bottom": 522,
+        "right": 751
+      },
+      "layers": {
+        "x": 29,
+        "y": 274,
+        "width": 89.015625,
+        "height": 44,
+        "bottom": 318,
+        "right": 118.015625
+      },
+      "zoom": {
+        "x": 695,
+        "y": 272,
+        "width": 46,
+        "height": 90,
+        "bottom": 362,
+        "right": 741
+      },
+      "horizontalOverflow": false,
+      "loadedTiles": 8,
+      "drawerLastFieldAndActionsReachable": true
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 664,
+      "card": {
+        "x": 12,
+        "y": 110,
+        "width": 366,
+        "height": 457,
+        "bottom": 567,
+        "right": 378
+      },
+      "legend": {
+        "x": 13,
+        "y": 495,
+        "width": 364,
+        "height": 71,
+        "bottom": 566,
+        "right": 377
+      },
+      "attribution": {
+        "x": 64.046875,
+        "y": 441.609375,
+        "width": 312.953125,
+        "height": 21.390625,
+        "bottom": 463,
+        "right": 377
+      },
+      "layers": {
+        "x": 25,
+        "y": 175,
+        "width": 89.015625,
+        "height": 44,
+        "bottom": 219,
+        "right": 114.015625
+      },
+      "zoom": {
+        "x": 323,
+        "y": 173,
+        "width": 44,
+        "height": 86,
+        "bottom": 259,
+        "right": 367
+      },
+      "horizontalOverflow": false,
+      "loadedTiles": 6,
+      "drawerLastFieldAndActionsReachable": true
+    },
+    {
+      "engine": "chromium",
+      "width": 320,
+      "height": 480,
+      "card": {
+        "x": 12,
+        "y": -74,
+        "width": 296,
+        "height": 457,
+        "bottom": 383,
+        "right": 308
+      },
+      "legend": {
+        "x": 13,
+        "y": 311,
+        "width": 294,
+        "height": 71,
+        "bottom": 382,
+        "right": 307
+      },
+      "attribution": {
+        "x": 13,
+        "y": 242.21875,
+        "width": 294,
+        "height": 36.78125,
+        "bottom": 279,
+        "right": 307
+      },
+      "layers": {
+        "x": 25,
+        "y": -9,
+        "width": 89.015625,
+        "height": 44,
+        "bottom": 35,
+        "right": 114.015625
+      },
+      "zoom": {
+        "x": 253,
+        "y": -11,
+        "width": 44,
+        "height": 86,
+        "bottom": 75,
+        "right": 297
+      },
+      "horizontalOverflow": false,
+      "loadedTiles": 4,
+      "drawerLastFieldAndActionsReachable": true
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "height": 700,
+      "card": {
+        "x": 100,
+        "y": 304.5,
+        "width": 1320,
+        "height": 395,
+        "bottom": 699.5,
+        "right": 1420
+      },
+      "legend": {
+        "x": 101,
+        "y": 654,
+        "width": 1318,
+        "height": 44.5,
+        "bottom": 698.5,
+        "right": 1419
+      },
+      "attribution": {
+        "x": 1106.0625,
+        "y": 600.109375,
+        "width": 312.9375,
+        "height": 21.390625,
+        "bottom": 621.5,
+        "right": 1419
+      },
+      "layers": {
+        "x": 113,
+        "y": 373.5,
+        "width": 89.015625,
+        "height": 44,
+        "bottom": 417.5,
+        "right": 202.015625
+      },
+      "zoom": {
+        "x": 1363,
+        "y": 371.5,
+        "width": 46,
+        "height": 90,
+        "bottom": 461.5,
+        "right": 1409
+      },
+      "horizontalOverflow": false,
+      "loadedTiles": 14,
+      "drawerLastFieldAndActionsReachable": true
+    },
+    {
+      "engine": "webkit",
+      "width": 768,
+      "height": 600,
+      "card": {
+        "x": 16,
+        "y": 205,
+        "width": 736,
+        "height": 395,
+        "bottom": 600,
+        "right": 752
+      },
+      "legend": {
+        "x": 17,
+        "y": 554.5,
+        "width": 734,
+        "height": 44.5,
+        "bottom": 599,
+        "right": 751
+      },
+      "attribution": {
+        "x": 438.0625,
+        "y": 500.609375,
+        "width": 312.9375,
+        "height": 21.390625,
+        "bottom": 522,
+        "right": 751
+      },
+      "layers": {
+        "x": 29,
+        "y": 274,
+        "width": 89.015625,
+        "height": 44,
+        "bottom": 318,
+        "right": 118.015625
+      },
+      "zoom": {
+        "x": 695,
+        "y": 272,
+        "width": 46,
+        "height": 90,
+        "bottom": 362,
+        "right": 741
+      },
+      "horizontalOverflow": false,
+      "loadedTiles": 8,
+      "drawerLastFieldAndActionsReachable": true
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "height": 664,
+      "card": {
+        "x": 12,
+        "y": 114,
+        "width": 366,
+        "height": 453,
+        "bottom": 567,
+        "right": 378
+      },
+      "legend": {
+        "x": 13,
+        "y": 495,
+        "width": 364,
+        "height": 71,
+        "bottom": 566,
+        "right": 377
+      },
+      "attribution": {
+        "x": 64.0625,
+        "y": 441.609375,
+        "width": 312.9375,
+        "height": 21.390625,
+        "bottom": 463,
+        "right": 377
+      },
+      "layers": {
+        "x": 25,
+        "y": 175,
+        "width": 89.015625,
+        "height": 44,
+        "bottom": 219,
+        "right": 114.015625
+      },
+      "zoom": {
+        "x": 323,
+        "y": 173,
+        "width": 44,
+        "height": 86,
+        "bottom": 259,
+        "right": 367
+      },
+      "horizontalOverflow": false,
+      "loadedTiles": 6,
+      "drawerLastFieldAndActionsReachable": true
+    },
+    {
+      "engine": "webkit",
+      "width": 320,
+      "height": 480,
+      "card": {
+        "x": 12,
+        "y": -70,
+        "width": 296,
+        "height": 453,
+        "bottom": 383,
+        "right": 308
+      },
+      "legend": {
+        "x": 13,
+        "y": 311,
+        "width": 294,
+        "height": 71,
+        "bottom": 382,
+        "right": 307
+      },
+      "attribution": {
+        "x": 13,
+        "y": 242.21875,
+        "width": 294,
+        "height": 36.78125,
+        "bottom": 279,
+        "right": 307
+      },
+      "layers": {
+        "x": 25,
+        "y": -9,
+        "width": 89.015625,
+        "height": 44,
+        "bottom": 35,
+        "right": 114.015625
+      },
+      "zoom": {
+        "x": 253,
+        "y": -11,
+        "width": 44,
+        "height": 86,
+        "bottom": 75,
+        "right": 297
+      },
+      "horizontalOverflow": false,
+      "loadedTiles": 4,
+      "drawerLastFieldAndActionsReachable": true
+    }
+  ]
+}

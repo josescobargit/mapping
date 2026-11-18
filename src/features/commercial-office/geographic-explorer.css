@@ -172,3 +172,44 @@
 .explorer-office .office-marker-choice-state {display:flex;align-items:center;gap:7px;color:var(--ink)}
 
 .explorer-office .office-marker-choices>header>button {display:none}
+
+/* Filter correction: native top layer protects focus and background controls. */
+.explorer-office .operations-tools .office-filters-drawer[open] {flex:0 1 auto;order:0}
+.explorer-office .office-filter-dialog {position:fixed;inset:0 0 0 auto;margin:0;width:min(520px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;padding:0;border:0;border-left:1px solid var(--border);color:var(--ink);background:var(--surface);overflow:hidden}
+.explorer-office .office-filter-dialog::backdrop {background:rgb(28 41 36 / .28)}
+.explorer-office .office-filter-dialog form {height:100%;display:flex;flex-direction:column;min-height:0;padding:0;margin:0}
+.explorer-office .office-filter-heading {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;border-bottom:1px solid var(--border);flex:none}
+.explorer-office .office-filter-heading h2 {font-size:19px;margin:0}
+.explorer-office .office-filter-content {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:20px;display:grid;align-content:start;gap:20px;scroll-padding-block:16px}
+.explorer-office .office-filter-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.explorer-office .office-filter-grid>* {min-width:0}
+.explorer-office .office-filter-grid input,.explorer-office .office-filter-grid select {max-width:100%;width:100%}
+.explorer-office .office-filter-actions {flex:none;display:flex;gap:12px;flex-wrap:wrap;margin:0;padding:16px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--border);background:var(--surface)}
+.explorer-office .office-select-inline {position:static;box-shadow:none;margin-top:8px;width:100%;max-width:100%;padding:8px}
+.explorer-office .office-select-inline [role=listbox] {max-height:220px;overscroll-behavior:contain}
+.explorer-office .office-select-inline [role=option] {white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+.explorer-office .office-filter-visibility {display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.5}
+.explorer-office .office-filter-visibility input {flex:none;min-height:20px;width:20px;height:20px;margin:0}
+.explorer-office .office-primary {background:var(--accent);border-color:var(--accent);color:#fff}
+.explorer-office .office-primary:hover:not(:disabled),.explorer-office .office-primary:active:not(:disabled),.explorer-office .office-search-submit:hover:not(:disabled) {background:#0b4937;border-color:#0b4937;color:#fff}
+.explorer-office .office-primary:focus-visible,.explorer-office button:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+.explorer-office .office-primary:disabled {background:var(--control);color:var(--ink);opacity:.7;cursor:not-allowed}
+.explorer-office .office-map-section {height:auto;min-height:0;flex:1 0 auto;overflow:hidden}
+.explorer-office .office-map-legend {margin:0;padding:12px 16px;gap:12px 16px;background:var(--surface);border-top:1px solid var(--border);line-height:1.5}
+.explorer-office .office-map-legend>span {gap:8px;white-space:nowrap;font-size:13px}
+.explorer-office .office-map-foot {padding:8px 12px;min-height:32px;gap:12px;line-height:1.5}
+.explorer-office .office-unlocated {margin-top:24px;border-top:1px solid var(--border);padding-top:16px}
+@media(max-width:600px){
+ .explorer-office .office-filter-dialog {width:100vw;border:0}
+ .explorer-office .office-filter-grid {grid-template-columns:minmax(0,1fr)}
+ .explorer-office .office-filter-heading,.explorer-office .office-filter-content {padding:16px}
+ .explorer-office .office-filter-actions {padding-inline:16px;gap:10px}
+ .explorer-office .office-filter-actions button {flex:1;min-width:0}
+ .explorer-office .office-map-legend {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
+ .explorer-office .office-map-legend>span {font-size:12px;white-space:normal}
+}
+
+html:has(.explorer-office .office-filter-dialog[open]) {overflow:hidden}
+.explorer-office .operations-map {container-type:inline-size}
+.explorer-office .office-filter-grid {align-items:start}
+@container (max-width:540px){.explorer-office .office-map-legend {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}

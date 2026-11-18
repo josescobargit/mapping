@@ -1,0 +1,41 @@
+[
+  {
+    "filters": {},
+    "total": 134,
+    "identical_before_after": true
+  },
+  {
+    "filters": {
+      "visibility": "all"
+    },
+    "total": 134,
+    "identical_before_after": true
+  },
+  {
+    "filters": {
+      "city": "Quito",
+      "chain": "independent",
+      "visibility": "all"
+    },
+    "total": 110,
+    "identical_before_after": true
+  },
+  {
+    "filters": {
+      "from": "2099-01-01",
+      "to": "2099-01-02",
+      "visibility": "all"
+    },
+    "total": 134,
+    "identical_before_after": true
+  },
+  {
+    "filters": {
+      "from": "2099-01-01",
+      "to": "2099-01-02",
+      "visibility": "activity"
+    },
+    "total": 0,
+    "identical_before_after": true
+  }
+]

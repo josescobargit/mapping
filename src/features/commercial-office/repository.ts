@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { CommercialError, createCommercialRepository } from '../commercial/repository'
+import {actorFilterAvailable} from './filter-capabilities'
 import { cleanFilters, filterProblem } from './domain'
 import { individualMap, individualMarkersAt } from './individual-map'
 import type { OfficeRepository, Filters, Page, MapResult, Overview, PharmacyDetail, Options } from './types'
@@ -19,7 +20,7 @@ export function createOfficeRepository(client: SupabaseClient): OfficeRepository
     if (!data || typeof data !== 'object') throw new OfficeError('El servidor devolvió una respuesta incompleta. Vuelve a intentar.')
     return data as T
   }
-  function filters(value: Filters) { const problem = filterProblem(value); if (problem) throw new OfficeError(problem); return cleanFilters(value) }
+  function filters(value: Filters) { if(value.actor&&!actorFilterAvailable)throw new OfficeError('El filtro de impulsador no está disponible por ahora. Los demás filtros siguen disponibles.');const problem = filterProblem(value); if (problem) throw new OfficeError(problem); return cleanFilters(value) }
   function page<T>(value: Page<T>): Page<T> { if (!Array.isArray(value.items) || typeof value.has_more !== 'boolean') throw new OfficeError('Página incompleta. Vuelve a intentar.'); return value }
   return {
     async productMatch(f,signal){

@@ -1,0 +1,17 @@
+{
+  "before": {
+    "width": 1280,
+    "height": 673,
+    "dpr": 2,
+    "visualWidth": 1280,
+    "visualHeight": 673
+  },
+  "after": {
+    "width": 1280,
+    "height": 673,
+    "dpr": 2,
+    "visualWidth": 1280,
+    "visualHeight": 673
+  },
+  "realZoomChanged": false
+}

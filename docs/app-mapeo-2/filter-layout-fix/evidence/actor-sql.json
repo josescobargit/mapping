@@ -1,0 +1,13 @@
+{
+  "authorization": "User explicitly authorized only V5 laboratory in this chat,2026-11-17",
+  "purpose": "APP_MAPEO_EXPLORER_V5",
+  "engine": "c3eedec3-ad26-4f04-8198-d2cfaba2680b",
+  "database": "mapeo_explorer_v5_ready",
+  "original_sha256": "37701902dce81ba8a8ade101312bed147448c366412000e7a54cb8c72e9eb18c",
+  "applied_sha256": "869f2b0232a01da098e76b8a2660d242559916db7a7ff1dc4cb13b8db283f2a6",
+  "policies_rls_grants_owner_and_other_functions_unchanged": true,
+  "changed_function": "private.c21_base(jsonb,jsonb)",
+  "cloud_v4_other_engines_touched": false,
+  "api_verification_pending": false,
+  "api_verified": true
+}

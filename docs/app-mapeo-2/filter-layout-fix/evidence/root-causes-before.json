@@ -1,0 +1,46 @@
+{
+  "checks": [
+    {
+      "defect": "hover",
+      "style": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(248, 250, 249)"
+      }
+    },
+    {
+      "defect": "panel",
+      "form": {
+        "x": 217.5,
+        "y": 128,
+        "width": 1202.5,
+        "height": 540.875
+      },
+      "horizontalOverflow": false
+    },
+    {
+      "defect": "draft-lost",
+      "draftCityBefore": 1,
+      "formStillVisible": false,
+      "lastFilters": {
+        "visibility": "activity"
+      }
+    },
+    {
+      "defect": "availability-removed-on-metadata-error",
+      "before": {
+        "visibility": "all",
+        "product": "ENSAYO V5 · Producto Romero",
+        "variant": "Romero de ensayo",
+        "product_id": "c21e8cc8-b3e1-4077-a1be-04bdbe419428",
+        "availability": "agotado"
+      },
+      "after": {
+        "visibility": "all",
+        "product": "ENSAYO V5 · Producto Romero",
+        "variant": "Romero de ensayo",
+        "product_id": "c21e8cc8-b3e1-4077-a1be-04bdbe419428"
+      },
+      "availabilityValue": ""
+    }
+  ]
+}
