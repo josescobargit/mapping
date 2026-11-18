@@ -1,0 +1,13 @@
+
+Running 4 tests using 1 worker
+
+(node:13142) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chrome] › tools/field-mobile-lab/legacy.browser.test.ts:15:1 › impulsador registra; administrador encuentra recepción, centra maestro, abre visita y foto sin filtros (3.7s)
+  ✓  2 [desktop-chrome] › tools/field-mobile-lab/legacy.browser.test.ts:64:1 › guardado sin conexión y recuperación conservan UUID y sincronización de campo (1.5s)
+(node:13179) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [iphone-webkit-emulated] › tools/field-mobile-lab/legacy.browser.test.ts:15:1 › impulsador registra; administrador encuentra recepción, centra maestro, abre visita y foto sin filtros (3.9s)
+  ✓  4 [iphone-webkit-emulated] › tools/field-mobile-lab/legacy.browser.test.ts:64:1 › guardado sin conexión y recuperación conservan UUID y sincronización de campo (1.5s)
+
+  4 passed (11.7s)

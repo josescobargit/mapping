@@ -1,0 +1,15 @@
+{
+  "uuid": "391615b3-e458-470d-bbc7-dd22df85a8c3",
+  "swController": true,
+  "reloadedOfflineWithinSameTab": true,
+  "closedAndReopenedWhileOffline": true,
+  "offlineReopenRequiresLogin": true,
+  "pendingBytesRetainedAcrossClose": true,
+  "photoBytesRetainedAndPrivateDownloadSha256Matches": true,
+  "recoveredAfterSameAccountLogin": true,
+  "pendingSurvived": true,
+  "networkFaultObserved": true,
+  "retrySynced": true,
+  "serverRowsForSameUuid": 1,
+  "physicalPhone": false
+}

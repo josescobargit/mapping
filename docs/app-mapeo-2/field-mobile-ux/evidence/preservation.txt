@@ -1,0 +1,1 @@
+{"restored_files": 1979, "worktrees_preserved": 14, "changed_existing_files": ["eslint.config.js", "src/features/commercial/CommercialWorkspace.tsx", "src/features/commercial/VisitForm.tsx", "src/features/commercial/commercial.css"]}

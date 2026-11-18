@@ -1,0 +1,49 @@
+{
+  "unit_tests_passed": 317,
+  "unique_browser_cases_passed": 34,
+  "complete_run": "browser-complete.txt",
+  "enhanced_offline_photo_rerun_passed": 2,
+  "enhanced_rerun_counts_as_same_cases": true,
+  "widths": [
+    320,
+    375,
+    390,
+    430,
+    768
+  ],
+  "keyboard_validation": "Reduced layout viewport and synthetic visualViewport; no physical keyboard",
+  "physical_phones_tested": false,
+  "security_checks": 18,
+  "admin_png_comparisons": [
+    {
+      "width": 1440,
+      "height": 900,
+      "identicalPng": true,
+      "originalHash": "b819da875d7bcc981039e9f087146bb8d5521f1240d5480c0337c521479fe723",
+      "refinedBuildHash": "b819da875d7bcc981039e9f087146bb8d5521f1240d5480c0337c521479fe723",
+      "newCommercialQueryInAfter": 0
+    },
+    {
+      "width": 390,
+      "height": 900,
+      "identicalPng": true,
+      "originalHash": "1621b7bdea47383c3c3776e8d16e84c2841b48078e7de63fe28a341198234261",
+      "refinedBuildHash": "1621b7bdea47383c3c3776e8d16e84c2841b48078e7de63fe28a341198234261",
+      "newCommercialQueryInAfter": 0
+    }
+  ],
+  "schema_protection": {
+    "read_only": true,
+    "distinct_engines": true,
+    "source_engine": "c3eedec3-ad26-4f04-8198-d2cfaba2680b",
+    "target_engine": "d3affaa6-5ed3-4fb4-ad1b-200254141d81",
+    "functions_bodies_owners_acls_identical": 221,
+    "policies_identical": 203,
+    "table_owners_acls_rls_identical": 99,
+    "schema_fingerprint_sha256": "accb3df494faf5a1793919703a5db94d6e6c5f2f4cad7e6c953ec9064968928e"
+  },
+  "preserved_worktrees": 14,
+  "backup_files": 1979,
+  "user_design_approval_pending": true,
+  "commit_push_deploy_or_cloud_changes": false
+}

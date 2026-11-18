@@ -1,0 +1,38 @@
+[
+  {
+    "engine": "chromium",
+    "flow": "Login/search-existing/required-GPS/three-steps/products/activities/observation/photo/review/back/new-pharmacy/history; no save writes during UI audit",
+    "matches": [
+      "ENSAYO · Farmacia El BatánQuito, PichinchaReferencia ficticia de ensayo en Quito; no identifica un establecimiento real. · Independiente",
+      "ENSAYO · Farmacia El PradoRiobamba, ChimborazoReferencia ficticia de ensayo en Riobamba; no identifica un establecimiento real. · Independiente",
+      "ENSAYO · Farmacia El PuyoPuyo, PastazaReferencia ficticia de ensayo en Puyo; no identifica un establecimiento real. · Independiente"
+    ],
+    "gpsRequired": "Obtén una lectura GPS válida para completar la visita.",
+    "productCount": 0,
+    "chosenProduct": "ENSAYO · Producto A · Sabor limón de prueba · Presentación ficticia",
+    "summary": "Resumen de la visita\n1 productos revisados · 1 actividades · 1 fotos\n\nSe guardará una visita nueva. Las visitas anteriores se conservan.",
+    "summaryContainsProduct": false,
+    "summaryContainsObservation": false,
+    "photoPreviews": 0,
+    "backRetainsAvailability": true,
+    "horizontalOverflow": false
+  },
+  {
+    "engine": "webkit",
+    "flow": "Login/search-existing/required-GPS/three-steps/products/activities/observation/photo/review/back/new-pharmacy/history; no save writes during UI audit",
+    "matches": [
+      "ENSAYO · Farmacia El BatánQuito, PichinchaReferencia ficticia de ensayo en Quito; no identifica un establecimiento real. · Independiente",
+      "ENSAYO · Farmacia El PradoRiobamba, ChimborazoReferencia ficticia de ensayo en Riobamba; no identifica un establecimiento real. · Independiente",
+      "ENSAYO · Farmacia El PuyoPuyo, PastazaReferencia ficticia de ensayo en Puyo; no identifica un establecimiento real. · Independiente"
+    ],
+    "gpsRequired": "Obtén una lectura GPS válida para completar la visita.",
+    "productCount": 0,
+    "chosenProduct": "ENSAYO · Producto A · Sabor limón de prueba · Presentación ficticia",
+    "summary": "Resumen de la visita\n1 productos revisados · 1 actividades · 1 fotos\n\nSe guardará una visita nueva. Las visitas anteriores se conservan.",
+    "summaryContainsProduct": false,
+    "summaryContainsObservation": false,
+    "photoPreviews": 0,
+    "backRetainsAvailability": true,
+    "horizontalOverflow": false
+  }
+]

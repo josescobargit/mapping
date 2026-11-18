@@ -1,0 +1,258 @@
+{
+  "eslint.config.js": {
+    "kind": "modified",
+    "sha256": "fcf01f9bd6adcb1ce3b6e22f40483e875dc8b75e082f8f08de0b20cff1548589"
+  },
+  "src/features/commercial/CommercialWorkspace.tsx": {
+    "kind": "modified",
+    "sha256": "2476777c7e0f722ac4c55b930def4e245ffe82efba7d03f13a83be3c67d1e9ab"
+  },
+  "src/features/commercial/VisitForm.tsx": {
+    "kind": "modified",
+    "sha256": "8fd5cbff7ba92d78e9e42db0c60c811c47b3c2fc7440cd3d88c3f33a702aa689"
+  },
+  "src/features/commercial/commercial.css": {
+    "kind": "modified",
+    "sha256": "0ea8985a75d4a9d73cffc7fe68aba26e07a554358b3e6f0a0cd52e1d36ff7382"
+  },
+  ".impeccable/surfaces/src-features-commercial.md": {
+    "kind": "new",
+    "sha256": "830cc1fe12a79fccca678b5224b8d8c7d0a52c65c53868f1e3419be41d9938be"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/AUDITORIA_ANTERIOR.md": {
+    "kind": "new",
+    "sha256": "a7f7cf11b908c9c925287f8b93bbba3752b578b4c9d17f33dd73a4da5944bb07"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/INFORME.md": {
+    "kind": "new",
+    "sha256": "ebf29cb1ebeb5a4831fb9ab84763ebd4e93245d07614dd9e4c7615129fcfd746"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/VALIDACION.md": {
+    "kind": "new",
+    "sha256": "ba26cd2d2a5eaec4e7b7fc5e795d4e0237354b3917f7792cf0c0a5aa4896992a"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/admin-visual.json": {
+    "kind": "new",
+    "sha256": "10a131c66fe7ccb4f69b5de7e63f64e28b43b84867e6b8ba6cec7f9f299761c1"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/audit-before.json": {
+    "kind": "new",
+    "sha256": "619c670f68c1cd8be6779db30d6df48e648e42489a85381c6011bd7cacffe1e7"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/audit-before.txt": {
+    "kind": "new",
+    "sha256": "67ede0f92db9b6e59398369fda0ed4d20a884b60f2ac756112a8bc2752d9d454"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/baseline-functional.txt": {
+    "kind": "new",
+    "sha256": "5e3320ee54a88c5120db700cbd8e10fc55d5283c470ba06ceab5a318a77a9fb5"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/browser-complete.txt": {
+    "kind": "new",
+    "sha256": "53e457d6a71b1b7daf8882a745f99981a8142b5e1330eb16a6b91114d702d776"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/build.txt": {
+    "kind": "new",
+    "sha256": "18f5a1f40655cbd4083b4cd71afece2530daf61876e151d4a252e0ce826d9ad2"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/clone-summary.json": {
+    "kind": "new",
+    "sha256": "840a939253c5f788ce26c9ea95caa3e236d3cddb1c7cd71091ff6ec6f9df509e"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/design-detector.json": {
+    "kind": "new",
+    "sha256": "df6f0e8a41fd808f2ee0d9e689cdd7bc0df0172b69166242d6287f2ce7b37c92"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/keyboard-android-chrome-emulated.json": {
+    "kind": "new",
+    "sha256": "4778a3dfcc2e3d42d7521587cdb7e5be2b3511f778ff5fcc8355d7ba05fedefe"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/keyboard-iphone-webkit-emulated.json": {
+    "kind": "new",
+    "sha256": "4778a3dfcc2e3d42d7521587cdb7e5be2b3511f778ff5fcc8355d7ba05fedefe"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/lint.txt": {
+    "kind": "new",
+    "sha256": "858a998fb5272459edbba003dc224a70d0180e3fb62c9b0bd3fe6cea3779e50b"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/offline-photo-browser-results.json": {
+    "kind": "new",
+    "sha256": "c819bf864bbef1abdc6a160a10d6312d0b9e05d42bbd8b2b8eaf581ea2c5c5b4"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/offline-photo-final.txt": {
+    "kind": "new",
+    "sha256": "9e2d4691c83ffa8d89fd14854f359f6a1628ee150d07f7cc4f4258bca86364d7"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/offline-reopen-android-chrome-emulated.json": {
+    "kind": "new",
+    "sha256": "f32d8a2ffcee731ba1ca8f3f6d003da2fe3bacafc212034a9077d1aa08eef4f2"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/offline-reopen-iphone-webkit-emulated.json": {
+    "kind": "new",
+    "sha256": "fe2d51e6efe50009433e520850300585d772f11ae10ebb0b1b8046935efae577"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/preservation.json": {
+    "kind": "new",
+    "sha256": "7d30ef6c3c8fc63ec4eaacb3356e662daf11e7b832f854d9c8653724ef2796f2"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/preservation.txt": {
+    "kind": "new",
+    "sha256": "6ba5c2036c3999a4c592676272de5ac0d9f3dae2b1b5b2745e863e99b2f87cf3"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/review-focus.txt": {
+    "kind": "new",
+    "sha256": "3a015fb7e19bba8dcec5b6537af5b2b466b86999bbf4979d7c94f5b779b314f9"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/rollback-check.txt": {
+    "kind": "new",
+    "sha256": "b0a76871346fcb22813f405c66b095f575bf175278b074a1fb444a470b90eb67"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/schema-protection.json": {
+    "kind": "new",
+    "sha256": "e6acfab218807a7b1f3677d494bb240791dcda18a5389316d8fbbcf6657f84d6"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/schema.txt": {
+    "kind": "new",
+    "sha256": "936390532eeb6a69ff1417707e84c680b7603120a1df60cbce6784dd44d3220d"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/security.json": {
+    "kind": "new",
+    "sha256": "f832e3a10a896a405493edb9031b804e7d683156cad7137d75866375eb763d6a"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/security.txt": {
+    "kind": "new",
+    "sha256": "6483970261885dfd10172553c89542ff7149fca8b00467d5fc33c8cbac880265"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/selection-audit.txt": {
+    "kind": "new",
+    "sha256": "bf60d2763d472a9628f0ad757cdb18e9f6a17e8142f93e87b4c4962ddd72ef44"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/selection-before.json": {
+    "kind": "new",
+    "sha256": "86cdfe68c3d9c10a3a55d03a77518200bc66cca3e9631589534a3a57126722b0"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/typecheck.txt": {
+    "kind": "new",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/unit.txt": {
+    "kind": "new",
+    "sha256": "00f9bf3fc92d6843e4abe1176dbe46c76b49de8a1e4634edb67eefc0172fee8a"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/validation.json": {
+    "kind": "new",
+    "sha256": "d00795c315efccdbf90f2c846e4d3d8e8d854a8540f04897f0fb2ca8ba0b32b0"
+  },
+  "docs/app-mapeo-2/field-mobile-ux/evidence/visual-qa.json": {
+    "kind": "new",
+    "sha256": "aa377a42195ef6cabb5d29f1f04dc4301c77cd3b593e4f18646acb573cdbedd0"
+  },
+  "src/features/commercial/PhotoPreview.tsx": {
+    "kind": "new",
+    "sha256": "dbe0752a05f69417ea6a1799d87c113941a08ba490c9808d88a5133a3dc0a53d"
+  },
+  "src/features/commercial/VisitReview.tsx": {
+    "kind": "new",
+    "sha256": "21a25e2be03fe3141d29cb45eca3e46a63c4639a93900fa1b85054eab36ee75f"
+  },
+  "src/features/commercial/useFieldViewport.ts": {
+    "kind": "new",
+    "sha256": "b87ecc169b3fc24c7af9be19d8eaad0cc3326e03d026cef473c6c63e1d1645b4"
+  },
+  "tools/field-mobile-lab/README.md": {
+    "kind": "new",
+    "sha256": "1f8ab10e95a92e712c0defab5ac070b2ef862e59392cc872594e05155c80a1bd"
+  },
+  "tools/field-mobile-lab/admin-visual.mjs": {
+    "kind": "new",
+    "sha256": "4d4383da466cd42e0984901ca91c02349d59e1631877edb6edd4fe7363a197f0"
+  },
+  "tools/field-mobile-lab/audit-before.mjs": {
+    "kind": "new",
+    "sha256": "c89236d51d7bfbd9498a3e46529a206976a4876d5af2e58752d150f6d75b5984"
+  },
+  "tools/field-mobile-lab/backend-gateway.mjs": {
+    "kind": "new",
+    "sha256": "cf54f5614ba949c64bbd4f18371f248fab8264a78df1644400fe5174956288e2"
+  },
+  "tools/field-mobile-lab/backend.py": {
+    "kind": "new",
+    "sha256": "c0a1eb6ce223d78da82b0d3b1d6d921484ed5fbae1bceeb42e82e11955489c9c"
+  },
+  "tools/field-mobile-lab/build.mjs": {
+    "kind": "new",
+    "sha256": "31d3d0431ec63032a4ee35fd6aebd92a38a74cbba2619b4c17debced7e36060a"
+  },
+  "tools/field-mobile-lab/clone-backend.py": {
+    "kind": "new",
+    "sha256": "f6d11a95950feddf19b90575e908c21acd17aae5256337d5b7a218af19e46055"
+  },
+  "tools/field-mobile-lab/common.mjs": {
+    "kind": "new",
+    "sha256": "77b7471acb5e1e0d430cc70af4edc072de4a2689d2bc55cfbe09050a8a66be0a"
+  },
+  "tools/field-mobile-lab/field-mobile.browser.test.ts": {
+    "kind": "new",
+    "sha256": "ed9f7ff11ec8a24f29d5d7a327c8a39172172a2439ce80e1a8746f671430102a"
+  },
+  "tools/field-mobile-lab/finalize-evidence.py": {
+    "kind": "new",
+    "sha256": "f73c84cdc26ea615e574db4d4109e4509641e6d5039a563653b96cb28d1a1ca5"
+  },
+  "tools/field-mobile-lab/inspect.mjs": {
+    "kind": "new",
+    "sha256": "84b1aae62dc0528b530ee0106480e928c03756da310c48dc1d1162211361648e"
+  },
+  "tools/field-mobile-lab/legacy.browser.test.ts": {
+    "kind": "new",
+    "sha256": "5eabb47c9037e5ee1d1b201fb0553ecb7cea037469b77dd1c9f53fcf7a707adf"
+  },
+  "tools/field-mobile-lab/offline-recovery.browser.test.ts": {
+    "kind": "new",
+    "sha256": "130e23ee733f8cf8218bd1e0487fac319f126d3ae6ed08cd37aa54cfec8cd132"
+  },
+  "tools/field-mobile-lab/playwright.config.ts": {
+    "kind": "new",
+    "sha256": "89f0d4958d95a5a2228ee953d5424da6b8aa3ff058f9ec4c9cb3ecc9a80611ae"
+  },
+  "tools/field-mobile-lab/preservation.py": {
+    "kind": "new",
+    "sha256": "392dbbaabf652f2b68501c9f8f40cbdbbe0045212c8a164805bdc139c4780b90"
+  },
+  "tools/field-mobile-lab/preview-window.mjs": {
+    "kind": "new",
+    "sha256": "f0db556be96058490d87f37ac7091e8fb604d03563e42da5367e04c8725e69c5"
+  },
+  "tools/field-mobile-lab/preview.mjs": {
+    "kind": "new",
+    "sha256": "643dac6b7456ac1a0ba98a84d20fc974d4e09d5382a217e9a6c0d91bc183d502"
+  },
+  "tools/field-mobile-lab/rollback-ui.py": {
+    "kind": "new",
+    "sha256": "29cece96099378f2948ffd776d73f9f5b164f2191acf3578b6ac8598212e3363"
+  },
+  "tools/field-mobile-lab/schema-protection.py": {
+    "kind": "new",
+    "sha256": "4eb1d6e62bc5a534ed045badaaba177dc8c15e12d3fbdd817b37114e2f7a0cc9"
+  },
+  "tools/field-mobile-lab/security.mjs": {
+    "kind": "new",
+    "sha256": "c56bc961a520a49fb19e081ca646497568720bf6065840a9439756920cf5bf68"
+  },
+  "tools/field-mobile-lab/selection-audit.mjs": {
+    "kind": "new",
+    "sha256": "88faaf1543ce04c7e28d712bc99a69a37e3800925d85b90d2f382064dff3db16"
+  },
+  "tools/field-mobile-lab/serve.mjs": {
+    "kind": "new",
+    "sha256": "f05404e7de0096b3c96e91c69831aad0bf1c7b60ae4aae753d6d7ccbe7c6555d"
+  },
+  "tools/field-mobile-lab/sw-probe.mjs": {
+    "kind": "new",
+    "sha256": "b0e111630c443c3b9f1c3d3f8f4066a7258a12e893536f9f5327eafdaab51dd0"
+  },
+  "tools/field-mobile-lab/vault.mjs": {
+    "kind": "new",
+    "sha256": "fe8befe6811c0fe8e15e0fe9f19c6cae3af79839c3fb73a1791fbcefdb52c33b"
+  }
+}

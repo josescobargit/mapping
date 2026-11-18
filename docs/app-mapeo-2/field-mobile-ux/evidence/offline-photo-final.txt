@@ -1,0 +1,11 @@
+
+Running 2 tests using 1 worker
+
+(node:16522) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [android-chrome-emulated] › tools/field-mobile-lab/offline-recovery.browser.test.ts:5:1 › pendiente persiste tras cerrar/reabrir offline; error de red y reintento conservan UUID sin duplicar (4.4s)
+(node:16554) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [iphone-webkit-emulated] › tools/field-mobile-lab/offline-recovery.browser.test.ts:5:1 › pendiente persiste tras cerrar/reabrir offline; error de red y reintento conservan UUID sin duplicar (4.6s)
+
+  2 passed (10.2s)

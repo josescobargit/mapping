@@ -1,0 +1,1 @@
+{"read_only_check": true, "restorable_files": ["src/features/commercial/CommercialWorkspace.tsx", "src/features/commercial/VisitForm.tsx", "src/features/commercial/commercial.css"], "apply_requires_explicit_flag": "--apply", "no_changes_made": true}

@@ -1,0 +1,13 @@
+
+> app-mapeo@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.11 /Users/joseescobar/Documents/NEXXT/.local/git-delivery/app-mapeo-2-field-mobile-ux
+
+
+ Test Files  25 passed (25)
+      Tests  317 passed (317)
+   Start at  15:05:07
+   Duration  2.34s (transform 1.45s, setup 0ms, import 2.56s, tests 2.92s, environment 903ms)
+

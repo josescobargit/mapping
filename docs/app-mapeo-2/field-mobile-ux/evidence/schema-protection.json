@@ -1,0 +1,10 @@
+{
+  "read_only": true,
+  "distinct_engines": true,
+  "source_engine": "c3eedec3-ad26-4f04-8198-d2cfaba2680b",
+  "target_engine": "d3affaa6-5ed3-4fb4-ad1b-200254141d81",
+  "functions_bodies_owners_acls_identical": 221,
+  "policies_identical": 203,
+  "table_owners_acls_rls_identical": 99,
+  "schema_fingerprint_sha256": "accb3df494faf5a1793919703a5db94d6e6c5f2f4cad7e6c953ec9064968928e"
+}

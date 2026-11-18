@@ -24,6 +24,8 @@ export function CommercialWorkspace({ owner, expiresAt, repo, logout, accountLin
   const [tab, setTab] = useState<'new' | 'history'>('new'), [error, setError] = useState(''), [notice, setNotice] = useState('')
   const [loading, setLoading] = useState(true), [historyBusy, setHistoryBusy] = useState(false), [historyLoaded, setHistoryLoaded] = useState(false)
   const [hasMoreHistory, setHasMoreHistory] = useState(false), [expired, setExpired] = useState(() => Date.now() >= expiresAt)
+  const noticeRef = useRef<HTMLDivElement>(null)
+  useEffect(() => { if (!notice) return; const frame = requestAnimationFrame(() => { noticeRef.current?.focus(); noticeRef.current?.scrollIntoView({ block: 'nearest', behavior: 'instant' }) }); return () => cancelAnimationFrame(frame) }, [notice])
   const mounted = useRef(true), authorization = useRef({ owner, online, expiresAt })
   useEffect(() => { authorization.current = { owner, online, expiresAt } }, [owner, online, expiresAt])
   useEffect(() => { mounted.current = true; return () => { mounted.current = false } }, [])
@@ -104,7 +106,7 @@ export function CommercialWorkspace({ owner, expiresAt, repo, logout, accountLin
       <div className="commercial-title"><h1>Registro de impulsación</h1><span className={`commercial-connection ${online ? '' : 'commercial-disconnected'}`} role="status">{online ? 'Con conexión' : 'Sin conexión · respaldo local'}</span></div>
       <nav className="commercial-navigation" aria-label="Impulsación"><button aria-current={tab === 'new' ? 'page' : undefined} onClick={() => setTab('new')}>Nueva visita</button><button aria-current={tab === 'history' ? 'page' : undefined} onClick={() => { setTab('history'); if (!historyLoaded) void loadHistory() }}>Mis visitas{queue.some(q => q.state !== 'synced') ? ` (${queue.filter(q => q.state !== 'synced').length} pendientes)` : ''}</button></nav>
       {error && <div className="commercial-alert" role="alert"><p>{error}</p>{!catalogue && <button onClick={() => void prepare()}>Reintentar preparación</button>}</div>}
-      {notice && <p className="commercial-notice" role="status">{notice}</p>}
+      {notice && <div className="commercial-notice" role="status" tabIndex={-1} ref={noticeRef}><strong>Último guardado en este dispositivo</strong><p>{notice}</p><div><button onClick={() => { setTab('history'); if (!historyLoaded) void loadHistory() }}>Ver estado de envío</button><button aria-label="Cerrar aviso de guardado" onClick={() => setNotice('')}>Cerrar aviso</button></div></div>}
       {loading && <p role="status">Preparando catálogo y respaldo local…</p>}
       <div hidden={tab !== 'new'}>{catalogue && <VisitForm catalogue={catalogue} search={search} online={online} preview={preview} savePharmacy={async pharmacy => {
         if (preview || Date.now() >= expiresAt) throw Error('Verifica tu sesión antes de guardar.')
@@ -123,7 +125,7 @@ export function CommercialWorkspace({ owner, expiresAt, repo, logout, accountLin
       }} />}</div>
       {tab === 'history' && <div className="commercial-history">
         <section className="commercial-section"><div className="commercial-section-heading"><h2>En este dispositivo</h2><button onClick={() => void sync()} disabled={!online || preview || queue.every(q => q.state === 'synced')}>Reintentar envío</button></div>
-          <p className="commercial-help">Los pendientes se envían automáticamente al recuperar conexión con la aplicación abierta. No cierres sesión ni borres los datos del navegador mientras haya trabajo pendiente.</p>
+          <p className="commercial-help">Los pendientes se envían automáticamente al recuperar conexión con la aplicación abierta. No cierres sesión ni borres los datos del navegador mientras haya trabajo pendiente. Si cierras esta pestaña, vuelve a ingresar con conexión para recuperar los pendientes de esta cuenta.</p>
           {!queue.length && <p>{preview ? 'La evaluación visual no carga registros del dispositivo.' : 'No hay registros guardados en este dispositivo para esta cuenta.'}</p>}
           {queue.map(row => <article key={row.id} className="commercial-queue-row"><div><h3>{row.pharmacy_name}</h3><time>{date(row.created_at)}</time><small>{row.kind === 'pharmacy' ? 'Farmacia' : 'Visita'} {row.id}</small></div>
             <strong className={`commercial-queue-state commercial-state-${row.state}`} role="status">{row.state === 'syncing' && !online ? queueLabels.pending : queueLabels[row.state]}</strong>

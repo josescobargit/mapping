@@ -1,0 +1,11 @@
+{
+  "source_engine": "c3eedec3-ad26-4f04-8198-d2cfaba2680b",
+  "target_engine": "d3affaa6-5ed3-4fb4-ad1b-200254141d81",
+  "distinct_engines": true,
+  "source_data_unchanged": true,
+  "tables_verified": 100,
+  "copied_rows_and_hashes_match": true,
+  "database": "mapeo_field_mobile_ready",
+  "source_snapshot_sha256": "c64c37ba3e0b64d29feed06a2df01bca3d266691b479e2d68a3fced6943684bd",
+  "objects_archive_sha256": "390a7931a59a7ee77af29d134bd6abdc743d371f93a9e519116d8f4cef157b65"
+}

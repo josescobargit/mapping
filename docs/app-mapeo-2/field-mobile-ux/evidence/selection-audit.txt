@@ -1,0 +1,1 @@
+{"resultRowsAfterSelection":26,"gpsAction":{"x":29,"y":4196.59375,"width":152.78125,"height":44},"viewportHeight":844,"selectedName":"ENSAYO · Farmacia El Batán"}

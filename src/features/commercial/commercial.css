@@ -90,3 +90,81 @@
   .commercial-queue-row { grid-template-columns: 1fr; }
   .commercial-queue-state { text-align: left; }
 }
+
+/* Field mobile refinement: scoped to capture, never the office or sign-in. */
+.commercial-shell {--field-gap:16px;--field-radius:8px;-webkit-font-smoothing:antialiased}
+.commercial-shell button,.commercial-shell .button {min-height:44px;font-size:14px;line-height:1.4;border-radius:var(--field-radius);white-space:normal}
+.commercial-shell button:hover:not(:disabled) {background:var(--raised);color:var(--ink)}
+.commercial-shell .button.primary {background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.commercial-shell .button.primary:hover:not(:disabled),.commercial-shell .button.primary:active:not(:disabled) {background:#30485b;border-color:#30485b;color:var(--surface)}
+.commercial-shell .button.primary:disabled {background:var(--raised);border-color:var(--control);color:var(--muted);cursor:wait}
+.commercial-shell :is(button,input,select,textarea,a,summary):focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+.commercial-shell :is(h1,h2,h3) {text-wrap:balance}
+.commercial-shell p {text-wrap:pretty}
+.commercial-shell .commercial-page {max-width:720px}
+.commercial-shell .commercial-visit-form {overflow:visible;border-radius:12px}
+.commercial-shell .commercial-steps {padding:16px 20px;border-radius:12px 12px 0 0;background:var(--surface)}
+.commercial-shell .commercial-context {position:sticky;top:0;z-index:3;padding:12px 20px;border-bottom:1px solid var(--border);line-height:1.5;gap:3px}
+.commercial-shell .commercial-context strong {font-size:15px}
+.commercial-shell .commercial-step-label {font-size:12px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.commercial-shell .commercial-context-location {font-size:13px;color:var(--muted);margin:0;overflow-wrap:anywhere}
+.commercial-shell .commercial-fields {gap:20px;padding:20px}
+.commercial-shell .commercial-fields h2 {font-size:21px;line-height:1.35;scroll-margin-top:160px}
+.commercial-shell .commercial-fields h3,.commercial-shell .commercial-history h2 {font-size:17px;line-height:1.5}
+.commercial-shell .commercial-fields label {font-size:14px;line-height:1.5}
+.commercial-shell .commercial-fields :is(input:not([type=checkbox]),select,textarea) {font-size:16px;line-height:1.5;border-radius:var(--field-radius);scroll-margin-block:170px 130px}
+.commercial-shell .commercial-fields textarea {resize:vertical;min-height:120px}
+.commercial-shell .commercial-help {font-size:14px;line-height:1.6}
+.commercial-shell .commercial-check {min-height:48px;padding-block:6px;align-items:flex-start}
+.commercial-shell .commercial-check input {margin-top:2px}
+.commercial-shell .commercial-products {gap:8px}
+.commercial-shell .commercial-product {padding:12px;border:1px solid var(--border);border-radius:var(--field-radius)}
+.commercial-shell .commercial-product[data-reviewed=true] {border-color:var(--accent);background:var(--accent-soft)}
+.commercial-shell .commercial-product strong {display:block;font-size:15px;font-weight:600}
+.commercial-shell .commercial-product-variant {display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.commercial-shell .commercial-availability {padding-left:34px;margin-top:10px}
+.commercial-shell .commercial-selection-count {font-size:14px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.commercial-shell .commercial-form-actions {position:sticky;bottom:var(--field-keyboard-inset,0px);z-index:4;align-self:end;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--border);margin-top:4px;gap:12px}
+.commercial-shell .commercial-form-actions button {min-height:48px}
+.commercial-shell .commercial-progress {padding:12px 16px;background:var(--raised);color:var(--ink);font-size:14px}
+.commercial-shell .commercial-alert:focus,.commercial-shell .commercial-notice:focus {outline:2px solid var(--accent);outline-offset:3px}
+.commercial-shell .commercial-photo-picker {position:relative;min-height:48px;display:flex;align-items:center;justify-content:center;padding:12px;border:1px solid var(--control);border-radius:var(--field-radius);background:var(--surface);cursor:pointer;text-align:center}
+.commercial-shell .commercial-photo-picker input[type=file] {position:absolute;inset:0;opacity:0;width:100%;height:100%;min-width:0;padding:0;border:0;cursor:pointer}
+.commercial-shell .commercial-photo-picker:focus-within {outline:3px solid var(--accent);outline-offset:3px}
+.commercial-shell .commercial-photo-row {display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center}
+.commercial-shell .commercial-photo-row img {width:72px;height:88px;object-fit:cover;display:block;border-radius:var(--field-radius);outline:1px solid rgb(0 0 0 / .1);outline-offset:-1px}
+.commercial-shell .commercial-photo-row>div {display:grid;justify-items:start;gap:6px;min-width:0}
+.commercial-shell .commercial-photo-row span {font-size:14px;font-variant-numeric:tabular-nums}
+.commercial-shell .commercial-review-summary {gap:10px;padding:20px;border-radius:var(--field-radius);font-size:14px;line-height:1.55;min-width:0;overflow-wrap:anywhere}
+.commercial-shell .commercial-review-summary h4 {font-size:14px;font-weight:600;margin:8px 0 0;color:var(--muted)}
+.commercial-shell .commercial-review-summary p {margin:0}
+.commercial-shell .commercial-review-heading {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:8px}
+.commercial-shell .commercial-review-heading h4 {margin:0}
+.commercial-shell .commercial-review-heading button {font-size:13px;min-height:44px;padding:8px;background:transparent}
+.commercial-shell .commercial-review-product {display:grid;gap:4px;padding-block:8px;border-bottom:1px solid var(--border)}
+.commercial-shell .commercial-review-summary ul {margin:0;padding-left:20px}
+.commercial-shell .commercial-review-comment {white-space:pre-wrap;overflow-wrap:anywhere}
+.commercial-shell .commercial-notice {display:grid;gap:10px;margin-top:16px;line-height:1.5}
+.commercial-shell .commercial-notice p {margin:0}
+.commercial-shell .commercial-notice>div {display:flex;flex-wrap:wrap;gap:8px}
+.commercial-shell .commercial-results button {min-width:0;line-height:1.5}
+.commercial-shell .commercial-results button span {font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){
+ .commercial-shell .commercial-topbar {padding:12px 16px;gap:8px;flex-wrap:wrap}
+ .commercial-shell .commercial-page {width:calc(100% - 24px);margin:20px auto}
+ .commercial-shell .commercial-title h1 {font-size:22px}
+ .commercial-shell .commercial-navigation {margin-block:16px;gap:20px}
+ .commercial-shell .commercial-steps {padding:16px;gap:8px}
+ .commercial-shell .commercial-context {padding:10px 16px}
+ .commercial-shell .commercial-fields {padding:20px 16px 0}
+ .commercial-shell .commercial-fields h2 {font-size:20px}
+ .commercial-shell .commercial-review-summary {padding:16px}
+ .commercial-shell .commercial-form-actions {margin-inline:-16px;padding-inline:16px;border-radius:0 0 12px 12px;gap:10px}
+ .commercial-shell .commercial-form-actions button {min-width:0;flex:1}
+ .commercial-shell .commercial-context-location {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .commercial-shell .commercial-review-heading {align-items:flex-start;flex-direction:column;gap:0}
+}
+
+.commercial-shell .commercial-selected-pharmacy {display:grid;gap:6px;padding:16px;background:var(--raised);border-radius:var(--field-radius);line-height:1.5;overflow-wrap:anywhere}
+.commercial-shell .commercial-selected-pharmacy span {font-size:14px;color:var(--muted)}
+.commercial-shell .commercial-selected-pharmacy button {justify-self:start;margin-top:4px}
