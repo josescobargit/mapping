@@ -5,6 +5,7 @@ import type { ExecutionRepository } from '../execution/types'
 import type { PlanningRepository } from '../planning/types'
 import type { StoreRepository } from '../stores/types'
 import type { UserRepository } from '../users/types'
+import type { TrackingRepository } from '../tracking/types'
 import type { Role } from '../../types/domain'
 export const IDLE_MS = 24 * 60 * 60 * 1000
 /** Correo interno de Auth para un nombre de usuario; nunca se envían correos. */
@@ -20,6 +21,7 @@ export interface AuthPort {
   execution?: ExecutionRepository
   reviews?: ReviewRepository
   users?: UserRepository
+  tracking?: TrackingRepository
   session(): Promise<SessionRef | null>
   login(username: string, password: string): Promise<void>
   register(): Promise<void>

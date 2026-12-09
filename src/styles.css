@@ -494,3 +494,26 @@ html { scroll-padding-block: 24px; }
 .users-notice { color:#1f5a32; }
 .users-territory { margin:8px 0 16px; padding-left:20px; }
 .store-locate { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+
+/* Ubicación en tiempo real */
+.share-location { display:flex; align-items:center; gap:10px; margin:0 0 16px; padding:10px 14px; border-radius:6px; font-size:14px; }
+.share-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; background:currentColor; }
+.share-ok { background:#e3f1e7; color:#1f5a32; }
+.share-ok .share-dot { animation: share-pulse 2s ease-in-out infinite; }
+.share-wait { background:#fdf3dc; color:#7a5a10; }
+.share-off { background:#f1e6e3; color:#7a2e1f; }
+@keyframes share-pulse { 50% { opacity:.3; } }
+@media (prefers-reduced-motion: reduce) { .share-ok .share-dot { animation:none; } }
+.live-map { height:420px; border-radius:6px; border:1px solid var(--border); margin:12px 0; z-index:0; }
+.live-marker span { display:grid; place-items:center; width:40px; height:40px; border-radius:50%; color:#fff; font-weight:700; font-size:13px; border:3px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.35); }
+.live-marker.live-live span { background:#1f7a3f; }
+.live-marker.live-recent span { background:#b7791f; }
+.live-marker.live-stale span, .live-marker.live-none span { background:#7b8794; }
+.live-list { list-style:none; padding:0; margin:0; }
+.live-list li { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; padding:10px 0; border-bottom:1px solid var(--border); }
+.live-list li button { margin-left:auto; }
+.live-badge { font-size:12px; line-height:22px; padding:0 8px; border-radius:4px; white-space:nowrap; }
+.live-badge.live-live { background:#e3f1e7; color:#1f5a32; }
+.live-badge.live-recent { background:#fdf3dc; color:#7a5a10; }
+.live-badge.live-stale, .live-badge.live-none { background:#eceff2; color:#4a5560; }
+@media (max-width: 600px) { .live-map { height:320px; } }

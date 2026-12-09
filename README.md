@@ -51,6 +51,12 @@ npm run build:auth
 
 La configuración pública local se genera una sola vez con `node supabase/scripts/configure-auth-client.mjs` si `.env.supabase.local` no existe. Los secretos de servidor nunca se incorporan al frontend.
 
+### Impulsadoras en tiempo real
+
+Mientras una impulsadora (personal de campo) tiene la app abierta, su celular envía la ubicación cada 30 s o al moverse 25 m; ve un aviso verde «Compartiendo tu ubicación». Supervisores y administradores ven el mapa **Impulsadoras en tiempo real** en su inicio, actualizado cada 15 s: verde = en línea (≤2 min), ámbar = hace poco (≤15 min), gris = sin señal. Cada supervisor solo ve a las impulsadoras de sus zonas; el admin global ve a todas. Solo se guarda la última posición, no el recorrido (migración `20261208150000_live_positions.sql`).
+
+Límites del navegador: la ubicación solo funciona con **https** (o localhost) y deja de enviarse si la app se cierra o el teléfono la suspende en segundo plano.
+
 ## Qué se puede explorar
 
 - Acceso ilustrativo con tres perfiles, sin contraseña ni sesión real.

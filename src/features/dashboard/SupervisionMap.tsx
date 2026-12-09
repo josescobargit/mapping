@@ -8,7 +8,7 @@ type View={center:[number,number];zoom:number}
 export function SupervisionMap({points,role,tiles,drafts,viewKey}:{points:Point[];role:string;tiles:boolean;drafts:Drafts;viewKey:string}){
  const container=useRef<HTMLDivElement>(null),[error,setError]=useState(''),[loading,setLoading]=useState(true)
  useEffect(()=>{let disposed=false,map:Leaflet.Map|undefined,resizeObserver:ResizeObserver|undefined
- void import('leaflet').then(L=>{if(disposed||!container.current)return;setError('');map=L.map(container.current,{scrollWheelZoom:false,maxZoom:18,minZoom:2,attributionControl:true});map.attributionControl.setPrefix('Leaflet');map.attributionControl.addAttribution('PDV de APP MAPEO · sin seguimiento de personas')
+ void import('leaflet').then(L=>{if(disposed||!container.current)return;setError('');map=L.map(container.current,{scrollWheelZoom:false,maxZoom:18,minZoom:2,attributionControl:true});map.attributionControl.setPrefix('Leaflet');map.attributionControl.addAttribution('PDV de APP MAPEO')
  const valid=points.filter(p=>coordinateValid(p.latitude,p.longitude)),saved=drafts.get('m06-map:'+viewKey) as View|undefined
  if(saved)map.setView(saved.center,saved.zoom);else if(valid.length)map.fitBounds(L.latLngBounds(valid.map(p=>[p.latitude,p.longitude] as[number,number])),{padding:[35,35],maxZoom:14});else map.setView([-1.8,-78.2],6)
  const markers=L.layerGroup().addTo(map)

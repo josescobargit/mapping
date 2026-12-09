@@ -5,8 +5,8 @@ import { roleLabels } from '../../lib/navigation'
 import { authorizedHome, routeAllowed } from './types'
 import type { AuthState } from './types'
 
-type Props = { environment?:'local'|'mobile-trial'; workspace?:ReactNode; state: AuthState; hash: string; login: (username: string, password: string) => void; logout: () => void; retry: () => void }
-export function AuthScreen({ environment='local',workspace,state, hash, login, logout, retry }: Props) {
+type Props = { environment?:'local'|'mobile-trial'; workspace?:ReactNode; state: AuthState; hash: string; login: (username: string, password: string) => void; banner?: ReactNode; logout: () => void; retry: () => void }
+export function AuthScreen({ environment='local',banner,workspace,state, hash, login, logout, retry }: Props) {
   const [username,setUsername] = useState('')
   const [password,setPassword] = useState('')
   const [menu,setMenu] = useState(false)
@@ -32,6 +32,7 @@ export function AuthScreen({ environment='local',workspace,state, hash, login, l
     <header className="topbar"><button ref={menuButton} className="menu-button" aria-expanded={menu} aria-controls="auth-navigation" onClick={()=>setMenu(!menu)}>{menu?'Cerrar menú':'Menú'}</button><strong className="mobile-brand">APP MAPEO</strong><span className="workspace">Centro de operaciones <span aria-hidden="true">/</span> {title}</span><button className="profile-switch" onClick={logout}>Cerrar sesión</button></header>
     <aside className={`sidebar ${menu?'is-open':''}`}><Brand /><nav id="auth-navigation" aria-label="Navegación principal">{[[home,title],...(access.role==='field'?[[`#/field/offline`,'Trabajo sin conexión']]:[]),[`#/${access.role}/locales`,'Establecimientos'],[`#/${access.role}/solicitudes`,'Solicitudes'],[`#/${access.role}/agenda`,'Agenda'],[`#/${access.role}/rutas`,'Rutas'],[`#/${access.role}/ejecucion`,'Ejecución'],[`#/${access.role}/reportes`,'Reportes'],[`#/${access.role}/incidencias`,'Incidencias'],[`#/${access.role}/acciones`,'Acciones correctivas'],...(access.role==='admin'&&access.scope_mode==='global'?[[`#/${access.role}/formularios`,'Formularios']]:[]),...(access.role==='admin'?[[`#/${access.role}/cadenas`,'Cadenas']]:[]),...(access.role==='admin'&&access.scope_mode==='global'?[[`#/${access.role}/usuarios`,'Usuarios']]:[])].map(([href,label])=><a key={href} href={href} className={hash===href?'active':''} aria-current={hash===href?'page':undefined} onClick={()=>setMenu(false)}>{label}</a>)}</nav><div className="sidebar-foot"><b>{environment==='mobile-trial'?'Ensayo aislado ficticio':'Entorno local'}</b><p>Sesión autenticada</p></div></aside>
     <main id="main" className="canvas" tabIndex={-1}>
+      {banner}
       {allowed ? hash!==home?workspace:workspace??<><div className="page-heading"><div><h1>{title}</h1><p>Tu acceso y ámbito de trabajo.</p></div></div>
         <Panel title="Acceso autorizado"><dl className="details"><div><dt>Rol</dt><dd>{roleLabels[access.role]}{access.role==='admin'?access.scope_mode==='global'?' global':' zonal':''}</dd></div><div><dt>Ámbito</dt><dd>{access.scope_mode==='global'?'Global':'Zonas autorizadas'}</dd></div><div><dt>Sesión</dt><dd>Activa</dd></div></dl></Panel>
         <Panel title="Espacio de trabajo"><p>Consulta establecimientos, solicitudes y planificación desde el menú. Este entorno utiliza exclusivamente registros autorizados de Supabase local.</p></Panel>
