@@ -60,15 +60,15 @@ export class AuthController {
       if (this.running && sequence === this.sequence) this.set({status:'error',message:'No se pudo verificar la sesión. Reintenta o cierra sesión.'})
     }
   }
-  async login(code: string) {
+  async login(username: string, password: string) {
     if (!this.running || this.busy) return
     this.busy = true; this.sequence++; this.set({status:'checking'})
     try {
-      await this.port.login(code)
+      await this.port.login(username, password)
       this.lastActivity = this.now(); this.storage.setItem('mapeo.lastActivity',String(this.lastActivity))
       await this.refresh()
     } catch {
-      this.clearLocal(); this.set({status:'signedOut',message:'Código inválido, vencido o ya utilizado.'})
+      this.clearLocal(); this.set({status:'signedOut',message:'Usuario o contraseña incorrectos.'})
     } finally { this.busy = false }
   }
   async logout(message?: string) {

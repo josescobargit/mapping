@@ -5,21 +5,23 @@ import { roleLabels } from '../../lib/navigation'
 import { authorizedHome, routeAllowed } from './types'
 import type { AuthState } from './types'
 
-type Props = { environment?:'local'|'mobile-trial'; workspace?:ReactNode; state: AuthState; hash: string; login: (code: string) => void; logout: () => void; retry: () => void }
+type Props = { environment?:'local'|'mobile-trial'; workspace?:ReactNode; state: AuthState; hash: string; login: (username: string, password: string) => void; logout: () => void; retry: () => void }
 export function AuthScreen({ environment='local',workspace,state, hash, login, logout, retry }: Props) {
-  const [code,setCode] = useState('')
+  const [username,setUsername] = useState('')
+  const [password,setPassword] = useState('')
   const [menu,setMenu] = useState(false)
   const menuButton=useRef<HTMLButtonElement>(null)
   useEffect(()=>{if(!menu)return;const escape=(event:KeyboardEvent)=>{if(event.key==='Escape'){setMenu(false);menuButton.current?.focus()}};window.addEventListener('keydown',escape);return()=>window.removeEventListener('keydown',escape)},[menu])
   if (state.status !== 'authorized') return <div className="entry auth-entry"><Brand /><main>
-    <span className="entry-caption">{environment==='mobile-trial'?'Ensayo móvil · Datos ficticios':'Acceso local'}</span><h1>Ingresar a APP MAPEO</h1>
-    {state.status === 'signedOut' ? <><p>Usa el código de un solo uso generado por el operador local.</p>
-      <form className="preview-form auth-form" onSubmit={event=>{event.preventDefault();const submitted=code.trim();setCode('');login(submitted)}}>
-        <label htmlFor="access-code">Código de acceso<input id="access-code" name="code" type="password" autoComplete="one-time-code" required value={code} onChange={event=>setCode(event.target.value)} spellCheck={false} autoCapitalize="none" /></label>
+    <h1>Iniciar sesión</h1>
+    {state.status === 'signedOut' ? <form className="preview-form auth-form" onSubmit={event=>{event.preventDefault();const submitted=password;setPassword('');login(username.trim(),submitted)}}>
+        <label htmlFor="login-user">Usuario<input id="login-user" name="username" autoComplete="username" required value={username} onChange={event=>setUsername(event.target.value)} spellCheck={false} autoCapitalize="none" autoCorrect="off" /></label>
+        <label htmlFor="login-password">Contraseña<input id="login-password" name="password" type="password" autoComplete="current-password" required value={password} onChange={event=>setPassword(event.target.value)} /></label>
+        {state.message && <p role="alert" className="auth-message">{state.message}</p>}
         <button className="button primary" type="submit">Ingresar</button>
-      </form></> : state.status === 'initializing' || state.status === 'checking' ? <p role="status">Verificando sesión y permisos…</p> : <><p role="alert">{state.message}</p><div className="action-row"><button onClick={retry}>Volver a verificar</button><button onClick={logout}>Cerrar sesión</button></div></>}
-    {state.status === 'signedOut' && state.message && <p role="alert" className="auth-message">{state.message}</p>}
-    <aside className="demo-disclosure"><b>{environment==='mobile-trial'?'Ensayo aislado · Sin datos reales':'Entorno local · Acceso autenticado'}</b><p>La sesión se conserva en esta pestaña y se cierra tras 24 horas sin actividad.</p>{environment==='local'&&<a href="http://127.0.0.1:5173/">Abrir la demostración independiente</a>}</aside>
+        <p className="small">¿No tienes cuenta u olvidaste tu contraseña? Pídela al administrador.</p>
+      </form> : state.status === 'initializing' || state.status === 'checking' ? <p role="status">Verificando sesión…</p> : <><p role="alert">{state.message}</p><div className="action-row"><button onClick={retry}>Volver a verificar</button><button onClick={logout}>Cerrar sesión</button></div></>}
+    {environment==='mobile-trial'&&<aside className="demo-disclosure"><b>Ensayo móvil · Datos ficticios</b></aside>}
   </main></div>
   const { access } = state
   const home=authorizedHome(access.role)
@@ -28,7 +30,7 @@ export function AuthScreen({ environment='local',workspace,state, hash, login, l
   return <div className={`app-shell auth-shell ${access.role==='field'?'field-shell':''}`}>
     <a className="skip-link" href="#main" onClick={event=>{event.preventDefault();document.getElementById('main')?.focus()}}>Saltar al contenido</a>
     <header className="topbar"><button ref={menuButton} className="menu-button" aria-expanded={menu} aria-controls="auth-navigation" onClick={()=>setMenu(!menu)}>{menu?'Cerrar menú':'Menú'}</button><strong className="mobile-brand">APP MAPEO</strong><span className="workspace">Centro de operaciones <span aria-hidden="true">/</span> {title}</span><button className="profile-switch" onClick={logout}>Cerrar sesión</button></header>
-    <aside className={`sidebar ${menu?'is-open':''}`}><Brand /><nav id="auth-navigation" aria-label="Navegación principal">{[[home,title],...(access.role==='field'?[[`#/field/offline`,'Trabajo sin conexión']]:[]),[`#/${access.role}/locales`,'Establecimientos'],[`#/${access.role}/solicitudes`,'Solicitudes'],[`#/${access.role}/agenda`,'Agenda'],[`#/${access.role}/rutas`,'Rutas'],[`#/${access.role}/ejecucion`,'Ejecución'],[`#/${access.role}/reportes`,'Reportes'],[`#/${access.role}/incidencias`,'Incidencias'],[`#/${access.role}/acciones`,'Acciones correctivas'],...(access.role==='admin'&&access.scope_mode==='global'?[[`#/${access.role}/formularios`,'Formularios']]:[]),...(access.role==='admin'?[[`#/${access.role}/cadenas`,'Cadenas']]:[])].map(([href,label])=><a key={href} href={href} className={hash===href?'active':''} aria-current={hash===href?'page':undefined} onClick={()=>setMenu(false)}>{label}</a>)}</nav><div className="sidebar-foot"><b>{environment==='mobile-trial'?'Ensayo aislado ficticio':'Entorno local'}</b><p>Sesión autenticada</p></div></aside>
+    <aside className={`sidebar ${menu?'is-open':''}`}><Brand /><nav id="auth-navigation" aria-label="Navegación principal">{[[home,title],...(access.role==='field'?[[`#/field/offline`,'Trabajo sin conexión']]:[]),[`#/${access.role}/locales`,'Establecimientos'],[`#/${access.role}/solicitudes`,'Solicitudes'],[`#/${access.role}/agenda`,'Agenda'],[`#/${access.role}/rutas`,'Rutas'],[`#/${access.role}/ejecucion`,'Ejecución'],[`#/${access.role}/reportes`,'Reportes'],[`#/${access.role}/incidencias`,'Incidencias'],[`#/${access.role}/acciones`,'Acciones correctivas'],...(access.role==='admin'&&access.scope_mode==='global'?[[`#/${access.role}/formularios`,'Formularios']]:[]),...(access.role==='admin'?[[`#/${access.role}/cadenas`,'Cadenas']]:[]),...(access.role==='admin'&&access.scope_mode==='global'?[[`#/${access.role}/usuarios`,'Usuarios']]:[])].map(([href,label])=><a key={href} href={href} className={hash===href?'active':''} aria-current={hash===href?'page':undefined} onClick={()=>setMenu(false)}>{label}</a>)}</nav><div className="sidebar-foot"><b>{environment==='mobile-trial'?'Ensayo aislado ficticio':'Entorno local'}</b><p>Sesión autenticada</p></div></aside>
     <main id="main" className="canvas" tabIndex={-1}>
       {allowed ? hash!==home?workspace:workspace??<><div className="page-heading"><div><h1>{title}</h1><p>Tu acceso y ámbito de trabajo.</p></div></div>
         <Panel title="Acceso autorizado"><dl className="details"><div><dt>Rol</dt><dd>{roleLabels[access.role]}{access.role==='admin'?access.scope_mode==='global'?' global':' zonal':''}</dd></div><div><dt>Ámbito</dt><dd>{access.scope_mode==='global'?'Global':'Zonas autorizadas'}</dd></div><div><dt>Sesión</dt><dd>Activa</dd></div></dl></Panel>

@@ -6,7 +6,8 @@ import { createPlanningRepository } from '../planning/repository'
 import { createStoreRepository } from '../stores/repository'
 import { createClient } from '@supabase/supabase-js'
 import type { AuthPort } from './types'
-import { parseAccess } from './types'
+import { loginEmail, parseAccess } from './types'
+import { createUserRepository } from '../users/repository'
 import { authTarget, type AuthEnvironment } from './environment'
 export const AUTH_STORAGE_KEY = 'mapeo.auth.local'
 export function browserAuthPort(url: string, publicKey: string, storage: Storage, environment:AuthEnvironment={kind:'local'}): AuthPort {
@@ -26,8 +27,9 @@ export function browserAuthPort(url: string, publicKey: string, storage: Storage
     planning:createPlanningRepository(client),
     execution:createExecutionRepository(client),
     reviews:createReviewRepository(client),
+    users:createUserRepository(client),
     async session() { const {data,error}=await client.auth.getSession(); if(error)throw error; return data.session?{userId:data.session.user.id}:null },
-    async login(code) { const {error}=await client.auth.verifyOtp({token_hash:code,type:'magiclink'}); if(error)throw error },
+    async login(username,password) { const {error}=await client.auth.signInWithPassword({email:loginEmail(username),password}); if(error)throw error },
     async register(){ await rpc('start_session') },
     async access(){ return parseAccess(await rpc('my_access')) },
     async activity(){ await rpc('touch_session') },

@@ -11,7 +11,7 @@ function fixture() {
   const storage={getItem:(key:string)=>memory.get(key)??null,setItem:(key:string,value:string)=>{memory.set(key,value)},removeItem:(key:string)=>{memory.delete(key)}}
   let session:SessionRef|null=null
   const port={
-    session:vi.fn(async()=>session),login:vi.fn(async(code:string)=>{if(code!=='valid')throw Error();session={userId:'synthetic'}}),
+    session:vi.fn(async()=>session),login:vi.fn(async(_user:string,code:string)=>{if(code!=='valid')throw Error();session={userId:'synthetic'}}),
     register:vi.fn(async()=>{}),access:vi.fn(async():Promise<Access>=>({status:'active',role:'admin',scope_mode:'global'})),
     activity:vi.fn(async()=>{}),logout:vi.fn(async()=>{session=null}),clear:vi.fn(()=>{}),listen:vi.fn(()=>()=>{}),
   } satisfies AuthPort
@@ -20,7 +20,7 @@ function fixture() {
 }
 const controllers:AuthController[]=[]
 afterEach(()=>{controllers.forEach(c=>c.stop());controllers.length=0;vi.useRealTimers()})
-async function loggedIn() {vi.useFakeTimers();vi.setSystemTime(new Date('2026-10-26T12:00:00Z'));const f=fixture();controllers.push(f.controller);await f.controller.start();await f.controller.login('valid');return f}
+async function loggedIn() {vi.useFakeTimers();vi.setSystemTime(new Date('2026-10-26T12:00:00Z'));const f=fixture();controllers.push(f.controller);await f.controller.start();await f.controller.login('ana','valid');return f}
 
 describe('Sesión autenticada independiente',()=>{
  it('no autoriza por tener la URL de administrador',async()=>{const f=fixture();controllers.push(f.controller);await f.controller.start();expect(f.controller.snapshot().status).toBe('signedOut');expect(f.port.access).not.toHaveBeenCalled()})
@@ -33,7 +33,7 @@ describe('Sesión autenticada independiente',()=>{
  it('fallo de red deniega contenido y no carga mocks',async()=>{const f=await loggedIn();f.port.session.mockRejectedValueOnce(Error('network'));await f.controller.refresh();expect(f.controller.snapshot().status).toBe('error')})
  it('logout limpia sesión local aunque falle la conexión remota',async()=>{const f=await loggedIn();f.port.logout.mockRejectedValueOnce(Error('offline'));await f.controller.logout();expect(f.controller.snapshot().status).toBe('signedOut');expect(f.memory.size).toBe(0);expect(f.port.clear).toHaveBeenCalled()})
  it('respuesta tardía no resucita permisos después de salir',async()=>{const f=await loggedIn();let release!:(access:Access)=>void;f.port.access.mockImplementationOnce(()=>new Promise(resolve=>{release=resolve}));const refresh=f.controller.refresh();await vi.waitFor(()=>expect(release).toBeTypeOf('function'));await f.controller.logout();release({status:'active',role:'admin',scope_mode:'global'});await refresh;expect(f.controller.snapshot().status).toBe('signedOut')})
- it('código inválido deja al usuario fuera y limpia estado',async()=>{const f=await loggedIn();await f.controller.logout();await f.controller.login('bad');expect(f.controller.snapshot().status).toBe('signedOut');expect(f.memory.size).toBe(0)})
+ it('código inválido deja al usuario fuera y limpia estado',async()=>{const f=await loggedIn();await f.controller.logout();await f.controller.login('ana','bad');expect(f.controller.snapshot().status).toBe('signedOut');expect(f.memory.size).toBe(0)})
 })
 describe('Contratos y rutas protegidas',()=>{
  it('rechaza destinos remotos o rutas de API inesperadas antes de conectar',()=>{for(const url of ['https://example.invalid','http://127.0.0.1:54321/otro','http://localhost:54321'])expect(()=>browserAuthPort(url,'unused',{} as Storage)).toThrow()})
@@ -44,7 +44,8 @@ describe('Contratos y rutas protegidas',()=>{
   it(`${role}/${scope}: su inicio está autorizado y no muestra fixtures`,()=>{
    const access={status:'active',role,scope_mode:scope} as const
    expect(routeAllowed(authorizedHome(role),access)).toBe(true)
-   for(const hash of ['#/admin/visitas','#/supervisor/revisiones','#/field/actividad','#/admin/usuarios'])expect(routeAllowed(hash,access)).toBe(false)
+   for(const hash of ['#/admin/visitas','#/supervisor/revisiones','#/field/actividad'])expect(routeAllowed(hash,access)).toBe(false)
+   expect(routeAllowed('#/admin/usuarios',access)).toBe(access.role==='admin'&&access.scope_mode==='global')
    const html=renderToStaticMarkup(<AuthScreen state={{status:'authorized',access}} hash={authorizedHome(role)} login={()=>{}} logout={()=>{}} retry={()=>{}} />)
    expect(html).toContain('Acceso autorizado');expect(html).not.toContain('VIS-001');expect(html).not.toContain('SKU DEMO');expect(html).not.toContain('Cambiar perfil demo')
    const wrong=renderToStaticMarkup(<AuthScreen state={{status:'authorized',access}} hash={role==='admin'?'#/field/jornada':'#/admin/dashboard'} login={()=>{}} logout={()=>{}} retry={()=>{}} />)

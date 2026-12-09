@@ -480,3 +480,17 @@ button, .button { white-space: normal; }
   .field-shell:has(input:focus, select:focus, textarea:focus) .canvas { padding-bottom: 24px; }
 }
 html { scroll-padding-block: 24px; }
+
+/* Usuarios (administración de cuentas) */
+.users-record { display:block; }
+.users-summary { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+.users-summary .action-row { margin-top:0; }
+.users-record form { margin-top:12px; }
+.users-zones { display:flex; flex-wrap:wrap; gap:8px 20px; border:1px solid var(--border); border-radius:6px; padding:12px; margin:0; }
+.users-zones label, .users-check { display:flex; align-items:center; gap:8px; font-weight:normal; }
+.users-zones input, .users-check input { width:auto; }
+.users-active { background:#e3f1e7; color:#1f5a32; }
+.users-inactive { background:#f1e6e3; color:#7a2e1f; }
+.users-notice { color:#1f5a32; }
+.users-territory { margin:8px 0 16px; padding-left:20px; }
+.store-locate { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }

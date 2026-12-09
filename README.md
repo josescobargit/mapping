@@ -28,7 +28,21 @@ Supabase local funciona por separado mediante **Docker Compose**, basado en la r
 
 La demo continúa en `http://127.0.0.1:5173`. El modo autenticado se inicia con `npm run dev:auth` en `http://127.0.0.1:5174`; no carga registros ficticios ni cambia a demo si falla Auth. Reutiliza el diseño existente y muestra únicamente el inicio autorizado de cada perfil.
 
-Primer administrador, códigos de un solo uso y persistencia por pestaña con cierre tras 24 horas de inactividad: [procedimiento de acceso local](docs/fase-2/ACCESO_LOCAL.md). El propietario elige un alias ficticio; no hay usuario, contraseña o código administrativo predeterminado. No se modifica Compose ni se habilita correo/contraseña.
+**Ingreso con usuario y contraseña** (reemplaza los códigos de un solo uso). No hay registro público: el administrador global crea las cuentas desde **Usuarios** (`#/admin/usuarios`), asigna rol y zonas, cambia contraseñas y activa/desactiva personas. Ahí mismo se crean ciudades y zonas.
+
+Crear el primer administrador (pide la contraseña por teclado, sin mostrarla):
+
+```sh
+node supabase/scripts/usuarios.mjs crear-admin USUARIO "Nombre completo"
+```
+
+Restablecer la contraseña de cualquier cuenta desde este Mac si alguien queda fuera:
+
+```sh
+node supabase/scripts/usuarios.mjs clave USUARIO
+```
+
+Internamente cada usuario se guarda en Auth como `usuario@usuarios.mapeo.test` (nunca se envían correos). Requiere `ENABLE_EMAIL_SIGNUP=true` y `DISABLE_SIGNUP=true` en `infra/supabase/.env`, y la migración `20261208120000_password_login_users.sql`. La sesión se conserva en la pestaña y se cierra tras 24 horas sin actividad. Procedimiento histórico por códigos: [acceso local](docs/fase-2/ACCESO_LOCAL.md).
 
 ```sh
 npm run dev:auth
