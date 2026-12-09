@@ -9,6 +9,7 @@ coverage/
 .taste-skill/
 dist-auth/
 dist-trial/
+dist-nube/
 
 # Material local generado: capturas/inspecciones, códigos y temporales.
 /docs/verificacion/
@@ -55,3 +56,5 @@ credentials*.json
 *.tar
 *.tar.gz
 *.tgz
+
+.wrangler/

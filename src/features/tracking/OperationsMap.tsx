@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type * as Leaflet from 'leaflet'
 import 'leaflet/dist/leaflet.css'
-import type { MapPoint, TeamPositions, TrackingRepository } from './types'
-import { ago, freshness } from './types'
+import type { MapPoint, TeamPositions, TrackingRepository, VisitDetail } from './types'
+import { ago, availabilityLabels, freshness } from './types'
 
 const REFRESH_MS = 15_000
 const labels = { live: 'En línea', recent: 'Hace poco', stale: 'Sin señal', none: 'Sin ubicación' } as const
@@ -15,6 +15,31 @@ function popup(lines: (string | [string, string])[]) {
     if (Array.isArray(line)) { const a = document.createElement('a'); a.href = line[1]; a.textContent = line[0]; box.append(a); return }
     const el = document.createElement(i === 0 ? 'strong' : 'p'); el.textContent = line; box.append(el)
   })
+  return box
+}
+function el<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, className?: string) { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (className) e.className = className; return e }
+/** Ficha del punto: datos de la farmacia y detalle de sus últimas visitas (fotos bajo demanda). */
+function pointPopup(pt: MapPoint, role: string, repo: TrackingRepository) {
+  const box = el('div', undefined, 'ops-popup ops-point')
+  box.append(el('strong', pt.name), el('p', [pt.chain, `Zona ${pt.zone}`].filter(Boolean).join(' · ')))
+  if (pt.address && !pt.address.startsWith('Marcado en campo')) box.append(el('p', pt.address))
+  box.append(el('p', pt.visits === 0 ? 'Sin visitas registradas' : pt.visits === 1 ? '1 visita' : `${pt.visits} visitas al mismo lugar`, pt.visits > 1 ? 'ops-repeat-text' : undefined))
+  const visit = (v: VisitDetail, i: number) => {
+    const d = el('details'); if (i === 0) d.open = true
+    d.append(el('summary', `${v.by} · ${time(v.at)}`))
+    if (v.products.length) { const ul = el('ul'); v.products.forEach(x => ul.append(el('li', `${x.name}${x.proposed ? ' (propuesto)' : ''}: ${availabilityLabels[x.availability]}`, `av-${x.availability}`))); d.append(el('b', 'Productos'), ul) }
+    if (v.activities.length) d.append(el('b', 'Actividades'), el('p', v.activities.join(', ')))
+    if (v.category || v.note) d.append(el('b', 'Notas'), el('p', [v.category, v.note].filter(Boolean).join(' — ')))
+    if (v.photos.length) {
+      const strip = el('div', undefined, 'ops-photos'); d.append(el('b', `Fotos (${v.photos.length})`), strip)
+      const show = () => { if (strip.childElementCount) return; v.photos.forEach(path => { const a = el('a'); a.target = '_blank'; a.rel = 'noreferrer'; const img = el('img'); img.alt = 'Foto de la visita'; a.append(img); strip.append(a); void repo.photoUrl(path).then(url => { img.src = url; a.href = url }).catch(() => { a.replaceWith(el('span', 'Foto no disponible')) }) }) }
+      if (d.open) queueMicrotask(show); d.addEventListener('toggle', () => { if (d.open) show() })
+    }
+    if (!v.products.length && !v.activities.length && !v.note && !v.category && !v.photos.length) d.append(el('p', 'Sin detalles registrados.'))
+    return d
+  }
+  pt.last_visits.forEach((v, i) => box.append(visit(v, i)))
+  const link = el('a', 'Ver local'); link.href = `#/${role}/locales/${pt.id}`; box.append(link)
   return box
 }
 const time = (iso: string) => new Date(iso).toLocaleString('es', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
@@ -58,12 +83,10 @@ export function OperationsMap({ repo, role }: { repo: TrackingRepository; role: 
     r.stores.clearLayers()
     for (const pt of points) {
       const repeated = pt.visits > 1
-      const lines: (string | [string, string])[] = [pt.name, `Zona ${pt.zone} · ${pt.visits === 0 ? 'sin visitas marcadas' : pt.visits === 1 ? '1 visita' : `${pt.visits} visitas al mismo lugar`}`]
-      for (const v of pt.last_visits) lines.push(`${v.by} · ${time(v.at)}`)
-      lines.push(['Ver local', `#/${role}/locales/${pt.id}`])
-      r.L.marker([pt.latitude, pt.longitude], { title: repeated ? `${pt.name} · ${pt.visits} visitas` : pt.name, zIndexOffset: repeated ? 500 : 0, icon: r.L.divIcon({ className: `ops-store${repeated ? ' ops-store-repeat' : ''}`, html: repeated ? `<span>${pt.visits}</span>` : '<span></span>', iconSize: [22, 22], iconAnchor: [11, 11] }) }).bindPopup(popup(lines)).addTo(r.stores)
+      r.L.marker([pt.latitude, pt.longitude], { title: repeated ? `${pt.name} · ${pt.visits} visitas` : pt.name, zIndexOffset: repeated ? 500 : 0, icon: r.L.divIcon({ className: `ops-store${repeated ? ' ops-store-repeat' : ''}`, html: repeated ? `<span>${pt.visits}</span>` : '<span></span>', iconSize: [22, 22], iconAnchor: [11, 11] }) })
+        .bindPopup(() => pointPopup(pt, role, repo), { maxWidth: 320, maxHeight: 360 }).addTo(r.stores)
     }
-  }, [points, ready, role])
+  }, [points, ready, role, repo])
 
   // Capa: impulsadoras ahora.
   useEffect(() => {

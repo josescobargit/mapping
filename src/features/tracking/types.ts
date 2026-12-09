@@ -1,7 +1,21 @@
 export type TeamWorker = { id:string; full_name:string; zones:string[]; latitude:number|null; longitude:number|null; accuracy_m:number|null; received_at:string|null; visit_store:string|null }
 export type TeamPositions = { as_of:string; workers:TeamWorker[] }
 export type Checkin = { id:string; kind:'checkin'|'checkout'; latitude:number; longitude:number; accuracy_m:number|null; distance_m:number|null; verified:boolean; recorded_at:string; worker_name:string; store_name:string; store_latitude:number|null; store_longitude:number|null; radius_m:number|null; assignment_id:string }
-export type MapPoint = { id:string; name:string; latitude:number; longitude:number; created_at:string; zone:string; marked_by:string; marked_in_field:boolean; visits:number; last_visits:{ by:string; at:string }[] }
+export type Availability = 'disponible' | 'agotado' | 'no_comercializa'
+export const availabilityLabels: Record<Availability, string> = { disponible: 'Disponible', agotado: 'Agotado', no_comercializa: 'No comercializa' }
+export type CatalogItem = { id:string; name:string; active:boolean }
+export type Product = CatalogItem & { variant:string; presentation:string }
+export type PointCatalog = { products:Product[]; activities:CatalogItem[]; categories:CatalogItem[]; chains:CatalogItem[] }
+export type CatalogKind = 'product' | 'activity' | 'category'
+export type VisitDetail = { id:string; by:string; at:string; note:string; category:string|null; products:{ name:string; proposed:boolean; availability:Availability }[]; activities:string[]; photos:string[] }
+export type MapPoint = { id:string; name:string; latitude:number; longitude:number; created_at:string; zone:string; address:string; chain:string; marked_by:string; marked_in_field:boolean; visits:number; last_visits:VisitDetail[] }
+export type NearPoint = { id:string; name:string; meters:number; chain:string; address:string; visits:number }
+export type VisitInput = {
+  key:string; latitude:number; longitude:number; accuracy:number; zone:string|null
+  name:string; chain_kind:'independent'|'chain'|'other'; chain_id:string|null; chain_proposal:string; address:string
+  products:{ product_id:string|null; name?:string; variant?:string; presentation?:string; availability:Availability }[]
+  activity_ids:string[]; category_id:string|null; note:string; photos:File[]
+}
 export type MarkResult = { id:string; name:string; visits:number; repeat:boolean }
 export type MyZone = { id:string; name:string }
 export interface TrackingRepository {
@@ -10,7 +24,11 @@ export interface TrackingRepository {
   checkins(from:string, to:string):Promise<Checkin[]>
   points():Promise<MapPoint[]>
   myZones():Promise<MyZone[]>
-  markPoint(input:{ name:string; latitude:number; longitude:number; accuracy:number; zone:string|null; key:string }):Promise<MarkResult>
+  catalog(includeInactive?:boolean):Promise<PointCatalog>
+  saveCatalogItem(input:{ id:string|null; kind:CatalogKind; name:string; variant:string; presentation:string; active:boolean }):Promise<void>
+  near(latitude:number, longitude:number):Promise<NearPoint|null>
+  saveVisit(input:VisitInput, status:(text:string)=>void):Promise<MarkResult>
+  photoUrl(path:string):Promise<string>
 }
 /** Precisión máxima aceptada para marcar un punto (m). */
 export const MARK_MAX_ACCURACY_M = 100

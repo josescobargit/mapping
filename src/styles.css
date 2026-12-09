@@ -551,8 +551,6 @@ html { scroll-padding-block: 24px; }
 .mark-good { background:#e3f1e7; color:#1f5a32; }
 .mark-fair { background:#fdf3dc; color:#7a5a10; }
 .mark-bad { background:#f1e6e3; color:#7a2e1f; }
-.mark-form { grid-template-columns:1fr; max-width:480px; }
-.mark-form input, .mark-form select { width:100%; min-width:0; }
 .mark-button { min-height:52px; font-size:17px; }
 .mark-error { color:#7a2e1f; }
 .mark-done { list-style:none; padding:0; margin:0; }
@@ -567,3 +565,49 @@ html { scroll-padding-block: 24px; }
 /* La impulsadora tiene una sola pantalla: sin menú ni barra inferior. */
 .field-shell .menu-button { visibility:hidden; }
 .field-shell .canvas { padding-bottom: 24px !important; }
+
+/* Registrar visita (campo) */
+.visually-hidden { position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.mark-form { max-width:560px; }
+.mark-form fieldset { border:0; padding:0; margin:0; min-width:0; display:grid; gap:16px; }
+.mark-form .panel { margin:0; }
+.mark-form label { display:block; margin:0 0 12px; font-weight:600; }
+.mark-form input:not([type=checkbox]), .mark-form select, .mark-form textarea { display:block; margin-top:6px; width:100%; min-width:0; box-sizing:border-box; font:inherit; font-weight:400; }
+.mark-form .mark-check input { margin-top:0; }
+.mark-optional { font-weight:400; color:var(--muted); }
+.mark-toggle { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
+.mark-toggle button { min-height:46px; }
+.mark-toggle button[aria-pressed="true"] { background:var(--ink, #24303b); color:#fff; border-color:var(--ink, #24303b); }
+.mark-check { display:flex !important; grid-template-columns:none; align-items:center; min-height:44px; gap:10px; font-weight:400 !important; padding:8px 0; }
+.mark-check input { width:22px; height:22px; min-height:0; margin:0; flex-shrink:0; }
+.mark-check small { display:block; color:var(--muted); }
+.mark-products { display:grid; gap:4px; margin-bottom:8px; }
+.mark-product { border-bottom:1px solid var(--border); padding-bottom:6px; }
+.mark-product[data-on="true"] select { margin:0 0 6px 32px; width:calc(100% - 32px) !important; }
+.mark-proposal { border-left:3px solid var(--border); padding-left:12px; margin-top:6px; }
+.mark-near { background:#eef2f6; border-radius:6px; padding:10px 14px; }
+.mark-near p { margin:0 0 4px; }
+.mark-saved { padding:12px 14px; border-radius:6px; background:#e3f1e7; color:#1f5a32; margin:0 0 16px; }
+.mark-saved.mark-repeat { background:#fdf3dc; color:#7a5a10 !important; }
+.mark-photo-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.mark-photo-actions .button { display:flex; align-items:center; justify-content:center; min-height:46px; margin:0; text-align:center; }
+.mark-photos { display:grid; grid-template-columns:repeat(auto-fill, minmax(96px, 1fr)); gap:8px; margin-top:10px; }
+.mark-photos figure { margin:0; display:grid; gap:4px; }
+.mark-photos img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:6px; }
+.mark-photos button { min-height:36px; font-size:13px; }
+/* Catálogo de visitas (admin) */
+.catalog-add { display:flex; flex-wrap:wrap; align-items:flex-end; gap:10px; margin:8px 0 12px; }
+.catalog-add label { display:grid; gap:4px; flex:1 1 160px; }
+.catalog-list { list-style:none; padding:0; margin:0; }
+.catalog-list li { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-top:1px solid var(--border); }
+.catalog-list li.is-off { color:var(--muted); }
+.catalog-actions { display:flex; gap:6px; }
+.ops-point details { border-top:1px solid var(--border); padding:6px 0; }
+.ops-point summary { cursor:pointer; font-weight:600; }
+.ops-point ul { margin:2px 0 6px; padding-left:18px; }
+.ops-point b { display:block; margin-top:6px; font-size:12px; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); }
+.ops-point .av-agotado { color:#a33a2a; } .ops-point .av-disponible { color:#1f5a32; }
+.ops-repeat-text { color:#a33a2a; font-weight:600; }
+.ops-photos { display:flex; gap:6px; flex-wrap:wrap; margin-top:4px; }
+.ops-photos img { width:72px; height:72px; object-fit:cover; border-radius:4px; background:#eceff2; }
+.mark-photo-actions + .small { margin-top:8px; }

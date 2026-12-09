@@ -15,7 +15,8 @@
     "supabase:stop": "sh infra/supabase/compose.sh stop",
     "supabase:logs": "sh infra/supabase/compose.sh logs",
     "dev:auth": "vite --mode supabase --host 127.0.0.1 --port 5174 --strictPort",
-    "build:auth": "tsc -b && vite build --mode supabase"
+    "build:auth": "tsc -b && vite build --mode supabase",
+    "build:nube": "tsc -b && vite build --mode nube"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.118.0",

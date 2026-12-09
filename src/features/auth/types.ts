@@ -51,7 +51,7 @@ export function authRoute(hash:string,access:Access):string|null {
  if(/^(reportes|incidencias|acciones)\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(path))return path
  if(/^ejecucion\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(path))return path
  if(access.role==='admin'&&['locales/nuevo','cadenas'].includes(path))return path
- if(access.role==='admin'&&access.scope_mode==='global'&&path==='usuarios')return path
+ if(access.role==='admin'&&access.scope_mode==='global'&&['usuarios','catalogo'].includes(path))return path
  if(/^locales\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(path))return path
  return null
 }
