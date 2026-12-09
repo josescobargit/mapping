@@ -1,9 +1,21 @@
 export type TeamWorker = { id:string; full_name:string; zones:string[]; latitude:number|null; longitude:number|null; accuracy_m:number|null; received_at:string|null; visit_store:string|null }
 export type TeamPositions = { as_of:string; workers:TeamWorker[] }
+export type Checkin = { id:string; kind:'checkin'|'checkout'; latitude:number; longitude:number; accuracy_m:number|null; distance_m:number|null; verified:boolean; recorded_at:string; worker_name:string; store_name:string; store_latitude:number|null; store_longitude:number|null; radius_m:number|null; assignment_id:string }
+export type MapPoint = { id:string; name:string; latitude:number; longitude:number; created_at:string; zone:string; marked_by:string; marked_in_field:boolean; visits:number; last_visits:{ by:string; at:string }[] }
+export type MarkResult = { id:string; name:string; visits:number; repeat:boolean }
+export type MyZone = { id:string; name:string }
 export interface TrackingRepository {
   report(latitude:number, longitude:number, accuracy:number|null):Promise<void>
   team():Promise<TeamPositions>
+  checkins(from:string, to:string):Promise<Checkin[]>
+  points():Promise<MapPoint[]>
+  myZones():Promise<MyZone[]>
+  markPoint(input:{ name:string; latitude:number; longitude:number; accuracy:number; zone:string|null; key:string }):Promise<MarkResult>
 }
+/** Precisión máxima aceptada para marcar un punto (m). */
+export const MARK_MAX_ACCURACY_M = 100
+/** Un punto marcado por campo se destaca como nuevo durante 24 h. */
+export function isNewPoint(p:{ marked_in_field:boolean; created_at:string }, now:number) { return p.marked_in_field && now - new Date(p.created_at).getTime() < 24 * 3600_000 }
 /** Cada cuánto se envía la ubicación aunque la persona no se mueva. */
 export const SEND_EVERY_MS = 30_000
 /** Distancia mínima para enviar antes de tiempo. */

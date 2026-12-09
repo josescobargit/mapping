@@ -24,8 +24,8 @@ describe('Ubicación en tiempo real', () => {
     expect(Math.round(distanceM(quito, { latitude: -0.1807, longitude: -78.4669 }))).toBeGreaterThan(90)
   })
   it('el aviso de ubicación solo se muestra con sesión autorizada', () => {
-    const banner = <p>Compartiendo ubicación</p>
-    expect(renderToStaticMarkup(<AuthScreen state={{ status: 'signedOut' }} hash="#/login" banner={banner} login={() => {}} logout={() => {}} retry={() => {}} />)).not.toContain('Compartiendo')
-    expect(renderToStaticMarkup(<AuthScreen state={{ status: 'authorized', access: { status: 'active', role: 'field', scope_mode: 'zones' } }} hash="#/field/jornada" banner={banner} login={() => {}} logout={() => {}} retry={() => {}} />)).toContain('Compartiendo')
+    const banner = <p>Activa tu ubicación</p>
+    expect(renderToStaticMarkup(<AuthScreen state={{ status: 'signedOut' }} hash="#/login" banner={banner} login={() => {}} logout={() => {}} retry={() => {}} />)).not.toContain('Activa tu ubicación')
+    expect(renderToStaticMarkup(<AuthScreen state={{ status: 'authorized', access: { status: 'active', role: 'field', scope_mode: 'zones' } }} hash="#/field/jornada" banner={banner} login={() => {}} logout={() => {}} retry={() => {}} />)).toContain('Activa tu ubicación')
   })
 })

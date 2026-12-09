@@ -46,7 +46,7 @@ export function authRoute(hash:string,access:Access):string|null {
  if(!hash.startsWith(prefix))return null
  const path=hash.slice(prefix.length)
  if(['locales','solicitudes','agenda','rutas','ejecucion','reportes','incidencias','acciones'].includes(path))return path
- if(access.role==='field'&&path==='offline')return path
+ if(access.role==='field'&&['offline','marcar'].includes(path))return path
  if(access.role==='admin'&&access.scope_mode==='global'&&path==='formularios')return path
  if(/^(reportes|incidencias|acciones)\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(path))return path
  if(/^ejecucion\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(path))return path

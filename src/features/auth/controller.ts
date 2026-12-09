@@ -39,7 +39,8 @@ export class AuthController {
   async refresh() {
     if (!this.running) return
     const sequence = ++this.sequence
-    this.set({status:'checking'})
+    // Revalidación silenciosa: con sesión ya autorizada no se desmonta la pantalla.
+    if (this.state.status !== 'authorized') this.set({status:'checking'})
     try {
       const session = await this.port.session()
       if (!this.running || sequence !== this.sequence) return

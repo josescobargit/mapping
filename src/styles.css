@@ -307,8 +307,8 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   .simple-row > div { min-width: 0; }
   .canvas-foot { align-items: start; flex-direction: column; gap: 4px; }
   .field-shell .canvas { padding-bottom: 88px; }
-  .field-bottom-nav { position: fixed; z-index: 20; bottom: 0; left: 0; right: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--border); }
-  .field-bottom-nav a { justify-content: center; color: var(--muted); font-size: 13px; }
+  .field-bottom-nav { position: fixed; z-index: 20; bottom: 0; left: 0; right: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--border); }
+  .field-bottom-nav a { justify-content: center; color: var(--muted); font-size: 12px; text-align: center; padding-left: 2px; padding-right: 2px; }
   .field-bottom-nav a[aria-current="page"] { color: var(--ink); background: var(--active); font-weight: 600; }
   .entry { padding: 28px 20px; }
   .entry main { margin-top: 40px; }
@@ -496,14 +496,10 @@ html { scroll-padding-block: 24px; }
 .store-locate { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
 
 /* Ubicación en tiempo real */
-.share-location { display:flex; align-items:center; gap:10px; margin:0 0 16px; padding:10px 14px; border-radius:6px; font-size:14px; }
-.share-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; background:currentColor; }
-.share-ok { background:#e3f1e7; color:#1f5a32; }
-.share-ok .share-dot { animation: share-pulse 2s ease-in-out infinite; }
+.share-location { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin:0 0 16px; padding:12px 14px; border-radius:6px; font-size:15px; }
+.share-location button { flex-shrink:0; }
 .share-wait { background:#fdf3dc; color:#7a5a10; }
 .share-off { background:#f1e6e3; color:#7a2e1f; }
-@keyframes share-pulse { 50% { opacity:.3; } }
-@media (prefers-reduced-motion: reduce) { .share-ok .share-dot { animation:none; } }
 .live-map { height:420px; border-radius:6px; border:1px solid var(--border); margin:12px 0; z-index:0; }
 .live-marker span { display:grid; place-items:center; width:40px; height:40px; border-radius:50%; color:#fff; font-weight:700; font-size:13px; border:3px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.35); }
 .live-marker.live-live span { background:#1f7a3f; }
@@ -517,3 +513,57 @@ html { scroll-padding-block: 24px; }
 .live-badge.live-recent { background:#fdf3dc; color:#7a5a10; }
 .live-badge.live-stale, .live-badge.live-none { background:#eceff2; color:#4a5560; }
 @media (max-width: 600px) { .live-map { height:320px; } }
+
+/* Mapa único de operaciones */
+.ops-toggles { display:flex; flex-wrap:wrap; gap:8px 20px; }
+.ops-toggle { display:flex; align-items:center; gap:8px; font-weight:600; }
+.ops-toggle input { width:auto; }
+.ops-swatch { display:inline-block; width:12px; height:12px; border-radius:50%; vertical-align:middle; border:2px solid #fff; box-shadow:0 0 0 1px rgba(0,0,0,.25); }
+.sw-live { background:#1f7a3f; width:14px; height:14px; }
+.sw-recent { background:#b7791f; }
+.sw-stale { background:#7b8794; }
+.sw-checkin { background:#1f7a3f; }
+.sw-far { background:#c0392b; }
+.sw-store { background:#2f4a63; border-radius:3px; }
+.ops-legend { display:flex; flex-wrap:wrap; gap:6px 16px; }
+.ops-legend > span { display:inline-flex; align-items:center; gap:6px; }
+.ops-store span { display:block; width:22px; height:22px; border-radius:5px; background:#2f4a63; border:3px solid #fff; box-shadow:0 1px 3px rgba(0,0,0,.35); }
+.ops-store-alert span { background:#b7791f; }
+.ops-popup strong { display:block; margin-bottom:4px; }
+.ops-popup p { margin:2px 0; }
+.ops-popup a { display:inline-block; margin-top:6px; }
+.ops-chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:4px; }
+.ops-chip { display:flex; align-items:center; gap:10px; padding:8px 14px 8px 10px; border:1px solid var(--border); border-radius:999px; background:var(--surface); text-align:left; cursor:pointer; min-height:44px; }
+.ops-chip[aria-pressed="true"] { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
+.ops-chip[aria-pressed="false"] { opacity:.6; }
+.ops-chip[aria-pressed="false"] .ops-chip-text span { text-decoration:line-through; }
+.ops-chip-check { display:grid; place-items:center; width:20px; height:20px; border-radius:50%; border:1px solid var(--border); font-size:12px; line-height:1; }
+.ops-chip[aria-pressed="true"] .ops-chip-check { background:var(--ink); border-color:var(--ink); color:var(--surface); }
+.ops-chip-text { display:flex; flex-direction:column; line-height:1.25; }
+.ops-chip-text b { font-size:14px; }
+.ops-chip-text span { display:flex; align-items:center; gap:4px; font-size:12px; color:var(--muted); }
+.ops-dot { display:inline-block; width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+.ops-dot.ops-square { border-radius:2px; }
+.ops-dot + * { margin-left:0; }
+
+/* Marcar punto (campo) */
+.mark-gps { padding:10px 14px; border-radius:6px; background:#eceff2; color:#4a5560; margin:0 0 16px; }
+.mark-good { background:#e3f1e7; color:#1f5a32; }
+.mark-fair { background:#fdf3dc; color:#7a5a10; }
+.mark-bad { background:#f1e6e3; color:#7a2e1f; }
+.mark-form { grid-template-columns:1fr; max-width:480px; }
+.mark-form input, .mark-form select { width:100%; min-width:0; }
+.mark-button { min-height:52px; font-size:17px; }
+.mark-error { color:#7a2e1f; }
+.mark-done { list-style:none; padding:0; margin:0; }
+.mark-done li { padding:8px 0; border-bottom:1px solid var(--border); color:#1f5a32; }
+.sw-new { background:#e0700f; }
+.ops-store-new span { background:#e0700f; width:26px; height:26px; margin:-2px; }
+.sw-repeat { background:#c0392b; }
+.ops-store-repeat span { background:#c0392b; width:26px; height:26px; margin:-2px; color:#fff; font:700 13px/1 system-ui, sans-serif; display:flex; align-items:center; justify-content:center; box-sizing:border-box; }
+.ops-repeats h3 { font-size:15px; margin:16px 0 4px; }
+.ops-repeat-badge { background:#f6e1de; color:#8a2a1e; }
+.mark-repeat { color:#7a5a10 !important; }
+/* La impulsadora tiene una sola pantalla: sin menú ni barra inferior. */
+.field-shell .menu-button { visibility:hidden; }
+.field-shell .canvas { padding-bottom: 24px !important; }
